@@ -126,18 +126,19 @@ def sync_detailed(
 
     - `availability` — rooms to sell per room type (`availableRooms`). `stopSell` with a `ratePlanCode`
     also closes that rate plan.
-    - `rates` — `price` on a Room Based property or `occupancyPrices` on an Occupancy Based one, per
-    room type and rate plan. `currency` defaults to the property currency.
+    - `rates` — `price` on a Room Based property or `occupancyPrices` on an Occupancy Based one, and
+    `childPrices` per age band, per room type and rate plan. `currency` defaults to the property
+    currency.
     - `restrictions` — `minStay`, `maxStay`, `stopSell`, `closedToArrival`, `closedToDeparture`,
     `minAdvanceDays`, `maxAdvanceDays`.
 
     Dates are inclusive and must fall between today and 500 days ahead. Every update is checked before
     anything is sent; a problem returns `422 invalid_params` naming each field, and nothing is written.
 
-    **Children rates are paused.** tiket.com has asked every channel manager not to send children rates
-    until it fixes an issue on its side, so a write that includes `childPrices` is refused with `422
-    invalid_params` and nothing is sent. Children rates set in the tiket.com extranet still apply. Send
-    `price` or `occupancyPrices` without `childPrices`.
+    **Children rates:** `childPrices` sets a price per age band (`minAge`, `maxAge`, `amount`) with a
+    `rates` write, next to `price` or `occupancyPrices` or on its own. The bands must match the age
+    groups set for the property in the tiket.com extranet. Each room type and rate plan keeps its own
+    children rates, and they are read back like every other field.
 
     **Every write is read back.** `applied` is `verified` when tiket.com holds what was sent, `mismatch`
     when it holds something else (see `mismatches`), or `unverified` with `verify: false`. tiket.com's
@@ -181,18 +182,19 @@ def sync(
 
     - `availability` — rooms to sell per room type (`availableRooms`). `stopSell` with a `ratePlanCode`
     also closes that rate plan.
-    - `rates` — `price` on a Room Based property or `occupancyPrices` on an Occupancy Based one, per
-    room type and rate plan. `currency` defaults to the property currency.
+    - `rates` — `price` on a Room Based property or `occupancyPrices` on an Occupancy Based one, and
+    `childPrices` per age band, per room type and rate plan. `currency` defaults to the property
+    currency.
     - `restrictions` — `minStay`, `maxStay`, `stopSell`, `closedToArrival`, `closedToDeparture`,
     `minAdvanceDays`, `maxAdvanceDays`.
 
     Dates are inclusive and must fall between today and 500 days ahead. Every update is checked before
     anything is sent; a problem returns `422 invalid_params` naming each field, and nothing is written.
 
-    **Children rates are paused.** tiket.com has asked every channel manager not to send children rates
-    until it fixes an issue on its side, so a write that includes `childPrices` is refused with `422
-    invalid_params` and nothing is sent. Children rates set in the tiket.com extranet still apply. Send
-    `price` or `occupancyPrices` without `childPrices`.
+    **Children rates:** `childPrices` sets a price per age band (`minAge`, `maxAge`, `amount`) with a
+    `rates` write, next to `price` or `occupancyPrices` or on its own. The bands must match the age
+    groups set for the property in the tiket.com extranet. Each room type and rate plan keeps its own
+    children rates, and they are read back like every other field.
 
     **Every write is read back.** `applied` is `verified` when tiket.com holds what was sent, `mismatch`
     when it holds something else (see `mismatches`), or `unverified` with `verify: false`. tiket.com's
@@ -231,18 +233,19 @@ async def asyncio_detailed(
 
     - `availability` — rooms to sell per room type (`availableRooms`). `stopSell` with a `ratePlanCode`
     also closes that rate plan.
-    - `rates` — `price` on a Room Based property or `occupancyPrices` on an Occupancy Based one, per
-    room type and rate plan. `currency` defaults to the property currency.
+    - `rates` — `price` on a Room Based property or `occupancyPrices` on an Occupancy Based one, and
+    `childPrices` per age band, per room type and rate plan. `currency` defaults to the property
+    currency.
     - `restrictions` — `minStay`, `maxStay`, `stopSell`, `closedToArrival`, `closedToDeparture`,
     `minAdvanceDays`, `maxAdvanceDays`.
 
     Dates are inclusive and must fall between today and 500 days ahead. Every update is checked before
     anything is sent; a problem returns `422 invalid_params` naming each field, and nothing is written.
 
-    **Children rates are paused.** tiket.com has asked every channel manager not to send children rates
-    until it fixes an issue on its side, so a write that includes `childPrices` is refused with `422
-    invalid_params` and nothing is sent. Children rates set in the tiket.com extranet still apply. Send
-    `price` or `occupancyPrices` without `childPrices`.
+    **Children rates:** `childPrices` sets a price per age band (`minAge`, `maxAge`, `amount`) with a
+    `rates` write, next to `price` or `occupancyPrices` or on its own. The bands must match the age
+    groups set for the property in the tiket.com extranet. Each room type and rate plan keeps its own
+    children rates, and they are read back like every other field.
 
     **Every write is read back.** `applied` is `verified` when tiket.com holds what was sent, `mismatch`
     when it holds something else (see `mismatches`), or `unverified` with `verify: false`. tiket.com's
@@ -286,18 +289,19 @@ async def asyncio(
 
     - `availability` — rooms to sell per room type (`availableRooms`). `stopSell` with a `ratePlanCode`
     also closes that rate plan.
-    - `rates` — `price` on a Room Based property or `occupancyPrices` on an Occupancy Based one, per
-    room type and rate plan. `currency` defaults to the property currency.
+    - `rates` — `price` on a Room Based property or `occupancyPrices` on an Occupancy Based one, and
+    `childPrices` per age band, per room type and rate plan. `currency` defaults to the property
+    currency.
     - `restrictions` — `minStay`, `maxStay`, `stopSell`, `closedToArrival`, `closedToDeparture`,
     `minAdvanceDays`, `maxAdvanceDays`.
 
     Dates are inclusive and must fall between today and 500 days ahead. Every update is checked before
     anything is sent; a problem returns `422 invalid_params` naming each field, and nothing is written.
 
-    **Children rates are paused.** tiket.com has asked every channel manager not to send children rates
-    until it fixes an issue on its side, so a write that includes `childPrices` is refused with `422
-    invalid_params` and nothing is sent. Children rates set in the tiket.com extranet still apply. Send
-    `price` or `occupancyPrices` without `childPrices`.
+    **Children rates:** `childPrices` sets a price per age band (`minAge`, `maxAge`, `amount`) with a
+    `rates` write, next to `price` or `occupancyPrices` or on its own. The bands must match the age
+    groups set for the property in the tiket.com extranet. Each room type and rate plan keeps its own
+    children rates, and they are read back like every other field.
 
     **Every write is read back.** `applied` is `verified` when tiket.com holds what was sent, `mismatch`
     when it holds something else (see `mismatches`), or `unverified` with `verify: false`. tiket.com's

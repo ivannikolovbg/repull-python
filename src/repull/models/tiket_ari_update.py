@@ -42,10 +42,10 @@ class TiketAriUpdate:
             price (float | Unset): `rates` on a Room Based property: price per night, tax included. Greater than 0.
             occupancy_prices (list[TiketOccupancyPrice] | Unset): `rates` on an Occupancy Based property. Send `price` or
                 `occupancyPrices`, not both.
-            child_prices (list[TiketChildPrice] | Unset): Children prices. **Children rates are paused.** tiket.com has
-                asked every channel manager not to send children rates until it fixes an issue on its side, so a write that
-                includes `childPrices` is refused with `422 invalid_params` and nothing is sent. Children rates set in the
-                tiket.com extranet still apply. Send `price` or `occupancyPrices` without `childPrices`.
+            child_prices (list[TiketChildPrice] | Unset): Children prices for `rates`, one entry per age band. The bands
+                must match the age groups set for the property in the tiket.com extranet. Can be sent with `price` or
+                `occupancyPrices`, or on its own. Each room type and rate plan keeps its own children prices, and they are read
+                back after the write.
             currency (str | Unset): ISO 4217. Defaults to the property currency. Example: IDR.
             min_stay (int | Unset): `restrictions`: minimum nights.
             max_stay (int | Unset): `restrictions`: maximum nights.

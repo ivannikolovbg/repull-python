@@ -63,10 +63,10 @@ class CreateConnectSessionBody:
                 connection is made: the redirect carries `status=requested&provider=<id>`, and no `connect.session.completed`
                 webhook fires. Naming a request-only id in `allowedProviders` offers it without this flag. Default: False.
             locale (None | str | Unset): Optional UI language for the hosted Connect pages. Accepts any supported locale
-                code (currently `en`, `fr`, `de`, `es`, `it`, `nl`). When set it pins the language for the whole flow,
-                overriding the workspace `default_language`. Unknown codes are ignored and the page falls back to the workspace
-                default, then `Accept-Language`, then `en`. The end user can still override per-visit with a `?locale=` query
-                param on the hosted page. Example: fr.
+                code (currently `en`, `fr`, `de`, `es`, `it`, `nl`, `pt`, `pl`, `vi`, `id`, `th`, `zh`, `ja`, `he`; `he` renders
+                right to left). When set it pins the language for the whole flow, overriding the workspace `default_language`.
+                Unknown codes are ignored and the page falls back to the workspace default, then `Accept-Language`, then `en`.
+                The end user can still override per-visit with a `?locale=` query param on the hosted page. Example: fr.
             purpose (CreateConnectSessionBodyPurpose | Unset): `migrate` starts a Repull Migrate session: the property
                 manager connects their current PMS (or channel) and their data is copied into a new workspace of theirs, which
                 you read with `X-Workspace-Id`. The hosted pages use migration wording, and after connecting they show the

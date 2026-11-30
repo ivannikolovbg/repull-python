@@ -52,8 +52,9 @@ class CreateConnectionBody:
             workspace (CreateConnectionBodyWorkspace | Unset): PriceLabs only: open a new sub-workspace for this host and
                 connect PriceLabs there (its id is returned as `workspaceId`). Don't send it together with `X-Workspace-Id`.
             locale (None | str | Unset): Airbnb and Booking.com — optional UI language for the hosted Connect pages. Accepts
-                any supported locale code (currently `en`, `fr`, `de`, `es`, `it`, `nl`); unknown codes are ignored and
-                resolution falls back to the workspace `default_language`, then `Accept-Language`, then `en`. Example: fr.
+                any supported locale code (currently `en`, `fr`, `de`, `es`, `it`, `nl`, `pt`, `pl`, `vi`, `id`, `th`, `zh`,
+                `ja`, `he`; `he` renders right to left); unknown codes are ignored and resolution falls back to the workspace
+                `default_language`, then `Accept-Language`, then `en`. Example: fr.
      """
 
     redirect_url: str | Unset = UNSET

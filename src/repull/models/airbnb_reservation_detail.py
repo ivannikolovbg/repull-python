@@ -77,6 +77,8 @@ class AirbnbReservationDetail:
             customer_id (None | str | Unset):
             airbnb_host_id (None | str | Unset): Use `accountId`.
             booked_at (datetime.datetime | None | Unset):
+            created_at (datetime.datetime | Unset): When Repull first stored this reservation.
+            updated_at (datetime.datetime | Unset): When Repull last changed this reservation.
      """
 
     id: str
@@ -118,6 +120,8 @@ class AirbnbReservationDetail:
     customer_id: None | str | Unset = UNSET
     airbnb_host_id: None | str | Unset = UNSET
     booked_at: datetime.datetime | None | Unset = UNSET
+    created_at: datetime.datetime | Unset = UNSET
+    updated_at: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -318,6 +322,14 @@ class AirbnbReservationDetail:
         else:
             booked_at = self.booked_at
 
+        created_at: str | Unset = UNSET
+        if not isinstance(self.created_at, Unset):
+            created_at = self.created_at.isoformat()
+
+        updated_at: str | Unset = UNSET
+        if not isinstance(self.updated_at, Unset):
+            updated_at = self.updated_at.isoformat()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -384,6 +396,10 @@ class AirbnbReservationDetail:
             field_dict["airbnbHostId"] = airbnb_host_id
         if booked_at is not UNSET:
             field_dict["bookedAt"] = booked_at
+        if created_at is not UNSET:
+            field_dict["createdAt"] = created_at
+        if updated_at is not UNSET:
+            field_dict["updatedAt"] = updated_at
 
         return field_dict
 
@@ -776,6 +792,26 @@ class AirbnbReservationDetail:
         booked_at = _parse_booked_at(d.pop("bookedAt", UNSET))
 
 
+        _created_at = d.pop("createdAt", UNSET)
+        created_at: datetime.datetime | Unset
+        if isinstance(_created_at,  Unset):
+            created_at = UNSET
+        else:
+            created_at = isoparse(_created_at)
+
+
+
+
+        _updated_at = d.pop("updatedAt", UNSET)
+        updated_at: datetime.datetime | Unset
+        if isinstance(_updated_at,  Unset):
+            updated_at = UNSET
+        else:
+            updated_at = isoparse(_updated_at)
+
+
+
+
         airbnb_reservation_detail = cls(
             id=id,
             reservation_id=reservation_id,
@@ -816,6 +852,8 @@ class AirbnbReservationDetail:
             customer_id=customer_id,
             airbnb_host_id=airbnb_host_id,
             booked_at=booked_at,
+            created_at=created_at,
+            updated_at=updated_at,
         )
 
 
