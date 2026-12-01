@@ -25,7 +25,7 @@ class PostalAddress:
     /v1/properties/{id}`, `GET /v1/listings` and `GET /v1/listings/{id}` (on listings, these fields sit inside
     `address`). Each part is read from the listing first, then from the connected channels (Airbnb, Vrbo, Booking.com),
     so `line2` carries the apartment or unit number that tells units in the same building apart. A part nobody has
-    stored is `null`.
+    stored is `null`. Reservations use the same shape for the guest's own address (`primaryGuest.address`).
 
         Attributes:
             line1 (None | str): Street address: number and street. Example: 2700 Northwest 2nd Avenue.

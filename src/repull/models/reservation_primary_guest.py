@@ -14,6 +14,8 @@ from dateutil.parser import isoparse
 from typing import cast
 import datetime
 
+if TYPE_CHECKING:
+  from ..models.postal_address import PostalAddress
 
 
 
@@ -51,6 +53,14 @@ class ReservationPrimaryGuest:
                 (checkout + 48 hours). `null` when Airbnb did not give the checkout time with its offset. A cancelled
                 reservation's relay number stops working at cancellation, whatever this says. Example: 2026-11-22T16:00:00.000Z.
             language (None | str | Unset): Guest's preferred language (BCP-47 / ISO 639-1).
+            country (None | str | Unset): The guest's country of residence, ISO 3166-1 alpha-2. Booking.com reports it for
+                the booker on its reservations; Airbnb and Vrbo do not send it, so it is `null` there unless the guest gave an
+                address another way. Always present: `null` means no country is known. Example: NL.
+            address (None | PostalAddress | Unset): The guest's postal address, in the same shape listings use. Booking.com
+                often sends the booker's street, city and postal code with the country; a part it left out is `null`. `null`
+                when nothing beyond the country is known (Airbnb, Vrbo, or a Booking.com booker who gave only a country). Always
+                present. Example: {'line1': 'Oudegracht 12', 'line2': None, 'city': 'Utrecht', 'state': None, 'postalCode':
+                '3511 AB', 'countryCode': 'NL'}.
      """
 
     id: str | Unset = UNSET
@@ -61,6 +71,8 @@ class ReservationPrimaryGuest:
     phone_type: GuestPhoneType | Unset = UNSET
     phone_expires_at: datetime.datetime | None | Unset = UNSET
     language: None | str | Unset = UNSET
+    country: None | str | Unset = UNSET
+    address: None | PostalAddress | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -68,6 +80,7 @@ class ReservationPrimaryGuest:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.postal_address import PostalAddress
         id = self.id
 
         first_name: None | str | Unset
@@ -113,6 +126,20 @@ class ReservationPrimaryGuest:
         else:
             language = self.language
 
+        country: None | str | Unset
+        if isinstance(self.country, Unset):
+            country = UNSET
+        else:
+            country = self.country
+
+        address: dict[str, Any] | None | Unset
+        if isinstance(self.address, Unset):
+            address = UNSET
+        elif isinstance(self.address, PostalAddress):
+            address = self.address.to_dict()
+        else:
+            address = self.address
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -134,6 +161,10 @@ class ReservationPrimaryGuest:
             field_dict["phoneExpiresAt"] = phone_expires_at
         if language is not UNSET:
             field_dict["language"] = language
+        if country is not UNSET:
+            field_dict["country"] = country
+        if address is not UNSET:
+            field_dict["address"] = address
 
         return field_dict
 
@@ -141,6 +172,7 @@ class ReservationPrimaryGuest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.postal_address import PostalAddress
         d = dict(src_dict)
         id = d.pop("id", UNSET)
 
@@ -224,6 +256,36 @@ class ReservationPrimaryGuest:
         language = _parse_language(d.pop("language", UNSET))
 
 
+        def _parse_country(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        country = _parse_country(d.pop("country", UNSET))
+
+
+        def _parse_address(data: object) -> None | PostalAddress | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                address_type_1 = PostalAddress.from_dict(data)
+
+
+
+                return address_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | PostalAddress | Unset, data)
+
+        address = _parse_address(d.pop("address", UNSET))
+
+
         reservation_primary_guest = cls(
             id=id,
             first_name=first_name,
@@ -233,6 +295,8 @@ class ReservationPrimaryGuest:
             phone_type=phone_type,
             phone_expires_at=phone_expires_at,
             language=language,
+            country=country,
+            address=address,
         )
 
 
