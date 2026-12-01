@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.cancel_reservation_body_scope import CancelReservationBodyScope
 from ..types import UNSET, Unset
 
 
@@ -24,9 +25,14 @@ class CancelReservationBody:
     """ 
         Attributes:
             reason (str | Unset): Why it was cancelled; recorded on the reservation (and in the PMS's notes).
+            scope (CancelReservationBodyScope | Unset): `repull`: cancel a channel booking (Airbnb, Booking.com, Vrbo,
+                tiket.com) in Repull only, while the channel processes the guest's cancellation. Its nights reopen on your other
+                channels; the booking stays on its channel until the channel cancels it. Leave it out to cancel where the
+                booking lives (a channel booking is then refused with `409 reservation_owned_by_channel`).
      """
 
     reason: str | Unset = UNSET
+    scope: CancelReservationBodyScope | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -36,6 +42,11 @@ class CancelReservationBody:
     def to_dict(self) -> dict[str, Any]:
         reason = self.reason
 
+        scope: str | Unset = UNSET
+        if not isinstance(self.scope, Unset):
+            scope = self.scope.value
+
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -43,6 +54,8 @@ class CancelReservationBody:
         })
         if reason is not UNSET:
             field_dict["reason"] = reason
+        if scope is not UNSET:
+            field_dict["scope"] = scope
 
         return field_dict
 
@@ -53,8 +66,19 @@ class CancelReservationBody:
         d = dict(src_dict)
         reason = d.pop("reason", UNSET)
 
+        _scope = d.pop("scope", UNSET)
+        scope: CancelReservationBodyScope | Unset
+        if isinstance(_scope,  Unset):
+            scope = UNSET
+        else:
+            scope = CancelReservationBodyScope(_scope)
+
+
+
+
         cancel_reservation_body = cls(
             reason=reason,
+            scope=scope,
         )
 
 

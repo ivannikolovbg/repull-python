@@ -9,6 +9,7 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..models.reservation_cancelled_payload_cancelled_by import ReservationCancelledPayloadCancelledBy
+from ..models.reservation_cancelled_payload_cancelled_in import ReservationCancelledPayloadCancelledIn
 from ..types import UNSET, Unset
 from dateutil.parser import isoparse
 from typing import cast
@@ -48,12 +49,18 @@ class ReservationCancelledPayload:
             cancelled_by (ReservationCancelledPayloadCancelledBy | Unset): Who initiated the cancellation. Example: guest.
             reason (None | str | Unset): Free-form cancellation reason from the source channel, if available. Example:
                 guest_requested.
+            cancelled_in (ReservationCancelledPayloadCancelledIn | Unset): Where it was cancelled. `repull`: in Repull (API
+                or dashboard). For a channel booking cancelled with `scope: "repull"` the channel still holds the booking until
+                it processes the cancellation. `channel`: the channel (or PMS) cancelled it and the sync brought it in,
+                including, once, the channel catching up with an earlier `repull` cancellation. Absent on events from before
+                this field existed. Example: channel.
      """
 
     object_: ReservationWebhookObject
     cancelled_at: datetime.datetime | Unset = UNSET
     cancelled_by: ReservationCancelledPayloadCancelledBy | Unset = UNSET
     reason: None | str | Unset = UNSET
+    cancelled_in: ReservationCancelledPayloadCancelledIn | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -79,6 +86,11 @@ class ReservationCancelledPayload:
         else:
             reason = self.reason
 
+        cancelled_in: str | Unset = UNSET
+        if not isinstance(self.cancelled_in, Unset):
+            cancelled_in = self.cancelled_in.value
+
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -91,6 +103,8 @@ class ReservationCancelledPayload:
             field_dict["cancelledBy"] = cancelled_by
         if reason is not UNSET:
             field_dict["reason"] = reason
+        if cancelled_in is not UNSET:
+            field_dict["cancelledIn"] = cancelled_in
 
         return field_dict
 
@@ -135,11 +149,22 @@ class ReservationCancelledPayload:
         reason = _parse_reason(d.pop("reason", UNSET))
 
 
+        _cancelled_in = d.pop("cancelledIn", UNSET)
+        cancelled_in: ReservationCancelledPayloadCancelledIn | Unset
+        if isinstance(_cancelled_in,  Unset):
+            cancelled_in = UNSET
+        else:
+            cancelled_in = ReservationCancelledPayloadCancelledIn(_cancelled_in)
+
+
+
+
         reservation_cancelled_payload = cls(
             object_=object_,
             cancelled_at=cancelled_at,
             cancelled_by=cancelled_by,
             reason=reason,
+            cancelled_in=cancelled_in,
         )
 
 

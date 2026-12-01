@@ -311,7 +311,11 @@ from .calendar_day import CalendarDay
 from .calendar_response import CalendarResponse
 from .cancel_airbnb_alteration_body import CancelAirbnbAlterationBody
 from .cancel_reservation_body import CancelReservationBody
+from .cancel_reservation_body_scope import CancelReservationBodyScope
 from .cancel_reservation_response_200 import CancelReservationResponse200
+from .cancel_reservation_response_200_cancelled_in import CancelReservationResponse200CancelledIn
+from .cancel_reservation_response_200_channel_booking import CancelReservationResponse200ChannelBooking
+from .cancel_reservation_response_200_channel_booking_not_released_on_item import CancelReservationResponse200ChannelBookingNotReleasedOnItem
 from .cancel_reservation_response_200_status import CancelReservationResponse200Status
 from .channel_degraded_event import ChannelDegradedEvent
 from .channel_degraded_event_event import ChannelDegradedEventEvent
@@ -1537,6 +1541,7 @@ from .reservation_cancelled_event import ReservationCancelledEvent
 from .reservation_cancelled_event_event import ReservationCancelledEventEvent
 from .reservation_cancelled_payload import ReservationCancelledPayload
 from .reservation_cancelled_payload_cancelled_by import ReservationCancelledPayloadCancelledBy
+from .reservation_cancelled_payload_cancelled_in import ReservationCancelledPayloadCancelledIn
 from .reservation_capabilities import ReservationCapabilities
 from .reservation_capabilities_managed_by import ReservationCapabilitiesManagedBy
 from .reservation_capabilities_verified_against import ReservationCapabilitiesVerifiedAgainst
@@ -2589,7 +2594,11 @@ __all__ = (
     "CalendarResponse",
     "CancelAirbnbAlterationBody",
     "CancelReservationBody",
+    "CancelReservationBodyScope",
     "CancelReservationResponse200",
+    "CancelReservationResponse200CancelledIn",
+    "CancelReservationResponse200ChannelBooking",
+    "CancelReservationResponse200ChannelBookingNotReleasedOnItem",
     "CancelReservationResponse200Status",
     "ChannelDegradedEvent",
     "ChannelDegradedEventEvent",
@@ -3815,6 +3824,7 @@ __all__ = (
     "ReservationCancelledEventEvent",
     "ReservationCancelledPayload",
     "ReservationCancelledPayloadCancelledBy",
+    "ReservationCancelledPayloadCancelledIn",
     "ReservationCapabilities",
     "ReservationCapabilitiesManagedBy",
     "ReservationCapabilitiesVerifiedAgainst",

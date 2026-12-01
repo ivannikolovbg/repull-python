@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.cancel_reservation_response_200_cancelled_in import CancelReservationResponse200CancelledIn
 from ..models.cancel_reservation_response_200_status import CancelReservationResponse200Status
 from ..types import UNSET, Unset
 from dateutil.parser import isoparse
@@ -15,6 +16,7 @@ from typing import cast
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.cancel_reservation_response_200_channel_booking import CancelReservationResponse200ChannelBooking
   from ..models.reservation_pms_outcome import ReservationPmsOutcome
 
 
@@ -37,6 +39,11 @@ class CancelReservationResponse200:
             check_out (datetime.date | None | Unset):
             updated_at (None | str | Unset):
             already_cancelled (bool | Unset): Present and true when the reservation was already cancelled.
+            cancelled_in (CancelReservationResponse200CancelledIn | Unset): Present when the booking was cancelled in Repull
+                (a direct, website or owner booking, or a channel booking with `scope: "repull"`). Absent when it was cancelled
+                in a PMS (`pms`).
+            channel_booking (CancelReservationResponse200ChannelBooking | Unset): Only with `scope: "repull"` on a channel
+                booking: what happened on the channels.
             pms (ReservationPmsOutcome | Unset): Present when the write was made in a PMS: what the PMS applied. `partial:
                 true` means the booking exists in the PMS but the steps in `failedSections` (e.g. notes, a tentative state) did
                 not apply — do not create it again.
@@ -50,6 +57,8 @@ class CancelReservationResponse200:
     check_out: datetime.date | None | Unset = UNSET
     updated_at: None | str | Unset = UNSET
     already_cancelled: bool | Unset = UNSET
+    cancelled_in: CancelReservationResponse200CancelledIn | Unset = UNSET
+    channel_booking: CancelReservationResponse200ChannelBooking | Unset = UNSET
     pms: ReservationPmsOutcome | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -58,6 +67,7 @@ class CancelReservationResponse200:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.cancel_reservation_response_200_channel_booking import CancelReservationResponse200ChannelBooking
         from ..models.reservation_pms_outcome import ReservationPmsOutcome
         id = self.id
 
@@ -102,6 +112,15 @@ class CancelReservationResponse200:
 
         already_cancelled = self.already_cancelled
 
+        cancelled_in: str | Unset = UNSET
+        if not isinstance(self.cancelled_in, Unset):
+            cancelled_in = self.cancelled_in.value
+
+
+        channel_booking: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.channel_booking, Unset):
+            channel_booking = self.channel_booking.to_dict()
+
         pms: dict[str, Any] | Unset = UNSET
         if not isinstance(self.pms, Unset):
             pms = self.pms.to_dict()
@@ -127,6 +146,10 @@ class CancelReservationResponse200:
             field_dict["updatedAt"] = updated_at
         if already_cancelled is not UNSET:
             field_dict["alreadyCancelled"] = already_cancelled
+        if cancelled_in is not UNSET:
+            field_dict["cancelledIn"] = cancelled_in
+        if channel_booking is not UNSET:
+            field_dict["channelBooking"] = channel_booking
         if pms is not UNSET:
             field_dict["pms"] = pms
 
@@ -136,6 +159,7 @@ class CancelReservationResponse200:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.cancel_reservation_response_200_channel_booking import CancelReservationResponse200ChannelBooking
         from ..models.reservation_pms_outcome import ReservationPmsOutcome
         d = dict(src_dict)
         id = d.pop("id", UNSET)
@@ -222,6 +246,26 @@ class CancelReservationResponse200:
 
         already_cancelled = d.pop("alreadyCancelled", UNSET)
 
+        _cancelled_in = d.pop("cancelledIn", UNSET)
+        cancelled_in: CancelReservationResponse200CancelledIn | Unset
+        if isinstance(_cancelled_in,  Unset):
+            cancelled_in = UNSET
+        else:
+            cancelled_in = CancelReservationResponse200CancelledIn(_cancelled_in)
+
+
+
+
+        _channel_booking = d.pop("channelBooking", UNSET)
+        channel_booking: CancelReservationResponse200ChannelBooking | Unset
+        if isinstance(_channel_booking,  Unset):
+            channel_booking = UNSET
+        else:
+            channel_booking = CancelReservationResponse200ChannelBooking.from_dict(_channel_booking)
+
+
+
+
         _pms = d.pop("pms", UNSET)
         pms: ReservationPmsOutcome | Unset
         if isinstance(_pms,  Unset):
@@ -241,6 +285,8 @@ class CancelReservationResponse200:
             check_out=check_out,
             updated_at=updated_at,
             already_cancelled=already_cancelled,
+            cancelled_in=cancelled_in,
+            channel_booking=channel_booking,
             pms=pms,
         )
 

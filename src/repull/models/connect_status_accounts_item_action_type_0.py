@@ -21,7 +21,10 @@ T = TypeVar("T", bound="ConnectStatusAccountsItemActionType0")
 @_attrs_define
 class ConnectStatusAccountsItemActionType0:
     """ Booking.com: `{ required, reason: "needs_mapping", message }` while a room of this hotel is matched to no listing
-    (nothing syncs for that room). Null when nothing is needed.
+    (nothing syncs for that room). Vrbo: set whenever the sign-in is not active — `reconnecting` (`required: false`:
+    Vrbo signed it out and Repull is signing it back in automatically), `reconnect_required` (the host has to sign in
+    again: Vrbo wants a code or a new password, the automatic sign-in kept failing for 30 minutes, or the account was
+    disconnected) or `sign_in_required` (a sign-in that was never finished). Null when nothing is needed.
 
      """
 
