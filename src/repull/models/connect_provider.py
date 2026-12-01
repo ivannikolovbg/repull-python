@@ -50,6 +50,10 @@ class ConnectProvider:
             docs_url (str):  Example: https://repull.dev/docs/channels/airbnb.
             aliases (list[str] | None | Unset): Optional friendly aliases the picker's search box can match. Example:
                 ['airbnb', 'abnb'].
+            requires_partner_app (bool | Unset): PMS providers Repull has no app of its own for (Tokeet): hosts connect only
+                through your own partner app on that PMS, added in the repull.dev dashboard under Settings → Connect → Partner
+                apps. Without one, the hosted picker shows the card as "Partner app needed" and `select-provider` refuses it.
+                Omitted when false. See https://repull.dev/docs/connect/partner-apps. Example: True.
             migration_capabilities (ConnectProviderMigrationCapabilitiesType0 | None | Unset): PMS providers: what Repull
                 Migrate can carry across, per entity — `{ read: { listings: { level, notes }, … }, write: { … } }` with `level`
                 `full` | `partial` | `none`. `null` for channels (OTAs).
@@ -64,6 +68,7 @@ class ConnectProvider:
     description: str
     docs_url: str
     aliases: list[str] | None | Unset = UNSET
+    requires_partner_app: bool | Unset = UNSET
     migration_capabilities: ConnectProviderMigrationCapabilitiesType0 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -99,6 +104,8 @@ class ConnectProvider:
         else:
             aliases = self.aliases
 
+        requires_partner_app = self.requires_partner_app
+
         migration_capabilities: dict[str, Any] | None | Unset
         if isinstance(self.migration_capabilities, Unset):
             migration_capabilities = UNSET
@@ -122,6 +129,8 @@ class ConnectProvider:
         })
         if aliases is not UNSET:
             field_dict["aliases"] = aliases
+        if requires_partner_app is not UNSET:
+            field_dict["requiresPartnerApp"] = requires_partner_app
         if migration_capabilities is not UNSET:
             field_dict["migrationCapabilities"] = migration_capabilities
 
@@ -176,6 +185,8 @@ class ConnectProvider:
         aliases = _parse_aliases(d.pop("aliases", UNSET))
 
 
+        requires_partner_app = d.pop("requiresPartnerApp", UNSET)
+
         def _parse_migration_capabilities(data: object) -> ConnectProviderMigrationCapabilitiesType0 | None | Unset:
             if data is None:
                 return data
@@ -206,6 +217,7 @@ class ConnectProvider:
             description=description,
             docs_url=docs_url,
             aliases=aliases,
+            requires_partner_app=requires_partner_app,
             migration_capabilities=migration_capabilities,
         )
 

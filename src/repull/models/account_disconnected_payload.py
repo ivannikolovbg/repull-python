@@ -30,12 +30,12 @@ T = TypeVar("T", bound="AccountDisconnectedPayload")
 class AccountDisconnectedPayload:
     """ Payload for `account.disconnected`. A PMS or channel connection was revoked, expired, or rejected by the upstream
     provider. Sent for Airbnb, Booking.com Extranet logins, Vrbo logins and PMS connections (Hostaway, Guesty, Smoobu,
-    Lodgify, Beds24, Hospitable, OwnerRez, iGMS, BookingSync, Track, Mews, Cloudbeds, Zeevou, RentalReady, CiiRUS, …). A
-    PMS connection is reported when the PMS refuses its credentials (API key revoked or invalid, 401/403, token refresh
-    refused); timeouts, rate limits and 5xx errors are retried and never reported. Sent once per disconnect, not on
-    every failed sync. When the connection works again — credentials fixed in the PMS, or reconnected — Repull re-
-    imports the changes made while it was down and sends their `reservation.*` events, so nothing missed has to be
-    fetched by hand.
+    Lodgify, Beds24, Hospitable, OwnerRez, iGMS, BookingSync, Track, Mews, Cloudbeds, Zeevou, RentalReady, CiiRUS,
+    Tokeet, …). A PMS connection is reported when the PMS refuses its credentials (API key revoked or invalid, 401/403,
+    token refresh refused); timeouts, rate limits and 5xx errors are retried and never reported. Sent once per
+    disconnect, not on every failed sync. When the connection works again — credentials fixed in the PMS, or reconnected
+    — Repull re-imports the changes made while it was down and sends their `reservation.*` events, so nothing missed has
+    to be fetched by hand.
 
         Attributes:
             workspace_id (UUID | Unset):  Example: 47f8883d-28c2-4d2c-b020-c7cef1aff62c.
