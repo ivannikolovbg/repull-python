@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.reservation_updated_payload_confirmed_in import ReservationUpdatedPayloadConfirmedIn
 from ..types import UNSET, Unset
 from typing import cast
 
@@ -48,10 +49,14 @@ class ReservationUpdatedPayload:
                 `ReservationWebhookObject` (e.g. `checkinDate`, `checkoutDate`, `status`). Receivers can diff `object[k]` vs
                 `previousAttributes[k]` to know what moved. Example: {'checkinDate': '2026-06-11', 'checkoutDate':
                 '2026-06-16'}.
+            confirmed_in (ReservationUpdatedPayloadConfirmedIn | Unset): Present when a reservation cancelled in Repull was
+                confirmed again in Repull (`POST /v1/reservations/{id}/confirm`, or Confirm in the dashboard):
+                `previousAttributes.status` is `cancelled` and the nights are closed again. Example: repull.
      """
 
     object_: ReservationWebhookObject
     previous_attributes: ReservationUpdatedPayloadPreviousAttributes | Unset = UNSET
+    confirmed_in: ReservationUpdatedPayloadConfirmedIn | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -67,6 +72,11 @@ class ReservationUpdatedPayload:
         if not isinstance(self.previous_attributes, Unset):
             previous_attributes = self.previous_attributes.to_dict()
 
+        confirmed_in: str | Unset = UNSET
+        if not isinstance(self.confirmed_in, Unset):
+            confirmed_in = self.confirmed_in.value
+
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -75,6 +85,8 @@ class ReservationUpdatedPayload:
         })
         if previous_attributes is not UNSET:
             field_dict["previousAttributes"] = previous_attributes
+        if confirmed_in is not UNSET:
+            field_dict["confirmedIn"] = confirmed_in
 
         return field_dict
 
@@ -100,9 +112,20 @@ class ReservationUpdatedPayload:
 
 
 
+        _confirmed_in = d.pop("confirmedIn", UNSET)
+        confirmed_in: ReservationUpdatedPayloadConfirmedIn | Unset
+        if isinstance(_confirmed_in,  Unset):
+            confirmed_in = UNSET
+        else:
+            confirmed_in = ReservationUpdatedPayloadConfirmedIn(_confirmed_in)
+
+
+
+
         reservation_updated_payload = cls(
             object_=object_,
             previous_attributes=previous_attributes,
+            confirmed_in=confirmed_in,
         )
 
 

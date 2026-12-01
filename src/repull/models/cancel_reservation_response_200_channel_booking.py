@@ -27,7 +27,7 @@ class CancelReservationResponse200ChannelBooking:
     """ Only with `scope: "repull"` on a channel booking: what happened on the channels.
 
         Attributes:
-            channel (str | Unset): The booking's own channel, which still holds it: `airbnb`, `booking`, `vrbo` or `tiket`.
+            channel (str | Unset): The booking's own channel, which still holds it: `airbnb`, `booking`, `vrbo`, `tiket`, ….
                 Example: vrbo.
             still_on_channel (bool | Unset): The booking is NOT cancelled on its channel. The channel keeps those nights
                 closed until it processes the cancellation; then `reservation.cancelled` fires again with `cancelledIn:

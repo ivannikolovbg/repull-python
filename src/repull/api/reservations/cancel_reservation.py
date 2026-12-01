@@ -146,18 +146,20 @@ def sync_detailed(
     /v1/listings/{id}` → `capabilities.reservations.cancel` says which applies.
     - **Direct, website or owner bookings**: cancelled in Repull — the nights are released and
     `reservation.cancelled` fires.
-    - **A channel booking** (Airbnb, Booking.com, VRBO), including one that came in through a PMS: `409
-    reservation_owned_by_channel`. Cancel it on the channel; the cancellation reaches Repull with the
-    next sync.
-    - **A channel booking with `\"scope\": \"repull\"`** (Airbnb, Booking.com, Vrbo, tiket.com,
-    connected directly): cancelled **in Repull only**. For a guest who asked to cancel when the channel
-    has not processed it yet. The nights reopen on your **other** channels; the booking stays on its own
-    channel (which keeps those nights closed) until the channel cancels it. Later syncs that still show
-    the booking as confirmed do not bring it back. `reservation.cancelled` fires with `cancelledIn:
-    \"repull\"`; when the channel cancels it too, one more `reservation.cancelled` fires with
-    `cancelledIn: \"channel\"` and the nights open on that channel as well. `channelBooking` in the
-    response says where the nights were released. Not available for a channel booking that came in
-    through a PMS (the PMS runs those channels' availability).
+    - **A channel booking** (Airbnb, Booking.com, Vrbo, tiket.com and every other channel), including
+    one that came in through a PMS: `409 reservation_owned_by_channel`. Cancel it on the channel; the
+    cancellation reaches Repull with the next sync.
+    - **A channel booking with `\"scope\": \"repull\"`** (any channel connected directly: Airbnb,
+    Booking.com, Vrbo, tiket.com and every other channel): cancelled **in Repull only**. For a guest who
+    asked to cancel when the channel has not processed it yet. The nights reopen on your **other**
+    channels; the booking stays on its own channel (which keeps those nights closed) until the channel
+    cancels it. Later syncs that still show the booking as confirmed do not bring it back.
+    `reservation.cancelled` fires with `cancelledIn: \"repull\"`; when the channel cancels it too, one
+    more `reservation.cancelled` fires with `cancelledIn: \"channel\"` and the nights open on that
+    channel as well. `channelBooking` in the response says where the nights were released. Changed your
+    mind, or the guest kept the stay? `POST /v1/reservations/{id}/confirm` reinstates it. Not available
+    for a channel booking that came in through a PMS (the PMS runs those channels' availability), nor
+    for a block imported from an iCal feed (Repull cannot tell which channel holds it).
 
     Cancelling an already-cancelled reservation is not an error: the response carries `alreadyCancelled:
     true`.
@@ -217,18 +219,20 @@ def sync(
     /v1/listings/{id}` → `capabilities.reservations.cancel` says which applies.
     - **Direct, website or owner bookings**: cancelled in Repull — the nights are released and
     `reservation.cancelled` fires.
-    - **A channel booking** (Airbnb, Booking.com, VRBO), including one that came in through a PMS: `409
-    reservation_owned_by_channel`. Cancel it on the channel; the cancellation reaches Repull with the
-    next sync.
-    - **A channel booking with `\"scope\": \"repull\"`** (Airbnb, Booking.com, Vrbo, tiket.com,
-    connected directly): cancelled **in Repull only**. For a guest who asked to cancel when the channel
-    has not processed it yet. The nights reopen on your **other** channels; the booking stays on its own
-    channel (which keeps those nights closed) until the channel cancels it. Later syncs that still show
-    the booking as confirmed do not bring it back. `reservation.cancelled` fires with `cancelledIn:
-    \"repull\"`; when the channel cancels it too, one more `reservation.cancelled` fires with
-    `cancelledIn: \"channel\"` and the nights open on that channel as well. `channelBooking` in the
-    response says where the nights were released. Not available for a channel booking that came in
-    through a PMS (the PMS runs those channels' availability).
+    - **A channel booking** (Airbnb, Booking.com, Vrbo, tiket.com and every other channel), including
+    one that came in through a PMS: `409 reservation_owned_by_channel`. Cancel it on the channel; the
+    cancellation reaches Repull with the next sync.
+    - **A channel booking with `\"scope\": \"repull\"`** (any channel connected directly: Airbnb,
+    Booking.com, Vrbo, tiket.com and every other channel): cancelled **in Repull only**. For a guest who
+    asked to cancel when the channel has not processed it yet. The nights reopen on your **other**
+    channels; the booking stays on its own channel (which keeps those nights closed) until the channel
+    cancels it. Later syncs that still show the booking as confirmed do not bring it back.
+    `reservation.cancelled` fires with `cancelledIn: \"repull\"`; when the channel cancels it too, one
+    more `reservation.cancelled` fires with `cancelledIn: \"channel\"` and the nights open on that
+    channel as well. `channelBooking` in the response says where the nights were released. Changed your
+    mind, or the guest kept the stay? `POST /v1/reservations/{id}/confirm` reinstates it. Not available
+    for a channel booking that came in through a PMS (the PMS runs those channels' availability), nor
+    for a block imported from an iCal feed (Repull cannot tell which channel holds it).
 
     Cancelling an already-cancelled reservation is not an error: the response carries `alreadyCancelled:
     true`.
@@ -283,18 +287,20 @@ async def asyncio_detailed(
     /v1/listings/{id}` → `capabilities.reservations.cancel` says which applies.
     - **Direct, website or owner bookings**: cancelled in Repull — the nights are released and
     `reservation.cancelled` fires.
-    - **A channel booking** (Airbnb, Booking.com, VRBO), including one that came in through a PMS: `409
-    reservation_owned_by_channel`. Cancel it on the channel; the cancellation reaches Repull with the
-    next sync.
-    - **A channel booking with `\"scope\": \"repull\"`** (Airbnb, Booking.com, Vrbo, tiket.com,
-    connected directly): cancelled **in Repull only**. For a guest who asked to cancel when the channel
-    has not processed it yet. The nights reopen on your **other** channels; the booking stays on its own
-    channel (which keeps those nights closed) until the channel cancels it. Later syncs that still show
-    the booking as confirmed do not bring it back. `reservation.cancelled` fires with `cancelledIn:
-    \"repull\"`; when the channel cancels it too, one more `reservation.cancelled` fires with
-    `cancelledIn: \"channel\"` and the nights open on that channel as well. `channelBooking` in the
-    response says where the nights were released. Not available for a channel booking that came in
-    through a PMS (the PMS runs those channels' availability).
+    - **A channel booking** (Airbnb, Booking.com, Vrbo, tiket.com and every other channel), including
+    one that came in through a PMS: `409 reservation_owned_by_channel`. Cancel it on the channel; the
+    cancellation reaches Repull with the next sync.
+    - **A channel booking with `\"scope\": \"repull\"`** (any channel connected directly: Airbnb,
+    Booking.com, Vrbo, tiket.com and every other channel): cancelled **in Repull only**. For a guest who
+    asked to cancel when the channel has not processed it yet. The nights reopen on your **other**
+    channels; the booking stays on its own channel (which keeps those nights closed) until the channel
+    cancels it. Later syncs that still show the booking as confirmed do not bring it back.
+    `reservation.cancelled` fires with `cancelledIn: \"repull\"`; when the channel cancels it too, one
+    more `reservation.cancelled` fires with `cancelledIn: \"channel\"` and the nights open on that
+    channel as well. `channelBooking` in the response says where the nights were released. Changed your
+    mind, or the guest kept the stay? `POST /v1/reservations/{id}/confirm` reinstates it. Not available
+    for a channel booking that came in through a PMS (the PMS runs those channels' availability), nor
+    for a block imported from an iCal feed (Repull cannot tell which channel holds it).
 
     Cancelling an already-cancelled reservation is not an error: the response carries `alreadyCancelled:
     true`.
@@ -354,18 +360,20 @@ async def asyncio(
     /v1/listings/{id}` → `capabilities.reservations.cancel` says which applies.
     - **Direct, website or owner bookings**: cancelled in Repull — the nights are released and
     `reservation.cancelled` fires.
-    - **A channel booking** (Airbnb, Booking.com, VRBO), including one that came in through a PMS: `409
-    reservation_owned_by_channel`. Cancel it on the channel; the cancellation reaches Repull with the
-    next sync.
-    - **A channel booking with `\"scope\": \"repull\"`** (Airbnb, Booking.com, Vrbo, tiket.com,
-    connected directly): cancelled **in Repull only**. For a guest who asked to cancel when the channel
-    has not processed it yet. The nights reopen on your **other** channels; the booking stays on its own
-    channel (which keeps those nights closed) until the channel cancels it. Later syncs that still show
-    the booking as confirmed do not bring it back. `reservation.cancelled` fires with `cancelledIn:
-    \"repull\"`; when the channel cancels it too, one more `reservation.cancelled` fires with
-    `cancelledIn: \"channel\"` and the nights open on that channel as well. `channelBooking` in the
-    response says where the nights were released. Not available for a channel booking that came in
-    through a PMS (the PMS runs those channels' availability).
+    - **A channel booking** (Airbnb, Booking.com, Vrbo, tiket.com and every other channel), including
+    one that came in through a PMS: `409 reservation_owned_by_channel`. Cancel it on the channel; the
+    cancellation reaches Repull with the next sync.
+    - **A channel booking with `\"scope\": \"repull\"`** (any channel connected directly: Airbnb,
+    Booking.com, Vrbo, tiket.com and every other channel): cancelled **in Repull only**. For a guest who
+    asked to cancel when the channel has not processed it yet. The nights reopen on your **other**
+    channels; the booking stays on its own channel (which keeps those nights closed) until the channel
+    cancels it. Later syncs that still show the booking as confirmed do not bring it back.
+    `reservation.cancelled` fires with `cancelledIn: \"repull\"`; when the channel cancels it too, one
+    more `reservation.cancelled` fires with `cancelledIn: \"channel\"` and the nights open on that
+    channel as well. `channelBooking` in the response says where the nights were released. Changed your
+    mind, or the guest kept the stay? `POST /v1/reservations/{id}/confirm` reinstates it. Not available
+    for a channel booking that came in through a PMS (the PMS runs those channels' availability), nor
+    for a block imported from an iCal feed (Repull cannot tell which channel holds it).
 
     Cancelling an already-cancelled reservation is not an error: the response carries `alreadyCancelled:
     true`.

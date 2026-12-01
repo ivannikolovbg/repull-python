@@ -337,6 +337,11 @@ from .check_migration_cutover_body import CheckMigrationCutoverBody
 from .check_migration_cutover_body_reservations_item import CheckMigrationCutoverBodyReservationsItem
 from .check_migration_cutover_response_200 import CheckMigrationCutoverResponse200
 from .clear_kv_response_200 import ClearKvResponse200
+from .confirm_reservation_body import ConfirmReservationBody
+from .confirm_reservation_response_200 import ConfirmReservationResponse200
+from .confirm_reservation_response_200_channels import ConfirmReservationResponse200Channels
+from .confirm_reservation_response_200_channels_not_closed_on_item import ConfirmReservationResponse200ChannelsNotClosedOnItem
+from .confirm_reservation_response_200_confirmed_in import ConfirmReservationResponse200ConfirmedIn
 from .connect_host import ConnectHost
 from .connect_provider import ConnectProvider
 from .connect_provider_category import ConnectProviderCategory
@@ -1621,6 +1626,7 @@ from .reservation_update_response import ReservationUpdateResponse
 from .reservation_updated_event import ReservationUpdatedEvent
 from .reservation_updated_event_event import ReservationUpdatedEventEvent
 from .reservation_updated_payload import ReservationUpdatedPayload
+from .reservation_updated_payload_confirmed_in import ReservationUpdatedPayloadConfirmedIn
 from .reservation_updated_payload_previous_attributes import ReservationUpdatedPayloadPreviousAttributes
 from .reservation_webhook_object import ReservationWebhookObject
 from .resolution import Resolution
@@ -2620,6 +2626,11 @@ __all__ = (
     "CheckMigrationCutoverBodyReservationsItem",
     "CheckMigrationCutoverResponse200",
     "ClearKvResponse200",
+    "ConfirmReservationBody",
+    "ConfirmReservationResponse200",
+    "ConfirmReservationResponse200Channels",
+    "ConfirmReservationResponse200ChannelsNotClosedOnItem",
+    "ConfirmReservationResponse200ConfirmedIn",
     "ConnectHost",
     "Connection",
     "ConnectionAccessType",
@@ -3902,6 +3913,7 @@ __all__ = (
     "ReservationUpdatedEvent",
     "ReservationUpdatedEventEvent",
     "ReservationUpdatedPayload",
+    "ReservationUpdatedPayloadConfirmedIn",
     "ReservationUpdatedPayloadPreviousAttributes",
     "ReservationUpdateRequest",
     "ReservationUpdateResponse",
