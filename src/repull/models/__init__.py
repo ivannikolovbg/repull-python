@@ -1032,6 +1032,12 @@ from .get_vrbo_thread_response_200 import GetVrboThreadResponse200
 from .get_vrbo_thread_response_200_data import GetVrboThreadResponse200Data
 from .get_vrbo_thread_response_200_data_freshness import GetVrboThreadResponse200DataFreshness
 from .get_webhooks_health_response_200 import GetWebhooksHealthResponse200
+from .group_hold import GroupHold
+from .group_hold_create_request import GroupHoldCreateRequest
+from .group_hold_create_request_status import GroupHoldCreateRequestStatus
+from .group_hold_create_request_units_item import GroupHoldCreateRequestUnitsItem
+from .group_hold_status import GroupHoldStatus
+from .group_hold_units_item import GroupHoldUnitsItem
 from .guest import Guest
 from .guest_contact import GuestContact
 from .guest_create_request import GuestCreateRequest
@@ -1064,6 +1070,8 @@ from .inquiry_webhook_object_expected_payout import InquiryWebhookObjectExpected
 from .inquiry_webhook_object_guest import InquiryWebhookObjectGuest
 from .inquiry_webhook_object_guests import InquiryWebhookObjectGuests
 from .inquiry_webhook_object_status import InquiryWebhookObjectStatus
+from .inventory_capabilities import InventoryCapabilities
+from .inventory_deleted import InventoryDeleted
 from .invite_booking_extranet_user_body import InviteBookingExtranetUserBody
 from .invite_booking_extranet_user_response_200 import InviteBookingExtranetUserResponse200
 from .list_airbnb_alterations_response_200 import ListAirbnbAlterationsResponse200
@@ -1101,6 +1109,8 @@ from .list_conversation_messages_order import ListConversationMessagesOrder
 from .list_conversations_order import ListConversationsOrder
 from .list_conversations_platform import ListConversationsPlatform
 from .list_conversations_status import ListConversationsStatus
+from .list_group_holds_response_200 import ListGroupHoldsResponse200
+from .list_group_holds_status import ListGroupHoldsStatus
 from .list_hotels_response_200 import ListHotelsResponse200
 from .list_hotels_response_200_data_item import ListHotelsResponse200DataItem
 from .list_hotels_response_200_data_item_source import ListHotelsResponse200DataItemSource
@@ -1131,6 +1141,8 @@ from .list_tiket_properties_status import ListTiketPropertiesStatus
 from .list_tiket_reservations_status import ListTiketReservationsStatus
 from .list_transactions_platform import ListTransactionsPlatform
 from .list_transactions_response_200 import ListTransactionsResponse200
+from .list_unit_blocks_response_200 import ListUnitBlocksResponse200
+from .list_unit_blocks_type import ListUnitBlocksType
 from .list_vrbo_listings_status import ListVrboListingsStatus
 from .list_vrbo_reviews_reviewer_role import ListVrboReviewsReviewerRole
 from .list_vrbo_reviews_status import ListVrboReviewsStatus
@@ -1555,6 +1567,8 @@ from .reservation_create_request import ReservationCreateRequest
 from .reservation_create_request_platform import ReservationCreateRequestPlatform
 from .reservation_create_request_status import ReservationCreateRequestStatus
 from .reservation_create_response import ReservationCreateResponse
+from .reservation_create_response_reservations_item import ReservationCreateResponseReservationsItem
+from .reservation_create_response_reservations_item_unit_type_0 import ReservationCreateResponseReservationsItemUnitType0
 from .reservation_create_response_unit_type_0 import ReservationCreateResponseUnitType0
 from .reservation_created_event import ReservationCreatedEvent
 from .reservation_created_event_event import ReservationCreatedEventEvent
@@ -1621,6 +1635,7 @@ from .reservation_thread_assigned_event import ReservationThreadAssignedEvent
 from .reservation_thread_assigned_event_event import ReservationThreadAssignedEventEvent
 from .reservation_thread_assigned_payload import ReservationThreadAssignedPayload
 from .reservation_thread_assigned_payload_object import ReservationThreadAssignedPayloadObject
+from .reservation_unit_line import ReservationUnitLine
 from .reservation_unit_type_0 import ReservationUnitType0
 from .reservation_update_request import ReservationUpdateRequest
 from .reservation_update_response import ReservationUpdateResponse
@@ -1845,6 +1860,14 @@ from .transaction_booking_payments_api_type_0_charges_item_rate_type_0 import Tr
 from .transaction_booking_payments_api_type_0_source import TransactionBookingPaymentsApiType0Source
 from .transaction_fees import TransactionFees
 from .transaction_payout import TransactionPayout
+from .unit_block import UnitBlock
+from .unit_block_create_request import UnitBlockCreateRequest
+from .unit_block_create_request_guest import UnitBlockCreateRequestGuest
+from .unit_block_create_request_type import UnitBlockCreateRequestType
+from .unit_block_create_request_units_item import UnitBlockCreateRequestUnitsItem
+from .unit_block_guest_type_0 import UnitBlockGuestType0
+from .unit_block_type import UnitBlockType
+from .unit_block_units_item import UnitBlockUnitsItem
 from .update_airbnb_booking_settings_body import UpdateAirbnbBookingSettingsBody
 from .update_airbnb_booking_settings_body_advance_notice import UpdateAirbnbBookingSettingsBodyAdvanceNotice
 from .update_airbnb_booking_settings_body_advance_notice_hours import UpdateAirbnbBookingSettingsBodyAdvanceNoticeHours
@@ -3322,6 +3345,12 @@ __all__ = (
     "GetVrboThreadResponse200Data",
     "GetVrboThreadResponse200DataFreshness",
     "GetWebhooksHealthResponse200",
+    "GroupHold",
+    "GroupHoldCreateRequest",
+    "GroupHoldCreateRequestStatus",
+    "GroupHoldCreateRequestUnitsItem",
+    "GroupHoldStatus",
+    "GroupHoldUnitsItem",
     "Guest",
     "GuestContact",
     "GuestCreateRequest",
@@ -3354,6 +3383,8 @@ __all__ = (
     "InquiryWebhookObjectGuest",
     "InquiryWebhookObjectGuests",
     "InquiryWebhookObjectStatus",
+    "InventoryCapabilities",
+    "InventoryDeleted",
     "InviteBookingExtranetUserBody",
     "InviteBookingExtranetUserResponse200",
     "ListAirbnbAlterationsResponse200",
@@ -3391,6 +3422,8 @@ __all__ = (
     "ListConversationsOrder",
     "ListConversationsPlatform",
     "ListConversationsStatus",
+    "ListGroupHoldsResponse200",
+    "ListGroupHoldsStatus",
     "ListHotelsResponse200",
     "ListHotelsResponse200DataItem",
     "ListHotelsResponse200DataItemSource",
@@ -3582,6 +3615,8 @@ __all__ = (
     "ListTiketReservationsStatus",
     "ListTransactionsPlatform",
     "ListTransactionsResponse200",
+    "ListUnitBlocksResponse200",
+    "ListUnitBlocksType",
     "ListVrboListingsStatus",
     "ListVrboReviewsReviewerRole",
     "ListVrboReviewsStatus",
@@ -3848,6 +3883,8 @@ __all__ = (
     "ReservationCreateRequestPlatform",
     "ReservationCreateRequestStatus",
     "ReservationCreateResponse",
+    "ReservationCreateResponseReservationsItem",
+    "ReservationCreateResponseReservationsItemUnitType0",
     "ReservationCreateResponseUnitType0",
     "ReservationFinancials",
     "ReservationGuestDetails",
@@ -3911,6 +3948,7 @@ __all__ = (
     "ReservationThreadAssignedEventEvent",
     "ReservationThreadAssignedPayload",
     "ReservationThreadAssignedPayloadObject",
+    "ReservationUnitLine",
     "ReservationUnitType0",
     "ReservationUpdatedEvent",
     "ReservationUpdatedEventEvent",
@@ -4135,6 +4173,14 @@ __all__ = (
     "TransactionBookingPaymentsApiType0Source",
     "TransactionFees",
     "TransactionPayout",
+    "UnitBlock",
+    "UnitBlockCreateRequest",
+    "UnitBlockCreateRequestGuest",
+    "UnitBlockCreateRequestType",
+    "UnitBlockCreateRequestUnitsItem",
+    "UnitBlockGuestType0",
+    "UnitBlockType",
+    "UnitBlockUnitsItem",
     "UpdateAirbnbBookingSettingsBody",
     "UpdateAirbnbBookingSettingsBodyAdvanceNotice",
     "UpdateAirbnbBookingSettingsBodyAdvanceNoticeHours",

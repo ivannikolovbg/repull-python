@@ -169,6 +169,8 @@ def sync_detailed(
     | `totalPrice` | ✓ where `capabilities.reservations.customPrice`; otherwise the PMS prices the stay
     | `422 unsupported_field` (priced from the listing's rates) |
     | `notes`, `unitId`, `sendConfirmationEmail` | ✓ | `422 unsupported_field` |
+    | `units`, `groupHoldId` | ✓ where `capabilities.reservations.multiUnit` / `groupHoldBooking`
+    (Cloudbeds), else `422 pms_write_unsupported` | `422 pms_write_unsupported` |
     | `checkInTime`, `checkOutTime`, `currency`, `guestId` | `422 unsupported_field` (the PMS's own
     settings apply) | ✓ |
     | `platform` | `direct` or `website` (`owner` → `422 pms_write_unsupported`; block owner stays in
@@ -177,12 +179,23 @@ def sync_detailed(
     A field a listing cannot take is refused by name, never silently dropped. `platform` never accepts
     `airbnb` / `booking` / `vrbo`: those reservations are owned by the channel and arrive through sync.
 
+    ### Several units in one booking
+
+    Send `units` instead of (or with) `listingId`: one line per room type with how many units, the
+    adults/children in EACH unit, and optionally a named unit (`unitId`, quantity 1). All lines must be
+    in one property. The PMS makes ONE booking; Repull records each unit as its own reservation and
+    returns them all in `reservations` (the first is also the top-level reservation). `groupHoldId`
+    books against a group hold (`/v1/group-holds`). Changing or cancelling one unit of such a booking is
+    done in the PMS (`409 pms_group_booking`). See the Multi-unit bookings, blocks & holds guide.
+
     ### Per-PMS limits
 
     | PMS | create | change | cancel | quote | `totalPrice` | Limits |
     |---|---|---|---|---|---|---|
     | Mews | ✓ | ✓ | ✓ | – | ✓ | — |
-    | Cloudbeds | ✓ | ✓ | ✓ | – | – | Books at the rate plan's price; group bookings supported. |
+    | Cloudbeds | ✓ | ✓ | ✓ | – | – | Books at the rate plan's price. Several rooms in one booking via
+    `units` (adults/children per room) and bookings against a group hold (`groupHoldId`); one room of a
+    multi-room booking is changed or cancelled in Cloudbeds (`409 pms_group_booking`). |
     | Hostaway | ✓ | ✓ | ✓ | ✓ | ✓ | Direct-channel bookings only; a specific unit is refused; a date
     change keeps the booked total. |
     | Guesty | ✓ | ✓ | ✓ | ✓ | ✓ | Cancels direct and Vrbo bookings; other channel bookings are
@@ -239,7 +252,8 @@ def sync_detailed(
         body (ReservationCreateRequest): Which fields a listing takes depends on whether it is
             managed in a PMS — see the operation description and `GET /v1/listings/{id}` →
             `capabilities.reservations`. A field the listing cannot take is refused by name (`422
-            unsupported_field`), never dropped.
+            unsupported_field`), never dropped. Send `listingId` for one unit, or `units` for several
+            units in one booking.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -302,6 +316,8 @@ def sync(
     | `totalPrice` | ✓ where `capabilities.reservations.customPrice`; otherwise the PMS prices the stay
     | `422 unsupported_field` (priced from the listing's rates) |
     | `notes`, `unitId`, `sendConfirmationEmail` | ✓ | `422 unsupported_field` |
+    | `units`, `groupHoldId` | ✓ where `capabilities.reservations.multiUnit` / `groupHoldBooking`
+    (Cloudbeds), else `422 pms_write_unsupported` | `422 pms_write_unsupported` |
     | `checkInTime`, `checkOutTime`, `currency`, `guestId` | `422 unsupported_field` (the PMS's own
     settings apply) | ✓ |
     | `platform` | `direct` or `website` (`owner` → `422 pms_write_unsupported`; block owner stays in
@@ -310,12 +326,23 @@ def sync(
     A field a listing cannot take is refused by name, never silently dropped. `platform` never accepts
     `airbnb` / `booking` / `vrbo`: those reservations are owned by the channel and arrive through sync.
 
+    ### Several units in one booking
+
+    Send `units` instead of (or with) `listingId`: one line per room type with how many units, the
+    adults/children in EACH unit, and optionally a named unit (`unitId`, quantity 1). All lines must be
+    in one property. The PMS makes ONE booking; Repull records each unit as its own reservation and
+    returns them all in `reservations` (the first is also the top-level reservation). `groupHoldId`
+    books against a group hold (`/v1/group-holds`). Changing or cancelling one unit of such a booking is
+    done in the PMS (`409 pms_group_booking`). See the Multi-unit bookings, blocks & holds guide.
+
     ### Per-PMS limits
 
     | PMS | create | change | cancel | quote | `totalPrice` | Limits |
     |---|---|---|---|---|---|---|
     | Mews | ✓ | ✓ | ✓ | – | ✓ | — |
-    | Cloudbeds | ✓ | ✓ | ✓ | – | – | Books at the rate plan's price; group bookings supported. |
+    | Cloudbeds | ✓ | ✓ | ✓ | – | – | Books at the rate plan's price. Several rooms in one booking via
+    `units` (adults/children per room) and bookings against a group hold (`groupHoldId`); one room of a
+    multi-room booking is changed or cancelled in Cloudbeds (`409 pms_group_booking`). |
     | Hostaway | ✓ | ✓ | ✓ | ✓ | ✓ | Direct-channel bookings only; a specific unit is refused; a date
     change keeps the booked total. |
     | Guesty | ✓ | ✓ | ✓ | ✓ | ✓ | Cancels direct and Vrbo bookings; other channel bookings are
@@ -372,7 +399,8 @@ def sync(
         body (ReservationCreateRequest): Which fields a listing takes depends on whether it is
             managed in a PMS — see the operation description and `GET /v1/listings/{id}` →
             `capabilities.reservations`. A field the listing cannot take is refused by name (`422
-            unsupported_field`), never dropped.
+            unsupported_field`), never dropped. Send `listingId` for one unit, or `units` for several
+            units in one booking.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -430,6 +458,8 @@ async def asyncio_detailed(
     | `totalPrice` | ✓ where `capabilities.reservations.customPrice`; otherwise the PMS prices the stay
     | `422 unsupported_field` (priced from the listing's rates) |
     | `notes`, `unitId`, `sendConfirmationEmail` | ✓ | `422 unsupported_field` |
+    | `units`, `groupHoldId` | ✓ where `capabilities.reservations.multiUnit` / `groupHoldBooking`
+    (Cloudbeds), else `422 pms_write_unsupported` | `422 pms_write_unsupported` |
     | `checkInTime`, `checkOutTime`, `currency`, `guestId` | `422 unsupported_field` (the PMS's own
     settings apply) | ✓ |
     | `platform` | `direct` or `website` (`owner` → `422 pms_write_unsupported`; block owner stays in
@@ -438,12 +468,23 @@ async def asyncio_detailed(
     A field a listing cannot take is refused by name, never silently dropped. `platform` never accepts
     `airbnb` / `booking` / `vrbo`: those reservations are owned by the channel and arrive through sync.
 
+    ### Several units in one booking
+
+    Send `units` instead of (or with) `listingId`: one line per room type with how many units, the
+    adults/children in EACH unit, and optionally a named unit (`unitId`, quantity 1). All lines must be
+    in one property. The PMS makes ONE booking; Repull records each unit as its own reservation and
+    returns them all in `reservations` (the first is also the top-level reservation). `groupHoldId`
+    books against a group hold (`/v1/group-holds`). Changing or cancelling one unit of such a booking is
+    done in the PMS (`409 pms_group_booking`). See the Multi-unit bookings, blocks & holds guide.
+
     ### Per-PMS limits
 
     | PMS | create | change | cancel | quote | `totalPrice` | Limits |
     |---|---|---|---|---|---|---|
     | Mews | ✓ | ✓ | ✓ | – | ✓ | — |
-    | Cloudbeds | ✓ | ✓ | ✓ | – | – | Books at the rate plan's price; group bookings supported. |
+    | Cloudbeds | ✓ | ✓ | ✓ | – | – | Books at the rate plan's price. Several rooms in one booking via
+    `units` (adults/children per room) and bookings against a group hold (`groupHoldId`); one room of a
+    multi-room booking is changed or cancelled in Cloudbeds (`409 pms_group_booking`). |
     | Hostaway | ✓ | ✓ | ✓ | ✓ | ✓ | Direct-channel bookings only; a specific unit is refused; a date
     change keeps the booked total. |
     | Guesty | ✓ | ✓ | ✓ | ✓ | ✓ | Cancels direct and Vrbo bookings; other channel bookings are
@@ -500,7 +541,8 @@ async def asyncio_detailed(
         body (ReservationCreateRequest): Which fields a listing takes depends on whether it is
             managed in a PMS — see the operation description and `GET /v1/listings/{id}` →
             `capabilities.reservations`. A field the listing cannot take is refused by name (`422
-            unsupported_field`), never dropped.
+            unsupported_field`), never dropped. Send `listingId` for one unit, or `units` for several
+            units in one booking.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -563,6 +605,8 @@ async def asyncio(
     | `totalPrice` | ✓ where `capabilities.reservations.customPrice`; otherwise the PMS prices the stay
     | `422 unsupported_field` (priced from the listing's rates) |
     | `notes`, `unitId`, `sendConfirmationEmail` | ✓ | `422 unsupported_field` |
+    | `units`, `groupHoldId` | ✓ where `capabilities.reservations.multiUnit` / `groupHoldBooking`
+    (Cloudbeds), else `422 pms_write_unsupported` | `422 pms_write_unsupported` |
     | `checkInTime`, `checkOutTime`, `currency`, `guestId` | `422 unsupported_field` (the PMS's own
     settings apply) | ✓ |
     | `platform` | `direct` or `website` (`owner` → `422 pms_write_unsupported`; block owner stays in
@@ -571,12 +615,23 @@ async def asyncio(
     A field a listing cannot take is refused by name, never silently dropped. `platform` never accepts
     `airbnb` / `booking` / `vrbo`: those reservations are owned by the channel and arrive through sync.
 
+    ### Several units in one booking
+
+    Send `units` instead of (or with) `listingId`: one line per room type with how many units, the
+    adults/children in EACH unit, and optionally a named unit (`unitId`, quantity 1). All lines must be
+    in one property. The PMS makes ONE booking; Repull records each unit as its own reservation and
+    returns them all in `reservations` (the first is also the top-level reservation). `groupHoldId`
+    books against a group hold (`/v1/group-holds`). Changing or cancelling one unit of such a booking is
+    done in the PMS (`409 pms_group_booking`). See the Multi-unit bookings, blocks & holds guide.
+
     ### Per-PMS limits
 
     | PMS | create | change | cancel | quote | `totalPrice` | Limits |
     |---|---|---|---|---|---|---|
     | Mews | ✓ | ✓ | ✓ | – | ✓ | — |
-    | Cloudbeds | ✓ | ✓ | ✓ | – | – | Books at the rate plan's price; group bookings supported. |
+    | Cloudbeds | ✓ | ✓ | ✓ | – | – | Books at the rate plan's price. Several rooms in one booking via
+    `units` (adults/children per room) and bookings against a group hold (`groupHoldId`); one room of a
+    multi-room booking is changed or cancelled in Cloudbeds (`409 pms_group_booking`). |
     | Hostaway | ✓ | ✓ | ✓ | ✓ | ✓ | Direct-channel bookings only; a specific unit is refused; a date
     change keeps the booked total. |
     | Guesty | ✓ | ✓ | ✓ | ✓ | ✓ | Cancels direct and Vrbo bookings; other channel bookings are
@@ -633,7 +688,8 @@ async def asyncio(
         body (ReservationCreateRequest): Which fields a listing takes depends on whether it is
             managed in a PMS — see the operation description and `GET /v1/listings/{id}` →
             `capabilities.reservations`. A field the listing cannot take is refused by name (`422
-            unsupported_field`), never dropped.
+            unsupported_field`), never dropped. Send `listingId` for one unit, or `units` for several
+            units in one booking.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

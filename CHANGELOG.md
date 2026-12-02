@@ -5,6 +5,14 @@ All notable changes to the `repull` Python SDK are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.2.73 — 2026-12-02
+
+- New: several units in one booking — `units` (`ReservationUnitLine[]`: `listing_id`, optional `unit_id`, `quantity`, per-line guests) and `group_hold_id` on `create_reservation` (`POST /v1/reservations`); the response carries every reservation created (`reservations`).
+- New: unit blocks — `list_unit_blocks`, `create_unit_block`, `get_unit_block`, `delete_unit_block` (`/v1/unit-blocks`, `/v1/unit-blocks/{id}`); models `UnitBlock`, `UnitBlockCreateRequest`.
+- New: group holds — `list_group_holds`, `create_group_hold`, `get_group_hold`, `delete_group_hold` (`/v1/group-holds`, `/v1/group-holds/{id}`); models `GroupHold`, `GroupHoldCreateRequest`, `InventoryDeleted`.
+- New: `inventory` (`InventoryCapabilities`) on listing, reservation and connect-status capabilities.
+- Regenerated from the live spec.
+
 ## 0.2.72 — 2026-12-02
 
 - New: `pricing_source` (`QuotePricingSource`: `website` | `listing`) on `Quote` from `get_quote`. A workspace with no booking website now gets a quote priced from the listing's own rates, fees and taxes (`pricing_source="listing"`, `website_id=None`) instead of `422 quote_unavailable`.

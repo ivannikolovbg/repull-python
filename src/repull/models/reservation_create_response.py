@@ -14,6 +14,7 @@ from typing import cast
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.reservation_create_response_reservations_item import ReservationCreateResponseReservationsItem
   from ..models.reservation_create_response_unit_type_0 import ReservationCreateResponseUnitType0
   from ..models.reservation_pms_outcome import ReservationPmsOutcome
 
@@ -44,6 +45,9 @@ class ReservationCreateResponse:
             currency (None | str | Unset):
             unit (None | ReservationCreateResponseUnitType0 | Unset): PMS listings: the unit the PMS assigned (hotel-model
                 PMSs), or null. Absent for direct bookings.
+            reservations (list[ReservationCreateResponseReservationsItem] | Unset): Multi-unit bookings (`units`): every
+                unit of the booking, each its own reservation — the first is the one described above. `pms.reservationId` is the
+                one booking in the PMS.
             pms (ReservationPmsOutcome | Unset): Present when the write was made in a PMS: what the PMS applied. `partial:
                 true` means the booking exists in the PMS but the steps in `failedSections` (e.g. notes, a tentative state) did
                 not apply — do not create it again.
@@ -60,6 +64,7 @@ class ReservationCreateResponse:
     total_price: float | None | Unset = UNSET
     currency: None | str | Unset = UNSET
     unit: None | ReservationCreateResponseUnitType0 | Unset = UNSET
+    reservations: list[ReservationCreateResponseReservationsItem] | Unset = UNSET
     pms: ReservationPmsOutcome | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -68,6 +73,7 @@ class ReservationCreateResponse:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.reservation_create_response_reservations_item import ReservationCreateResponseReservationsItem
         from ..models.reservation_create_response_unit_type_0 import ReservationCreateResponseUnitType0
         from ..models.reservation_pms_outcome import ReservationPmsOutcome
         id = self.id
@@ -114,6 +120,15 @@ class ReservationCreateResponse:
         else:
             unit = self.unit
 
+        reservations: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.reservations, Unset):
+            reservations = []
+            for reservations_item_data in self.reservations:
+                reservations_item = reservations_item_data.to_dict()
+                reservations.append(reservations_item)
+
+
+
         pms: dict[str, Any] | Unset = UNSET
         if not isinstance(self.pms, Unset):
             pms = self.pms.to_dict()
@@ -145,6 +160,8 @@ class ReservationCreateResponse:
             field_dict["currency"] = currency
         if unit is not UNSET:
             field_dict["unit"] = unit
+        if reservations is not UNSET:
+            field_dict["reservations"] = reservations
         if pms is not UNSET:
             field_dict["pms"] = pms
 
@@ -154,6 +171,7 @@ class ReservationCreateResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.reservation_create_response_reservations_item import ReservationCreateResponseReservationsItem
         from ..models.reservation_create_response_unit_type_0 import ReservationCreateResponseUnitType0
         from ..models.reservation_pms_outcome import ReservationPmsOutcome
         d = dict(src_dict)
@@ -237,6 +255,18 @@ class ReservationCreateResponse:
         unit = _parse_unit(d.pop("unit", UNSET))
 
 
+        _reservations = d.pop("reservations", UNSET)
+        reservations: list[ReservationCreateResponseReservationsItem] | Unset = UNSET
+        if _reservations is not UNSET:
+            reservations = []
+            for reservations_item_data in _reservations:
+                reservations_item = ReservationCreateResponseReservationsItem.from_dict(reservations_item_data)
+
+
+
+                reservations.append(reservations_item)
+
+
         _pms = d.pop("pms", UNSET)
         pms: ReservationPmsOutcome | Unset
         if isinstance(_pms,  Unset):
@@ -259,6 +289,7 @@ class ReservationCreateResponse:
             total_price=total_price,
             currency=currency,
             unit=unit,
+            reservations=reservations,
             pms=pms,
         )
 
