@@ -31,12 +31,16 @@ class SetListingMarkupBody:
             hotel_id (str | Unset): Booking.com property — required when the listing is on more than one.
             account_id (str | Unset): Ignored. The Vrbo markup is per listing, so there is no account to name; accepted so
                 existing calls keep working.
+            property_id (str | Unset): The Expedia property whose markup to set (or the property on another channel whose
+                markup belongs to a property, other than Booking.com) — required when the listing is on more than one (refused
+                otherwise with `409` listing the candidates).
      """
 
     channel: SetListingMarkupBodyChannel
     markup_percent: float | None
     hotel_id: str | Unset = UNSET
     account_id: str | Unset = UNSET
+    property_id: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -53,6 +57,8 @@ class SetListingMarkupBody:
 
         account_id = self.account_id
 
+        property_id = self.property_id
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -64,6 +70,8 @@ class SetListingMarkupBody:
             field_dict["hotelId"] = hotel_id
         if account_id is not UNSET:
             field_dict["accountId"] = account_id
+        if property_id is not UNSET:
+            field_dict["propertyId"] = property_id
 
         return field_dict
 
@@ -89,11 +97,14 @@ class SetListingMarkupBody:
 
         account_id = d.pop("accountId", UNSET)
 
+        property_id = d.pop("propertyId", UNSET)
+
         set_listing_markup_body = cls(
             channel=channel,
             markup_percent=markup_percent,
             hotel_id=hotel_id,
             account_id=account_id,
+            property_id=property_id,
         )
 
 

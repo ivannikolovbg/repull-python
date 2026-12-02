@@ -1,0 +1,258 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
+
+from ..types import UNSET, Unset
+from dateutil.parser import isoparse
+from typing import cast
+import datetime
+
+
+
+
+
+
+T = TypeVar("T", bound="ExpediaPropertySummary")
+
+
+
+@_attrs_define
+class ExpediaPropertySummary:
+    """ 
+        Attributes:
+            property_id (str | Unset):  Example: 139346196.
+            connection_id (str | Unset):  Example: expedia:12.
+            name (None | str | Unset):
+            city (None | str | Unset):
+            country (None | str | Unset):
+            currency (None | str | Unset):
+            business_model (None | str | Unset): Partner Central's payment model, e.g. `ExpediaCollect` or `HotelCollect`.
+            status (None | str | Unset): `in_review` until Expedia approves a new property, then `live`.
+            sync_enabled (bool | Unset):
+            last_synced_at (datetime.datetime | None | Unset):
+     """
+
+    property_id: str | Unset = UNSET
+    connection_id: str | Unset = UNSET
+    name: None | str | Unset = UNSET
+    city: None | str | Unset = UNSET
+    country: None | str | Unset = UNSET
+    currency: None | str | Unset = UNSET
+    business_model: None | str | Unset = UNSET
+    status: None | str | Unset = UNSET
+    sync_enabled: bool | Unset = UNSET
+    last_synced_at: datetime.datetime | None | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
+
+    def to_dict(self) -> dict[str, Any]:
+        property_id = self.property_id
+
+        connection_id = self.connection_id
+
+        name: None | str | Unset
+        if isinstance(self.name, Unset):
+            name = UNSET
+        else:
+            name = self.name
+
+        city: None | str | Unset
+        if isinstance(self.city, Unset):
+            city = UNSET
+        else:
+            city = self.city
+
+        country: None | str | Unset
+        if isinstance(self.country, Unset):
+            country = UNSET
+        else:
+            country = self.country
+
+        currency: None | str | Unset
+        if isinstance(self.currency, Unset):
+            currency = UNSET
+        else:
+            currency = self.currency
+
+        business_model: None | str | Unset
+        if isinstance(self.business_model, Unset):
+            business_model = UNSET
+        else:
+            business_model = self.business_model
+
+        status: None | str | Unset
+        if isinstance(self.status, Unset):
+            status = UNSET
+        else:
+            status = self.status
+
+        sync_enabled = self.sync_enabled
+
+        last_synced_at: None | str | Unset
+        if isinstance(self.last_synced_at, Unset):
+            last_synced_at = UNSET
+        elif isinstance(self.last_synced_at, datetime.datetime):
+            last_synced_at = self.last_synced_at.isoformat()
+        else:
+            last_synced_at = self.last_synced_at
+
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update({
+        })
+        if property_id is not UNSET:
+            field_dict["propertyId"] = property_id
+        if connection_id is not UNSET:
+            field_dict["connectionId"] = connection_id
+        if name is not UNSET:
+            field_dict["name"] = name
+        if city is not UNSET:
+            field_dict["city"] = city
+        if country is not UNSET:
+            field_dict["country"] = country
+        if currency is not UNSET:
+            field_dict["currency"] = currency
+        if business_model is not UNSET:
+            field_dict["businessModel"] = business_model
+        if status is not UNSET:
+            field_dict["status"] = status
+        if sync_enabled is not UNSET:
+            field_dict["syncEnabled"] = sync_enabled
+        if last_synced_at is not UNSET:
+            field_dict["lastSyncedAt"] = last_synced_at
+
+        return field_dict
+
+
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
+        property_id = d.pop("propertyId", UNSET)
+
+        connection_id = d.pop("connectionId", UNSET)
+
+        def _parse_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        name = _parse_name(d.pop("name", UNSET))
+
+
+        def _parse_city(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        city = _parse_city(d.pop("city", UNSET))
+
+
+        def _parse_country(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        country = _parse_country(d.pop("country", UNSET))
+
+
+        def _parse_currency(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        currency = _parse_currency(d.pop("currency", UNSET))
+
+
+        def _parse_business_model(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        business_model = _parse_business_model(d.pop("businessModel", UNSET))
+
+
+        def _parse_status(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        status = _parse_status(d.pop("status", UNSET))
+
+
+        sync_enabled = d.pop("syncEnabled", UNSET)
+
+        def _parse_last_synced_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                last_synced_at_type_0 = isoparse(data)
+
+
+
+                return last_synced_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        last_synced_at = _parse_last_synced_at(d.pop("lastSyncedAt", UNSET))
+
+
+        expedia_property_summary = cls(
+            property_id=property_id,
+            connection_id=connection_id,
+            name=name,
+            city=city,
+            country=country,
+            currency=currency,
+            business_model=business_model,
+            status=status,
+            sync_enabled=sync_enabled,
+            last_synced_at=last_synced_at,
+        )
+
+
+        expedia_property_summary.additional_properties = d
+        return expedia_property_summary
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties
