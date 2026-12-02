@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.quote_pricing_source import QuotePricingSource
 from ..types import UNSET, Unset
 from dateutil.parser import isoparse
 from typing import cast
@@ -29,7 +30,12 @@ class Quote:
     """ 
         Attributes:
             listing_id (str | Unset):
-            website_id (str | Unset):
+            website_id (None | str | Unset): The booking website the stay was priced against. Null when `pricingSource` is
+                `listing`.
+            pricing_source (QuotePricingSource | Unset): What the price is based on. `website`: the workspace's booking
+                website, with its markup, custom fees and tax overrides. `listing`: the host's own rates, fees and taxes for the
+                listing (the workspace has no booking website). A listing price does not include the guest fees a channel such
+                as Airbnb or Booking.com adds on its side.
             check_in (datetime.date | Unset):
             check_out (datetime.date | Unset):
             guests (int | Unset):
@@ -43,7 +49,8 @@ class Quote:
      """
 
     listing_id: str | Unset = UNSET
-    website_id: str | Unset = UNSET
+    website_id: None | str | Unset = UNSET
+    pricing_source: QuotePricingSource | Unset = UNSET
     check_in: datetime.date | Unset = UNSET
     check_out: datetime.date | Unset = UNSET
     guests: int | Unset = UNSET
@@ -63,7 +70,16 @@ class Quote:
         from ..models.quote_pricing import QuotePricing
         listing_id = self.listing_id
 
-        website_id = self.website_id
+        website_id: None | str | Unset
+        if isinstance(self.website_id, Unset):
+            website_id = UNSET
+        else:
+            website_id = self.website_id
+
+        pricing_source: str | Unset = UNSET
+        if not isinstance(self.pricing_source, Unset):
+            pricing_source = self.pricing_source.value
+
 
         check_in: str | Unset = UNSET
         if not isinstance(self.check_in, Unset):
@@ -102,6 +118,8 @@ class Quote:
             field_dict["listingId"] = listing_id
         if website_id is not UNSET:
             field_dict["websiteId"] = website_id
+        if pricing_source is not UNSET:
+            field_dict["pricingSource"] = pricing_source
         if check_in is not UNSET:
             field_dict["checkIn"] = check_in
         if check_out is not UNSET:
@@ -131,7 +149,25 @@ class Quote:
         d = dict(src_dict)
         listing_id = d.pop("listingId", UNSET)
 
-        website_id = d.pop("websiteId", UNSET)
+        def _parse_website_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        website_id = _parse_website_id(d.pop("websiteId", UNSET))
+
+
+        _pricing_source = d.pop("pricingSource", UNSET)
+        pricing_source: QuotePricingSource | Unset
+        if isinstance(_pricing_source,  Unset):
+            pricing_source = UNSET
+        else:
+            pricing_source = QuotePricingSource(_pricing_source)
+
+
+
 
         _check_in = d.pop("checkIn", UNSET)
         check_in: datetime.date | Unset
@@ -186,6 +222,7 @@ class Quote:
         quote = cls(
             listing_id=listing_id,
             website_id=website_id,
+            pricing_source=pricing_source,
             check_in=check_in,
             check_out=check_out,
             guests=guests,

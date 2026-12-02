@@ -1501,6 +1501,7 @@ from .pull_listing_from_vrbo_response_200 import PullListingFromVrboResponse200
 from .pull_listing_from_vrbo_response_200_channel import PullListingFromVrboResponse200Channel
 from .quote import Quote
 from .quote_pricing import QuotePricing
+from .quote_pricing_source import QuotePricingSource
 from .reactivate_workspace_response_200 import ReactivateWorkspaceResponse200
 from .reactivate_workspace_response_200_data import ReactivateWorkspaceResponse200Data
 from .recheck_booking_extranet_login_body import RecheckBookingExtranetLoginBody
@@ -3790,6 +3791,7 @@ __all__ = (
     "PullListingFromVrboResponse200Channel",
     "Quote",
     "QuotePricing",
+    "QuotePricingSource",
     "ReactivateWorkspaceResponse200",
     "ReactivateWorkspaceResponse200Data",
     "RecheckBookingExtranetLoginBody",

@@ -5,6 +5,12 @@ All notable changes to the `repull` Python SDK are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.2.72 — 2026-12-02
+
+- New: `pricing_source` (`QuotePricingSource`: `website` | `listing`) on `Quote` from `get_quote`. A workspace with no booking website now gets a quote priced from the listing's own rates, fees and taxes (`pricing_source="listing"`, `website_id=None`) instead of `422 quote_unavailable`.
+- `get_quote`: `guests` no longer defaults to `1`; omit it to price the stay without a capacity check.
+- Regenerated from the live spec.
+
 ## 0.2.71 — 2026-12-01
 
 - New: `country` (ISO 3166-1 alpha-2) and `address` (`PostalAddress`) on `ReservationPrimaryGuest` — the guest's country and postal address.
