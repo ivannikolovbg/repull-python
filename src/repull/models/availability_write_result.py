@@ -13,6 +13,7 @@ from typing import cast
 
 if TYPE_CHECKING:
   from ..models.availability_write_result_synced import AvailabilityWriteResultSynced
+  from ..models.kept_closed_night import KeptClosedNight
 
 
 
@@ -30,12 +31,17 @@ class AvailabilityWriteResult:
             dates (int | Unset): How many dates were written.
             synced (AvailabilityWriteResultSynced | Unset): Per-channel push outcome. A partial failure is surfaced, not
                 swallowed: "saved locally but the channel rejected it" is precisely the state a caller must know about.
-            warning (str | Unset): Present only when one or more channel pushes failed.
+            kept_closed (list[KeptClosedNight] | Unset): Nights this write asked to open but did not apply, because a
+                reservation holds them. Nothing in the write changed those nights; every night not listed was applied as asked.
+                Empty when every night was applied.
+            warning (str | Unset): Present only when something did not go as asked: a night was not applied (see
+                `keptClosed`) or a channel push failed (see `synced.channels`).
      """
 
     listing_ids: list[str] | Unset = UNSET
     dates: int | Unset = UNSET
     synced: AvailabilityWriteResultSynced | Unset = UNSET
+    kept_closed: list[KeptClosedNight] | Unset = UNSET
     warning: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -45,6 +51,7 @@ class AvailabilityWriteResult:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.availability_write_result_synced import AvailabilityWriteResultSynced
+        from ..models.kept_closed_night import KeptClosedNight
         listing_ids: list[str] | Unset = UNSET
         if not isinstance(self.listing_ids, Unset):
             listing_ids = self.listing_ids
@@ -56,6 +63,15 @@ class AvailabilityWriteResult:
         synced: dict[str, Any] | Unset = UNSET
         if not isinstance(self.synced, Unset):
             synced = self.synced.to_dict()
+
+        kept_closed: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.kept_closed, Unset):
+            kept_closed = []
+            for kept_closed_item_data in self.kept_closed:
+                kept_closed_item = kept_closed_item_data.to_dict()
+                kept_closed.append(kept_closed_item)
+
+
 
         warning = self.warning
 
@@ -70,6 +86,8 @@ class AvailabilityWriteResult:
             field_dict["dates"] = dates
         if synced is not UNSET:
             field_dict["synced"] = synced
+        if kept_closed is not UNSET:
+            field_dict["keptClosed"] = kept_closed
         if warning is not UNSET:
             field_dict["warning"] = warning
 
@@ -80,6 +98,7 @@ class AvailabilityWriteResult:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.availability_write_result_synced import AvailabilityWriteResultSynced
+        from ..models.kept_closed_night import KeptClosedNight
         d = dict(src_dict)
         listing_ids = cast(list[str], d.pop("listingIds", UNSET))
 
@@ -96,12 +115,25 @@ class AvailabilityWriteResult:
 
 
 
+        _kept_closed = d.pop("keptClosed", UNSET)
+        kept_closed: list[KeptClosedNight] | Unset = UNSET
+        if _kept_closed is not UNSET:
+            kept_closed = []
+            for kept_closed_item_data in _kept_closed:
+                kept_closed_item = KeptClosedNight.from_dict(kept_closed_item_data)
+
+
+
+                kept_closed.append(kept_closed_item)
+
+
         warning = d.pop("warning", UNSET)
 
         availability_write_result = cls(
             listing_ids=listing_ids,
             dates=dates,
             synced=synced,
+            kept_closed=kept_closed,
             warning=warning,
         )
 

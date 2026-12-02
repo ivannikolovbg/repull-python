@@ -109,15 +109,17 @@ def sync_detailed(
     """ Disconnect provider
 
      Disconnect ONE connected account of a provider from this workspace. Supported for `airbnb`,
-    `booking`, `vrbo-login` and every PMS (`guesty`, `hostaway`, `hospitable`, …).
+    `booking`, `booking-extranet-login`, `vrbo-login` and every PMS (`guesty`, `hostaway`, `hospitable`,
+    …).
 
     **Which account.** Pass `accountId` — for Airbnb the host id (`accounts[].externalAccountId` from
-    `GET /v1/connect/airbnb`), for Booking.com the hotel id, for `vrbo-login` the sign-in's Vrbo account
-    id (`accounts[].externalAccountId` from `GET /v1/connect/vrbo-login`; the old sign-in id still works
-    until 2027-02-12). It is optional only when the workspace has exactly one account for the provider.
-    With several and no `accountId`, the call returns `422` with the account ids in `valid_values`
-    instead of guessing. An `accountId` that is not connected to this workspace returns `404`.
-    Disconnecting one account leaves the others connected.
+    `GET /v1/connect/airbnb`), for Booking.com the hotel id, for `booking-extranet-login` the login's
+    Booking.com account id (`accounts[].externalAccountId` from `GET /v1/connect/booking-extranet-
+    login`), for `vrbo-login` the sign-in's Vrbo account id (`accounts[].externalAccountId` from `GET
+    /v1/connect/vrbo-login`; the old sign-in id still works until 2027-02-12). It is optional only when
+    the workspace has exactly one account for the provider. With several and no `accountId`, the call
+    returns `422` with the account ids in `valid_values` instead of guessing. An `accountId` that is not
+    connected to this workspace returns `404`. Disconnecting one account leaves the others connected.
 
     **What happens.** The account's stored authorization is removed and it stops syncing. Its listings
     are **deactivated**, not deleted: they stop counting toward your plan's listing limit, their data is
@@ -128,6 +130,12 @@ def sync_detailed(
     The change is all or nothing. For Airbnb, the host can also revoke access on Airbnb's side (Account
     → Privacy & sharing → Connected apps); that alone does not update this workspace, so call this
     endpoint as well.
+
+    **Booking.com Extranet login.** The login stops syncing, its hotels are kept but made inactive, and
+    its listings are deactivated as above. Its connection record stays, with status `disconnected`; the
+    response carries its `connectionId`. Sends `account.disconnected` with reason `manual_disconnect`.
+    Nothing changes on Booking.com: the user the host invited stays in their Extranet until the host
+    removes it there (Account → Users). To connect again, start a new Connect session.
 
     **PMS.** A workspace has one connection per PMS, so no `accountId` is needed. Disconnecting stops
     syncing, clears the stored credentials and deactivates the connection's listings; nothing is
@@ -184,15 +192,17 @@ def sync(
     """ Disconnect provider
 
      Disconnect ONE connected account of a provider from this workspace. Supported for `airbnb`,
-    `booking`, `vrbo-login` and every PMS (`guesty`, `hostaway`, `hospitable`, …).
+    `booking`, `booking-extranet-login`, `vrbo-login` and every PMS (`guesty`, `hostaway`, `hospitable`,
+    …).
 
     **Which account.** Pass `accountId` — for Airbnb the host id (`accounts[].externalAccountId` from
-    `GET /v1/connect/airbnb`), for Booking.com the hotel id, for `vrbo-login` the sign-in's Vrbo account
-    id (`accounts[].externalAccountId` from `GET /v1/connect/vrbo-login`; the old sign-in id still works
-    until 2027-02-12). It is optional only when the workspace has exactly one account for the provider.
-    With several and no `accountId`, the call returns `422` with the account ids in `valid_values`
-    instead of guessing. An `accountId` that is not connected to this workspace returns `404`.
-    Disconnecting one account leaves the others connected.
+    `GET /v1/connect/airbnb`), for Booking.com the hotel id, for `booking-extranet-login` the login's
+    Booking.com account id (`accounts[].externalAccountId` from `GET /v1/connect/booking-extranet-
+    login`), for `vrbo-login` the sign-in's Vrbo account id (`accounts[].externalAccountId` from `GET
+    /v1/connect/vrbo-login`; the old sign-in id still works until 2027-02-12). It is optional only when
+    the workspace has exactly one account for the provider. With several and no `accountId`, the call
+    returns `422` with the account ids in `valid_values` instead of guessing. An `accountId` that is not
+    connected to this workspace returns `404`. Disconnecting one account leaves the others connected.
 
     **What happens.** The account's stored authorization is removed and it stops syncing. Its listings
     are **deactivated**, not deleted: they stop counting toward your plan's listing limit, their data is
@@ -203,6 +213,12 @@ def sync(
     The change is all or nothing. For Airbnb, the host can also revoke access on Airbnb's side (Account
     → Privacy & sharing → Connected apps); that alone does not update this workspace, so call this
     endpoint as well.
+
+    **Booking.com Extranet login.** The login stops syncing, its hotels are kept but made inactive, and
+    its listings are deactivated as above. Its connection record stays, with status `disconnected`; the
+    response carries its `connectionId`. Sends `account.disconnected` with reason `manual_disconnect`.
+    Nothing changes on Booking.com: the user the host invited stays in their Extranet until the host
+    removes it there (Account → Users). To connect again, start a new Connect session.
 
     **PMS.** A workspace has one connection per PMS, so no `accountId` is needed. Disconnecting stops
     syncing, clears the stored credentials and deactivates the connection's listings; nothing is
@@ -254,15 +270,17 @@ async def asyncio_detailed(
     """ Disconnect provider
 
      Disconnect ONE connected account of a provider from this workspace. Supported for `airbnb`,
-    `booking`, `vrbo-login` and every PMS (`guesty`, `hostaway`, `hospitable`, …).
+    `booking`, `booking-extranet-login`, `vrbo-login` and every PMS (`guesty`, `hostaway`, `hospitable`,
+    …).
 
     **Which account.** Pass `accountId` — for Airbnb the host id (`accounts[].externalAccountId` from
-    `GET /v1/connect/airbnb`), for Booking.com the hotel id, for `vrbo-login` the sign-in's Vrbo account
-    id (`accounts[].externalAccountId` from `GET /v1/connect/vrbo-login`; the old sign-in id still works
-    until 2027-02-12). It is optional only when the workspace has exactly one account for the provider.
-    With several and no `accountId`, the call returns `422` with the account ids in `valid_values`
-    instead of guessing. An `accountId` that is not connected to this workspace returns `404`.
-    Disconnecting one account leaves the others connected.
+    `GET /v1/connect/airbnb`), for Booking.com the hotel id, for `booking-extranet-login` the login's
+    Booking.com account id (`accounts[].externalAccountId` from `GET /v1/connect/booking-extranet-
+    login`), for `vrbo-login` the sign-in's Vrbo account id (`accounts[].externalAccountId` from `GET
+    /v1/connect/vrbo-login`; the old sign-in id still works until 2027-02-12). It is optional only when
+    the workspace has exactly one account for the provider. With several and no `accountId`, the call
+    returns `422` with the account ids in `valid_values` instead of guessing. An `accountId` that is not
+    connected to this workspace returns `404`. Disconnecting one account leaves the others connected.
 
     **What happens.** The account's stored authorization is removed and it stops syncing. Its listings
     are **deactivated**, not deleted: they stop counting toward your plan's listing limit, their data is
@@ -273,6 +291,12 @@ async def asyncio_detailed(
     The change is all or nothing. For Airbnb, the host can also revoke access on Airbnb's side (Account
     → Privacy & sharing → Connected apps); that alone does not update this workspace, so call this
     endpoint as well.
+
+    **Booking.com Extranet login.** The login stops syncing, its hotels are kept but made inactive, and
+    its listings are deactivated as above. Its connection record stays, with status `disconnected`; the
+    response carries its `connectionId`. Sends `account.disconnected` with reason `manual_disconnect`.
+    Nothing changes on Booking.com: the user the host invited stays in their Extranet until the host
+    removes it there (Account → Users). To connect again, start a new Connect session.
 
     **PMS.** A workspace has one connection per PMS, so no `accountId` is needed. Disconnecting stops
     syncing, clears the stored credentials and deactivates the connection's listings; nothing is
@@ -329,15 +353,17 @@ async def asyncio(
     """ Disconnect provider
 
      Disconnect ONE connected account of a provider from this workspace. Supported for `airbnb`,
-    `booking`, `vrbo-login` and every PMS (`guesty`, `hostaway`, `hospitable`, …).
+    `booking`, `booking-extranet-login`, `vrbo-login` and every PMS (`guesty`, `hostaway`, `hospitable`,
+    …).
 
     **Which account.** Pass `accountId` — for Airbnb the host id (`accounts[].externalAccountId` from
-    `GET /v1/connect/airbnb`), for Booking.com the hotel id, for `vrbo-login` the sign-in's Vrbo account
-    id (`accounts[].externalAccountId` from `GET /v1/connect/vrbo-login`; the old sign-in id still works
-    until 2027-02-12). It is optional only when the workspace has exactly one account for the provider.
-    With several and no `accountId`, the call returns `422` with the account ids in `valid_values`
-    instead of guessing. An `accountId` that is not connected to this workspace returns `404`.
-    Disconnecting one account leaves the others connected.
+    `GET /v1/connect/airbnb`), for Booking.com the hotel id, for `booking-extranet-login` the login's
+    Booking.com account id (`accounts[].externalAccountId` from `GET /v1/connect/booking-extranet-
+    login`), for `vrbo-login` the sign-in's Vrbo account id (`accounts[].externalAccountId` from `GET
+    /v1/connect/vrbo-login`; the old sign-in id still works until 2027-02-12). It is optional only when
+    the workspace has exactly one account for the provider. With several and no `accountId`, the call
+    returns `422` with the account ids in `valid_values` instead of guessing. An `accountId` that is not
+    connected to this workspace returns `404`. Disconnecting one account leaves the others connected.
 
     **What happens.** The account's stored authorization is removed and it stops syncing. Its listings
     are **deactivated**, not deleted: they stop counting toward your plan's listing limit, their data is
@@ -348,6 +374,12 @@ async def asyncio(
     The change is all or nothing. For Airbnb, the host can also revoke access on Airbnb's side (Account
     → Privacy & sharing → Connected apps); that alone does not update this workspace, so call this
     endpoint as well.
+
+    **Booking.com Extranet login.** The login stops syncing, its hotels are kept but made inactive, and
+    its listings are deactivated as above. Its connection record stays, with status `disconnected`; the
+    response carries its `connectionId`. Sends `account.disconnected` with reason `manual_disconnect`.
+    Nothing changes on Booking.com: the user the host invited stays in their Extranet until the host
+    removes it there (Account → Users). To connect again, start a new Connect session.
 
     **PMS.** A workspace has one connection per PMS, so no `accountId` is needed. Disconnecting stops
     syncing, clears the stored credentials and deactivates the connection's listings; nothing is

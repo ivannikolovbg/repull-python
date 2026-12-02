@@ -9,6 +9,7 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.airbnb_availability_write_request import AirbnbAvailabilityWriteRequest
+from ...models.airbnb_calendar_write_result import AirbnbCalendarWriteResult
 from ...models.error import Error
 from typing import cast
 
@@ -42,9 +43,12 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | Error | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> AirbnbCalendarWriteResult | Error | None:
     if response.status_code == 200:
-        response_200 = cast(Any, None)
+        response_200 = AirbnbCalendarWriteResult.from_dict(response.json())
+
+
+
         return response_200
 
     if response.status_code == 403:
@@ -88,7 +92,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | Error]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[AirbnbCalendarWriteResult | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -103,7 +107,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: AirbnbAvailabilityWriteRequest,
 
-) -> Response[Any | Error]:
+) -> Response[AirbnbCalendarWriteResult | Error]:
     r""" Update Airbnb availability
 
      Push availability + restrictions to Airbnb. `type: \"calendar\"` writes per-date restrictions —
@@ -132,6 +136,12 @@ def sync_detailed(
     Airbnb refused the change; `message` carries its reason. `429 airbnb_rate_limited` — back off. `502
     airbnb_error` — Airbnb outage or timeout; retry.
 
+    **Nights a reservation holds.** Airbnb receives every operation as sent, but Repull's calendar never
+    opens a night a reservation (from any channel) holds, so the next calendar push from Repull closes
+    that night on Airbnb again. Each such night is listed in `keptClosed` with the reservation, and
+    `warning` is set. To release a booked night, cancel the reservation: `POST
+    /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
+
     Args:
         id (str):
         body (AirbnbAvailabilityWriteRequest): Body for `PUT
@@ -145,7 +155,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | Error]
+        Response[AirbnbCalendarWriteResult | Error]
      """
 
 
@@ -167,7 +177,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: AirbnbAvailabilityWriteRequest,
 
-) -> Any | Error | None:
+) -> AirbnbCalendarWriteResult | Error | None:
     r""" Update Airbnb availability
 
      Push availability + restrictions to Airbnb. `type: \"calendar\"` writes per-date restrictions —
@@ -196,6 +206,12 @@ def sync(
     Airbnb refused the change; `message` carries its reason. `429 airbnb_rate_limited` — back off. `502
     airbnb_error` — Airbnb outage or timeout; retry.
 
+    **Nights a reservation holds.** Airbnb receives every operation as sent, but Repull's calendar never
+    opens a night a reservation (from any channel) holds, so the next calendar push from Repull closes
+    that night on Airbnb again. Each such night is listed in `keptClosed` with the reservation, and
+    `warning` is set. To release a booked night, cancel the reservation: `POST
+    /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
+
     Args:
         id (str):
         body (AirbnbAvailabilityWriteRequest): Body for `PUT
@@ -209,7 +225,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | Error
+        AirbnbCalendarWriteResult | Error
      """
 
 
@@ -226,7 +242,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: AirbnbAvailabilityWriteRequest,
 
-) -> Response[Any | Error]:
+) -> Response[AirbnbCalendarWriteResult | Error]:
     r""" Update Airbnb availability
 
      Push availability + restrictions to Airbnb. `type: \"calendar\"` writes per-date restrictions —
@@ -255,6 +271,12 @@ async def asyncio_detailed(
     Airbnb refused the change; `message` carries its reason. `429 airbnb_rate_limited` — back off. `502
     airbnb_error` — Airbnb outage or timeout; retry.
 
+    **Nights a reservation holds.** Airbnb receives every operation as sent, but Repull's calendar never
+    opens a night a reservation (from any channel) holds, so the next calendar push from Repull closes
+    that night on Airbnb again. Each such night is listed in `keptClosed` with the reservation, and
+    `warning` is set. To release a booked night, cancel the reservation: `POST
+    /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
+
     Args:
         id (str):
         body (AirbnbAvailabilityWriteRequest): Body for `PUT
@@ -268,7 +290,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | Error]
+        Response[AirbnbCalendarWriteResult | Error]
      """
 
 
@@ -290,7 +312,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: AirbnbAvailabilityWriteRequest,
 
-) -> Any | Error | None:
+) -> AirbnbCalendarWriteResult | Error | None:
     r""" Update Airbnb availability
 
      Push availability + restrictions to Airbnb. `type: \"calendar\"` writes per-date restrictions —
@@ -319,6 +341,12 @@ async def asyncio(
     Airbnb refused the change; `message` carries its reason. `429 airbnb_rate_limited` — back off. `502
     airbnb_error` — Airbnb outage or timeout; retry.
 
+    **Nights a reservation holds.** Airbnb receives every operation as sent, but Repull's calendar never
+    opens a night a reservation (from any channel) holds, so the next calendar push from Repull closes
+    that night on Airbnb again. Each such night is listed in `keptClosed` with the reservation, and
+    `warning` is set. To release a booked night, cancel the reservation: `POST
+    /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
+
     Args:
         id (str):
         body (AirbnbAvailabilityWriteRequest): Body for `PUT
@@ -332,7 +360,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | Error
+        AirbnbCalendarWriteResult | Error
      """
 
 

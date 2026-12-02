@@ -106,7 +106,7 @@ def sync_detailed(
     body: AvailabilityBatchWriteRequest,
 
 ) -> Response[AvailabilityWriteResult | Error]:
-    """ Update availability across many properties
+    r""" Update availability across many properties
 
      Applies ONE settings object across up to 500 properties and pushes the result to every connected
     channel.
@@ -119,6 +119,12 @@ def sync_detailed(
 
     Returns `403 listing_inactive` naming every inactive listing when any listing in the request is
     inactive; nothing is written.
+
+    **Nights a reservation holds are not opened.** `available: true` (or `availableUnits` above 0) on a
+    night a reservation holds leaves that night unchanged, because a second guest could book it. Each
+    such night is listed in `keptClosed` with the reservation, and `warning` is set; every other night
+    is applied as asked. To release a booked night, cancel the reservation: `POST
+    /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
 
     Args:
         body (AvailabilityBatchWriteRequest):
@@ -149,7 +155,7 @@ def sync(
     body: AvailabilityBatchWriteRequest,
 
 ) -> AvailabilityWriteResult | Error | None:
-    """ Update availability across many properties
+    r""" Update availability across many properties
 
      Applies ONE settings object across up to 500 properties and pushes the result to every connected
     channel.
@@ -162,6 +168,12 @@ def sync(
 
     Returns `403 listing_inactive` naming every inactive listing when any listing in the request is
     inactive; nothing is written.
+
+    **Nights a reservation holds are not opened.** `available: true` (or `availableUnits` above 0) on a
+    night a reservation holds leaves that night unchanged, because a second guest could book it. Each
+    such night is listed in `keptClosed` with the reservation, and `warning` is set; every other night
+    is applied as asked. To release a booked night, cancel the reservation: `POST
+    /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
 
     Args:
         body (AvailabilityBatchWriteRequest):
@@ -187,7 +199,7 @@ async def asyncio_detailed(
     body: AvailabilityBatchWriteRequest,
 
 ) -> Response[AvailabilityWriteResult | Error]:
-    """ Update availability across many properties
+    r""" Update availability across many properties
 
      Applies ONE settings object across up to 500 properties and pushes the result to every connected
     channel.
@@ -200,6 +212,12 @@ async def asyncio_detailed(
 
     Returns `403 listing_inactive` naming every inactive listing when any listing in the request is
     inactive; nothing is written.
+
+    **Nights a reservation holds are not opened.** `available: true` (or `availableUnits` above 0) on a
+    night a reservation holds leaves that night unchanged, because a second guest could book it. Each
+    such night is listed in `keptClosed` with the reservation, and `warning` is set; every other night
+    is applied as asked. To release a booked night, cancel the reservation: `POST
+    /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
 
     Args:
         body (AvailabilityBatchWriteRequest):
@@ -230,7 +248,7 @@ async def asyncio(
     body: AvailabilityBatchWriteRequest,
 
 ) -> AvailabilityWriteResult | Error | None:
-    """ Update availability across many properties
+    r""" Update availability across many properties
 
      Applies ONE settings object across up to 500 properties and pushes the result to every connected
     channel.
@@ -243,6 +261,12 @@ async def asyncio(
 
     Returns `403 listing_inactive` naming every inactive listing when any listing in the request is
     inactive; nothing is written.
+
+    **Nights a reservation holds are not opened.** `available: true` (or `availableUnits` above 0) on a
+    night a reservation holds leaves that night unchanged, because a second guest could book it. Each
+    such night is listed in `keptClosed` with the reservation, and `warning` is set; every other night
+    is applied as asked. To release a booked night, cancel the reservation: `POST
+    /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
 
     Args:
         body (AvailabilityBatchWriteRequest):

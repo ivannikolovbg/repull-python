@@ -110,6 +110,7 @@ from .airbnb_availability_write_request_type import AirbnbAvailabilityWriteReque
 from .airbnb_calendar_operation import AirbnbCalendarOperation
 from .airbnb_calendar_operation_availability import AirbnbCalendarOperationAvailability
 from .airbnb_calendar_operation_busy_subtype import AirbnbCalendarOperationBusySubtype
+from .airbnb_calendar_write_result import AirbnbCalendarWriteResult
 from .airbnb_connection import AirbnbConnection
 from .airbnb_connection_accessibility_amenities_type_0_item import AirbnbConnectionAccessibilityAmenitiesType0Item
 from .airbnb_connection_amenities_type_0_item import AirbnbConnectionAmenitiesType0Item
@@ -1074,6 +1075,9 @@ from .inventory_capabilities import InventoryCapabilities
 from .inventory_deleted import InventoryDeleted
 from .invite_booking_extranet_user_body import InviteBookingExtranetUserBody
 from .invite_booking_extranet_user_response_200 import InviteBookingExtranetUserResponse200
+from .kept_closed_night import KeptClosedNight
+from .kept_closed_night_reason import KeptClosedNightReason
+from .kept_closed_night_reservation_type_0 import KeptClosedNightReservationType0
 from .list_airbnb_alterations_response_200 import ListAirbnbAlterationsResponse200
 from .list_airbnb_alterations_type import ListAirbnbAlterationsType
 from .list_airbnb_listing_amenities_response_200 import ListAirbnbListingAmenitiesResponse200
@@ -2423,6 +2427,7 @@ __all__ = (
     "AirbnbCalendarOperation",
     "AirbnbCalendarOperationAvailability",
     "AirbnbCalendarOperationBusySubtype",
+    "AirbnbCalendarWriteResult",
     "AirbnbConnection",
     "AirbnbConnectionAccessibilityAmenitiesType0Item",
     "AirbnbConnectionAmenitiesType0Item",
@@ -3387,6 +3392,9 @@ __all__ = (
     "InventoryDeleted",
     "InviteBookingExtranetUserBody",
     "InviteBookingExtranetUserResponse200",
+    "KeptClosedNight",
+    "KeptClosedNightReason",
+    "KeptClosedNightReservationType0",
     "ListAirbnbAlterationsResponse200",
     "ListAirbnbAlterationsType",
     "ListAirbnbListingAmenitiesResponse200",

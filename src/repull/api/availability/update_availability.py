@@ -108,7 +108,7 @@ def sync_detailed(
     body: AvailabilityWriteRequest,
 
 ) -> Response[AvailabilityWriteResult | Error]:
-    """ Set prices, block or unblock dates
+    r""" Set prices, block or unblock dates
 
      Writes the calendar for one property AND pushes to every connected channel in the same step. A write
     that only changed our copy would leave the OTA calendars stale and eventually double-book a guest.
@@ -119,6 +119,12 @@ def sync_detailed(
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
     cannot be read or changed through the API until it is activated.
+
+    **Nights a reservation holds are not opened.** `available: true` (or `availableUnits` above 0) on a
+    night a reservation holds leaves that night unchanged, because a second guest could book it. Each
+    such night is listed in `keptClosed` with the reservation, and `warning` is set; every other night
+    is applied as asked. To release a booked night, cancel the reservation: `POST
+    /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
 
     Args:
         property_id (int):
@@ -152,7 +158,7 @@ def sync(
     body: AvailabilityWriteRequest,
 
 ) -> AvailabilityWriteResult | Error | None:
-    """ Set prices, block or unblock dates
+    r""" Set prices, block or unblock dates
 
      Writes the calendar for one property AND pushes to every connected channel in the same step. A write
     that only changed our copy would leave the OTA calendars stale and eventually double-book a guest.
@@ -163,6 +169,12 @@ def sync(
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
     cannot be read or changed through the API until it is activated.
+
+    **Nights a reservation holds are not opened.** `available: true` (or `availableUnits` above 0) on a
+    night a reservation holds leaves that night unchanged, because a second guest could book it. Each
+    such night is listed in `keptClosed` with the reservation, and `warning` is set; every other night
+    is applied as asked. To release a booked night, cancel the reservation: `POST
+    /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
 
     Args:
         property_id (int):
@@ -191,7 +203,7 @@ async def asyncio_detailed(
     body: AvailabilityWriteRequest,
 
 ) -> Response[AvailabilityWriteResult | Error]:
-    """ Set prices, block or unblock dates
+    r""" Set prices, block or unblock dates
 
      Writes the calendar for one property AND pushes to every connected channel in the same step. A write
     that only changed our copy would leave the OTA calendars stale and eventually double-book a guest.
@@ -202,6 +214,12 @@ async def asyncio_detailed(
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
     cannot be read or changed through the API until it is activated.
+
+    **Nights a reservation holds are not opened.** `available: true` (or `availableUnits` above 0) on a
+    night a reservation holds leaves that night unchanged, because a second guest could book it. Each
+    such night is listed in `keptClosed` with the reservation, and `warning` is set; every other night
+    is applied as asked. To release a booked night, cancel the reservation: `POST
+    /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
 
     Args:
         property_id (int):
@@ -235,7 +253,7 @@ async def asyncio(
     body: AvailabilityWriteRequest,
 
 ) -> AvailabilityWriteResult | Error | None:
-    """ Set prices, block or unblock dates
+    r""" Set prices, block or unblock dates
 
      Writes the calendar for one property AND pushes to every connected channel in the same step. A write
     that only changed our copy would leave the OTA calendars stale and eventually double-book a guest.
@@ -246,6 +264,12 @@ async def asyncio(
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
     cannot be read or changed through the API until it is activated.
+
+    **Nights a reservation holds are not opened.** `available: true` (or `availableUnits` above 0) on a
+    night a reservation holds leaves that night unchanged, because a second guest could book it. Each
+    such night is listed in `keptClosed` with the reservation, and `warning` is set; every other night
+    is applied as asked. To release a booked night, cancel the reservation: `POST
+    /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
 
     Args:
         property_id (int):
