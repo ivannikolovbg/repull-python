@@ -4,6 +4,7 @@ class ListConversationsPlatform(str, Enum):
     AIRBNB = "airbnb"
     BOOKING = "booking"
     EMAIL = "email"
+    EXPEDIA = "expedia"
     VRBO = "vrbo"
     WEBSITE = "website"
 

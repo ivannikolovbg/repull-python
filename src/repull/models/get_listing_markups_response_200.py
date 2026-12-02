@@ -14,6 +14,7 @@ from typing import cast
 if TYPE_CHECKING:
   from ..models.get_listing_markups_response_200_airbnb_item import GetListingMarkupsResponse200AirbnbItem
   from ..models.get_listing_markups_response_200_booking_item import GetListingMarkupsResponse200BookingItem
+  from ..models.get_listing_markups_response_200_expedia_item import GetListingMarkupsResponse200ExpediaItem
   from ..models.get_listing_markups_response_200_vrbo_item import GetListingMarkupsResponse200VrboItem
 
 
@@ -32,12 +33,15 @@ class GetListingMarkupsResponse200:
             airbnb (list[GetListingMarkupsResponse200AirbnbItem] | Unset):
             booking (list[GetListingMarkupsResponse200BookingItem] | Unset):
             vrbo (list[GetListingMarkupsResponse200VrboItem] | Unset):
+            expedia (list[GetListingMarkupsResponse200ExpediaItem] | Unset): Expedia markups (Beta) — one per Expedia
+                property, shared by every listing priced through it (like Booking.com).
      """
 
     id: str | Unset = UNSET
     airbnb: list[GetListingMarkupsResponse200AirbnbItem] | Unset = UNSET
     booking: list[GetListingMarkupsResponse200BookingItem] | Unset = UNSET
     vrbo: list[GetListingMarkupsResponse200VrboItem] | Unset = UNSET
+    expedia: list[GetListingMarkupsResponse200ExpediaItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -47,6 +51,7 @@ class GetListingMarkupsResponse200:
     def to_dict(self) -> dict[str, Any]:
         from ..models.get_listing_markups_response_200_airbnb_item import GetListingMarkupsResponse200AirbnbItem
         from ..models.get_listing_markups_response_200_booking_item import GetListingMarkupsResponse200BookingItem
+        from ..models.get_listing_markups_response_200_expedia_item import GetListingMarkupsResponse200ExpediaItem
         from ..models.get_listing_markups_response_200_vrbo_item import GetListingMarkupsResponse200VrboItem
         id = self.id
 
@@ -77,6 +82,15 @@ class GetListingMarkupsResponse200:
 
 
 
+        expedia: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.expedia, Unset):
+            expedia = []
+            for expedia_item_data in self.expedia:
+                expedia_item = expedia_item_data.to_dict()
+                expedia.append(expedia_item)
+
+
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -90,6 +104,8 @@ class GetListingMarkupsResponse200:
             field_dict["booking"] = booking
         if vrbo is not UNSET:
             field_dict["vrbo"] = vrbo
+        if expedia is not UNSET:
+            field_dict["expedia"] = expedia
 
         return field_dict
 
@@ -99,6 +115,7 @@ class GetListingMarkupsResponse200:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.get_listing_markups_response_200_airbnb_item import GetListingMarkupsResponse200AirbnbItem
         from ..models.get_listing_markups_response_200_booking_item import GetListingMarkupsResponse200BookingItem
+        from ..models.get_listing_markups_response_200_expedia_item import GetListingMarkupsResponse200ExpediaItem
         from ..models.get_listing_markups_response_200_vrbo_item import GetListingMarkupsResponse200VrboItem
         d = dict(src_dict)
         id = d.pop("id", UNSET)
@@ -139,11 +156,24 @@ class GetListingMarkupsResponse200:
                 vrbo.append(vrbo_item)
 
 
+        _expedia = d.pop("expedia", UNSET)
+        expedia: list[GetListingMarkupsResponse200ExpediaItem] | Unset = UNSET
+        if _expedia is not UNSET:
+            expedia = []
+            for expedia_item_data in _expedia:
+                expedia_item = GetListingMarkupsResponse200ExpediaItem.from_dict(expedia_item_data)
+
+
+
+                expedia.append(expedia_item)
+
+
         get_listing_markups_response_200 = cls(
             id=id,
             airbnb=airbnb,
             booking=booking,
             vrbo=vrbo,
+            expedia=expedia,
         )
 
 

@@ -1,0 +1,183 @@
+from http import HTTPStatus
+from typing import Any, cast
+from urllib.parse import quote
+
+import httpx
+
+from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
+from ...models.expedia_job_accepted import ExpediaJobAccepted
+from typing import cast
+
+
+
+def _get_kwargs(
+    property_id: str,
+
+) -> dict[str, Any]:
+    
+
+    
+
+    
+
+    _kwargs: dict[str, Any] = {
+        "method": "post",
+        "url": "/v1/channels/expedia/properties/{property_id}/refresh".format(property_id=quote(str(property_id), safe=""),),
+    }
+
+
+    return _kwargs
+
+
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> ExpediaJobAccepted | None:
+    if response.status_code == 202:
+        response_202 = ExpediaJobAccepted.from_dict(response.json())
+
+
+
+        return response_202
+
+    if client.raise_on_unexpected_status:
+        raise errors.UnexpectedStatus(response.status_code, response.content)
+    else:
+        return None
+
+
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[ExpediaJobAccepted]:
+    return Response(
+        status_code=HTTPStatus(response.status_code),
+        content=response.content,
+        headers=response.headers,
+        parsed=_parse_response(client=client, response=response),
+    )
+
+
+def sync_detailed(
+    property_id: str,
+    *,
+    client: AuthenticatedClient | Client,
+
+) -> Response[ExpediaJobAccepted]:
+    """ Re-read an Expedia property
+
+     Re-read the property, its room types and rate plans from Partner Central — after editing it in
+    Partner Central directly. Async: returns a `jobId`.
+
+    Args:
+        property_id (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[ExpediaJobAccepted]
+     """
+
+
+    kwargs = _get_kwargs(
+        property_id=property_id,
+
+    )
+
+    response = client.get_httpx_client().request(
+        **kwargs,
+    )
+
+    return _build_response(client=client, response=response)
+
+def sync(
+    property_id: str,
+    *,
+    client: AuthenticatedClient | Client,
+
+) -> ExpediaJobAccepted | None:
+    """ Re-read an Expedia property
+
+     Re-read the property, its room types and rate plans from Partner Central — after editing it in
+    Partner Central directly. Async: returns a `jobId`.
+
+    Args:
+        property_id (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        ExpediaJobAccepted
+     """
+
+
+    return sync_detailed(
+        property_id=property_id,
+client=client,
+
+    ).parsed
+
+async def asyncio_detailed(
+    property_id: str,
+    *,
+    client: AuthenticatedClient | Client,
+
+) -> Response[ExpediaJobAccepted]:
+    """ Re-read an Expedia property
+
+     Re-read the property, its room types and rate plans from Partner Central — after editing it in
+    Partner Central directly. Async: returns a `jobId`.
+
+    Args:
+        property_id (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[ExpediaJobAccepted]
+     """
+
+
+    kwargs = _get_kwargs(
+        property_id=property_id,
+
+    )
+
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
+
+    return _build_response(client=client, response=response)
+
+async def asyncio(
+    property_id: str,
+    *,
+    client: AuthenticatedClient | Client,
+
+) -> ExpediaJobAccepted | None:
+    """ Re-read an Expedia property
+
+     Re-read the property, its room types and rate plans from Partner Central — after editing it in
+    Partner Central directly. Async: returns a `jobId`.
+
+    Args:
+        property_id (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        ExpediaJobAccepted
+     """
+
+
+    return (await asyncio_detailed(
+        property_id=property_id,
+client=client,
+
+    )).parsed

@@ -5,6 +5,12 @@ All notable changes to the `repull` Python SDK are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.2.74 — 2026-12-02
+
+- New: **Expedia (beta)** — the Expedia channel is now in the public API: the Partner Central connection and Connect sign-in, properties and room types, listing sections (photos, amenities, policies, fees, rate plans), rates and availability, reservations, guest messages, reviews and payments, and publishing a listing to Expedia.
+- New: listing markups take `expedia` (with `property_id`).
+- Regenerated from the live spec.
+
 ## 0.2.73 — 2026-12-02
 
 - New: several units in one booking — `units` (`ReservationUnitLine[]`: `listing_id`, optional `unit_id`, `quantity`, per-line guests) and `group_hold_id` on `create_reservation` (`POST /v1/reservations`); the response carries every reservation created (`reservations`).
