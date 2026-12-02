@@ -38,6 +38,10 @@ class ReservationCapabilities:
             quote (bool | Unset): `POST /v1/reservations/quote`.
             custom_price (bool | Unset): `totalPrice` on create is honoured; otherwise the PMS (or the rate engine) prices
                 the stay.
+            multi_unit (bool | Unset): `units` on `POST /v1/reservations`: several units (rooms) in one booking. Otherwise
+                `422 pms_write_unsupported`.
+            group_hold_booking (bool | Unset): `groupHoldId` on `POST /v1/reservations`: book against a group hold
+                (`/v1/group-holds`).
             notes (str | Unset): What the flags do not say: limits, required access, and why something is off.
             verified_against (ReservationCapabilitiesVerifiedAgainst | Unset): `sandbox` — run end to end on the vendor
                 sandbox (Mews, Cloudbeds); `vendor_docs` — verified against the vendor's API documentation only. Null for direct
@@ -51,6 +55,8 @@ class ReservationCapabilities:
     cancel: bool | Unset = UNSET
     quote: bool | Unset = UNSET
     custom_price: bool | Unset = UNSET
+    multi_unit: bool | Unset = UNSET
+    group_hold_booking: bool | Unset = UNSET
     notes: str | Unset = UNSET
     verified_against: ReservationCapabilitiesVerifiedAgainst | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -81,6 +87,10 @@ class ReservationCapabilities:
 
         custom_price = self.custom_price
 
+        multi_unit = self.multi_unit
+
+        group_hold_booking = self.group_hold_booking
+
         notes = self.notes
 
         verified_against: str | Unset = UNSET
@@ -107,6 +117,10 @@ class ReservationCapabilities:
             field_dict["quote"] = quote
         if custom_price is not UNSET:
             field_dict["customPrice"] = custom_price
+        if multi_unit is not UNSET:
+            field_dict["multiUnit"] = multi_unit
+        if group_hold_booking is not UNSET:
+            field_dict["groupHoldBooking"] = group_hold_booking
         if notes is not UNSET:
             field_dict["notes"] = notes
         if verified_against is not UNSET:
@@ -149,6 +163,10 @@ class ReservationCapabilities:
 
         custom_price = d.pop("customPrice", UNSET)
 
+        multi_unit = d.pop("multiUnit", UNSET)
+
+        group_hold_booking = d.pop("groupHoldBooking", UNSET)
+
         notes = d.pop("notes", UNSET)
 
         _verified_against = d.pop("verifiedAgainst", UNSET)
@@ -169,6 +187,8 @@ class ReservationCapabilities:
             cancel=cancel,
             quote=quote,
             custom_price=custom_price,
+            multi_unit=multi_unit,
+            group_hold_booking=group_hold_booking,
             notes=notes,
             verified_against=verified_against,
         )

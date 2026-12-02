@@ -17,6 +17,7 @@ import datetime
 
 if TYPE_CHECKING:
   from ..models.reservation_guest_input import ReservationGuestInput
+  from ..models.reservation_unit_line import ReservationUnitLine
 
 
 
@@ -30,14 +31,22 @@ T = TypeVar("T", bound="ReservationCreateRequest")
 class ReservationCreateRequest:
     """ Which fields a listing takes depends on whether it is managed in a PMS — see the operation description and `GET
     /v1/listings/{id}` → `capabilities.reservations`. A field the listing cannot take is refused by name (`422
-    unsupported_field`), never dropped.
+    unsupported_field`), never dropped. Send `listingId` for one unit, or `units` for several units in one booking.
 
         Attributes:
-            listing_id (int): Internal Repull property id — see `GET /v1/properties`. Example: 4118.
             check_in (datetime.date):  Example: 2026-10-01.
             check_out (datetime.date): Must be after `checkIn`. Example: 2026-10-05.
             guest (ReservationGuestInput): The guest on a new reservation. Matched against existing guests on email (then
                 phone) plus name, so repeat guests are not duplicated.
+            listing_id (int | Unset): Internal Repull property id — see `GET /v1/properties`. Required unless `units` is
+                sent (then optional, and one of its lines). Example: 4118.
+            units (list[ReservationUnitLine] | Unset): Several units (rooms) in ONE booking, all in one property — where
+                `capabilities.reservations.multiUnit` is true. Each line is a listing (room type), how many units of it, and the
+                guests in EACH of those units; a line with `unitId` books that one unit. Every unit becomes its own reservation
+                (`reservations` in the response). Changing or cancelling one unit of such a booking is done in the PMS (`409
+                pms_group_booking`).
+            group_hold_id (str | Unset): Book against a group hold (`GET /v1/group-holds` → `id`), where
+                `capabilities.reservations.groupHoldBooking` is true. Example: AB12CD.
             platform (ReservationCreateRequestPlatform | Unset): OTA platforms are deliberately absent — those reservations
                 are owned by the channel and arrive through sync. `owner` is refused on a PMS listing (block owner stays in the
                 PMS). Default: ReservationCreateRequestPlatform.DIRECT.
@@ -64,10 +73,12 @@ class ReservationCreateRequest:
                 USD.
      """
 
-    listing_id: int
     check_in: datetime.date
     check_out: datetime.date
     guest: ReservationGuestInput
+    listing_id: int | Unset = UNSET
+    units: list[ReservationUnitLine] | Unset = UNSET
+    group_hold_id: str | Unset = UNSET
     platform: ReservationCreateRequestPlatform | Unset = ReservationCreateRequestPlatform.DIRECT
     status: ReservationCreateRequestStatus | Unset = ReservationCreateRequestStatus.CONFIRMED
     adults: int | Unset = UNSET
@@ -88,13 +99,25 @@ class ReservationCreateRequest:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.reservation_guest_input import ReservationGuestInput
-        listing_id = self.listing_id
-
+        from ..models.reservation_unit_line import ReservationUnitLine
         check_in = self.check_in.isoformat()
 
         check_out = self.check_out.isoformat()
 
         guest = self.guest.to_dict()
+
+        listing_id = self.listing_id
+
+        units: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.units, Unset):
+            units = []
+            for units_item_data in self.units:
+                units_item = units_item_data.to_dict()
+                units.append(units_item)
+
+
+
+        group_hold_id = self.group_hold_id
 
         platform: str | Unset = UNSET
         if not isinstance(self.platform, Unset):
@@ -132,11 +155,16 @@ class ReservationCreateRequest:
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
-            "listingId": listing_id,
             "checkIn": check_in,
             "checkOut": check_out,
             "guest": guest,
         })
+        if listing_id is not UNSET:
+            field_dict["listingId"] = listing_id
+        if units is not UNSET:
+            field_dict["units"] = units
+        if group_hold_id is not UNSET:
+            field_dict["groupHoldId"] = group_hold_id
         if platform is not UNSET:
             field_dict["platform"] = platform
         if status is not UNSET:
@@ -171,9 +199,8 @@ class ReservationCreateRequest:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.reservation_guest_input import ReservationGuestInput
+        from ..models.reservation_unit_line import ReservationUnitLine
         d = dict(src_dict)
-        listing_id = d.pop("listingId")
-
         check_in = isoparse(d.pop("checkIn")).date()
 
 
@@ -188,6 +215,22 @@ class ReservationCreateRequest:
 
 
 
+
+        listing_id = d.pop("listingId", UNSET)
+
+        _units = d.pop("units", UNSET)
+        units: list[ReservationUnitLine] | Unset = UNSET
+        if _units is not UNSET:
+            units = []
+            for units_item_data in _units:
+                units_item = ReservationUnitLine.from_dict(units_item_data)
+
+
+
+                units.append(units_item)
+
+
+        group_hold_id = d.pop("groupHoldId", UNSET)
 
         _platform = d.pop("platform", UNSET)
         platform: ReservationCreateRequestPlatform | Unset
@@ -232,10 +275,12 @@ class ReservationCreateRequest:
         currency = d.pop("currency", UNSET)
 
         reservation_create_request = cls(
-            listing_id=listing_id,
             check_in=check_in,
             check_out=check_out,
             guest=guest,
+            listing_id=listing_id,
+            units=units,
+            group_hold_id=group_hold_id,
             platform=platform,
             status=status,
             adults=adults,

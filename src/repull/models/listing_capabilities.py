@@ -12,6 +12,7 @@ from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
+  from ..models.inventory_capabilities import InventoryCapabilities
   from ..models.pms_capabilities import PmsCapabilities
   from ..models.reservation_capabilities import ReservationCapabilities
 
@@ -25,18 +26,22 @@ T = TypeVar("T", bound="ListingCapabilities")
 
 @_attrs_define
 class ListingCapabilities:
-    """ `GET /v1/listings/{id}` only. What the API can do with this listing. `pms` is present when a connected PMS manages
-    it.
+    """ `GET /v1/listings/{id}` only. What the API can do with this listing: `reservations` (bookings, incl. several units
+    in one booking), `inventory` (unit blocks and group holds). `pms` is present when a connected PMS manages it.
 
         Attributes:
             reservations (ReservationCapabilities | Unset): Which reservation writes the API performs for this listing (or,
                 on `GET /v1/connect/{provider}`, for any listing of that connection). Derived from the PMS connector, the
                 connection, and its write policy — a flag is true only when all three allow it.
+            inventory (InventoryCapabilities | Unset): Unit blocks and group holds for this listing (or any listing of a
+                connection): the connector, the connection and its write policy (`reservations.api`) must all allow it. A
+                `false` flag answers `422 pms_write_unsupported` (or `409 pms_writes_off` / `no_connection`, as `notes` says).
             pms (PmsCapabilities | Unset): What the API does through a connected PMS beyond reservation writes, read from
                 the same connector table the router uses — a `false` flag is a `422 pms_write_unsupported` naming the PMS.
      """
 
     reservations: ReservationCapabilities | Unset = UNSET
+    inventory: InventoryCapabilities | Unset = UNSET
     pms: PmsCapabilities | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -45,11 +50,16 @@ class ListingCapabilities:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.inventory_capabilities import InventoryCapabilities
         from ..models.pms_capabilities import PmsCapabilities
         from ..models.reservation_capabilities import ReservationCapabilities
         reservations: dict[str, Any] | Unset = UNSET
         if not isinstance(self.reservations, Unset):
             reservations = self.reservations.to_dict()
+
+        inventory: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.inventory, Unset):
+            inventory = self.inventory.to_dict()
 
         pms: dict[str, Any] | Unset = UNSET
         if not isinstance(self.pms, Unset):
@@ -62,6 +72,8 @@ class ListingCapabilities:
         })
         if reservations is not UNSET:
             field_dict["reservations"] = reservations
+        if inventory is not UNSET:
+            field_dict["inventory"] = inventory
         if pms is not UNSET:
             field_dict["pms"] = pms
 
@@ -71,6 +83,7 @@ class ListingCapabilities:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.inventory_capabilities import InventoryCapabilities
         from ..models.pms_capabilities import PmsCapabilities
         from ..models.reservation_capabilities import ReservationCapabilities
         d = dict(src_dict)
@@ -80,6 +93,16 @@ class ListingCapabilities:
             reservations = UNSET
         else:
             reservations = ReservationCapabilities.from_dict(_reservations)
+
+
+
+
+        _inventory = d.pop("inventory", UNSET)
+        inventory: InventoryCapabilities | Unset
+        if isinstance(_inventory,  Unset):
+            inventory = UNSET
+        else:
+            inventory = InventoryCapabilities.from_dict(_inventory)
 
 
 
@@ -96,6 +119,7 @@ class ListingCapabilities:
 
         listing_capabilities = cls(
             reservations=reservations,
+            inventory=inventory,
             pms=pms,
         )
 

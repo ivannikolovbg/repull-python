@@ -148,7 +148,9 @@ def sync_detailed(
     | PMS | create | change | cancel | quote | `totalPrice` | Limits |
     |---|---|---|---|---|---|---|
     | Mews | ✓ | ✓ | ✓ | – | ✓ | — |
-    | Cloudbeds | ✓ | ✓ | ✓ | – | – | Books at the rate plan's price; group bookings supported. |
+    | Cloudbeds | ✓ | ✓ | ✓ | – | – | Books at the rate plan's price. Several rooms in one booking via
+    `units` (adults/children per room) and bookings against a group hold (`groupHoldId`); one room of a
+    multi-room booking is changed or cancelled in Cloudbeds (`409 pms_group_booking`). |
     | Hostaway | ✓ | ✓ | ✓ | ✓ | ✓ | Direct-channel bookings only; a specific unit is refused; a date
     change keeps the booked total. |
     | Guesty | ✓ | ✓ | ✓ | ✓ | ✓ | Cancels direct and Vrbo bookings; other channel bookings are
@@ -237,7 +239,9 @@ def sync(
     | PMS | create | change | cancel | quote | `totalPrice` | Limits |
     |---|---|---|---|---|---|---|
     | Mews | ✓ | ✓ | ✓ | – | ✓ | — |
-    | Cloudbeds | ✓ | ✓ | ✓ | – | – | Books at the rate plan's price; group bookings supported. |
+    | Cloudbeds | ✓ | ✓ | ✓ | – | – | Books at the rate plan's price. Several rooms in one booking via
+    `units` (adults/children per room) and bookings against a group hold (`groupHoldId`); one room of a
+    multi-room booking is changed or cancelled in Cloudbeds (`409 pms_group_booking`). |
     | Hostaway | ✓ | ✓ | ✓ | ✓ | ✓ | Direct-channel bookings only; a specific unit is refused; a date
     change keeps the booked total. |
     | Guesty | ✓ | ✓ | ✓ | ✓ | ✓ | Cancels direct and Vrbo bookings; other channel bookings are
@@ -321,7 +325,9 @@ async def asyncio_detailed(
     | PMS | create | change | cancel | quote | `totalPrice` | Limits |
     |---|---|---|---|---|---|---|
     | Mews | ✓ | ✓ | ✓ | – | ✓ | — |
-    | Cloudbeds | ✓ | ✓ | ✓ | – | – | Books at the rate plan's price; group bookings supported. |
+    | Cloudbeds | ✓ | ✓ | ✓ | – | – | Books at the rate plan's price. Several rooms in one booking via
+    `units` (adults/children per room) and bookings against a group hold (`groupHoldId`); one room of a
+    multi-room booking is changed or cancelled in Cloudbeds (`409 pms_group_booking`). |
     | Hostaway | ✓ | ✓ | ✓ | ✓ | ✓ | Direct-channel bookings only; a specific unit is refused; a date
     change keeps the booked total. |
     | Guesty | ✓ | ✓ | ✓ | ✓ | ✓ | Cancels direct and Vrbo bookings; other channel bookings are
@@ -410,7 +416,9 @@ async def asyncio(
     | PMS | create | change | cancel | quote | `totalPrice` | Limits |
     |---|---|---|---|---|---|---|
     | Mews | ✓ | ✓ | ✓ | – | ✓ | — |
-    | Cloudbeds | ✓ | ✓ | ✓ | – | – | Books at the rate plan's price; group bookings supported. |
+    | Cloudbeds | ✓ | ✓ | ✓ | – | – | Books at the rate plan's price. Several rooms in one booking via
+    `units` (adults/children per room) and bookings against a group hold (`groupHoldId`); one room of a
+    multi-room booking is changed or cancelled in Cloudbeds (`409 pms_group_booking`). |
     | Hostaway | ✓ | ✓ | ✓ | ✓ | ✓ | Direct-channel bookings only; a specific unit is refused; a date
     change keeps the booked total. |
     | Guesty | ✓ | ✓ | ✓ | ✓ | ✓ | Cancels direct and Vrbo bookings; other channel bookings are
