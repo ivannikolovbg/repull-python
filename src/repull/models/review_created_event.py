@@ -44,8 +44,7 @@ class ReviewCreatedEvent:
                 workspace your workspace opened (`POST /v1/connect` with `workspace`, or Repull Migrate); omitted on your own
                 workspace's events. It is the same workspace as `workspaceId` on `POST /v1/connect` and `GET /v1/workspaces` and
                 the `X-Workspace-Id` header, but those return it as a string (`"2042"`) while the event carries a JSON number
-                (`2042`): compare as strings, e.g. `String(event.workspaceId) === workspace.workspaceId`. The UUID
-                `data.workspaceId` on `account.created` / `account.disconnected` is a different identifier. Example: 2042.
+                (`2042`): compare as strings, e.g. `String(event.workspaceId) === workspace.workspaceId`. Example: 2042.
      """
 
     event: ReviewCreatedEventEvent

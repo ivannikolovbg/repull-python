@@ -12,7 +12,6 @@ from ..models.account_disconnected_payload_reason import AccountDisconnectedPayl
 from ..types import UNSET, Unset
 from dateutil.parser import isoparse
 from typing import cast
-from uuid import UUID
 import datetime
 
 if TYPE_CHECKING:
@@ -38,7 +37,8 @@ class AccountDisconnectedPayload:
     to be fetched by hand.
 
         Attributes:
-            workspace_id (UUID | Unset):  Example: 47f8883d-28c2-4d2c-b020-c7cef1aff62c.
+            workspace_id (int | Unset): PriceLabs only: the workspace the revoked key belonged to, as a JSON number. Other
+                providers do not send it — read the sub-workspace from the event's top-level `workspaceId`. Example: 1204.
             account_id (None | str | Unset): The disconnected account's `externalAccountId` — the platform's own account id:
                 Airbnb host id; Booking.com hotel id (`booking`); the Booking.com account id behind the Extranet login
                 (`booking_extranet`); Vrbo's account id (`vrbo`); the PMS's own account or company id. `null` when the platform
@@ -60,7 +60,7 @@ class AccountDisconnectedPayload:
                 Matches `channels[].account` on `GET /v1/listings`. Empty when the account has no listings here.
      """
 
-    workspace_id: UUID | Unset = UNSET
+    workspace_id: int | Unset = UNSET
     account_id: None | str | Unset = UNSET
     connection_id: None | str | Unset = UNSET
     provider: str | Unset = UNSET
@@ -75,9 +75,7 @@ class AccountDisconnectedPayload:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.account_disconnected_payload_listings_item import AccountDisconnectedPayloadListingsItem
-        workspace_id: str | Unset = UNSET
-        if not isinstance(self.workspace_id, Unset):
-            workspace_id = str(self.workspace_id)
+        workspace_id = self.workspace_id
 
         account_id: None | str | Unset
         if isinstance(self.account_id, Unset):
@@ -139,15 +137,7 @@ class AccountDisconnectedPayload:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.account_disconnected_payload_listings_item import AccountDisconnectedPayloadListingsItem
         d = dict(src_dict)
-        _workspace_id = d.pop("workspaceId", UNSET)
-        workspace_id: UUID | Unset
-        if isinstance(_workspace_id,  Unset):
-            workspace_id = UNSET
-        else:
-            workspace_id = UUID(_workspace_id)
-
-
-
+        workspace_id = d.pop("workspaceId", UNSET)
 
         def _parse_account_id(data: object) -> None | str | Unset:
             if data is None:

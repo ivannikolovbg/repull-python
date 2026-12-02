@@ -51,9 +51,10 @@ class ConnectProvider:
             aliases (list[str] | None | Unset): Optional friendly aliases the picker's search box can match. Example:
                 ['airbnb', 'abnb'].
             requires_partner_app (bool | Unset): PMS providers Repull has no app of its own for (Tokeet): hosts connect only
-                through your own partner app on that PMS, added in the repull.dev dashboard under Settings → Connect → Partner
-                apps. Without one, the hosted picker shows the card as "Partner app needed" and `select-provider` refuses it.
-                Omitted when false. See https://repull.dev/docs/connect/partner-apps. Example: True.
+                through your own partner app on that PMS, added under Partner apps on your repull.dev Connect page
+                (https://repull.dev/dashboard/connect#partner-apps). Without one, the hosted picker shows the card as "Partner
+                app needed" and `select-provider` refuses it. Omitted when false. See https://repull.dev/docs/connect/partner-
+                apps. Example: True.
             migration_capabilities (ConnectProviderMigrationCapabilitiesType0 | None | Unset): PMS providers: what Repull
                 Migrate can carry across, per entity — `{ read: { listings: { level, notes }, … }, write: { … } }` with `level`
                 `full` | `partial` | `none`. `null` for channels (OTAs).

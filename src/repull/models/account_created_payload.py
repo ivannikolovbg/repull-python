@@ -11,7 +11,6 @@ from ..types import UNSET, Unset
 from ..types import UNSET, Unset
 from dateutil.parser import isoparse
 from typing import cast
-from uuid import UUID
 import datetime
 
 
@@ -28,14 +27,12 @@ class AccountCreatedPayload:
     """ Payload for `account.created`. An OAuth or API credential connection was completed by an end user.
 
         Attributes:
-            workspace_id (UUID | Unset):  Example: 47f8883d-28c2-4d2c-b020-c7cef1aff62c.
             account_id (str | Unset):  Example: acc_01HX5XPQ2K.
             provider (str | Unset): PMS or channel provider id (e.g. airbnb, booking, hostaway). Example: airbnb.
             access_type (str | Unset):  Example: full_access.
             created_at (datetime.datetime | Unset):  Example: 2026-05-01T12:00:00.000Z.
      """
 
-    workspace_id: UUID | Unset = UNSET
     account_id: str | Unset = UNSET
     provider: str | Unset = UNSET
     access_type: str | Unset = UNSET
@@ -47,10 +44,6 @@ class AccountCreatedPayload:
 
 
     def to_dict(self) -> dict[str, Any]:
-        workspace_id: str | Unset = UNSET
-        if not isinstance(self.workspace_id, Unset):
-            workspace_id = str(self.workspace_id)
-
         account_id = self.account_id
 
         provider = self.provider
@@ -66,8 +59,6 @@ class AccountCreatedPayload:
         field_dict.update(self.additional_properties)
         field_dict.update({
         })
-        if workspace_id is not UNSET:
-            field_dict["workspaceId"] = workspace_id
         if account_id is not UNSET:
             field_dict["accountId"] = account_id
         if provider is not UNSET:
@@ -84,16 +75,6 @@ class AccountCreatedPayload:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        _workspace_id = d.pop("workspaceId", UNSET)
-        workspace_id: UUID | Unset
-        if isinstance(_workspace_id,  Unset):
-            workspace_id = UNSET
-        else:
-            workspace_id = UUID(_workspace_id)
-
-
-
-
         account_id = d.pop("accountId", UNSET)
 
         provider = d.pop("provider", UNSET)
@@ -111,7 +92,6 @@ class AccountCreatedPayload:
 
 
         account_created_payload = cls(
-            workspace_id=workspace_id,
             account_id=account_id,
             provider=provider,
             access_type=access_type,
