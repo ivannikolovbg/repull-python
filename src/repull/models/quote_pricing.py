@@ -24,7 +24,7 @@ T = TypeVar("T", bound="QuotePricing")
 class QuotePricing:
     """ 
         Attributes:
-            nightly_total (float | None | Unset):
+            nightly_total (float | None | Unset): The nights, after the length-of-stay discount.
             length_of_stay_discount (float | None | Unset):
             length_of_stay_discount_percent (float | None | Unset):
             cleaning_fee (float | None | Unset):
