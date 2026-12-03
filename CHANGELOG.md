@@ -5,6 +5,11 @@ All notable changes to the `repull` Python SDK are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.2.75 — 2026-12-03
+
+- Fixed: Expedia listing ids are strings, matching the API (`listing_id`, `unit_listing_ids`, `rate_source_listing_id` on the Expedia listing routes; `listing_ids`, `rate_source_listing_id` on Expedia property room types).
+- Regenerated from the live spec.
+
 ## 0.2.74 — 2026-12-02
 
 - New: **Expedia (beta)** — the Expedia channel is now in the public API: the Partner Central connection and Connect sign-in, properties and room types, listing sections (photos, amenities, policies, fees, rate plans), rates and availability, reservations, guest messages, reviews and payments, and publishing a listing to Expedia.

@@ -29,7 +29,7 @@ T = TypeVar("T", bound="GetExpediaListingAvailabilityResponse200")
 class GetExpediaListingAvailabilityResponse200:
     """ 
         Attributes:
-            listing_id (int | Unset):
+            listing_id (str | Unset):
             channel (str | Unset):
             expedia (GetExpediaListingAvailabilityResponse200Expedia | Unset): The Expedia room type this listing is a unit
                 of.
@@ -40,7 +40,7 @@ class GetExpediaListingAvailabilityResponse200:
             warning (str | Unset):
      """
 
-    listing_id: int | Unset = UNSET
+    listing_id: str | Unset = UNSET
     channel: str | Unset = UNSET
     expedia: GetExpediaListingAvailabilityResponse200Expedia | Unset = UNSET
     currency: None | str | Unset = UNSET

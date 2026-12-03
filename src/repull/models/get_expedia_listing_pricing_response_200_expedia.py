@@ -25,7 +25,7 @@ class GetExpediaListingPricingResponse200Expedia:
     """ The Expedia room type this listing is a unit of.
 
         Attributes:
-            listing_id (int | Unset):
+            listing_id (str | Unset):
             property_id (str | Unset):
             room_type_id (str | Unset):
             room_type_name (None | str | Unset):
@@ -33,20 +33,20 @@ class GetExpediaListingPricingResponse200Expedia:
             currency (None | str | Unset):
             sync_enabled (bool | Unset): Rates & availability sync is on for the property: writes reach Expedia only when
                 true.
-            rate_source_listing_id (int | None | Unset): The unit whose price and stay rules the room type uses; null = the
+            rate_source_listing_id (None | str | Unset): The unit whose price and stay rules the room type uses; null = the
                 lowest price among the free units.
-            unit_listing_ids (list[int] | Unset):
+            unit_listing_ids (list[str] | Unset):
      """
 
-    listing_id: int | Unset = UNSET
+    listing_id: str | Unset = UNSET
     property_id: str | Unset = UNSET
     room_type_id: str | Unset = UNSET
     room_type_name: None | str | Unset = UNSET
     connection_id: None | str | Unset = UNSET
     currency: None | str | Unset = UNSET
     sync_enabled: bool | Unset = UNSET
-    rate_source_listing_id: int | None | Unset = UNSET
-    unit_listing_ids: list[int] | Unset = UNSET
+    rate_source_listing_id: None | str | Unset = UNSET
+    unit_listing_ids: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -80,13 +80,13 @@ class GetExpediaListingPricingResponse200Expedia:
 
         sync_enabled = self.sync_enabled
 
-        rate_source_listing_id: int | None | Unset
+        rate_source_listing_id: None | str | Unset
         if isinstance(self.rate_source_listing_id, Unset):
             rate_source_listing_id = UNSET
         else:
             rate_source_listing_id = self.rate_source_listing_id
 
-        unit_listing_ids: list[int] | Unset = UNSET
+        unit_listing_ids: list[str] | Unset = UNSET
         if not isinstance(self.unit_listing_ids, Unset):
             unit_listing_ids = self.unit_listing_ids
 
@@ -161,17 +161,17 @@ class GetExpediaListingPricingResponse200Expedia:
 
         sync_enabled = d.pop("syncEnabled", UNSET)
 
-        def _parse_rate_source_listing_id(data: object) -> int | None | Unset:
+        def _parse_rate_source_listing_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(int | None | Unset, data)
+            return cast(None | str | Unset, data)
 
         rate_source_listing_id = _parse_rate_source_listing_id(d.pop("rateSourceListingId", UNSET))
 
 
-        unit_listing_ids = cast(list[int], d.pop("unitListingIds", UNSET))
+        unit_listing_ids = cast(list[str], d.pop("unitListingIds", UNSET))
 
 
         get_expedia_listing_pricing_response_200_expedia = cls(

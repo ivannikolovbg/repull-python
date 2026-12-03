@@ -25,13 +25,13 @@ class AddExpediaListingVideoResponse201Expedia:
     """ The Expedia property and room type the listing is a unit of.
 
         Attributes:
-            listing_id (int | Unset):
+            listing_id (str | Unset):
             property_id (str | Unset):
             room_type_id (str | Unset):
             connection_id (None | str | Unset):
      """
 
-    listing_id: int | Unset = UNSET
+    listing_id: str | Unset = UNSET
     property_id: str | Unset = UNSET
     room_type_id: str | Unset = UNSET
     connection_id: None | str | Unset = UNSET
