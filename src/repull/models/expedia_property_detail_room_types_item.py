@@ -30,8 +30,8 @@ class ExpediaPropertyDetailRoomTypesItem:
             max_occupancy (int | None | Unset):
             rate_plan_id (None | str | Unset): The standalone rate plan rates are pushed to.
             package_rate_plan_id (None | str | Unset):
-            listing_ids (list[int] | Unset): Listings mapped as this room type's units.
-            rate_source_listing_id (int | None | Unset): The listing whose price the room type sells at; null = the lowest-
+            listing_ids (list[str] | Unset): Listings mapped as this room type's units.
+            rate_source_listing_id (None | str | Unset): The listing whose price the room type sells at; null = the lowest-
                 priced free unit each night.
      """
 
@@ -41,8 +41,8 @@ class ExpediaPropertyDetailRoomTypesItem:
     max_occupancy: int | None | Unset = UNSET
     rate_plan_id: None | str | Unset = UNSET
     package_rate_plan_id: None | str | Unset = UNSET
-    listing_ids: list[int] | Unset = UNSET
-    rate_source_listing_id: int | None | Unset = UNSET
+    listing_ids: list[str] | Unset = UNSET
+    rate_source_listing_id: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -82,13 +82,13 @@ class ExpediaPropertyDetailRoomTypesItem:
         else:
             package_rate_plan_id = self.package_rate_plan_id
 
-        listing_ids: list[int] | Unset = UNSET
+        listing_ids: list[str] | Unset = UNSET
         if not isinstance(self.listing_ids, Unset):
             listing_ids = self.listing_ids
 
 
 
-        rate_source_listing_id: int | None | Unset
+        rate_source_listing_id: None | str | Unset
         if isinstance(self.rate_source_listing_id, Unset):
             rate_source_listing_id = UNSET
         else:
@@ -175,15 +175,15 @@ class ExpediaPropertyDetailRoomTypesItem:
         package_rate_plan_id = _parse_package_rate_plan_id(d.pop("packageRatePlanId", UNSET))
 
 
-        listing_ids = cast(list[int], d.pop("listingIds", UNSET))
+        listing_ids = cast(list[str], d.pop("listingIds", UNSET))
 
 
-        def _parse_rate_source_listing_id(data: object) -> int | None | Unset:
+        def _parse_rate_source_listing_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(int | None | Unset, data)
+            return cast(None | str | Unset, data)
 
         rate_source_listing_id = _parse_rate_source_listing_id(d.pop("rateSourceListingId", UNSET))
 
