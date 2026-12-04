@@ -24,6 +24,7 @@ if TYPE_CHECKING:
   from ..models.get_usage_summary_response_200_totals import GetUsageSummaryResponse200Totals
   from ..models.get_usage_summary_response_200_used import GetUsageSummaryResponse200Used
   from ..models.plan_notice import PlanNotice
+  from ..models.spend_cap import SpendCap
 
 
 
@@ -44,6 +45,12 @@ class GetUsageSummaryResponse200:
             credits_ (GetUsageSummaryResponse200Credits | Unset): Pay-as-you-go wallet. Requests beyond your plan's monthly
                 quota keep being served while `active`, billed at `usdPer1000Requests`. Top up at
                 https://repull.dev/dashboard/billing.
+            spend_cap (SpendCap | Unset): Your monthly cap on API spend beyond the plan's included requests (billed from
+                credits at $1 per 1,000). Once `spentUsd` reaches `monthlyCapUsd`, requests past the quota get `402
+                spend_cap_reached` until the cap is raised or removed, or the month resets at `resetsAt`. Usage, billing,
+                Connect and webhook deliveries are never blocked. Set it with `PUT /v1/usage/spend-cap` or in Dashboard →
+                Billing. The account owner is emailed at 80% and 100% of the cap. The cap covers the account and all its sub-
+                workspaces.
             daily_resets_at (datetime.datetime | Unset):
             resets_at (datetime.datetime | Unset):
             breakdown (list[GetUsageSummaryResponse200BreakdownItem] | Unset):
@@ -70,6 +77,7 @@ class GetUsageSummaryResponse200:
     used: GetUsageSummaryResponse200Used | Unset = UNSET
     remaining: GetUsageSummaryResponse200Remaining | Unset = UNSET
     credits_: GetUsageSummaryResponse200Credits | Unset = UNSET
+    spend_cap: SpendCap | Unset = UNSET
     daily_resets_at: datetime.datetime | Unset = UNSET
     resets_at: datetime.datetime | Unset = UNSET
     breakdown: list[GetUsageSummaryResponse200BreakdownItem] | Unset = UNSET
@@ -96,6 +104,7 @@ class GetUsageSummaryResponse200:
         from ..models.get_usage_summary_response_200_totals import GetUsageSummaryResponse200Totals
         from ..models.get_usage_summary_response_200_used import GetUsageSummaryResponse200Used
         from ..models.plan_notice import PlanNotice
+        from ..models.spend_cap import SpendCap
         tier = self.tier
 
         limits: dict[str, Any] | Unset = UNSET
@@ -113,6 +122,10 @@ class GetUsageSummaryResponse200:
         credits_: dict[str, Any] | Unset = UNSET
         if not isinstance(self.credits_, Unset):
             credits_ = self.credits_.to_dict()
+
+        spend_cap: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.spend_cap, Unset):
+            spend_cap = self.spend_cap.to_dict()
 
         daily_resets_at: str | Unset = UNSET
         if not isinstance(self.daily_resets_at, Unset):
@@ -173,6 +186,8 @@ class GetUsageSummaryResponse200:
             field_dict["remaining"] = remaining
         if credits_ is not UNSET:
             field_dict["credits"] = credits_
+        if spend_cap is not UNSET:
+            field_dict["spendCap"] = spend_cap
         if daily_resets_at is not UNSET:
             field_dict["dailyResetsAt"] = daily_resets_at
         if resets_at is not UNSET:
@@ -208,6 +223,7 @@ class GetUsageSummaryResponse200:
         from ..models.get_usage_summary_response_200_totals import GetUsageSummaryResponse200Totals
         from ..models.get_usage_summary_response_200_used import GetUsageSummaryResponse200Used
         from ..models.plan_notice import PlanNotice
+        from ..models.spend_cap import SpendCap
         d = dict(src_dict)
         tier = d.pop("tier", UNSET)
 
@@ -247,6 +263,16 @@ class GetUsageSummaryResponse200:
             credits_ = UNSET
         else:
             credits_ = GetUsageSummaryResponse200Credits.from_dict(_credits_)
+
+
+
+
+        _spend_cap = d.pop("spendCap", UNSET)
+        spend_cap: SpendCap | Unset
+        if isinstance(_spend_cap,  Unset):
+            spend_cap = UNSET
+        else:
+            spend_cap = SpendCap.from_dict(_spend_cap)
 
 
 
@@ -343,6 +369,7 @@ class GetUsageSummaryResponse200:
             used=used,
             remaining=remaining,
             credits_=credits_,
+            spend_cap=spend_cap,
             daily_resets_at=daily_resets_at,
             resets_at=resets_at,
             breakdown=breakdown,

@@ -89,6 +89,9 @@ class ErrorError:
             used (int | Unset): How much of `limit` is used. Present on quota refusals. Example: 1000.
             resets_at (datetime.datetime | Unset): When the refused quota resets. Present on quota refusals. Example:
                 2026-12-01T00:00:00.000Z.
+            spend_cap_usd (float | Unset): Your monthly spend cap in USD. Present on `spend_cap_reached`. Example: 50.
+            spent_usd (float | Unset): Spent this month on requests beyond your plan's quota, in USD. Present on
+                `spend_cap_reached`. Example: 50.
             projected_monthly_requests (int | Unset): This month's requests extrapolated to the whole month — the usage
                 `upgrade` was sized for. Present with `upgrade`. Example: 2858.
             upgrade (ErrorErrorUpgrade | Unset): The cheapest plan that covers your usage. Present on the monthly quota
@@ -126,6 +129,8 @@ class ErrorError:
     limit: int | Unset = UNSET
     used: int | Unset = UNSET
     resets_at: datetime.datetime | Unset = UNSET
+    spend_cap_usd: float | Unset = UNSET
+    spent_usd: float | Unset = UNSET
     projected_monthly_requests: int | Unset = UNSET
     upgrade: ErrorErrorUpgrade | Unset = UNSET
     credits_: ErrorErrorCredits | Unset = UNSET
@@ -208,6 +213,10 @@ class ErrorError:
         if not isinstance(self.resets_at, Unset):
             resets_at = self.resets_at.isoformat()
 
+        spend_cap_usd = self.spend_cap_usd
+
+        spent_usd = self.spent_usd
+
         projected_monthly_requests = self.projected_monthly_requests
 
         upgrade: dict[str, Any] | Unset = UNSET
@@ -268,6 +277,10 @@ class ErrorError:
             field_dict["used"] = used
         if resets_at is not UNSET:
             field_dict["resets_at"] = resets_at
+        if spend_cap_usd is not UNSET:
+            field_dict["spend_cap_usd"] = spend_cap_usd
+        if spent_usd is not UNSET:
+            field_dict["spent_usd"] = spent_usd
         if projected_monthly_requests is not UNSET:
             field_dict["projected_monthly_requests"] = projected_monthly_requests
         if upgrade is not UNSET:
@@ -355,6 +368,10 @@ class ErrorError:
 
 
 
+        spend_cap_usd = d.pop("spend_cap_usd", UNSET)
+
+        spent_usd = d.pop("spent_usd", UNSET)
+
         projected_monthly_requests = d.pop("projected_monthly_requests", UNSET)
 
         _upgrade = d.pop("upgrade", UNSET)
@@ -411,6 +428,8 @@ class ErrorError:
             limit=limit,
             used=used,
             resets_at=resets_at,
+            spend_cap_usd=spend_cap_usd,
+            spent_usd=spent_usd,
             projected_monthly_requests=projected_monthly_requests,
             upgrade=upgrade,
             credits_=credits_,

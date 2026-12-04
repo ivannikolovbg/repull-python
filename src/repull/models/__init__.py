@@ -2091,6 +2091,7 @@ from .set_kv_body import SetKvBody
 from .set_kv_response_200 import SetKvResponse200
 from .set_listing_markup_body import SetListingMarkupBody
 from .set_listing_markup_body_channel import SetListingMarkupBodyChannel
+from .set_usage_spend_cap_body import SetUsageSpendCapBody
 from .set_vrbo_listing_cover_photo_body import SetVrboListingCoverPhotoBody
 from .set_vrbo_listing_cover_photo_response_200 import SetVrboListingCoverPhotoResponse200
 from .set_vrbo_listing_cover_photo_response_200_data import SetVrboListingCoverPhotoResponse200Data
@@ -2100,6 +2101,7 @@ from .set_vrbo_listing_cover_photo_response_200_data_freshness_reason import Set
 from .set_vrbo_listing_cover_photo_response_200_data_freshness_source import SetVrboListingCoverPhotoResponse200DataFreshnessSource
 from .set_vrbo_listing_cover_photo_response_200_data_items_item import SetVrboListingCoverPhotoResponse200DataItemsItem
 from .set_vrbo_listing_cover_photo_response_200_data_rejected_item import SetVrboListingCoverPhotoResponse200DataRejectedItem
+from .spend_cap import SpendCap
 from .start_booking_extranet_login_body import StartBookingExtranetLoginBody
 from .start_booking_extranet_login_response_200 import StartBookingExtranetLoginResponse200
 from .start_connection_import_body import StartConnectionImportBody
@@ -4922,6 +4924,7 @@ __all__ = (
     "SetKvResponse200",
     "SetListingMarkupBody",
     "SetListingMarkupBodyChannel",
+    "SetUsageSpendCapBody",
     "SetVrboListingCoverPhotoBody",
     "SetVrboListingCoverPhotoResponse200",
     "SetVrboListingCoverPhotoResponse200Data",
@@ -4931,6 +4934,7 @@ __all__ = (
     "SetVrboListingCoverPhotoResponse200DataFreshnessSource",
     "SetVrboListingCoverPhotoResponse200DataItemsItem",
     "SetVrboListingCoverPhotoResponse200DataRejectedItem",
+    "SpendCap",
     "StartBookingExtranetLoginBody",
     "StartBookingExtranetLoginResponse200",
     "StartConnectionImportBody",

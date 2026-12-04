@@ -98,7 +98,8 @@ def sync_detailed(
     class distribution, and range totals. Two request quotas are reported and they reset at different
     times: `dailyRequests` is the daily circuit breaker that stops runaway client loops (resets at
     `dailyResetsAt`, the next UTC midnight) and `monthlyRequests` is the billing quota (resets at
-    `resetsAt`). `null` limits mean unlimited on that dimension.
+    `resetsAt`). `null` limits mean unlimited on that dimension. `spendCap` reports the monthly cap on
+    spend beyond the quota (set it with `PUT /v1/usage/spend-cap`).
 
     Args:
         range_ (GetUsageSummaryRange | Unset):  Default: GetUsageSummaryRange.VALUE_1.
@@ -136,7 +137,8 @@ def sync(
     class distribution, and range totals. Two request quotas are reported and they reset at different
     times: `dailyRequests` is the daily circuit breaker that stops runaway client loops (resets at
     `dailyResetsAt`, the next UTC midnight) and `monthlyRequests` is the billing quota (resets at
-    `resetsAt`). `null` limits mean unlimited on that dimension.
+    `resetsAt`). `null` limits mean unlimited on that dimension. `spendCap` reports the monthly cap on
+    spend beyond the quota (set it with `PUT /v1/usage/spend-cap`).
 
     Args:
         range_ (GetUsageSummaryRange | Unset):  Default: GetUsageSummaryRange.VALUE_1.
@@ -169,7 +171,8 @@ async def asyncio_detailed(
     class distribution, and range totals. Two request quotas are reported and they reset at different
     times: `dailyRequests` is the daily circuit breaker that stops runaway client loops (resets at
     `dailyResetsAt`, the next UTC midnight) and `monthlyRequests` is the billing quota (resets at
-    `resetsAt`). `null` limits mean unlimited on that dimension.
+    `resetsAt`). `null` limits mean unlimited on that dimension. `spendCap` reports the monthly cap on
+    spend beyond the quota (set it with `PUT /v1/usage/spend-cap`).
 
     Args:
         range_ (GetUsageSummaryRange | Unset):  Default: GetUsageSummaryRange.VALUE_1.
@@ -207,7 +210,8 @@ async def asyncio(
     class distribution, and range totals. Two request quotas are reported and they reset at different
     times: `dailyRequests` is the daily circuit breaker that stops runaway client loops (resets at
     `dailyResetsAt`, the next UTC midnight) and `monthlyRequests` is the billing quota (resets at
-    `resetsAt`). `null` limits mean unlimited on that dimension.
+    `resetsAt`). `null` limits mean unlimited on that dimension. `spendCap` reports the monthly cap on
+    spend beyond the quota (set it with `PUT /v1/usage/spend-cap`).
 
     Args:
         range_ (GetUsageSummaryRange | Unset):  Default: GetUsageSummaryRange.VALUE_1.
