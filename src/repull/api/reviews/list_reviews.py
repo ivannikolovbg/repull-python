@@ -179,9 +179,9 @@ def sync_detailed(
     PMS receiving them. When the same stay's review comes both from a channel you connected directly and
     from a PMS, it is returned once: the channel's copy wins.
 
-    Filters: `platform` (`airbnb`|`booking`|`vrbo`), `listing_id` (internal Repull listing id),
-    `rating_min` / `rating_max` (inclusive bounds, 0..5), `status` (`responded`|`unanswered`|`all`),
-    `reviewer_role` (`guest` (default) | `host` | `all`).
+    Filters: `platform` (`airbnb`|`booking`|`vrbo`|`expedia`), `listing_id` (internal Repull listing
+    id), `rating_min` / `rating_max` (inclusive bounds, 0..5), `status`
+    (`responded`|`unanswered`|`all`), `reviewer_role` (`guest` (default) | `host` | `all`).
 
     **Inactive listings:** reviews of inactive listings are left out of the page and of
     `pagination.total`. Filtering by an inactive `listing_id` returns `403 listing_inactive`. Inactive
@@ -260,9 +260,9 @@ def sync(
     PMS receiving them. When the same stay's review comes both from a channel you connected directly and
     from a PMS, it is returned once: the channel's copy wins.
 
-    Filters: `platform` (`airbnb`|`booking`|`vrbo`), `listing_id` (internal Repull listing id),
-    `rating_min` / `rating_max` (inclusive bounds, 0..5), `status` (`responded`|`unanswered`|`all`),
-    `reviewer_role` (`guest` (default) | `host` | `all`).
+    Filters: `platform` (`airbnb`|`booking`|`vrbo`|`expedia`), `listing_id` (internal Repull listing
+    id), `rating_min` / `rating_max` (inclusive bounds, 0..5), `status`
+    (`responded`|`unanswered`|`all`), `reviewer_role` (`guest` (default) | `host` | `all`).
 
     **Inactive listings:** reviews of inactive listings are left out of the page and of
     `pagination.total`. Filtering by an inactive `listing_id` returns `403 listing_inactive`. Inactive
@@ -336,9 +336,9 @@ async def asyncio_detailed(
     PMS receiving them. When the same stay's review comes both from a channel you connected directly and
     from a PMS, it is returned once: the channel's copy wins.
 
-    Filters: `platform` (`airbnb`|`booking`|`vrbo`), `listing_id` (internal Repull listing id),
-    `rating_min` / `rating_max` (inclusive bounds, 0..5), `status` (`responded`|`unanswered`|`all`),
-    `reviewer_role` (`guest` (default) | `host` | `all`).
+    Filters: `platform` (`airbnb`|`booking`|`vrbo`|`expedia`), `listing_id` (internal Repull listing
+    id), `rating_min` / `rating_max` (inclusive bounds, 0..5), `status`
+    (`responded`|`unanswered`|`all`), `reviewer_role` (`guest` (default) | `host` | `all`).
 
     **Inactive listings:** reviews of inactive listings are left out of the page and of
     `pagination.total`. Filtering by an inactive `listing_id` returns `403 listing_inactive`. Inactive
@@ -417,9 +417,9 @@ async def asyncio(
     PMS receiving them. When the same stay's review comes both from a channel you connected directly and
     from a PMS, it is returned once: the channel's copy wins.
 
-    Filters: `platform` (`airbnb`|`booking`|`vrbo`), `listing_id` (internal Repull listing id),
-    `rating_min` / `rating_max` (inclusive bounds, 0..5), `status` (`responded`|`unanswered`|`all`),
-    `reviewer_role` (`guest` (default) | `host` | `all`).
+    Filters: `platform` (`airbnb`|`booking`|`vrbo`|`expedia`), `listing_id` (internal Repull listing
+    id), `rating_min` / `rating_max` (inclusive bounds, 0..5), `status`
+    (`responded`|`unanswered`|`all`), `reviewer_role` (`guest` (default) | `host` | `all`).
 
     **Inactive listings:** reviews of inactive listings are left out of the page and of
     `pagination.total`. Filtering by an inactive `listing_id` returns `403 listing_inactive`. Inactive

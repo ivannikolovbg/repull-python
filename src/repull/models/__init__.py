@@ -2104,6 +2104,10 @@ from .start_booking_extranet_login_body import StartBookingExtranetLoginBody
 from .start_booking_extranet_login_response_200 import StartBookingExtranetLoginResponse200
 from .start_connection_import_body import StartConnectionImportBody
 from .start_connection_import_body_scope import StartConnectionImportBodyScope
+from .start_connection_import_response_200 import StartConnectionImportResponse200
+from .start_connection_import_response_200_data import StartConnectionImportResponse200Data
+from .start_connection_import_response_200_data_scope import StartConnectionImportResponse200DataScope
+from .start_connection_import_response_200_data_status import StartConnectionImportResponse200DataStatus
 from .start_connection_import_response_202 import StartConnectionImportResponse202
 from .start_connection_import_response_202_data import StartConnectionImportResponse202Data
 from .start_connection_import_response_202_data_scope import StartConnectionImportResponse202DataScope
@@ -2136,6 +2140,8 @@ from .submit_expedia_login_code_response_200 import SubmitExpediaLoginCodeRespon
 from .submit_guest_review_response_200 import SubmitGuestReviewResponse200
 from .submit_guest_review_response_200_rating import SubmitGuestReviewResponse200Rating
 from .submit_guest_review_response_200_review_type_0 import SubmitGuestReviewResponse200ReviewType0
+from .submit_guest_review_response_202 import SubmitGuestReviewResponse202
+from .submit_guest_review_response_202_status import SubmitGuestReviewResponse202Status
 from .submit_guesty_credentials_body import SubmitGuestyCredentialsBody
 from .submit_guesty_credentials_body_credentials import SubmitGuestyCredentialsBodyCredentials
 from .submit_guesty_credentials_response_200 import SubmitGuestyCredentialsResponse200
@@ -4928,6 +4934,10 @@ __all__ = (
     "StartBookingExtranetLoginResponse200",
     "StartConnectionImportBody",
     "StartConnectionImportBodyScope",
+    "StartConnectionImportResponse200",
+    "StartConnectionImportResponse200Data",
+    "StartConnectionImportResponse200DataScope",
+    "StartConnectionImportResponse200DataStatus",
     "StartConnectionImportResponse202",
     "StartConnectionImportResponse202Data",
     "StartConnectionImportResponse202DataScope",
@@ -4960,6 +4970,8 @@ __all__ = (
     "SubmitGuestReviewResponse200",
     "SubmitGuestReviewResponse200Rating",
     "SubmitGuestReviewResponse200ReviewType0",
+    "SubmitGuestReviewResponse202",
+    "SubmitGuestReviewResponse202Status",
     "SubmitGuestyCredentialsBody",
     "SubmitGuestyCredentialsBodyCredentials",
     "SubmitGuestyCredentialsResponse200",

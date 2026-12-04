@@ -69,10 +69,12 @@ def sync_detailed(
 
     **Access level.** `accessType` says what the connection may do: `read_only`, `messaging` or
     `full_access` (`null` when unknown). Airbnb reports it per host on `accounts[]` (the tier each
-    host's token was granted with) and at the top level for the host in `externalAccountId`; Vrbo
-    (`vrbo-login`) per account; Booking.com is always `full_access`, the Booking.com Extranet always
-    `messaging`; a PMS is `read_only` when every `writePolicy` switch is off, else `full_access`. See
-    the `ConnectionAccessType` schema for the meaning per provider.
+    host's token was granted with) and at the top level for the host in `externalAccountId`; Vrbo per
+    account on `GET /v1/connect/vrbo-login`, and at the top level of `GET /v1/connect/vrbo` the tier of
+    the connection's sign-in (a Vrbo login) or of its official connection; Booking.com is always
+    `full_access`, the Booking.com Extranet always `messaging`; a PMS is `read_only` when every
+    `writePolicy` switch is off, else `full_access`. See the `ConnectionAccessType` schema for the
+    meaning per provider.
 
     **PriceLabs (an app).** `accounts[]` lists every PriceLabs connection of the workspace (each one
     key), with `scope`, `listingCount`, `keyMasked` and `health`: `status` (`active`, `idle`, `failing`,
@@ -116,10 +118,12 @@ def sync(
 
     **Access level.** `accessType` says what the connection may do: `read_only`, `messaging` or
     `full_access` (`null` when unknown). Airbnb reports it per host on `accounts[]` (the tier each
-    host's token was granted with) and at the top level for the host in `externalAccountId`; Vrbo
-    (`vrbo-login`) per account; Booking.com is always `full_access`, the Booking.com Extranet always
-    `messaging`; a PMS is `read_only` when every `writePolicy` switch is off, else `full_access`. See
-    the `ConnectionAccessType` schema for the meaning per provider.
+    host's token was granted with) and at the top level for the host in `externalAccountId`; Vrbo per
+    account on `GET /v1/connect/vrbo-login`, and at the top level of `GET /v1/connect/vrbo` the tier of
+    the connection's sign-in (a Vrbo login) or of its official connection; Booking.com is always
+    `full_access`, the Booking.com Extranet always `messaging`; a PMS is `read_only` when every
+    `writePolicy` switch is off, else `full_access`. See the `ConnectionAccessType` schema for the
+    meaning per provider.
 
     **PriceLabs (an app).** `accounts[]` lists every PriceLabs connection of the workspace (each one
     key), with `scope`, `listingCount`, `keyMasked` and `health`: `status` (`active`, `idle`, `failing`,
@@ -158,10 +162,12 @@ async def asyncio_detailed(
 
     **Access level.** `accessType` says what the connection may do: `read_only`, `messaging` or
     `full_access` (`null` when unknown). Airbnb reports it per host on `accounts[]` (the tier each
-    host's token was granted with) and at the top level for the host in `externalAccountId`; Vrbo
-    (`vrbo-login`) per account; Booking.com is always `full_access`, the Booking.com Extranet always
-    `messaging`; a PMS is `read_only` when every `writePolicy` switch is off, else `full_access`. See
-    the `ConnectionAccessType` schema for the meaning per provider.
+    host's token was granted with) and at the top level for the host in `externalAccountId`; Vrbo per
+    account on `GET /v1/connect/vrbo-login`, and at the top level of `GET /v1/connect/vrbo` the tier of
+    the connection's sign-in (a Vrbo login) or of its official connection; Booking.com is always
+    `full_access`, the Booking.com Extranet always `messaging`; a PMS is `read_only` when every
+    `writePolicy` switch is off, else `full_access`. See the `ConnectionAccessType` schema for the
+    meaning per provider.
 
     **PriceLabs (an app).** `accounts[]` lists every PriceLabs connection of the workspace (each one
     key), with `scope`, `listingCount`, `keyMasked` and `health`: `status` (`active`, `idle`, `failing`,
@@ -205,10 +211,12 @@ async def asyncio(
 
     **Access level.** `accessType` says what the connection may do: `read_only`, `messaging` or
     `full_access` (`null` when unknown). Airbnb reports it per host on `accounts[]` (the tier each
-    host's token was granted with) and at the top level for the host in `externalAccountId`; Vrbo
-    (`vrbo-login`) per account; Booking.com is always `full_access`, the Booking.com Extranet always
-    `messaging`; a PMS is `read_only` when every `writePolicy` switch is off, else `full_access`. See
-    the `ConnectionAccessType` schema for the meaning per provider.
+    host's token was granted with) and at the top level for the host in `externalAccountId`; Vrbo per
+    account on `GET /v1/connect/vrbo-login`, and at the top level of `GET /v1/connect/vrbo` the tier of
+    the connection's sign-in (a Vrbo login) or of its official connection; Booking.com is always
+    `full_access`, the Booking.com Extranet always `messaging`; a PMS is `read_only` when every
+    `writePolicy` switch is off, else `full_access`. See the `ConnectionAccessType` schema for the
+    meaning per provider.
 
     **PriceLabs (an app).** `accounts[]` lists every PriceLabs connection of the workspace (each one
     key), with `scope`, `listingCount`, `keyMasked` and `health`: `status` (`active`, `idle`, `failing`,

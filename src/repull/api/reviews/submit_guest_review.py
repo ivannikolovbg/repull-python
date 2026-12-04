@@ -11,6 +11,7 @@ from ... import errors
 from ...models.airbnb_host_review_submit import AirbnbHostReviewSubmit
 from ...models.error import Error
 from ...models.submit_guest_review_response_200 import SubmitGuestReviewResponse200
+from ...models.submit_guest_review_response_202 import SubmitGuestReviewResponse202
 from typing import cast
 
 
@@ -43,13 +44,20 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | SubmitGuestReviewResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | SubmitGuestReviewResponse200 | SubmitGuestReviewResponse202 | None:
     if response.status_code == 200:
         response_200 = SubmitGuestReviewResponse200.from_dict(response.json())
 
 
 
         return response_200
+
+    if response.status_code == 202:
+        response_202 = SubmitGuestReviewResponse202.from_dict(response.json())
+
+
+
+        return response_202
 
     if response.status_code == 401:
         response_401 = Error.from_dict(response.json())
@@ -106,7 +114,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | SubmitGuestReviewResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | SubmitGuestReviewResponse200 | SubmitGuestReviewResponse202]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -121,12 +129,12 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: AirbnbHostReviewSubmit,
 
-) -> Response[Error | SubmitGuestReviewResponse200]:
+) -> Response[Error | SubmitGuestReviewResponse200 | SubmitGuestReviewResponse202]:
     r""" Review a guest
 
      Submit your review of a guest — a review with `reviewerRole: \"host\"` from `GET
-    /v1/reviews?reviewerRole=host`. Airbnb and Vrbo let hosts review guests; a review from another
-    channel returns `422 unsupported_channel`.
+    /v1/reviews?reviewerRole=host`. Airbnb, Vrbo and Expedia let hosts review guests; a review from
+    another channel returns `422 unsupported_channel`.
 
     **Airbnb — publishes it, final:** Airbnb has no draft and does not allow edits; a second submission
     is `409 review_already_submitted`. Airbnb accepts it up to 14 days after checkout (`expiresAt`);
@@ -157,6 +165,16 @@ def sync_detailed(
     \"isRevieweeRecommended\": true }
     ```
 
+    **Expedia — Partner Central's \"Rate guest\":** the same form as Vrbo's, and the same body: `rating`
+    (overall, 1–5) is required; `categoryRatings` (cleanliness, communication, respect_house_rules) and
+    `isRevieweeRecommended` (would you host them again) are optional; `publicReview` and
+    `privateFeedback` must be left out or empty — text is refused by name. It is sent through the
+    connected Partner Central login as a job: `200` with `data` (`platform: \"expedia\"`, `submitted`,
+    `rating` as sent) and the `jobId`, or `202` with the `jobId` to poll at `GET
+    /v1/channels/expedia/jobs/{jobId}` while Partner Central is still working. Expedia refusing the
+    rating is `422 expedia_rejected`. To ask the guest of a stay to review it instead, use `POST
+    /v1/channels/expedia/reviews/{id}/request-review`.
+
     A request missing a required piece is refused with `422 invalid_params` naming it, before anything
     is sent to the channel. A guest's review of you (`reviewerRole: \"guest\"`) cannot be written here —
     `409 not_host_review` (Vrbo: `422`); answer it with `POST /v1/reviews/{id}/reply`. Guide:
@@ -177,7 +195,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | SubmitGuestReviewResponse200]
+        Response[Error | SubmitGuestReviewResponse200 | SubmitGuestReviewResponse202]
      """
 
 
@@ -199,12 +217,12 @@ def sync(
     client: AuthenticatedClient | Client,
     body: AirbnbHostReviewSubmit,
 
-) -> Error | SubmitGuestReviewResponse200 | None:
+) -> Error | SubmitGuestReviewResponse200 | SubmitGuestReviewResponse202 | None:
     r""" Review a guest
 
      Submit your review of a guest — a review with `reviewerRole: \"host\"` from `GET
-    /v1/reviews?reviewerRole=host`. Airbnb and Vrbo let hosts review guests; a review from another
-    channel returns `422 unsupported_channel`.
+    /v1/reviews?reviewerRole=host`. Airbnb, Vrbo and Expedia let hosts review guests; a review from
+    another channel returns `422 unsupported_channel`.
 
     **Airbnb — publishes it, final:** Airbnb has no draft and does not allow edits; a second submission
     is `409 review_already_submitted`. Airbnb accepts it up to 14 days after checkout (`expiresAt`);
@@ -235,6 +253,16 @@ def sync(
     \"isRevieweeRecommended\": true }
     ```
 
+    **Expedia — Partner Central's \"Rate guest\":** the same form as Vrbo's, and the same body: `rating`
+    (overall, 1–5) is required; `categoryRatings` (cleanliness, communication, respect_house_rules) and
+    `isRevieweeRecommended` (would you host them again) are optional; `publicReview` and
+    `privateFeedback` must be left out or empty — text is refused by name. It is sent through the
+    connected Partner Central login as a job: `200` with `data` (`platform: \"expedia\"`, `submitted`,
+    `rating` as sent) and the `jobId`, or `202` with the `jobId` to poll at `GET
+    /v1/channels/expedia/jobs/{jobId}` while Partner Central is still working. Expedia refusing the
+    rating is `422 expedia_rejected`. To ask the guest of a stay to review it instead, use `POST
+    /v1/channels/expedia/reviews/{id}/request-review`.
+
     A request missing a required piece is refused with `422 invalid_params` naming it, before anything
     is sent to the channel. A guest's review of you (`reviewerRole: \"guest\"`) cannot be written here —
     `409 not_host_review` (Vrbo: `422`); answer it with `POST /v1/reviews/{id}/reply`. Guide:
@@ -255,7 +283,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | SubmitGuestReviewResponse200
+        Error | SubmitGuestReviewResponse200 | SubmitGuestReviewResponse202
      """
 
 
@@ -272,12 +300,12 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: AirbnbHostReviewSubmit,
 
-) -> Response[Error | SubmitGuestReviewResponse200]:
+) -> Response[Error | SubmitGuestReviewResponse200 | SubmitGuestReviewResponse202]:
     r""" Review a guest
 
      Submit your review of a guest — a review with `reviewerRole: \"host\"` from `GET
-    /v1/reviews?reviewerRole=host`. Airbnb and Vrbo let hosts review guests; a review from another
-    channel returns `422 unsupported_channel`.
+    /v1/reviews?reviewerRole=host`. Airbnb, Vrbo and Expedia let hosts review guests; a review from
+    another channel returns `422 unsupported_channel`.
 
     **Airbnb — publishes it, final:** Airbnb has no draft and does not allow edits; a second submission
     is `409 review_already_submitted`. Airbnb accepts it up to 14 days after checkout (`expiresAt`);
@@ -308,6 +336,16 @@ async def asyncio_detailed(
     \"isRevieweeRecommended\": true }
     ```
 
+    **Expedia — Partner Central's \"Rate guest\":** the same form as Vrbo's, and the same body: `rating`
+    (overall, 1–5) is required; `categoryRatings` (cleanliness, communication, respect_house_rules) and
+    `isRevieweeRecommended` (would you host them again) are optional; `publicReview` and
+    `privateFeedback` must be left out or empty — text is refused by name. It is sent through the
+    connected Partner Central login as a job: `200` with `data` (`platform: \"expedia\"`, `submitted`,
+    `rating` as sent) and the `jobId`, or `202` with the `jobId` to poll at `GET
+    /v1/channels/expedia/jobs/{jobId}` while Partner Central is still working. Expedia refusing the
+    rating is `422 expedia_rejected`. To ask the guest of a stay to review it instead, use `POST
+    /v1/channels/expedia/reviews/{id}/request-review`.
+
     A request missing a required piece is refused with `422 invalid_params` naming it, before anything
     is sent to the channel. A guest's review of you (`reviewerRole: \"guest\"`) cannot be written here —
     `409 not_host_review` (Vrbo: `422`); answer it with `POST /v1/reviews/{id}/reply`. Guide:
@@ -328,7 +366,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | SubmitGuestReviewResponse200]
+        Response[Error | SubmitGuestReviewResponse200 | SubmitGuestReviewResponse202]
      """
 
 
@@ -350,12 +388,12 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: AirbnbHostReviewSubmit,
 
-) -> Error | SubmitGuestReviewResponse200 | None:
+) -> Error | SubmitGuestReviewResponse200 | SubmitGuestReviewResponse202 | None:
     r""" Review a guest
 
      Submit your review of a guest — a review with `reviewerRole: \"host\"` from `GET
-    /v1/reviews?reviewerRole=host`. Airbnb and Vrbo let hosts review guests; a review from another
-    channel returns `422 unsupported_channel`.
+    /v1/reviews?reviewerRole=host`. Airbnb, Vrbo and Expedia let hosts review guests; a review from
+    another channel returns `422 unsupported_channel`.
 
     **Airbnb — publishes it, final:** Airbnb has no draft and does not allow edits; a second submission
     is `409 review_already_submitted`. Airbnb accepts it up to 14 days after checkout (`expiresAt`);
@@ -386,6 +424,16 @@ async def asyncio(
     \"isRevieweeRecommended\": true }
     ```
 
+    **Expedia — Partner Central's \"Rate guest\":** the same form as Vrbo's, and the same body: `rating`
+    (overall, 1–5) is required; `categoryRatings` (cleanliness, communication, respect_house_rules) and
+    `isRevieweeRecommended` (would you host them again) are optional; `publicReview` and
+    `privateFeedback` must be left out or empty — text is refused by name. It is sent through the
+    connected Partner Central login as a job: `200` with `data` (`platform: \"expedia\"`, `submitted`,
+    `rating` as sent) and the `jobId`, or `202` with the `jobId` to poll at `GET
+    /v1/channels/expedia/jobs/{jobId}` while Partner Central is still working. Expedia refusing the
+    rating is `422 expedia_rejected`. To ask the guest of a stay to review it instead, use `POST
+    /v1/channels/expedia/reviews/{id}/request-review`.
+
     A request missing a required piece is refused with `422 invalid_params` naming it, before anything
     is sent to the channel. A guest's review of you (`reviewerRole: \"guest\"`) cannot be written here —
     `409 not_host_review` (Vrbo: `422`); answer it with `POST /v1/reviews/{id}/reply`. Guide:
@@ -406,7 +454,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | SubmitGuestReviewResponse200
+        Error | SubmitGuestReviewResponse200 | SubmitGuestReviewResponse202
      """
 
 

@@ -90,11 +90,15 @@ def sync_detailed(
     new API key + secret (the connection id stays the same). A Booking.com Extranet login whose rooms
     are imported but none matched to a listing carries `action.reason: \"needs_mapping\"` while its
     `status` is `active`: nothing syncs until the host maps the rooms, and `fixUrl` opens the room-
-    mapping step. These connections carry two extra fields:
+    mapping step. A Booking.com Extranet or Vrbo login that is signed in but whose latest import stopped
+    (completed `partial`, `failed`, or no progress for an hour) carries `action.reason:
+    \"import_incomplete\"`: resume it with `POST /v1/connections/{id}/imports`, or send the host to
+    `fixUrl`, which opens a Resume import screen. Neither needs a new sign-in or invite. These
+    connections carry two extra fields:
 
     - `action` — `{ required: true, reason, message }`. `reason` is a stable machine code
-    (`needs_permissions`, `needs_mapping`, `reauth_required`); `message` is a host-facing one-liner
-    describing what to do.
+    (`needs_permissions`, `needs_mapping`, `reauth_required`, `import_incomplete`); `message` is a host-
+    facing one-liner describing what to do.
     - `fixUrl` — a durable link that reopens the hosted Connect flow **bound to that account, on the fix
     screen** (e.g. \"grant full access\" + a Re-check button). It is safe to store and show in your own
     dashboard.
@@ -159,11 +163,15 @@ def sync(
     new API key + secret (the connection id stays the same). A Booking.com Extranet login whose rooms
     are imported but none matched to a listing carries `action.reason: \"needs_mapping\"` while its
     `status` is `active`: nothing syncs until the host maps the rooms, and `fixUrl` opens the room-
-    mapping step. These connections carry two extra fields:
+    mapping step. A Booking.com Extranet or Vrbo login that is signed in but whose latest import stopped
+    (completed `partial`, `failed`, or no progress for an hour) carries `action.reason:
+    \"import_incomplete\"`: resume it with `POST /v1/connections/{id}/imports`, or send the host to
+    `fixUrl`, which opens a Resume import screen. Neither needs a new sign-in or invite. These
+    connections carry two extra fields:
 
     - `action` — `{ required: true, reason, message }`. `reason` is a stable machine code
-    (`needs_permissions`, `needs_mapping`, `reauth_required`); `message` is a host-facing one-liner
-    describing what to do.
+    (`needs_permissions`, `needs_mapping`, `reauth_required`, `import_incomplete`); `message` is a host-
+    facing one-liner describing what to do.
     - `fixUrl` — a durable link that reopens the hosted Connect flow **bound to that account, on the fix
     screen** (e.g. \"grant full access\" + a Re-check button). It is safe to store and show in your own
     dashboard.
@@ -223,11 +231,15 @@ async def asyncio_detailed(
     new API key + secret (the connection id stays the same). A Booking.com Extranet login whose rooms
     are imported but none matched to a listing carries `action.reason: \"needs_mapping\"` while its
     `status` is `active`: nothing syncs until the host maps the rooms, and `fixUrl` opens the room-
-    mapping step. These connections carry two extra fields:
+    mapping step. A Booking.com Extranet or Vrbo login that is signed in but whose latest import stopped
+    (completed `partial`, `failed`, or no progress for an hour) carries `action.reason:
+    \"import_incomplete\"`: resume it with `POST /v1/connections/{id}/imports`, or send the host to
+    `fixUrl`, which opens a Resume import screen. Neither needs a new sign-in or invite. These
+    connections carry two extra fields:
 
     - `action` — `{ required: true, reason, message }`. `reason` is a stable machine code
-    (`needs_permissions`, `needs_mapping`, `reauth_required`); `message` is a host-facing one-liner
-    describing what to do.
+    (`needs_permissions`, `needs_mapping`, `reauth_required`, `import_incomplete`); `message` is a host-
+    facing one-liner describing what to do.
     - `fixUrl` — a durable link that reopens the hosted Connect flow **bound to that account, on the fix
     screen** (e.g. \"grant full access\" + a Re-check button). It is safe to store and show in your own
     dashboard.
@@ -292,11 +304,15 @@ async def asyncio(
     new API key + secret (the connection id stays the same). A Booking.com Extranet login whose rooms
     are imported but none matched to a listing carries `action.reason: \"needs_mapping\"` while its
     `status` is `active`: nothing syncs until the host maps the rooms, and `fixUrl` opens the room-
-    mapping step. These connections carry two extra fields:
+    mapping step. A Booking.com Extranet or Vrbo login that is signed in but whose latest import stopped
+    (completed `partial`, `failed`, or no progress for an hour) carries `action.reason:
+    \"import_incomplete\"`: resume it with `POST /v1/connections/{id}/imports`, or send the host to
+    `fixUrl`, which opens a Resume import screen. Neither needs a new sign-in or invite. These
+    connections carry two extra fields:
 
     - `action` — `{ required: true, reason, message }`. `reason` is a stable machine code
-    (`needs_permissions`, `needs_mapping`, `reauth_required`); `message` is a host-facing one-liner
-    describing what to do.
+    (`needs_permissions`, `needs_mapping`, `reauth_required`, `import_incomplete`); `message` is a host-
+    facing one-liner describing what to do.
     - `fixUrl` — a durable link that reopens the hosted Connect flow **bound to that account, on the fix
     screen** (e.g. \"grant full access\" + a Re-check button). It is safe to store and show in your own
     dashboard.

@@ -29,18 +29,22 @@ class StartConnectionImportResponse202Data:
         Attributes:
             connection (str): The connection handle, e.g. `airbnb:1234567`.
             scope (StartConnectionImportResponse202DataScope):
-            status (StartConnectionImportResponse202DataStatus):
-            queued_at (datetime.datetime):
+            status (StartConnectionImportResponse202DataStatus): `queued`: the import was started or resumed (`202`).
+                Booking.com Extranet, Vrbo and Expedia only (`200`): `running` when an import is already running and
+                progressing, `up_to_date` when the latest import finished in full.
+            queued_at (datetime.datetime | None): When the import was queued (`running`: when the running import started).
+                `null` for `up_to_date`.
             import_id (None | str): The import's id on `GET /v1/connections/{id}/imports` and in the `account.import.*`
                 webhooks.
-            replaced_import_id (None | str): `full` only: an earlier import of this account that no worker had picked up,
-                closed as `failed` (`did_not_start`) and replaced by this one.
+            replaced_import_id (None | str): Airbnb `full`: an earlier import of this account that no worker had picked up,
+                closed as `failed` (`did_not_start`) and replaced by this one. Booking.com Extranet and Vrbo: the earlier import
+                that stopped (partial, failed or stalled) and that this one takes over from.
      """
 
     connection: str
     scope: StartConnectionImportResponse202DataScope
     status: StartConnectionImportResponse202DataStatus
-    queued_at: datetime.datetime
+    queued_at: datetime.datetime | None
     import_id: None | str
     replaced_import_id: None | str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -56,7 +60,11 @@ class StartConnectionImportResponse202Data:
 
         status = self.status.value
 
-        queued_at = self.queued_at.isoformat()
+        queued_at: None | str
+        if isinstance(self.queued_at, datetime.datetime):
+            queued_at = self.queued_at.isoformat()
+        else:
+            queued_at = self.queued_at
 
         import_id: None | str
         import_id = self.import_id
@@ -95,9 +103,22 @@ class StartConnectionImportResponse202Data:
 
 
 
-        queued_at = isoparse(d.pop("queuedAt"))
+        def _parse_queued_at(data: object) -> datetime.datetime | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                queued_at_type_0 = isoparse(data)
 
 
+
+                return queued_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None, data)
+
+        queued_at = _parse_queued_at(d.pop("queuedAt"))
 
 
         def _parse_import_id(data: object) -> None | str:

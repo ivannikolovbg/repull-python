@@ -26,8 +26,9 @@ class ConnectionAction:
 
         Attributes:
             required (bool): Whether a host action is pending.
-            reason (None | str | Unset): Machine-readable reason, stable for programmatic handling. Example:
-                needs_permissions.
+            reason (None | str | Unset): Machine-readable reason, stable for programmatic handling: `needs_permissions`,
+                `needs_mapping`, `reauth_required`, `reconnecting`, `reconnect_required`, `sign_in_required`,
+                `import_incomplete`. Example: needs_permissions.
             message (None | str | Unset): Host-facing one-liner describing what to do.
      """
 

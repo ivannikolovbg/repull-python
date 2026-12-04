@@ -28,12 +28,16 @@ class ReplyToReviewResponse201:
             platform (str | Unset):
             pms (None | str | Unset): The PMS the reply went through, when the review came from one.
             response (str | Unset):
+            job_id (None | str | Unset): Expedia: the Partner Central job posting the reply.
+            status (str | Unset): Expedia: `queued` — the reply is being posted through Partner Central.
      """
 
     id: str | Unset = UNSET
     platform: str | Unset = UNSET
     pms: None | str | Unset = UNSET
     response: str | Unset = UNSET
+    job_id: None | str | Unset = UNSET
+    status: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -53,6 +57,14 @@ class ReplyToReviewResponse201:
 
         response = self.response
 
+        job_id: None | str | Unset
+        if isinstance(self.job_id, Unset):
+            job_id = UNSET
+        else:
+            job_id = self.job_id
+
+        status = self.status
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -66,6 +78,10 @@ class ReplyToReviewResponse201:
             field_dict["pms"] = pms
         if response is not UNSET:
             field_dict["response"] = response
+        if job_id is not UNSET:
+            field_dict["jobId"] = job_id
+        if status is not UNSET:
+            field_dict["status"] = status
 
         return field_dict
 
@@ -90,11 +106,25 @@ class ReplyToReviewResponse201:
 
         response = d.pop("response", UNSET)
 
+        def _parse_job_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        job_id = _parse_job_id(d.pop("jobId", UNSET))
+
+
+        status = d.pop("status", UNSET)
+
         reply_to_review_response_201 = cls(
             id=id,
             platform=platform,
             pms=pms,
             response=response,
+            job_id=job_id,
+            status=status,
         )
 
 

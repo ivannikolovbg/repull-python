@@ -20,7 +20,7 @@ T = TypeVar("T", bound="SubmitGuestReviewResponse200Rating")
 
 @_attrs_define
 class SubmitGuestReviewResponse200Rating:
-    """ Vrbo: the rating as sent to Vrbo.
+    """ Vrbo and Expedia: the rating as sent to the channel.
 
      """
 

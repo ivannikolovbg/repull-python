@@ -10,6 +10,7 @@ from ... import errors
 
 from ...models.error import Error
 from ...models.start_connection_import_body import StartConnectionImportBody
+from ...models.start_connection_import_response_200 import StartConnectionImportResponse200
 from ...models.start_connection_import_response_202 import StartConnectionImportResponse202
 from ...types import UNSET, Unset
 from typing import cast
@@ -46,7 +47,14 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | StartConnectionImportResponse202 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | StartConnectionImportResponse200 | StartConnectionImportResponse202 | None:
+    if response.status_code == 200:
+        response_200 = StartConnectionImportResponse200.from_dict(response.json())
+
+
+
+        return response_200
+
     if response.status_code == 202:
         response_202 = StartConnectionImportResponse202.from_dict(response.json())
 
@@ -82,13 +90,20 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_409
 
+    if response.status_code == 502:
+        response_502 = Error.from_dict(response.json())
+
+
+
+        return response_502
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | StartConnectionImportResponse202]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | StartConnectionImportResponse200 | StartConnectionImportResponse202]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -103,10 +118,10 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: StartConnectionImportBody | Unset = UNSET,
 
-) -> Response[Error | StartConnectionImportResponse202]:
-    """ Start an import of a connection
+) -> Response[Error | StartConnectionImportResponse200 | StartConnectionImportResponse202]:
+    r""" Start or resume an import of a connection
 
-     Start an import of a connected Airbnb account now. Two scopes:
+     Start an import of a connected account now. Airbnb takes two scopes:
 
     **`full`** — the import that runs when an account is first connected, again: listings with their
     calendars (pricing and availability), reservations, then payouts, reviews and conversations. For an
@@ -134,8 +149,29 @@ def sync_detailed(
     `did_not_start` (and `account.import.failed`); call this again. A `full` request also replaces such
     an import itself (`replacedImportId`).
 
-    Airbnb connections only for now. Returns `409 conflict` while an import of the account is already
-    running, and `409 connection_reauth_required` when the account is disconnected.
+    Airbnb: returns `409 conflict` while an import of the account is already running, and `409
+    connection_reauth_required` when the account is disconnected.
+
+    **Booking.com Extranet, Vrbo and Expedia: resume an import.** For a `booking_extranet`, `vrbo` or
+    `expedia` connection this resumes the account's unfinished import, or starts one when none has run.
+    The host does not sign in again and no new invite is needed. It is idempotent, so it is safe to call
+    from a button or a retry loop:
+
+    - `202`, `status: \"queued\"`: the last import stopped (it completed `partial`, `failed`, or made no
+    progress for an hour) or none ran, and the import is running again. `importId` is the run (the same
+    id as the stalled run when it was resumed in place), and `replacedImportId` is the earlier run it
+    takes over from.
+    - `200`, `status: \"running\"`: an import is running and progressing. Nothing new was started;
+    `importId` is that run.
+    - `200`, `status: \"up_to_date\"`: the latest import finished in full. There is nothing to resume.
+    - `409 connection_reauth_required`: the login is signed out, so only the host can fix it. Send them
+    to the connection's `fixUrl` on `GET /v1/connect`.
+
+    `scope` is always `full` for these channels (`listings` is Airbnb-only). Expedia re-reads the
+    account's properties and their reservations; Expedia imports are not recorded on `GET
+    /v1/connections/{id}/imports` yet, so its `importId` is `null`. The same resume is behind the
+    `import_incomplete` action and its `fixUrl` on `GET /v1/connect`. See [Resume an
+    import](https://repull.dev/docs/imports#resume-an-import).
 
     Args:
         id (str):
@@ -146,7 +182,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | StartConnectionImportResponse202]
+        Response[Error | StartConnectionImportResponse200 | StartConnectionImportResponse202]
      """
 
 
@@ -168,10 +204,10 @@ def sync(
     client: AuthenticatedClient | Client,
     body: StartConnectionImportBody | Unset = UNSET,
 
-) -> Error | StartConnectionImportResponse202 | None:
-    """ Start an import of a connection
+) -> Error | StartConnectionImportResponse200 | StartConnectionImportResponse202 | None:
+    r""" Start or resume an import of a connection
 
-     Start an import of a connected Airbnb account now. Two scopes:
+     Start an import of a connected account now. Airbnb takes two scopes:
 
     **`full`** — the import that runs when an account is first connected, again: listings with their
     calendars (pricing and availability), reservations, then payouts, reviews and conversations. For an
@@ -199,8 +235,29 @@ def sync(
     `did_not_start` (and `account.import.failed`); call this again. A `full` request also replaces such
     an import itself (`replacedImportId`).
 
-    Airbnb connections only for now. Returns `409 conflict` while an import of the account is already
-    running, and `409 connection_reauth_required` when the account is disconnected.
+    Airbnb: returns `409 conflict` while an import of the account is already running, and `409
+    connection_reauth_required` when the account is disconnected.
+
+    **Booking.com Extranet, Vrbo and Expedia: resume an import.** For a `booking_extranet`, `vrbo` or
+    `expedia` connection this resumes the account's unfinished import, or starts one when none has run.
+    The host does not sign in again and no new invite is needed. It is idempotent, so it is safe to call
+    from a button or a retry loop:
+
+    - `202`, `status: \"queued\"`: the last import stopped (it completed `partial`, `failed`, or made no
+    progress for an hour) or none ran, and the import is running again. `importId` is the run (the same
+    id as the stalled run when it was resumed in place), and `replacedImportId` is the earlier run it
+    takes over from.
+    - `200`, `status: \"running\"`: an import is running and progressing. Nothing new was started;
+    `importId` is that run.
+    - `200`, `status: \"up_to_date\"`: the latest import finished in full. There is nothing to resume.
+    - `409 connection_reauth_required`: the login is signed out, so only the host can fix it. Send them
+    to the connection's `fixUrl` on `GET /v1/connect`.
+
+    `scope` is always `full` for these channels (`listings` is Airbnb-only). Expedia re-reads the
+    account's properties and their reservations; Expedia imports are not recorded on `GET
+    /v1/connections/{id}/imports` yet, so its `importId` is `null`. The same resume is behind the
+    `import_incomplete` action and its `fixUrl` on `GET /v1/connect`. See [Resume an
+    import](https://repull.dev/docs/imports#resume-an-import).
 
     Args:
         id (str):
@@ -211,7 +268,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | StartConnectionImportResponse202
+        Error | StartConnectionImportResponse200 | StartConnectionImportResponse202
      """
 
 
@@ -228,10 +285,10 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: StartConnectionImportBody | Unset = UNSET,
 
-) -> Response[Error | StartConnectionImportResponse202]:
-    """ Start an import of a connection
+) -> Response[Error | StartConnectionImportResponse200 | StartConnectionImportResponse202]:
+    r""" Start or resume an import of a connection
 
-     Start an import of a connected Airbnb account now. Two scopes:
+     Start an import of a connected account now. Airbnb takes two scopes:
 
     **`full`** — the import that runs when an account is first connected, again: listings with their
     calendars (pricing and availability), reservations, then payouts, reviews and conversations. For an
@@ -259,8 +316,29 @@ async def asyncio_detailed(
     `did_not_start` (and `account.import.failed`); call this again. A `full` request also replaces such
     an import itself (`replacedImportId`).
 
-    Airbnb connections only for now. Returns `409 conflict` while an import of the account is already
-    running, and `409 connection_reauth_required` when the account is disconnected.
+    Airbnb: returns `409 conflict` while an import of the account is already running, and `409
+    connection_reauth_required` when the account is disconnected.
+
+    **Booking.com Extranet, Vrbo and Expedia: resume an import.** For a `booking_extranet`, `vrbo` or
+    `expedia` connection this resumes the account's unfinished import, or starts one when none has run.
+    The host does not sign in again and no new invite is needed. It is idempotent, so it is safe to call
+    from a button or a retry loop:
+
+    - `202`, `status: \"queued\"`: the last import stopped (it completed `partial`, `failed`, or made no
+    progress for an hour) or none ran, and the import is running again. `importId` is the run (the same
+    id as the stalled run when it was resumed in place), and `replacedImportId` is the earlier run it
+    takes over from.
+    - `200`, `status: \"running\"`: an import is running and progressing. Nothing new was started;
+    `importId` is that run.
+    - `200`, `status: \"up_to_date\"`: the latest import finished in full. There is nothing to resume.
+    - `409 connection_reauth_required`: the login is signed out, so only the host can fix it. Send them
+    to the connection's `fixUrl` on `GET /v1/connect`.
+
+    `scope` is always `full` for these channels (`listings` is Airbnb-only). Expedia re-reads the
+    account's properties and their reservations; Expedia imports are not recorded on `GET
+    /v1/connections/{id}/imports` yet, so its `importId` is `null`. The same resume is behind the
+    `import_incomplete` action and its `fixUrl` on `GET /v1/connect`. See [Resume an
+    import](https://repull.dev/docs/imports#resume-an-import).
 
     Args:
         id (str):
@@ -271,7 +349,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | StartConnectionImportResponse202]
+        Response[Error | StartConnectionImportResponse200 | StartConnectionImportResponse202]
      """
 
 
@@ -293,10 +371,10 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: StartConnectionImportBody | Unset = UNSET,
 
-) -> Error | StartConnectionImportResponse202 | None:
-    """ Start an import of a connection
+) -> Error | StartConnectionImportResponse200 | StartConnectionImportResponse202 | None:
+    r""" Start or resume an import of a connection
 
-     Start an import of a connected Airbnb account now. Two scopes:
+     Start an import of a connected account now. Airbnb takes two scopes:
 
     **`full`** — the import that runs when an account is first connected, again: listings with their
     calendars (pricing and availability), reservations, then payouts, reviews and conversations. For an
@@ -324,8 +402,29 @@ async def asyncio(
     `did_not_start` (and `account.import.failed`); call this again. A `full` request also replaces such
     an import itself (`replacedImportId`).
 
-    Airbnb connections only for now. Returns `409 conflict` while an import of the account is already
-    running, and `409 connection_reauth_required` when the account is disconnected.
+    Airbnb: returns `409 conflict` while an import of the account is already running, and `409
+    connection_reauth_required` when the account is disconnected.
+
+    **Booking.com Extranet, Vrbo and Expedia: resume an import.** For a `booking_extranet`, `vrbo` or
+    `expedia` connection this resumes the account's unfinished import, or starts one when none has run.
+    The host does not sign in again and no new invite is needed. It is idempotent, so it is safe to call
+    from a button or a retry loop:
+
+    - `202`, `status: \"queued\"`: the last import stopped (it completed `partial`, `failed`, or made no
+    progress for an hour) or none ran, and the import is running again. `importId` is the run (the same
+    id as the stalled run when it was resumed in place), and `replacedImportId` is the earlier run it
+    takes over from.
+    - `200`, `status: \"running\"`: an import is running and progressing. Nothing new was started;
+    `importId` is that run.
+    - `200`, `status: \"up_to_date\"`: the latest import finished in full. There is nothing to resume.
+    - `409 connection_reauth_required`: the login is signed out, so only the host can fix it. Send them
+    to the connection's `fixUrl` on `GET /v1/connect`.
+
+    `scope` is always `full` for these channels (`listings` is Airbnb-only). Expedia re-reads the
+    account's properties and their reservations; Expedia imports are not recorded on `GET
+    /v1/connections/{id}/imports` yet, so its `importId` is `null`. The same resume is behind the
+    `import_incomplete` action and its `fixUrl` on `GET /v1/connect`. See [Resume an
+    import](https://repull.dev/docs/imports#resume-an-import).
 
     Args:
         id (str):
@@ -336,7 +435,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | StartConnectionImportResponse202
+        Error | StartConnectionImportResponse200 | StartConnectionImportResponse202
      """
 
 

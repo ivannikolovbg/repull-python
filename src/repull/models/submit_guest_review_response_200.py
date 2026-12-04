@@ -33,8 +33,8 @@ class SubmitGuestReviewResponse200:
             review (None | SubmitGuestReviewResponse200ReviewType0 | Unset): Airbnb: the review as stored after the
                 submission — the same object `GET /v1/reviews/{id}` returns, with `publicReview`, `rating`, `categories` and
                 `submittedAt` set. It can stay `hidden` until the guest reviews too.
-            platform (str | Unset): `vrbo` for a Vrbo rating.
-            rating (SubmitGuestReviewResponse200Rating | Unset): Vrbo: the rating as sent to Vrbo.
+            platform (str | Unset): `vrbo` for a Vrbo rating, `expedia` for an Expedia one.
+            rating (SubmitGuestReviewResponse200Rating | Unset): Vrbo and Expedia: the rating as sent to the channel.
      """
 
     id: str | Unset = UNSET

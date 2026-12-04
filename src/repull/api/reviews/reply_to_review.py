@@ -115,16 +115,19 @@ def sync_detailed(
     body: ReplyToReviewBody,
 
 ) -> Response[Error | ReplyToReviewResponse201]:
-    """ Reply to a review on any channel
+    r""" Reply to a review on any channel
 
      Resolves the review, reads its channel and dispatches the reply. Channel-neutral: you do not need to
     know where the review came from.
 
-    Replies work on Airbnb, Booking.com and VRBO. Each channel accepts one reply per review (VRBO: a
-    second is `409 already_replied`; a review VRBO no longer takes a response to is `409
+    Replies work on Airbnb, Booking.com, VRBO and Expedia. Each channel accepts one reply per review
+    (VRBO: a second is `409 already_replied`; a review VRBO no longer takes a response to is `409
     reply_not_allowed`). On VRBO the response is signed with a name — the connected account's host name,
-    or `name` if you send it. A review from a channel without a reply API returns `422
-    unsupported_channel` naming the channels that do work.
+    or `name` if you send it. On Expedia the reply is posted through the connected Partner Central login
+    as a job: the answer is `201` with `status: \"queued\"` and the job's `jobId`, and the reply appears
+    on the review (`response` on `GET /v1/reviews/{id}`) after the next sync. Expedia refusing it is
+    `422 invalid_params`; Partner Central not completing it is `502 expedia_error`. A review from a
+    channel without a reply API returns `422 unsupported_channel` naming the channels that do work.
 
     **Reviews read from a PMS** (`pms` set on the review — Guesty, Hostaway, Hospitable, …) are answered
     through that PMS. Guesty and Hospitable reply on Airbnb and Booking.com reviews; Hospitable takes
@@ -133,7 +136,7 @@ def sync_detailed(
     naming it (Hostaway today); `GET /v1/connect/{provider}` → `capabilities.pms.reviews.reply` says so
     beforehand. A revoked PMS connection is `403 connection_reauth_required`.
 
-    To review a guest (Airbnb and Vrbo), use `POST /v1/reviews/{id}/guest-review`.
+    To review a guest (Airbnb, Vrbo and Expedia), use `POST /v1/reviews/{id}/guest-review`.
 
     **Inactive listings:** a review of an inactive listing returns `403 listing_inactive` and no reply
     reaches the channel. Activate the listing first.
@@ -170,16 +173,19 @@ def sync(
     body: ReplyToReviewBody,
 
 ) -> Error | ReplyToReviewResponse201 | None:
-    """ Reply to a review on any channel
+    r""" Reply to a review on any channel
 
      Resolves the review, reads its channel and dispatches the reply. Channel-neutral: you do not need to
     know where the review came from.
 
-    Replies work on Airbnb, Booking.com and VRBO. Each channel accepts one reply per review (VRBO: a
-    second is `409 already_replied`; a review VRBO no longer takes a response to is `409
+    Replies work on Airbnb, Booking.com, VRBO and Expedia. Each channel accepts one reply per review
+    (VRBO: a second is `409 already_replied`; a review VRBO no longer takes a response to is `409
     reply_not_allowed`). On VRBO the response is signed with a name — the connected account's host name,
-    or `name` if you send it. A review from a channel without a reply API returns `422
-    unsupported_channel` naming the channels that do work.
+    or `name` if you send it. On Expedia the reply is posted through the connected Partner Central login
+    as a job: the answer is `201` with `status: \"queued\"` and the job's `jobId`, and the reply appears
+    on the review (`response` on `GET /v1/reviews/{id}`) after the next sync. Expedia refusing it is
+    `422 invalid_params`; Partner Central not completing it is `502 expedia_error`. A review from a
+    channel without a reply API returns `422 unsupported_channel` naming the channels that do work.
 
     **Reviews read from a PMS** (`pms` set on the review — Guesty, Hostaway, Hospitable, …) are answered
     through that PMS. Guesty and Hospitable reply on Airbnb and Booking.com reviews; Hospitable takes
@@ -188,7 +194,7 @@ def sync(
     naming it (Hostaway today); `GET /v1/connect/{provider}` → `capabilities.pms.reviews.reply` says so
     beforehand. A revoked PMS connection is `403 connection_reauth_required`.
 
-    To review a guest (Airbnb and Vrbo), use `POST /v1/reviews/{id}/guest-review`.
+    To review a guest (Airbnb, Vrbo and Expedia), use `POST /v1/reviews/{id}/guest-review`.
 
     **Inactive listings:** a review of an inactive listing returns `403 listing_inactive` and no reply
     reaches the channel. Activate the listing first.
@@ -220,16 +226,19 @@ async def asyncio_detailed(
     body: ReplyToReviewBody,
 
 ) -> Response[Error | ReplyToReviewResponse201]:
-    """ Reply to a review on any channel
+    r""" Reply to a review on any channel
 
      Resolves the review, reads its channel and dispatches the reply. Channel-neutral: you do not need to
     know where the review came from.
 
-    Replies work on Airbnb, Booking.com and VRBO. Each channel accepts one reply per review (VRBO: a
-    second is `409 already_replied`; a review VRBO no longer takes a response to is `409
+    Replies work on Airbnb, Booking.com, VRBO and Expedia. Each channel accepts one reply per review
+    (VRBO: a second is `409 already_replied`; a review VRBO no longer takes a response to is `409
     reply_not_allowed`). On VRBO the response is signed with a name — the connected account's host name,
-    or `name` if you send it. A review from a channel without a reply API returns `422
-    unsupported_channel` naming the channels that do work.
+    or `name` if you send it. On Expedia the reply is posted through the connected Partner Central login
+    as a job: the answer is `201` with `status: \"queued\"` and the job's `jobId`, and the reply appears
+    on the review (`response` on `GET /v1/reviews/{id}`) after the next sync. Expedia refusing it is
+    `422 invalid_params`; Partner Central not completing it is `502 expedia_error`. A review from a
+    channel without a reply API returns `422 unsupported_channel` naming the channels that do work.
 
     **Reviews read from a PMS** (`pms` set on the review — Guesty, Hostaway, Hospitable, …) are answered
     through that PMS. Guesty and Hospitable reply on Airbnb and Booking.com reviews; Hospitable takes
@@ -238,7 +247,7 @@ async def asyncio_detailed(
     naming it (Hostaway today); `GET /v1/connect/{provider}` → `capabilities.pms.reviews.reply` says so
     beforehand. A revoked PMS connection is `403 connection_reauth_required`.
 
-    To review a guest (Airbnb and Vrbo), use `POST /v1/reviews/{id}/guest-review`.
+    To review a guest (Airbnb, Vrbo and Expedia), use `POST /v1/reviews/{id}/guest-review`.
 
     **Inactive listings:** a review of an inactive listing returns `403 listing_inactive` and no reply
     reaches the channel. Activate the listing first.
@@ -275,16 +284,19 @@ async def asyncio(
     body: ReplyToReviewBody,
 
 ) -> Error | ReplyToReviewResponse201 | None:
-    """ Reply to a review on any channel
+    r""" Reply to a review on any channel
 
      Resolves the review, reads its channel and dispatches the reply. Channel-neutral: you do not need to
     know where the review came from.
 
-    Replies work on Airbnb, Booking.com and VRBO. Each channel accepts one reply per review (VRBO: a
-    second is `409 already_replied`; a review VRBO no longer takes a response to is `409
+    Replies work on Airbnb, Booking.com, VRBO and Expedia. Each channel accepts one reply per review
+    (VRBO: a second is `409 already_replied`; a review VRBO no longer takes a response to is `409
     reply_not_allowed`). On VRBO the response is signed with a name — the connected account's host name,
-    or `name` if you send it. A review from a channel without a reply API returns `422
-    unsupported_channel` naming the channels that do work.
+    or `name` if you send it. On Expedia the reply is posted through the connected Partner Central login
+    as a job: the answer is `201` with `status: \"queued\"` and the job's `jobId`, and the reply appears
+    on the review (`response` on `GET /v1/reviews/{id}`) after the next sync. Expedia refusing it is
+    `422 invalid_params`; Partner Central not completing it is `502 expedia_error`. A review from a
+    channel without a reply API returns `422 unsupported_channel` naming the channels that do work.
 
     **Reviews read from a PMS** (`pms` set on the review — Guesty, Hostaway, Hospitable, …) are answered
     through that PMS. Guesty and Hospitable reply on Airbnb and Booking.com reviews; Hospitable takes
@@ -293,7 +305,7 @@ async def asyncio(
     naming it (Hostaway today); `GET /v1/connect/{provider}` → `capabilities.pms.reviews.reply` says so
     beforehand. A revoked PMS connection is `403 connection_reauth_required`.
 
-    To review a guest (Airbnb and Vrbo), use `POST /v1/reviews/{id}/guest-review`.
+    To review a guest (Airbnb, Vrbo and Expedia), use `POST /v1/reviews/{id}/guest-review`.
 
     **Inactive listings:** a review of an inactive listing returns `403 listing_inactive` and no reply
     reaches the channel. Activate the listing first.

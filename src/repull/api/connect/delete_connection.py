@@ -110,7 +110,8 @@ def sync_detailed(
 
      Disconnect ONE connected account of a provider from this workspace. Supported for `airbnb`,
     `booking`, `booking-extranet-login`, `vrbo-login` and every PMS (`guesty`, `hostaway`, `hospitable`,
-    …).
+    …). `vrbo` works the same as `vrbo-login` when the workspace's Vrbo connection is a Vrbo login
+    (sign-in); the official Vrbo connection answers `501`.
 
     **Which account.** Pass `accountId` — for Airbnb the host id (`accounts[].externalAccountId` from
     `GET /v1/connect/airbnb`), for Booking.com the hotel id, for `booking-extranet-login` the login's
@@ -193,7 +194,8 @@ def sync(
 
      Disconnect ONE connected account of a provider from this workspace. Supported for `airbnb`,
     `booking`, `booking-extranet-login`, `vrbo-login` and every PMS (`guesty`, `hostaway`, `hospitable`,
-    …).
+    …). `vrbo` works the same as `vrbo-login` when the workspace's Vrbo connection is a Vrbo login
+    (sign-in); the official Vrbo connection answers `501`.
 
     **Which account.** Pass `accountId` — for Airbnb the host id (`accounts[].externalAccountId` from
     `GET /v1/connect/airbnb`), for Booking.com the hotel id, for `booking-extranet-login` the login's
@@ -271,7 +273,8 @@ async def asyncio_detailed(
 
      Disconnect ONE connected account of a provider from this workspace. Supported for `airbnb`,
     `booking`, `booking-extranet-login`, `vrbo-login` and every PMS (`guesty`, `hostaway`, `hospitable`,
-    …).
+    …). `vrbo` works the same as `vrbo-login` when the workspace's Vrbo connection is a Vrbo login
+    (sign-in); the official Vrbo connection answers `501`.
 
     **Which account.** Pass `accountId` — for Airbnb the host id (`accounts[].externalAccountId` from
     `GET /v1/connect/airbnb`), for Booking.com the hotel id, for `booking-extranet-login` the login's
@@ -354,7 +357,8 @@ async def asyncio(
 
      Disconnect ONE connected account of a provider from this workspace. Supported for `airbnb`,
     `booking`, `booking-extranet-login`, `vrbo-login` and every PMS (`guesty`, `hostaway`, `hospitable`,
-    …).
+    …). `vrbo` works the same as `vrbo-login` when the workspace's Vrbo connection is a Vrbo login
+    (sign-in); the official Vrbo connection answers `501`.
 
     **Which account.** Pass `accountId` — for Airbnb the host id (`accounts[].externalAccountId` from
     `GET /v1/connect/airbnb`), for Booking.com the hotel id, for `booking-extranet-login` the login's
