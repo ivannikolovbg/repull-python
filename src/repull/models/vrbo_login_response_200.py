@@ -10,7 +10,10 @@ from ..types import UNSET, Unset
 
 from ..models.vrbo_login_response_200_status import VrboLoginResponse200Status
 from ..types import UNSET, Unset
+from typing import cast
 
+if TYPE_CHECKING:
+  from ..models.vrbo_login_response_200_phone_options_item import VrboLoginResponse200PhoneOptionsItem
 
 
 
@@ -29,6 +32,8 @@ class VrboLoginResponse200:
             reason (str | Unset):
             error (str | Unset):
             destination (str | Unset):
+            phone_options (list[VrboLoginResponse200PhoneOptionsItem] | Unset): `phone_choice_required` — the masked phone
+                numbers Vrbo offers for the code.
             notification_email (str | Unset):
             awaiting_mapping (bool | Unset):
      """
@@ -38,6 +43,7 @@ class VrboLoginResponse200:
     reason: str | Unset = UNSET
     error: str | Unset = UNSET
     destination: str | Unset = UNSET
+    phone_options: list[VrboLoginResponse200PhoneOptionsItem] | Unset = UNSET
     notification_email: str | Unset = UNSET
     awaiting_mapping: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -47,6 +53,7 @@ class VrboLoginResponse200:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.vrbo_login_response_200_phone_options_item import VrboLoginResponse200PhoneOptionsItem
         account_id = self.account_id
 
         status: str | Unset = UNSET
@@ -59,6 +66,15 @@ class VrboLoginResponse200:
         error = self.error
 
         destination = self.destination
+
+        phone_options: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.phone_options, Unset):
+            phone_options = []
+            for phone_options_item_data in self.phone_options:
+                phone_options_item = phone_options_item_data.to_dict()
+                phone_options.append(phone_options_item)
+
+
 
         notification_email = self.notification_email
 
@@ -79,6 +95,8 @@ class VrboLoginResponse200:
             field_dict["error"] = error
         if destination is not UNSET:
             field_dict["destination"] = destination
+        if phone_options is not UNSET:
+            field_dict["phoneOptions"] = phone_options
         if notification_email is not UNSET:
             field_dict["notificationEmail"] = notification_email
         if awaiting_mapping is not UNSET:
@@ -90,6 +108,7 @@ class VrboLoginResponse200:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.vrbo_login_response_200_phone_options_item import VrboLoginResponse200PhoneOptionsItem
         d = dict(src_dict)
         account_id = d.pop("accountId", UNSET)
 
@@ -109,6 +128,18 @@ class VrboLoginResponse200:
 
         destination = d.pop("destination", UNSET)
 
+        _phone_options = d.pop("phoneOptions", UNSET)
+        phone_options: list[VrboLoginResponse200PhoneOptionsItem] | Unset = UNSET
+        if _phone_options is not UNSET:
+            phone_options = []
+            for phone_options_item_data in _phone_options:
+                phone_options_item = VrboLoginResponse200PhoneOptionsItem.from_dict(phone_options_item_data)
+
+
+
+                phone_options.append(phone_options_item)
+
+
         notification_email = d.pop("notificationEmail", UNSET)
 
         awaiting_mapping = d.pop("awaitingMapping", UNSET)
@@ -119,6 +150,7 @@ class VrboLoginResponse200:
             reason=reason,
             error=error,
             destination=destination,
+            phone_options=phone_options,
             notification_email=notification_email,
             awaiting_mapping=awaiting_mapping,
         )

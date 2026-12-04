@@ -32,6 +32,8 @@ class VrboLoginBody:
             account_id (int | Unset):
             code (str | Unset):
             phone (str | Unset): `action: phone` — the contact phone with its country code, e.g. `+373 69 123 456`.
+            option (int | Unset): `action: phone_choice` — the `index` of the phone number the host picked from
+                `phoneOptions`.
             access_type (VrboLoginBodyAccessType | Unset):
      """
 
@@ -42,6 +44,7 @@ class VrboLoginBody:
     account_id: int | Unset = UNSET
     code: str | Unset = UNSET
     phone: str | Unset = UNSET
+    option: int | Unset = UNSET
     access_type: VrboLoginBodyAccessType | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -63,6 +66,8 @@ class VrboLoginBody:
         code = self.code
 
         phone = self.phone
+
+        option = self.option
 
         access_type: str | Unset = UNSET
         if not isinstance(self.access_type, Unset):
@@ -86,6 +91,8 @@ class VrboLoginBody:
             field_dict["code"] = code
         if phone is not UNSET:
             field_dict["phone"] = phone
+        if option is not UNSET:
+            field_dict["option"] = option
         if access_type is not UNSET:
             field_dict["accessType"] = access_type
 
@@ -113,6 +120,8 @@ class VrboLoginBody:
 
         phone = d.pop("phone", UNSET)
 
+        option = d.pop("option", UNSET)
+
         _access_type = d.pop("accessType", UNSET)
         access_type: VrboLoginBodyAccessType | Unset
         if isinstance(_access_type,  Unset):
@@ -131,6 +140,7 @@ class VrboLoginBody:
             account_id=account_id,
             code=code,
             phone=phone,
+            option=option,
             access_type=access_type,
         )
 

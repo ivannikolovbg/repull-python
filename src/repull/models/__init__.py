@@ -2787,6 +2787,7 @@ from .vrbo_login_body import VrboLoginBody
 from .vrbo_login_body_access_type import VrboLoginBodyAccessType
 from .vrbo_login_body_action import VrboLoginBodyAction
 from .vrbo_login_response_200 import VrboLoginResponse200
+from .vrbo_login_response_200_phone_options_item import VrboLoginResponse200PhoneOptionsItem
 from .vrbo_login_response_200_status import VrboLoginResponse200Status
 from .vrbo_notifications import VrboNotifications
 from .vrbo_notifications_state import VrboNotificationsState
@@ -5617,6 +5618,7 @@ __all__ = (
     "VrboLoginBodyAccessType",
     "VrboLoginBodyAction",
     "VrboLoginResponse200",
+    "VrboLoginResponse200PhoneOptionsItem",
     "VrboLoginResponse200Status",
     "VrboNotifications",
     "VrboNotificationsState",

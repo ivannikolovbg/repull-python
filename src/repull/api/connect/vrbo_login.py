@@ -80,6 +80,9 @@ def sync_detailed(
     wants a contact phone: `action: phone` (with `accountId` and `phone`, international format with the
     country code, any country) fills it in, then answers like the others (`otp_required` when Vrbo texts
     a code to that number; `phone_required` with `reason: bad_phone` when Vrbo refuses it).
+    `phone_choice_required` means the Vrbo account has more than one phone: `phoneOptions` lists the
+    masked numbers and `action: phone_choice` (with `accountId` and `option`, the chosen `index`) sends
+    the code to that number, answering `otp_required`.
 
     Signing in imports nothing. `accessType` (`full_access` or `messaging`, when the session did not
     lock it) is the host's choice of whether mapped listings push the calendar. The import starts when
@@ -126,6 +129,9 @@ def sync(
     wants a contact phone: `action: phone` (with `accountId` and `phone`, international format with the
     country code, any country) fills it in, then answers like the others (`otp_required` when Vrbo texts
     a code to that number; `phone_required` with `reason: bad_phone` when Vrbo refuses it).
+    `phone_choice_required` means the Vrbo account has more than one phone: `phoneOptions` lists the
+    masked numbers and `action: phone_choice` (with `accountId` and `option`, the chosen `index`) sends
+    the code to that number, answering `otp_required`.
 
     Signing in imports nothing. `accessType` (`full_access` or `messaging`, when the session did not
     lock it) is the host's choice of whether mapped listings push the calendar. The import starts when
@@ -167,6 +173,9 @@ async def asyncio_detailed(
     wants a contact phone: `action: phone` (with `accountId` and `phone`, international format with the
     country code, any country) fills it in, then answers like the others (`otp_required` when Vrbo texts
     a code to that number; `phone_required` with `reason: bad_phone` when Vrbo refuses it).
+    `phone_choice_required` means the Vrbo account has more than one phone: `phoneOptions` lists the
+    masked numbers and `action: phone_choice` (with `accountId` and `option`, the chosen `index`) sends
+    the code to that number, answering `otp_required`.
 
     Signing in imports nothing. `accessType` (`full_access` or `messaging`, when the session did not
     lock it) is the host's choice of whether mapped listings push the calendar. The import starts when
@@ -213,6 +222,9 @@ async def asyncio(
     wants a contact phone: `action: phone` (with `accountId` and `phone`, international format with the
     country code, any country) fills it in, then answers like the others (`otp_required` when Vrbo texts
     a code to that number; `phone_required` with `reason: bad_phone` when Vrbo refuses it).
+    `phone_choice_required` means the Vrbo account has more than one phone: `phoneOptions` lists the
+    masked numbers and `action: phone_choice` (with `accountId` and `option`, the chosen `index`) sends
+    the code to that number, answering `otp_required`.
 
     Signing in imports nothing. `accessType` (`full_access` or `messaging`, when the session did not
     lock it) is the host's choice of whether mapped listings push the calendar. The import starts when
