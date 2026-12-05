@@ -87,14 +87,20 @@ def sync_detailed(
     cursor: str | Unset = UNSET,
 
 ) -> Response[ListBookingTransactionsResponse200]:
-    """ List Booking.com transactions (settlement ledger)
+    r""" List Booking.com transactions (settlement ledger)
 
      The Booking.com settlement ledger for this workspace: every payout (Payments by Booking.com → bank
     transfer) and reservation charge, with the gross the guest paid, Booking's commission and payments
     service fee, and the net paid out, each tied to its reservation. Official Connectivity-API and
     extranet-connected accounts are returned together as one Booking.com — there is no
     `booking_extranet` distinction and nothing extra to request. Cursor-paginated, newest first. (For
-    all channels at once, use `/v1/transactions`.)
+    all channels at once, use `/v1/transactions`.) Rows on listings that are inactive in Repull (not
+    billed) are not served: a payout's rows on them collapse into ONE `type: \"inactive_listings\"` row
+    with their count (`collapsedLineCount`) and summed `amount`, and no confirmation code, reservation
+    or listing — so a payout's rows still sum to it; rows on inactive listings that belong to no payout
+    are left out. A payout statement that lists an inactive listing's booking is not linked
+    (`payout.statementUnavailableReason: \"covers_inactive_listings\"`). Activate the listings to see
+    each row.
 
     Args:
         type_ (str | Unset):
@@ -137,14 +143,20 @@ def sync(
     cursor: str | Unset = UNSET,
 
 ) -> ListBookingTransactionsResponse200 | None:
-    """ List Booking.com transactions (settlement ledger)
+    r""" List Booking.com transactions (settlement ledger)
 
      The Booking.com settlement ledger for this workspace: every payout (Payments by Booking.com → bank
     transfer) and reservation charge, with the gross the guest paid, Booking's commission and payments
     service fee, and the net paid out, each tied to its reservation. Official Connectivity-API and
     extranet-connected accounts are returned together as one Booking.com — there is no
     `booking_extranet` distinction and nothing extra to request. Cursor-paginated, newest first. (For
-    all channels at once, use `/v1/transactions`.)
+    all channels at once, use `/v1/transactions`.) Rows on listings that are inactive in Repull (not
+    billed) are not served: a payout's rows on them collapse into ONE `type: \"inactive_listings\"` row
+    with their count (`collapsedLineCount`) and summed `amount`, and no confirmation code, reservation
+    or listing — so a payout's rows still sum to it; rows on inactive listings that belong to no payout
+    are left out. A payout statement that lists an inactive listing's booking is not linked
+    (`payout.statementUnavailableReason: \"covers_inactive_listings\"`). Activate the listings to see
+    each row.
 
     Args:
         type_ (str | Unset):
@@ -182,14 +194,20 @@ async def asyncio_detailed(
     cursor: str | Unset = UNSET,
 
 ) -> Response[ListBookingTransactionsResponse200]:
-    """ List Booking.com transactions (settlement ledger)
+    r""" List Booking.com transactions (settlement ledger)
 
      The Booking.com settlement ledger for this workspace: every payout (Payments by Booking.com → bank
     transfer) and reservation charge, with the gross the guest paid, Booking's commission and payments
     service fee, and the net paid out, each tied to its reservation. Official Connectivity-API and
     extranet-connected accounts are returned together as one Booking.com — there is no
     `booking_extranet` distinction and nothing extra to request. Cursor-paginated, newest first. (For
-    all channels at once, use `/v1/transactions`.)
+    all channels at once, use `/v1/transactions`.) Rows on listings that are inactive in Repull (not
+    billed) are not served: a payout's rows on them collapse into ONE `type: \"inactive_listings\"` row
+    with their count (`collapsedLineCount`) and summed `amount`, and no confirmation code, reservation
+    or listing — so a payout's rows still sum to it; rows on inactive listings that belong to no payout
+    are left out. A payout statement that lists an inactive listing's booking is not linked
+    (`payout.statementUnavailableReason: \"covers_inactive_listings\"`). Activate the listings to see
+    each row.
 
     Args:
         type_ (str | Unset):
@@ -232,14 +250,20 @@ async def asyncio(
     cursor: str | Unset = UNSET,
 
 ) -> ListBookingTransactionsResponse200 | None:
-    """ List Booking.com transactions (settlement ledger)
+    r""" List Booking.com transactions (settlement ledger)
 
      The Booking.com settlement ledger for this workspace: every payout (Payments by Booking.com → bank
     transfer) and reservation charge, with the gross the guest paid, Booking's commission and payments
     service fee, and the net paid out, each tied to its reservation. Official Connectivity-API and
     extranet-connected accounts are returned together as one Booking.com — there is no
     `booking_extranet` distinction and nothing extra to request. Cursor-paginated, newest first. (For
-    all channels at once, use `/v1/transactions`.)
+    all channels at once, use `/v1/transactions`.) Rows on listings that are inactive in Repull (not
+    billed) are not served: a payout's rows on them collapse into ONE `type: \"inactive_listings\"` row
+    with their count (`collapsedLineCount`) and summed `amount`, and no confirmation code, reservation
+    or listing — so a payout's rows still sum to it; rows on inactive listings that belong to no payout
+    are left out. A payout statement that lists an inactive listing's booking is not linked
+    (`payout.statementUnavailableReason: \"covers_inactive_listings\"`). Activate the listings to see
+    each row.
 
     Args:
         type_ (str | Unset):

@@ -138,7 +138,9 @@ def sync_detailed(
     """ Payments from Expedia
 
      Payments, invoices and statements from Partner Central's accounting pages (default: the last 12
-    months), read live. Pass `propertyId` when the workspace has several Expedia properties.
+    months), read live. Pass `propertyId` when the workspace has several Expedia properties. They are
+    Expedia's own documents and cannot be redacted, so the call answers `403 listing_inactive` while the
+    property sells a listing that is inactive in Repull — activate it to read them.
 
     Args:
         property_id (str | Unset):
@@ -181,7 +183,9 @@ def sync(
     """ Payments from Expedia
 
      Payments, invoices and statements from Partner Central's accounting pages (default: the last 12
-    months), read live. Pass `propertyId` when the workspace has several Expedia properties.
+    months), read live. Pass `propertyId` when the workspace has several Expedia properties. They are
+    Expedia's own documents and cannot be redacted, so the call answers `403 listing_inactive` while the
+    property sells a listing that is inactive in Repull — activate it to read them.
 
     Args:
         property_id (str | Unset):
@@ -219,7 +223,9 @@ async def asyncio_detailed(
     """ Payments from Expedia
 
      Payments, invoices and statements from Partner Central's accounting pages (default: the last 12
-    months), read live. Pass `propertyId` when the workspace has several Expedia properties.
+    months), read live. Pass `propertyId` when the workspace has several Expedia properties. They are
+    Expedia's own documents and cannot be redacted, so the call answers `403 listing_inactive` while the
+    property sells a listing that is inactive in Repull — activate it to read them.
 
     Args:
         property_id (str | Unset):
@@ -262,7 +268,9 @@ async def asyncio(
     """ Payments from Expedia
 
      Payments, invoices and statements from Partner Central's accounting pages (default: the last 12
-    months), read live. Pass `propertyId` when the workspace has several Expedia properties.
+    months), read live. Pass `propertyId` when the workspace has several Expedia properties. They are
+    Expedia's own documents and cannot be redacted, so the call answers `403 listing_inactive` while the
+    property sells a listing that is inactive in Repull — activate it to read them.
 
     Args:
         property_id (str | Unset):

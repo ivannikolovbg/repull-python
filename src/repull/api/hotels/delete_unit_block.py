@@ -49,6 +49,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_401
 
+    if response.status_code == 403:
+        response_403 = Error.from_dict(response.json())
+
+
+
+        return response_403
+
     if response.status_code == 404:
         response_404 = Error.from_dict(response.json())
 
@@ -95,7 +102,8 @@ def sync_detailed(
 
      Puts the block's units back on sale: removed in the PMS first, then here. A block the PMS no longer
     has is removed here too. Refused with `422 pms_write_unsupported` where the provider cannot remove
-    blocks, and `409 pms_writes_off` when the connection's write policy turns API writes off.
+    blocks, and `409 pms_writes_off` when the connection's write policy turns API writes off. Refused
+    with `403 listing_inactive` while the block covers a listing that is inactive in Repull.
 
     Args:
         id (str):
@@ -130,7 +138,8 @@ def sync(
 
      Puts the block's units back on sale: removed in the PMS first, then here. A block the PMS no longer
     has is removed here too. Refused with `422 pms_write_unsupported` where the provider cannot remove
-    blocks, and `409 pms_writes_off` when the connection's write policy turns API writes off.
+    blocks, and `409 pms_writes_off` when the connection's write policy turns API writes off. Refused
+    with `403 listing_inactive` while the block covers a listing that is inactive in Repull.
 
     Args:
         id (str):
@@ -160,7 +169,8 @@ async def asyncio_detailed(
 
      Puts the block's units back on sale: removed in the PMS first, then here. A block the PMS no longer
     has is removed here too. Refused with `422 pms_write_unsupported` where the provider cannot remove
-    blocks, and `409 pms_writes_off` when the connection's write policy turns API writes off.
+    blocks, and `409 pms_writes_off` when the connection's write policy turns API writes off. Refused
+    with `403 listing_inactive` while the block covers a listing that is inactive in Repull.
 
     Args:
         id (str):
@@ -195,7 +205,8 @@ async def asyncio(
 
      Puts the block's units back on sale: removed in the PMS first, then here. A block the PMS no longer
     has is removed here too. Refused with `422 pms_write_unsupported` where the provider cannot remove
-    blocks, and `409 pms_writes_off` when the connection's write policy turns API writes off.
+    blocks, and `409 pms_writes_off` when the connection's write policy turns API writes off. Refused
+    with `403 listing_inactive` while the block covers a listing that is inactive in Repull.
 
     Args:
         id (str):

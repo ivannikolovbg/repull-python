@@ -57,6 +57,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_401
 
+    if response.status_code == 403:
+        response_403 = Error.from_dict(response.json())
+
+
+
+        return response_403
+
     if response.status_code == 404:
         response_404 = Error.from_dict(response.json())
 
@@ -98,7 +105,8 @@ def sync_detailed(
      One Airbnb Resolution Center case. `{id}` is the Airbnb resolution id (the `resolutionId` from the
     list, also a transaction's `reference`). Read-only (see the list endpoint). The amounts moved are in
     the transactions ledger — join `resolutionId` to a transaction's `reference`. 404 when it isn't in
-    this workspace (POST the list endpoint to refresh first).
+    this workspace (POST the list endpoint to refresh first). Returns `403 listing_inactive` when the
+    case's stay is on a listing that is inactive in Repull.
 
     Args:
         id (str):
@@ -137,7 +145,8 @@ def sync(
      One Airbnb Resolution Center case. `{id}` is the Airbnb resolution id (the `resolutionId` from the
     list, also a transaction's `reference`). Read-only (see the list endpoint). The amounts moved are in
     the transactions ledger — join `resolutionId` to a transaction's `reference`. 404 when it isn't in
-    this workspace (POST the list endpoint to refresh first).
+    this workspace (POST the list endpoint to refresh first). Returns `403 listing_inactive` when the
+    case's stay is on a listing that is inactive in Repull.
 
     Args:
         id (str):
@@ -171,7 +180,8 @@ async def asyncio_detailed(
      One Airbnb Resolution Center case. `{id}` is the Airbnb resolution id (the `resolutionId` from the
     list, also a transaction's `reference`). Read-only (see the list endpoint). The amounts moved are in
     the transactions ledger — join `resolutionId` to a transaction's `reference`. 404 when it isn't in
-    this workspace (POST the list endpoint to refresh first).
+    this workspace (POST the list endpoint to refresh first). Returns `403 listing_inactive` when the
+    case's stay is on a listing that is inactive in Repull.
 
     Args:
         id (str):
@@ -210,7 +220,8 @@ async def asyncio(
      One Airbnb Resolution Center case. `{id}` is the Airbnb resolution id (the `resolutionId` from the
     list, also a transaction's `reference`). Read-only (see the list endpoint). The amounts moved are in
     the transactions ledger — join `resolutionId` to a transaction's `reference`. 404 when it isn't in
-    this workspace (POST the list endpoint to refresh first).
+    this workspace (POST the list endpoint to refresh first). Returns `403 listing_inactive` when the
+    case's stay is on a listing that is inactive in Repull.
 
     Args:
         id (str):

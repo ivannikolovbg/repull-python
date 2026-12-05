@@ -35,7 +35,8 @@ class ListVrboTransactionsResponse200DataItem:
             account_name (None | str | Unset):
             status (ListVrboTransactionsResponse200DataItemStatus | Unset):
             type_ (str | Unset): `Payout` (the bank deposit), `Reservation` (a booking it paid), `Adjustment` (money taken
-                back from it). Example: Reservation.
+                back from it), or `inactive_listings` (its bookings on inactive listings, summed — see `onInactiveListing`).
+                Example: Reservation.
             is_payout (bool | Unset):
             date (datetime.date | None | Unset):
             currency (None | str | Unset):
@@ -46,7 +47,11 @@ class ListVrboTransactionsResponse200DataItem:
             reservation_id (int | None | Unset): The Repull reservation, when the booking is in the workspace.
             listing_id (int | None | Unset):
             vrbo_listing_number (None | str | Unset):
-            on_inactive_listing (bool | Unset):
+            on_inactive_listing (bool | Unset): `true` only on a `type: "inactive_listings"` line: the one line that stands
+                for a deposit's bookings on listings inactive in Repull (count in `collapsedLineCount`, amounts summed, no
+                booking, guest or listing). `false` on every other line.
+            collapsed_line_count (int | None | Unset): On a `type: "inactive_listings"` line: how many lines it stands for.
+                `null` on every other line.
             guest_name (None | str | Unset):
             upcoming_status (None | str | Unset): On an UPCOMING line: Vrbo's status for the payout (`Scheduled`, `Blocked`,
                 …).
@@ -69,6 +74,7 @@ class ListVrboTransactionsResponse200DataItem:
     listing_id: int | None | Unset = UNSET
     vrbo_listing_number: None | str | Unset = UNSET
     on_inactive_listing: bool | Unset = UNSET
+    collapsed_line_count: int | None | Unset = UNSET
     guest_name: None | str | Unset = UNSET
     upcoming_status: None | str | Unset = UNSET
     unavailable_fields: list[str] | Unset = UNSET
@@ -154,6 +160,12 @@ class ListVrboTransactionsResponse200DataItem:
 
         on_inactive_listing = self.on_inactive_listing
 
+        collapsed_line_count: int | None | Unset
+        if isinstance(self.collapsed_line_count, Unset):
+            collapsed_line_count = UNSET
+        else:
+            collapsed_line_count = self.collapsed_line_count
+
         guest_name: None | str | Unset
         if isinstance(self.guest_name, Unset):
             guest_name = UNSET
@@ -213,6 +225,8 @@ class ListVrboTransactionsResponse200DataItem:
             field_dict["vrboListingNumber"] = vrbo_listing_number
         if on_inactive_listing is not UNSET:
             field_dict["onInactiveListing"] = on_inactive_listing
+        if collapsed_line_count is not UNSET:
+            field_dict["collapsedLineCount"] = collapsed_line_count
         if guest_name is not UNSET:
             field_dict["guestName"] = guest_name
         if upcoming_status is not UNSET:
@@ -358,6 +372,16 @@ class ListVrboTransactionsResponse200DataItem:
 
         on_inactive_listing = d.pop("onInactiveListing", UNSET)
 
+        def _parse_collapsed_line_count(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        collapsed_line_count = _parse_collapsed_line_count(d.pop("collapsedLineCount", UNSET))
+
+
         def _parse_guest_name(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -407,6 +431,7 @@ class ListVrboTransactionsResponse200DataItem:
             listing_id=listing_id,
             vrbo_listing_number=vrbo_listing_number,
             on_inactive_listing=on_inactive_listing,
+            collapsed_line_count=collapsed_line_count,
             guest_name=guest_name,
             upcoming_status=upcoming_status,
             unavailable_fields=unavailable_fields,

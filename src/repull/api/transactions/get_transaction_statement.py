@@ -73,6 +73,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_401
 
+    if response.status_code == 403:
+        response_403 = Error.from_dict(response.json())
+
+
+
+        return response_403
+
     if response.status_code == 404:
         response_404 = Error.from_dict(response.json())
 
@@ -110,14 +117,18 @@ def sync_detailed(
     x_schema: str | Unset = UNSET,
 
 ) -> Response[Error | str]:
-    """ Download the original payout statement
+    r""" Download the original payout statement
 
      Downloads the channel's ORIGINAL payout statement — the authoritative settlement record a host
     reconciles against — for a payout transaction. `{id}` is the payout `transactionId` (e.g.
     `booking_payout_5463377687_bank_transfer`). Repull serves the stored bytes itself (no channel
     session), so unlike the channel's own link it never expires or leaks a session. PDF by default; pass
     `?format=csv` for the CSV remittance. Returns `404` when no statement was captured for the payout
-    (e.g. an upcoming payout, or a channel that has none).
+    (e.g. an upcoming payout, or a channel that has none). Returns `403 listing_inactive` (with `reason:
+    \"statement_covers_inactive_listings\"`) when the payout paid a booking on a listing that is
+    inactive in Repull: a statement is the channel's original document and cannot be redacted, so it is
+    served only when every listing it covers is active. The ledger shows that payout with its lines on
+    inactive listings summed into one line.
 
     Args:
         id (str):
@@ -155,14 +166,18 @@ def sync(
     x_schema: str | Unset = UNSET,
 
 ) -> Error | str | None:
-    """ Download the original payout statement
+    r""" Download the original payout statement
 
      Downloads the channel's ORIGINAL payout statement — the authoritative settlement record a host
     reconciles against — for a payout transaction. `{id}` is the payout `transactionId` (e.g.
     `booking_payout_5463377687_bank_transfer`). Repull serves the stored bytes itself (no channel
     session), so unlike the channel's own link it never expires or leaks a session. PDF by default; pass
     `?format=csv` for the CSV remittance. Returns `404` when no statement was captured for the payout
-    (e.g. an upcoming payout, or a channel that has none).
+    (e.g. an upcoming payout, or a channel that has none). Returns `403 listing_inactive` (with `reason:
+    \"statement_covers_inactive_listings\"`) when the payout paid a booking on a listing that is
+    inactive in Repull: a statement is the channel's original document and cannot be redacted, so it is
+    served only when every listing it covers is active. The ledger shows that payout with its lines on
+    inactive listings summed into one line.
 
     Args:
         id (str):
@@ -195,14 +210,18 @@ async def asyncio_detailed(
     x_schema: str | Unset = UNSET,
 
 ) -> Response[Error | str]:
-    """ Download the original payout statement
+    r""" Download the original payout statement
 
      Downloads the channel's ORIGINAL payout statement — the authoritative settlement record a host
     reconciles against — for a payout transaction. `{id}` is the payout `transactionId` (e.g.
     `booking_payout_5463377687_bank_transfer`). Repull serves the stored bytes itself (no channel
     session), so unlike the channel's own link it never expires or leaks a session. PDF by default; pass
     `?format=csv` for the CSV remittance. Returns `404` when no statement was captured for the payout
-    (e.g. an upcoming payout, or a channel that has none).
+    (e.g. an upcoming payout, or a channel that has none). Returns `403 listing_inactive` (with `reason:
+    \"statement_covers_inactive_listings\"`) when the payout paid a booking on a listing that is
+    inactive in Repull: a statement is the channel's original document and cannot be redacted, so it is
+    served only when every listing it covers is active. The ledger shows that payout with its lines on
+    inactive listings summed into one line.
 
     Args:
         id (str):
@@ -240,14 +259,18 @@ async def asyncio(
     x_schema: str | Unset = UNSET,
 
 ) -> Error | str | None:
-    """ Download the original payout statement
+    r""" Download the original payout statement
 
      Downloads the channel's ORIGINAL payout statement — the authoritative settlement record a host
     reconciles against — for a payout transaction. `{id}` is the payout `transactionId` (e.g.
     `booking_payout_5463377687_bank_transfer`). Repull serves the stored bytes itself (no channel
     session), so unlike the channel's own link it never expires or leaks a session. PDF by default; pass
     `?format=csv` for the CSV remittance. Returns `404` when no statement was captured for the payout
-    (e.g. an upcoming payout, or a channel that has none).
+    (e.g. an upcoming payout, or a channel that has none). Returns `403 listing_inactive` (with `reason:
+    \"statement_covers_inactive_listings\"`) when the payout paid a booking on a listing that is
+    inactive in Repull: a statement is the channel's original document and cannot be redacted, so it is
+    served only when every listing it covers is active. The ledger shows that payout with its lines on
+    inactive listings summed into one line.
 
     Args:
         id (str):

@@ -41,12 +41,16 @@ class AirbnbTransaction:
                 passed) but has not paid it out yet — the payout is held, or accumulating toward the host's next one; it becomes
                 `COMPLETED` under its payout when paid. `UPCOMING`: expected, not released yet.
             type_ (str): Airbnb's line type, verbatim: `Payout`, `Reservation`, `Adjustment`, `Resolution Payout`,
-                `Resolution Adjustment`, `Cancellation Fee`, `Pass Through Tot`, … Example: Reservation.
+                `Resolution Adjustment`, `Cancellation Fee`, `Pass Through Tot`, … — or `inactive_listings`: the one line that
+                stands for a payout's lines on listings inactive in Repull (see `onInactiveListing`). Example: Reservation.
             is_payout (bool): `true` on the Payout row itself.
             fees (AirbnbTransactionFees):
             payout (AirbnbTransactionPayout):
-            on_inactive_listing (bool): `true` when the line is on a listing that is inactive in Repull. Still returned, so
-                the payout reconciles.
+            on_inactive_listing (bool): `true` only on a `type: "inactive_listings"` line. Lines on listings that are
+                inactive in Repull (not billed) are not served: each payout's lines on them collapse into ONE
+                `inactive_listings` line carrying their count (`collapsedLineCount`) and summed `amount`, with no confirmation
+                code, reservation, guest or listing. The payout keeps its `paidOutAmount` and its lines still sum to it. Unpaid
+                lines on inactive listings are left out. Activate the listings to see each line. `false` on every other line.
             unavailable_fields (list[str]): What Airbnb's transaction history does not carry, so it is never filled in:
                 `taxes` (those Airbnb remits itself; pass-through tax paid to the host arrives as `Pass Through Tot` lines),
                 `guest_paid_total`, `original_transaction_id`, `currency_conversion`, `management_fee`.
@@ -65,6 +69,8 @@ class AirbnbTransaction:
                 this workspace; `null` when it does not (explicitly unlinked).
             listing_id (None | str | Unset): Airbnb listing id.
             listing_name (None | str | Unset):
+            collapsed_line_count (int | None | Unset): On a `type: "inactive_listings"` line: how many lines on inactive
+                listings it stands for. `null` on every other line.
             guest_name (None | str | Unset):
             nights (int | None | Unset):
             reservation_start_date (datetime.date | None | Unset):
@@ -93,6 +99,7 @@ class AirbnbTransaction:
     reservation_id: None | str | Unset = UNSET
     listing_id: None | str | Unset = UNSET
     listing_name: None | str | Unset = UNSET
+    collapsed_line_count: int | None | Unset = UNSET
     guest_name: None | str | Unset = UNSET
     nights: int | None | Unset = UNSET
     reservation_start_date: datetime.date | None | Unset = UNSET
@@ -188,6 +195,12 @@ class AirbnbTransaction:
         else:
             listing_name = self.listing_name
 
+        collapsed_line_count: int | None | Unset
+        if isinstance(self.collapsed_line_count, Unset):
+            collapsed_line_count = UNSET
+        else:
+            collapsed_line_count = self.collapsed_line_count
+
         guest_name: None | str | Unset
         if isinstance(self.guest_name, Unset):
             guest_name = UNSET
@@ -261,6 +274,8 @@ class AirbnbTransaction:
             field_dict["listingId"] = listing_id
         if listing_name is not UNSET:
             field_dict["listingName"] = listing_name
+        if collapsed_line_count is not UNSET:
+            field_dict["collapsedLineCount"] = collapsed_line_count
         if guest_name is not UNSET:
             field_dict["guestName"] = guest_name
         if nights is not UNSET:
@@ -419,6 +434,16 @@ class AirbnbTransaction:
         listing_name = _parse_listing_name(d.pop("listingName", UNSET))
 
 
+        def _parse_collapsed_line_count(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        collapsed_line_count = _parse_collapsed_line_count(d.pop("collapsedLineCount", UNSET))
+
+
         def _parse_guest_name(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -518,6 +543,7 @@ class AirbnbTransaction:
             reservation_id=reservation_id,
             listing_id=listing_id,
             listing_name=listing_name,
+            collapsed_line_count=collapsed_line_count,
             guest_name=guest_name,
             nights=nights,
             reservation_start_date=reservation_start_date,

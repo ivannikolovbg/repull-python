@@ -135,7 +135,8 @@ def sync_detailed(
      Inventory held for groups (weddings, tours, events): per listing (room type) and night, how many
     units are held and how many are already booked against the hold. Holds made in the PMS appear too,
     refreshed on every sync. Book against a hold with `POST /v1/reservations` → `groupHoldId`. See the
-    Multi-unit bookings, blocks & holds guide.
+    Multi-unit bookings, blocks & holds guide. Units on listings that are inactive in Repull are left
+    out, and a hold only on inactive listings is not listed.
 
     Args:
         listing_id (int | Unset):
@@ -189,7 +190,8 @@ def sync(
      Inventory held for groups (weddings, tours, events): per listing (room type) and night, how many
     units are held and how many are already booked against the hold. Holds made in the PMS appear too,
     refreshed on every sync. Book against a hold with `POST /v1/reservations` → `groupHoldId`. See the
-    Multi-unit bookings, blocks & holds guide.
+    Multi-unit bookings, blocks & holds guide. Units on listings that are inactive in Repull are left
+    out, and a hold only on inactive listings is not listed.
 
     Args:
         listing_id (int | Unset):
@@ -238,7 +240,8 @@ async def asyncio_detailed(
      Inventory held for groups (weddings, tours, events): per listing (room type) and night, how many
     units are held and how many are already booked against the hold. Holds made in the PMS appear too,
     refreshed on every sync. Book against a hold with `POST /v1/reservations` → `groupHoldId`. See the
-    Multi-unit bookings, blocks & holds guide.
+    Multi-unit bookings, blocks & holds guide. Units on listings that are inactive in Repull are left
+    out, and a hold only on inactive listings is not listed.
 
     Args:
         listing_id (int | Unset):
@@ -292,7 +295,8 @@ async def asyncio(
      Inventory held for groups (weddings, tours, events): per listing (room type) and night, how many
     units are held and how many are already booked against the hold. Holds made in the PMS appear too,
     refreshed on every sync. Book against a hold with `POST /v1/reservations` → `groupHoldId`. See the
-    Multi-unit bookings, blocks & holds guide.
+    Multi-unit bookings, blocks & holds guide. Units on listings that are inactive in Repull are left
+    out, and a hold only on inactive listings is not listed.
 
     Args:
         listing_id (int | Unset):

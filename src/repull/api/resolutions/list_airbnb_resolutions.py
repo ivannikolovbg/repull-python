@@ -121,7 +121,9 @@ def sync_detailed(
     changed only in Airbnb's Resolution Center UI, not via API. Use this for visibility and action
     tracking (`suggestedActionText`). The money a resolution moved is in the transactions ledger as
     `Resolution Payout` / `Resolution Adjustment` rows sharing the same reference — join on
-    `resolutionId`. Cursor-paginated, newest first.
+    `resolutionId`. Cursor-paginated, newest first. Cases whose stay is on a listing that is inactive in
+    Repull are left out (they name the stay, the guest and the listing); activate the listing to see
+    them.
 
     Args:
         status (ListAirbnbResolutionsStatus | Unset):
@@ -169,7 +171,9 @@ def sync(
     changed only in Airbnb's Resolution Center UI, not via API. Use this for visibility and action
     tracking (`suggestedActionText`). The money a resolution moved is in the transactions ledger as
     `Resolution Payout` / `Resolution Adjustment` rows sharing the same reference — join on
-    `resolutionId`. Cursor-paginated, newest first.
+    `resolutionId`. Cursor-paginated, newest first. Cases whose stay is on a listing that is inactive in
+    Repull are left out (they name the stay, the guest and the listing); activate the listing to see
+    them.
 
     Args:
         status (ListAirbnbResolutionsStatus | Unset):
@@ -212,7 +216,9 @@ async def asyncio_detailed(
     changed only in Airbnb's Resolution Center UI, not via API. Use this for visibility and action
     tracking (`suggestedActionText`). The money a resolution moved is in the transactions ledger as
     `Resolution Payout` / `Resolution Adjustment` rows sharing the same reference — join on
-    `resolutionId`. Cursor-paginated, newest first.
+    `resolutionId`. Cursor-paginated, newest first. Cases whose stay is on a listing that is inactive in
+    Repull are left out (they name the stay, the guest and the listing); activate the listing to see
+    them.
 
     Args:
         status (ListAirbnbResolutionsStatus | Unset):
@@ -260,7 +266,9 @@ async def asyncio(
     changed only in Airbnb's Resolution Center UI, not via API. Use this for visibility and action
     tracking (`suggestedActionText`). The money a resolution moved is in the transactions ledger as
     `Resolution Payout` / `Resolution Adjustment` rows sharing the same reference — join on
-    `resolutionId`. Cursor-paginated, newest first.
+    `resolutionId`. Cursor-paginated, newest first. Cases whose stay is on a listing that is inactive in
+    Repull are left out (they name the stay, the guest and the listing); activate the listing to see
+    them.
 
     Args:
         status (ListAirbnbResolutionsStatus | Unset):

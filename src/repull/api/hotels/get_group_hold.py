@@ -49,6 +49,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_401
 
+    if response.status_code == 403:
+        response_403 = Error.from_dict(response.json())
+
+
+
+        return response_403
+
     if response.status_code == 404:
         response_404 = Error.from_dict(response.json())
 
@@ -79,7 +86,8 @@ def sync_detailed(
 ) -> Response[Error | GroupHold]:
     """ Get a group hold
 
-     One hold with units held and booked per listing and night.
+     One hold with units held and booked per listing and night. Units on listings that are inactive in
+    Repull are left out; a hold only on inactive listings answers `403 listing_inactive`.
 
     Args:
         id (str):
@@ -112,7 +120,8 @@ def sync(
 ) -> Error | GroupHold | None:
     """ Get a group hold
 
-     One hold with units held and booked per listing and night.
+     One hold with units held and booked per listing and night. Units on listings that are inactive in
+    Repull are left out; a hold only on inactive listings answers `403 listing_inactive`.
 
     Args:
         id (str):
@@ -140,7 +149,8 @@ async def asyncio_detailed(
 ) -> Response[Error | GroupHold]:
     """ Get a group hold
 
-     One hold with units held and booked per listing and night.
+     One hold with units held and booked per listing and night. Units on listings that are inactive in
+    Repull are left out; a hold only on inactive listings answers `403 listing_inactive`.
 
     Args:
         id (str):
@@ -173,7 +183,8 @@ async def asyncio(
 ) -> Error | GroupHold | None:
     """ Get a group hold
 
-     One hold with units held and booked per listing and night.
+     One hold with units held and booked per listing and night. Units on listings that are inactive in
+    Repull are left out; a hold only on inactive listings answers `403 listing_inactive`.
 
     Args:
         id (str):

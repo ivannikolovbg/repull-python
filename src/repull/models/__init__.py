@@ -2266,6 +2266,9 @@ from .transaction_booking_payments_api_type_0_charges_item_rate_type_0 import Tr
 from .transaction_booking_payments_api_type_0_source import TransactionBookingPaymentsApiType0Source
 from .transaction_fees import TransactionFees
 from .transaction_payout import TransactionPayout
+from .transaction_payout_statement_unavailable_reason_type_1 import TransactionPayoutStatementUnavailableReasonType1
+from .transaction_payout_statement_unavailable_reason_type_2_type_1 import TransactionPayoutStatementUnavailableReasonType2Type1
+from .transaction_payout_statement_unavailable_reason_type_3_type_1 import TransactionPayoutStatementUnavailableReasonType3Type1
 from .unit_block import UnitBlock
 from .unit_block_create_request import UnitBlockCreateRequest
 from .unit_block_create_request_guest import UnitBlockCreateRequestGuest
@@ -5099,6 +5102,9 @@ __all__ = (
     "TransactionBookingPaymentsApiType0Source",
     "TransactionFees",
     "TransactionPayout",
+    "TransactionPayoutStatementUnavailableReasonType1",
+    "TransactionPayoutStatementUnavailableReasonType2Type1",
+    "TransactionPayoutStatementUnavailableReasonType3Type1",
     "UnitBlock",
     "UnitBlockCreateRequest",
     "UnitBlockCreateRequestGuest",

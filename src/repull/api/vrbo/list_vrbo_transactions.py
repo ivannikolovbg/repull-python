@@ -124,7 +124,7 @@ def sync_detailed(
     limit: int | Unset = 100,
 
 ) -> Response[Error | ListVrboTransactionsResponse200]:
-    """ List Vrbo transactions (payout ledger)
+    r""" List Vrbo transactions (payout ledger)
 
      The Vrbo payout ledger for this workspace — the counterpart of `GET
     /v1/channels/airbnb/transactions`: every bank deposit Vrbo made to the host, each followed by the
@@ -144,8 +144,11 @@ def sync_detailed(
     day old — or never filled — answers and is refreshed in the background (`dataFreshness.reason`:
     `refreshing` / `never_synced`); `POST` refreshes it now.
 
-    Lines on listings that are inactive in Repull are included and flagged `onInactiveListing: true`, so
-    every deposit reconciles. **Not in Vrbo's payout reports** (`unavailableFields`): the fee split per
+    Lines on listings that are inactive in Repull (not billed) are not served: a deposit's bookings on
+    them collapse into ONE `type: \"inactive_listings\"` line with their count (`collapsedLineCount`)
+    and summed `amount`, and no booking, guest or listing — so the deposit keeps its `paidOutAmount` and
+    its lines still sum to it. Scheduled payouts on inactive listings are left out. Activate the
+    listings to see each line. **Not in Vrbo's payout reports** (`unavailableFields`): the fee split per
     booking, taxes, and the stay's nights and dates — see the reservation for those.
 
     Args:
@@ -201,7 +204,7 @@ def sync(
     limit: int | Unset = 100,
 
 ) -> Error | ListVrboTransactionsResponse200 | None:
-    """ List Vrbo transactions (payout ledger)
+    r""" List Vrbo transactions (payout ledger)
 
      The Vrbo payout ledger for this workspace — the counterpart of `GET
     /v1/channels/airbnb/transactions`: every bank deposit Vrbo made to the host, each followed by the
@@ -221,8 +224,11 @@ def sync(
     day old — or never filled — answers and is refreshed in the background (`dataFreshness.reason`:
     `refreshing` / `never_synced`); `POST` refreshes it now.
 
-    Lines on listings that are inactive in Repull are included and flagged `onInactiveListing: true`, so
-    every deposit reconciles. **Not in Vrbo's payout reports** (`unavailableFields`): the fee split per
+    Lines on listings that are inactive in Repull (not billed) are not served: a deposit's bookings on
+    them collapse into ONE `type: \"inactive_listings\"` line with their count (`collapsedLineCount`)
+    and summed `amount`, and no booking, guest or listing — so the deposit keeps its `paidOutAmount` and
+    its lines still sum to it. Scheduled payouts on inactive listings are left out. Activate the
+    listings to see each line. **Not in Vrbo's payout reports** (`unavailableFields`): the fee split per
     booking, taxes, and the stay's nights and dates — see the reservation for those.
 
     Args:
@@ -273,7 +279,7 @@ async def asyncio_detailed(
     limit: int | Unset = 100,
 
 ) -> Response[Error | ListVrboTransactionsResponse200]:
-    """ List Vrbo transactions (payout ledger)
+    r""" List Vrbo transactions (payout ledger)
 
      The Vrbo payout ledger for this workspace — the counterpart of `GET
     /v1/channels/airbnb/transactions`: every bank deposit Vrbo made to the host, each followed by the
@@ -293,8 +299,11 @@ async def asyncio_detailed(
     day old — or never filled — answers and is refreshed in the background (`dataFreshness.reason`:
     `refreshing` / `never_synced`); `POST` refreshes it now.
 
-    Lines on listings that are inactive in Repull are included and flagged `onInactiveListing: true`, so
-    every deposit reconciles. **Not in Vrbo's payout reports** (`unavailableFields`): the fee split per
+    Lines on listings that are inactive in Repull (not billed) are not served: a deposit's bookings on
+    them collapse into ONE `type: \"inactive_listings\"` line with their count (`collapsedLineCount`)
+    and summed `amount`, and no booking, guest or listing — so the deposit keeps its `paidOutAmount` and
+    its lines still sum to it. Scheduled payouts on inactive listings are left out. Activate the
+    listings to see each line. **Not in Vrbo's payout reports** (`unavailableFields`): the fee split per
     booking, taxes, and the stay's nights and dates — see the reservation for those.
 
     Args:
@@ -350,7 +359,7 @@ async def asyncio(
     limit: int | Unset = 100,
 
 ) -> Error | ListVrboTransactionsResponse200 | None:
-    """ List Vrbo transactions (payout ledger)
+    r""" List Vrbo transactions (payout ledger)
 
      The Vrbo payout ledger for this workspace — the counterpart of `GET
     /v1/channels/airbnb/transactions`: every bank deposit Vrbo made to the host, each followed by the
@@ -370,8 +379,11 @@ async def asyncio(
     day old — or never filled — answers and is refreshed in the background (`dataFreshness.reason`:
     `refreshing` / `never_synced`); `POST` refreshes it now.
 
-    Lines on listings that are inactive in Repull are included and flagged `onInactiveListing: true`, so
-    every deposit reconciles. **Not in Vrbo's payout reports** (`unavailableFields`): the fee split per
+    Lines on listings that are inactive in Repull (not billed) are not served: a deposit's bookings on
+    them collapse into ONE `type: \"inactive_listings\"` line with their count (`collapsedLineCount`)
+    and summed `amount`, and no booking, guest or listing — so the deposit keeps its `paidOutAmount` and
+    its lines still sum to it. Scheduled payouts on inactive listings are left out. Activate the
+    listings to see each line. **Not in Vrbo's payout reports** (`unavailableFields`): the fee split per
     booking, taxes, and the stay's nights and dates — see the reservation for those.
 
     Args:

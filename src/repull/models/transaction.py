@@ -41,7 +41,9 @@ class Transaction:
             is_payout (bool): `true` when this is money that reached the host (a payout).
             fees (TransactionFees):
             payout (TransactionPayout):
-            type_ (None | str | Unset): Transaction type: `Payout`, `Reservation`, `Refund`, … Example: Payout.
+            type_ (None | str | Unset): Transaction type: `Payout`, `Reservation`, `Refund`, … — or `inactive_listings`: the
+                one row that stands for a payout's rows on listings inactive in Repull (see `onInactiveListing`). Example:
+                Payout.
             status (None | str | Unset): Normalized settlement status (`COMPLETED` / `UPCOMING`; the raw value passes
                 through when it maps to neither). Example: COMPLETED.
             date (None | str | Unset): Transaction / payout date (the channel's display form or ISO). Example: 27 Aug 2026.
@@ -51,6 +53,13 @@ class Transaction:
             confirmation_code (None | str | Unset):  Example: 5463377687.
             reservation_id (int | None | Unset):
             listing_id (int | None | Unset):
+            on_inactive_listing (bool | Unset): `true` only on a `type: "inactive_listings"` row. Rows on listings inactive
+                in Repull (not billed) are not served: a payout's rows on them collapse into ONE `inactive_listings` row with
+                their count (`collapsedLineCount`) and summed `amount`, and no confirmation code, reservation, listing or
+                Booking.com breakdown, so a payout's rows still sum to it. Rows on inactive listings that belong to no payout
+                are left out. Activate the listings to see each row.
+            collapsed_line_count (int | None | Unset): On a `type: "inactive_listings"` row: how many rows on inactive
+                listings it stands for. `null` on every other row.
             synced_at (datetime.datetime | None | Unset):
             booking_payments_api (None | TransactionBookingPaymentsApiType0 | Unset): Booking.com only: the booking's payout
                 and price breakdown as Booking.com's Payments API reports it (read when Booking.com notifies a payout change).
@@ -71,6 +80,8 @@ class Transaction:
     confirmation_code: None | str | Unset = UNSET
     reservation_id: int | None | Unset = UNSET
     listing_id: int | None | Unset = UNSET
+    on_inactive_listing: bool | Unset = UNSET
+    collapsed_line_count: int | None | Unset = UNSET
     synced_at: datetime.datetime | None | Unset = UNSET
     booking_payments_api: None | TransactionBookingPaymentsApiType0 | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -149,6 +160,14 @@ class Transaction:
         else:
             listing_id = self.listing_id
 
+        on_inactive_listing = self.on_inactive_listing
+
+        collapsed_line_count: int | None | Unset
+        if isinstance(self.collapsed_line_count, Unset):
+            collapsed_line_count = UNSET
+        else:
+            collapsed_line_count = self.collapsed_line_count
+
         synced_at: None | str | Unset
         if isinstance(self.synced_at, Unset):
             synced_at = UNSET
@@ -193,6 +212,10 @@ class Transaction:
             field_dict["reservationId"] = reservation_id
         if listing_id is not UNSET:
             field_dict["listingId"] = listing_id
+        if on_inactive_listing is not UNSET:
+            field_dict["onInactiveListing"] = on_inactive_listing
+        if collapsed_line_count is not UNSET:
+            field_dict["collapsedLineCount"] = collapsed_line_count
         if synced_at is not UNSET:
             field_dict["syncedAt"] = synced_at
         if booking_payments_api is not UNSET:
@@ -326,6 +349,18 @@ class Transaction:
         listing_id = _parse_listing_id(d.pop("listingId", UNSET))
 
 
+        on_inactive_listing = d.pop("onInactiveListing", UNSET)
+
+        def _parse_collapsed_line_count(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        collapsed_line_count = _parse_collapsed_line_count(d.pop("collapsedLineCount", UNSET))
+
+
         def _parse_synced_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
@@ -381,6 +416,8 @@ class Transaction:
             confirmation_code=confirmation_code,
             reservation_id=reservation_id,
             listing_id=listing_id,
+            on_inactive_listing=on_inactive_listing,
+            collapsed_line_count=collapsed_line_count,
             synced_at=synced_at,
             booking_payments_api=booking_payments_api,
         )

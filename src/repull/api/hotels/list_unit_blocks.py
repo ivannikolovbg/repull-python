@@ -137,7 +137,8 @@ def sync_detailed(
     the PMS appear too, refreshed on every sync. One entry per block, with every unit it covers.
     Overlapping filter: `startDate`/`endDate` return blocks that touch the range. Blocked units count as
     taken in `GET /v1/availability/{propertyId}` → `units`. See the Multi-unit bookings, blocks & holds
-    guide.
+    guide. Units on listings that are inactive in Repull are left out, and a block only on inactive
+    listings is not listed.
 
     Args:
         listing_id (int | Unset):
@@ -193,7 +194,8 @@ def sync(
     the PMS appear too, refreshed on every sync. One entry per block, with every unit it covers.
     Overlapping filter: `startDate`/`endDate` return blocks that touch the range. Blocked units count as
     taken in `GET /v1/availability/{propertyId}` → `units`. See the Multi-unit bookings, blocks & holds
-    guide.
+    guide. Units on listings that are inactive in Repull are left out, and a block only on inactive
+    listings is not listed.
 
     Args:
         listing_id (int | Unset):
@@ -244,7 +246,8 @@ async def asyncio_detailed(
     the PMS appear too, refreshed on every sync. One entry per block, with every unit it covers.
     Overlapping filter: `startDate`/`endDate` return blocks that touch the range. Blocked units count as
     taken in `GET /v1/availability/{propertyId}` → `units`. See the Multi-unit bookings, blocks & holds
-    guide.
+    guide. Units on listings that are inactive in Repull are left out, and a block only on inactive
+    listings is not listed.
 
     Args:
         listing_id (int | Unset):
@@ -300,7 +303,8 @@ async def asyncio(
     the PMS appear too, refreshed on every sync. One entry per block, with every unit it covers.
     Overlapping filter: `startDate`/`endDate` return blocks that touch the range. Blocked units count as
     taken in `GET /v1/availability/{propertyId}` → `units`. See the Multi-unit bookings, blocks & holds
-    guide.
+    guide. Units on listings that are inactive in Repull are left out, and a block only on inactive
+    listings is not listed.
 
     Args:
         listing_id (int | Unset):

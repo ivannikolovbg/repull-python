@@ -8,6 +8,9 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.transaction_payout_statement_unavailable_reason_type_1 import TransactionPayoutStatementUnavailableReasonType1
+from ..models.transaction_payout_statement_unavailable_reason_type_2_type_1 import TransactionPayoutStatementUnavailableReasonType2Type1
+from ..models.transaction_payout_statement_unavailable_reason_type_3_type_1 import TransactionPayoutStatementUnavailableReasonType3Type1
 from ..types import UNSET, Unset
 from typing import cast
 
@@ -34,6 +37,12 @@ class TransactionPayout:
                 — no channel session needed. Null when none is stored.
             statement_id (None | str | Unset): The channel's own numeric statement id (Booking.com, e.g. "010747030095").
                 Null when none. Example: 010747030095.
+            statement_unavailable_reason (None | TransactionPayoutStatementUnavailableReasonType1 |
+                TransactionPayoutStatementUnavailableReasonType2Type1 | TransactionPayoutStatementUnavailableReasonType3Type1 |
+                Unset): Why `statementUrl` is null although a statement is stored: `covers_inactive_listings` — the statement
+                lists bookings on listings inactive in Repull, and a statement cannot be redacted (`GET
+                /v1/transactions/{id}/statement` answers `403 listing_inactive`). Activate those listings to download it. Null
+                otherwise.
      """
 
     payout_id: None | str
@@ -42,6 +51,7 @@ class TransactionPayout:
     bank_destination: None | str | Unset = UNSET
     statement_url: None | str | Unset = UNSET
     statement_id: None | str | Unset = UNSET
+    statement_unavailable_reason: None | TransactionPayoutStatementUnavailableReasonType1 | TransactionPayoutStatementUnavailableReasonType2Type1 | TransactionPayoutStatementUnavailableReasonType3Type1 | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -76,6 +86,18 @@ class TransactionPayout:
         else:
             statement_id = self.statement_id
 
+        statement_unavailable_reason: None | str | Unset
+        if isinstance(self.statement_unavailable_reason, Unset):
+            statement_unavailable_reason = UNSET
+        elif isinstance(self.statement_unavailable_reason, TransactionPayoutStatementUnavailableReasonType1):
+            statement_unavailable_reason = self.statement_unavailable_reason.value
+        elif isinstance(self.statement_unavailable_reason, TransactionPayoutStatementUnavailableReasonType2Type1):
+            statement_unavailable_reason = self.statement_unavailable_reason.value
+        elif isinstance(self.statement_unavailable_reason, TransactionPayoutStatementUnavailableReasonType3Type1):
+            statement_unavailable_reason = self.statement_unavailable_reason.value
+        else:
+            statement_unavailable_reason = self.statement_unavailable_reason
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -90,6 +112,8 @@ class TransactionPayout:
             field_dict["statementUrl"] = statement_url
         if statement_id is not UNSET:
             field_dict["statementId"] = statement_id
+        if statement_unavailable_reason is not UNSET:
+            field_dict["statementUnavailableReason"] = statement_unavailable_reason
 
         return field_dict
 
@@ -152,6 +176,46 @@ class TransactionPayout:
         statement_id = _parse_statement_id(d.pop("statementId", UNSET))
 
 
+        def _parse_statement_unavailable_reason(data: object) -> None | TransactionPayoutStatementUnavailableReasonType1 | TransactionPayoutStatementUnavailableReasonType2Type1 | TransactionPayoutStatementUnavailableReasonType3Type1 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                statement_unavailable_reason_type_1 = TransactionPayoutStatementUnavailableReasonType1(data)
+
+
+
+                return statement_unavailable_reason_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                statement_unavailable_reason_type_2_type_1 = TransactionPayoutStatementUnavailableReasonType2Type1(data)
+
+
+
+                return statement_unavailable_reason_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                statement_unavailable_reason_type_3_type_1 = TransactionPayoutStatementUnavailableReasonType3Type1(data)
+
+
+
+                return statement_unavailable_reason_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | TransactionPayoutStatementUnavailableReasonType1 | TransactionPayoutStatementUnavailableReasonType2Type1 | TransactionPayoutStatementUnavailableReasonType3Type1 | Unset, data)
+
+        statement_unavailable_reason = _parse_statement_unavailable_reason(d.pop("statementUnavailableReason", UNSET))
+
+
         transaction_payout = cls(
             payout_id=payout_id,
             payout_date=payout_date,
@@ -159,6 +223,7 @@ class TransactionPayout:
             bank_destination=bank_destination,
             statement_url=statement_url,
             statement_id=statement_id,
+            statement_unavailable_reason=statement_unavailable_reason,
         )
 
 
