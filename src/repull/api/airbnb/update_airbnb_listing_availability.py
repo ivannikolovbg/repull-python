@@ -129,12 +129,13 @@ def sync_detailed(
     `\"OUTSIDE_RESERVATION\"` for dates held by a booking made on another channel.
 
     **Errors:** `403 listing_not_api_connected` — Airbnb was never told to sync this listing (its
-    `syncCategory` is `none`); the host must switch API sync on for it in Airbnb, reconnecting the
-    account will not help. `403 connection_reauth_required` — Airbnb no longer accepts the connection at
-    all (reconnect; retrying won't help). `403 listing_inactive` — the listing is inactive. `404
-    not_found` — no Airbnb-connected listing with this id in the workspace. `422 airbnb_rejected` —
-    Airbnb refused the change; `message` carries its reason. `429 airbnb_rate_limited` — back off. `502
-    airbnb_error` — Airbnb outage or timeout; retry.
+    `syncCategory` is `none`); reconnect the Airbnb account with Full access (the import that follows
+    switches every listing on) or use the `relist` action on `POST /v1/channels/airbnb/listings/{id}`;
+    there is no setting for it in Airbnb. `403 connection_reauth_required` — Airbnb no longer accepts
+    the connection at all (reconnect; retrying won't help). `403 listing_inactive` — the listing is
+    inactive. `404 not_found` — no Airbnb-connected listing with this id in the workspace. `422
+    airbnb_rejected` — Airbnb refused the change; `message` carries its reason. `429
+    airbnb_rate_limited` — back off. `502 airbnb_error` — Airbnb outage or timeout; retry.
 
     **Nights a reservation holds.** Airbnb receives every operation as sent, but Repull's calendar never
     opens a night a reservation (from any channel) holds, so the next calendar push from Repull closes
@@ -199,12 +200,13 @@ def sync(
     `\"OUTSIDE_RESERVATION\"` for dates held by a booking made on another channel.
 
     **Errors:** `403 listing_not_api_connected` — Airbnb was never told to sync this listing (its
-    `syncCategory` is `none`); the host must switch API sync on for it in Airbnb, reconnecting the
-    account will not help. `403 connection_reauth_required` — Airbnb no longer accepts the connection at
-    all (reconnect; retrying won't help). `403 listing_inactive` — the listing is inactive. `404
-    not_found` — no Airbnb-connected listing with this id in the workspace. `422 airbnb_rejected` —
-    Airbnb refused the change; `message` carries its reason. `429 airbnb_rate_limited` — back off. `502
-    airbnb_error` — Airbnb outage or timeout; retry.
+    `syncCategory` is `none`); reconnect the Airbnb account with Full access (the import that follows
+    switches every listing on) or use the `relist` action on `POST /v1/channels/airbnb/listings/{id}`;
+    there is no setting for it in Airbnb. `403 connection_reauth_required` — Airbnb no longer accepts
+    the connection at all (reconnect; retrying won't help). `403 listing_inactive` — the listing is
+    inactive. `404 not_found` — no Airbnb-connected listing with this id in the workspace. `422
+    airbnb_rejected` — Airbnb refused the change; `message` carries its reason. `429
+    airbnb_rate_limited` — back off. `502 airbnb_error` — Airbnb outage or timeout; retry.
 
     **Nights a reservation holds.** Airbnb receives every operation as sent, but Repull's calendar never
     opens a night a reservation (from any channel) holds, so the next calendar push from Repull closes
@@ -264,12 +266,13 @@ async def asyncio_detailed(
     `\"OUTSIDE_RESERVATION\"` for dates held by a booking made on another channel.
 
     **Errors:** `403 listing_not_api_connected` — Airbnb was never told to sync this listing (its
-    `syncCategory` is `none`); the host must switch API sync on for it in Airbnb, reconnecting the
-    account will not help. `403 connection_reauth_required` — Airbnb no longer accepts the connection at
-    all (reconnect; retrying won't help). `403 listing_inactive` — the listing is inactive. `404
-    not_found` — no Airbnb-connected listing with this id in the workspace. `422 airbnb_rejected` —
-    Airbnb refused the change; `message` carries its reason. `429 airbnb_rate_limited` — back off. `502
-    airbnb_error` — Airbnb outage or timeout; retry.
+    `syncCategory` is `none`); reconnect the Airbnb account with Full access (the import that follows
+    switches every listing on) or use the `relist` action on `POST /v1/channels/airbnb/listings/{id}`;
+    there is no setting for it in Airbnb. `403 connection_reauth_required` — Airbnb no longer accepts
+    the connection at all (reconnect; retrying won't help). `403 listing_inactive` — the listing is
+    inactive. `404 not_found` — no Airbnb-connected listing with this id in the workspace. `422
+    airbnb_rejected` — Airbnb refused the change; `message` carries its reason. `429
+    airbnb_rate_limited` — back off. `502 airbnb_error` — Airbnb outage or timeout; retry.
 
     **Nights a reservation holds.** Airbnb receives every operation as sent, but Repull's calendar never
     opens a night a reservation (from any channel) holds, so the next calendar push from Repull closes
@@ -334,12 +337,13 @@ async def asyncio(
     `\"OUTSIDE_RESERVATION\"` for dates held by a booking made on another channel.
 
     **Errors:** `403 listing_not_api_connected` — Airbnb was never told to sync this listing (its
-    `syncCategory` is `none`); the host must switch API sync on for it in Airbnb, reconnecting the
-    account will not help. `403 connection_reauth_required` — Airbnb no longer accepts the connection at
-    all (reconnect; retrying won't help). `403 listing_inactive` — the listing is inactive. `404
-    not_found` — no Airbnb-connected listing with this id in the workspace. `422 airbnb_rejected` —
-    Airbnb refused the change; `message` carries its reason. `429 airbnb_rate_limited` — back off. `502
-    airbnb_error` — Airbnb outage or timeout; retry.
+    `syncCategory` is `none`); reconnect the Airbnb account with Full access (the import that follows
+    switches every listing on) or use the `relist` action on `POST /v1/channels/airbnb/listings/{id}`;
+    there is no setting for it in Airbnb. `403 connection_reauth_required` — Airbnb no longer accepts
+    the connection at all (reconnect; retrying won't help). `403 listing_inactive` — the listing is
+    inactive. `404 not_found` — no Airbnb-connected listing with this id in the workspace. `422
+    airbnb_rejected` — Airbnb refused the change; `message` carries its reason. `429
+    airbnb_rate_limited` — back off. `502 airbnb_error` — Airbnb outage or timeout; retry.
 
     **Nights a reservation holds.** Airbnb receives every operation as sent, but Repull's calendar never
     opens a night a reservation (from any channel) holds, so the next calendar push from Repull closes

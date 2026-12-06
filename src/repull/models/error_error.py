@@ -81,7 +81,7 @@ class ErrorError:
             retry_after (int | Unset): Seconds the client should wait before retrying. Mirrors the `Retry-After` HTTP
                 header. Present on rate-limit responses and on transient upstream failures that are safe to retry. Example: 60.
             tier (str | Unset): The plan the request was counted against. Present on quota refusals (`rate_limit_exceeded`,
-                `daily_limit_exceeded`, `credits_exhausted`). Example: free.
+                `daily_limit_exceeded`, `credits_exhausted`) and on `billing_required`. Example: free.
             scope (str | Unset): Which limit refused the request: `monthly` (the plan's request quota), `daily` (the daily
                 loop guard), the daily AI quota, or `per_api_key` (the per-minute limiter: wait `Retry-After`, nothing else).
                 Example: monthly.
@@ -92,6 +92,8 @@ class ErrorError:
             spend_cap_usd (float | Unset): Your monthly spend cap in USD. Present on `spend_cap_reached`. Example: 50.
             spent_usd (float | Unset): Spent this month on requests beyond your plan's quota, in USD. Present on
                 `spend_cap_reached`. Example: 50.
+            billing_url (str | Unset): Where to pay for the plan: the payment link set for your account, or the dashboard
+                billing page. Present on `billing_required` (HTTP 402). Example: https://repull.dev/dashboard/billing.
             projected_monthly_requests (int | Unset): This month's requests extrapolated to the whole month — the usage
                 `upgrade` was sized for. Present with `upgrade`. Example: 2858.
             upgrade (ErrorErrorUpgrade | Unset): The cheapest plan that covers your usage. Present on the monthly quota
@@ -131,6 +133,7 @@ class ErrorError:
     resets_at: datetime.datetime | Unset = UNSET
     spend_cap_usd: float | Unset = UNSET
     spent_usd: float | Unset = UNSET
+    billing_url: str | Unset = UNSET
     projected_monthly_requests: int | Unset = UNSET
     upgrade: ErrorErrorUpgrade | Unset = UNSET
     credits_: ErrorErrorCredits | Unset = UNSET
@@ -217,6 +220,8 @@ class ErrorError:
 
         spent_usd = self.spent_usd
 
+        billing_url = self.billing_url
+
         projected_monthly_requests = self.projected_monthly_requests
 
         upgrade: dict[str, Any] | Unset = UNSET
@@ -281,6 +286,8 @@ class ErrorError:
             field_dict["spend_cap_usd"] = spend_cap_usd
         if spent_usd is not UNSET:
             field_dict["spent_usd"] = spent_usd
+        if billing_url is not UNSET:
+            field_dict["billing_url"] = billing_url
         if projected_monthly_requests is not UNSET:
             field_dict["projected_monthly_requests"] = projected_monthly_requests
         if upgrade is not UNSET:
@@ -372,6 +379,8 @@ class ErrorError:
 
         spent_usd = d.pop("spent_usd", UNSET)
 
+        billing_url = d.pop("billing_url", UNSET)
+
         projected_monthly_requests = d.pop("projected_monthly_requests", UNSET)
 
         _upgrade = d.pop("upgrade", UNSET)
@@ -430,6 +439,7 @@ class ErrorError:
             resets_at=resets_at,
             spend_cap_usd=spend_cap_usd,
             spent_usd=spent_usd,
+            billing_url=billing_url,
             projected_monthly_requests=projected_monthly_requests,
             upgrade=upgrade,
             credits_=credits_,

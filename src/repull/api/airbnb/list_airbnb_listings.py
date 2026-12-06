@@ -119,9 +119,11 @@ def sync_detailed(
     listing API sync decision (`sync_all`, `sync_rates_and_availability`, or `none`) — and `writable`,
     which is `false` exactly when that category is `none`. Airbnb authorises sync one listing at a time,
     so a connected account can still hold listings Airbnb refuses every write to; a write to one of
-    those returns `403 listing_not_api_connected` before anything is sent, and reconnecting the account
-    does not change it (the host must switch the listing on in Airbnb). Check `writable` here before a
-    portfolio-wide push instead of discovering it one 403 at a time.
+    those returns `403 listing_not_api_connected` before anything is sent, until Repull switches the
+    listing on: reconnect the account with Full access (the import that follows switches every listing
+    on), or use the `relist` action on `POST /v1/channels/airbnb/listings/{id}` for one listing. There
+    is no setting for it in Airbnb. Check `writable` here before a portfolio-wide push instead of
+    discovering it one 403 at a time.
 
     Inactive listings are left out unless `?status=inactive|all` asks for them; they then come back with
     identity fields only — `listingId`, `name`, `city`, `status`, `inactiveReason` (`plan_limit`,
@@ -188,9 +190,11 @@ def sync(
     listing API sync decision (`sync_all`, `sync_rates_and_availability`, or `none`) — and `writable`,
     which is `false` exactly when that category is `none`. Airbnb authorises sync one listing at a time,
     so a connected account can still hold listings Airbnb refuses every write to; a write to one of
-    those returns `403 listing_not_api_connected` before anything is sent, and reconnecting the account
-    does not change it (the host must switch the listing on in Airbnb). Check `writable` here before a
-    portfolio-wide push instead of discovering it one 403 at a time.
+    those returns `403 listing_not_api_connected` before anything is sent, until Repull switches the
+    listing on: reconnect the account with Full access (the import that follows switches every listing
+    on), or use the `relist` action on `POST /v1/channels/airbnb/listings/{id}` for one listing. There
+    is no setting for it in Airbnb. Check `writable` here before a portfolio-wide push instead of
+    discovering it one 403 at a time.
 
     Inactive listings are left out unless `?status=inactive|all` asks for them; they then come back with
     identity fields only — `listingId`, `name`, `city`, `status`, `inactiveReason` (`plan_limit`,
@@ -252,9 +256,11 @@ async def asyncio_detailed(
     listing API sync decision (`sync_all`, `sync_rates_and_availability`, or `none`) — and `writable`,
     which is `false` exactly when that category is `none`. Airbnb authorises sync one listing at a time,
     so a connected account can still hold listings Airbnb refuses every write to; a write to one of
-    those returns `403 listing_not_api_connected` before anything is sent, and reconnecting the account
-    does not change it (the host must switch the listing on in Airbnb). Check `writable` here before a
-    portfolio-wide push instead of discovering it one 403 at a time.
+    those returns `403 listing_not_api_connected` before anything is sent, until Repull switches the
+    listing on: reconnect the account with Full access (the import that follows switches every listing
+    on), or use the `relist` action on `POST /v1/channels/airbnb/listings/{id}` for one listing. There
+    is no setting for it in Airbnb. Check `writable` here before a portfolio-wide push instead of
+    discovering it one 403 at a time.
 
     Inactive listings are left out unless `?status=inactive|all` asks for them; they then come back with
     identity fields only — `listingId`, `name`, `city`, `status`, `inactiveReason` (`plan_limit`,
@@ -321,9 +327,11 @@ async def asyncio(
     listing API sync decision (`sync_all`, `sync_rates_and_availability`, or `none`) — and `writable`,
     which is `false` exactly when that category is `none`. Airbnb authorises sync one listing at a time,
     so a connected account can still hold listings Airbnb refuses every write to; a write to one of
-    those returns `403 listing_not_api_connected` before anything is sent, and reconnecting the account
-    does not change it (the host must switch the listing on in Airbnb). Check `writable` here before a
-    portfolio-wide push instead of discovering it one 403 at a time.
+    those returns `403 listing_not_api_connected` before anything is sent, until Repull switches the
+    listing on: reconnect the account with Full access (the import that follows switches every listing
+    on), or use the `relist` action on `POST /v1/channels/airbnb/listings/{id}` for one listing. There
+    is no setting for it in Airbnb. Check `writable` here before a portfolio-wide push instead of
+    discovering it one 403 at a time.
 
     Inactive listings are left out unless `?status=inactive|all` asks for them; they then come back with
     identity fields only — `listingId`, `name`, `city`, `status`, `inactiveReason` (`plan_limit`,

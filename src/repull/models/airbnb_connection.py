@@ -53,8 +53,9 @@ class AirbnbConnection:
                 - `sync_rates_and_availability` — Repull manages rates and availability; listing content is managed by the host
                 on Airbnb.
                 - `none` — the listing is **not** connected to Repull on Airbnb's side. Every write to it is refused with `403
-                listing_not_api_connected`; reconnecting the Airbnb account does not change this, the host must switch the
-                listing on in Airbnb.
+                listing_not_api_connected`; Repull switches it on through Airbnb's API (there is no setting for it in Airbnb):
+                reconnect the account with Full access, or use the `relist` action on `POST /v1/channels/airbnb/listings/{id}`
+                for one listing.
 
                 `null` when the listing has not synced yet. Not to be confused with `syncEnabled`, which is a Repull-side flag
                 and says nothing about what Airbnb accepts. Example: sync_all.
