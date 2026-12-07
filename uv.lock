@@ -475,7 +475,7 @@ wheels = [
 
 [[package]]
 name = "repull-sdk"
-version = "0.2.78"
+version = "0.2.79"
 source = { editable = "." }
 dependencies = [
     { name = "attrs" },

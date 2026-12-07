@@ -27,7 +27,7 @@ T = TypeVar("T", bound="StartConnectionImportResponse202Data")
 class StartConnectionImportResponse202Data:
     """ 
         Attributes:
-            connection (str): The connection handle, e.g. `airbnb:1234567`.
+            connection (str): The connection handle, e.g. `airbnb:1234567` or `hostaway:27434`.
             scope (StartConnectionImportResponse202DataScope):
             status (StartConnectionImportResponse202DataStatus): `queued`: the import was started or resumed (`202`).
                 Booking.com Extranet, Vrbo and Expedia only (`200`): `running` when an import is already running and
@@ -36,9 +36,10 @@ class StartConnectionImportResponse202Data:
                 `null` for `up_to_date`.
             import_id (None | str): The import's id on `GET /v1/connections/{id}/imports` and in the `account.import.*`
                 webhooks.
-            replaced_import_id (None | str): Airbnb `full`: an earlier import of this account that no worker had picked up,
-                closed as `failed` (`did_not_start`) and replaced by this one. Booking.com Extranet and Vrbo: the earlier import
-                that stopped (partial, failed or stalled) and that this one takes over from.
+            replaced_import_id (None | str): Airbnb and PMS `full`: an earlier import of this account that no worker had
+                picked up, closed as `failed` (`did_not_start`) and replaced by this one (PMS `listings` too). Booking.com
+                Extranet and Vrbo: the earlier import that stopped (partial, failed or stalled) and that this one takes over
+                from.
      """
 
     connection: str

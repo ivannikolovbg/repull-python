@@ -24,10 +24,10 @@ T = TypeVar("T", bound="StartConnectionImportBody")
 class StartConnectionImportBody:
     """ 
         Attributes:
-            scope (StartConnectionImportBodyScope | Unset): What to import. `full` = the first-connect import again
-                (listings, calendars, reservations, payouts, reviews, conversations), for an account that has never fully
-                imported. `listings` = the account's listings with their calendars. Omit to let Repull choose: `full` for an
-                account that has never fully imported, else `listings`.
+            scope (StartConnectionImportBodyScope | Unset): What to import. `full` = the first-connect import again (Airbnb:
+                listings, calendars, reservations, payouts, reviews, conversations; PMS: listings, reservations, calendars), for
+                an account that has never fully imported. `listings` = the account's listings with their calendars. Omit to let
+                Repull choose: `full` for an account that has never fully imported, else `listings`.
      """
 
     scope: StartConnectionImportBodyScope | Unset = UNSET
