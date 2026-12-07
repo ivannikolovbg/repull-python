@@ -106,7 +106,8 @@ def sync_detailed(
     list, also a transaction's `reference`). Read-only (see the list endpoint). The amounts moved are in
     the transactions ledger — join `resolutionId` to a transaction's `reference`. 404 when it isn't in
     this workspace (POST the list endpoint to refresh first). Returns `403 listing_inactive` when the
-    case's stay is on a listing that is inactive in Repull.
+    case's stay is on a listing that is inactive in Repull, and `404` for a case tied to no listing in
+    the workspace when its Airbnb account has no active listing.
 
     Args:
         id (str):
@@ -146,7 +147,8 @@ def sync(
     list, also a transaction's `reference`). Read-only (see the list endpoint). The amounts moved are in
     the transactions ledger — join `resolutionId` to a transaction's `reference`. 404 when it isn't in
     this workspace (POST the list endpoint to refresh first). Returns `403 listing_inactive` when the
-    case's stay is on a listing that is inactive in Repull.
+    case's stay is on a listing that is inactive in Repull, and `404` for a case tied to no listing in
+    the workspace when its Airbnb account has no active listing.
 
     Args:
         id (str):
@@ -181,7 +183,8 @@ async def asyncio_detailed(
     list, also a transaction's `reference`). Read-only (see the list endpoint). The amounts moved are in
     the transactions ledger — join `resolutionId` to a transaction's `reference`. 404 when it isn't in
     this workspace (POST the list endpoint to refresh first). Returns `403 listing_inactive` when the
-    case's stay is on a listing that is inactive in Repull.
+    case's stay is on a listing that is inactive in Repull, and `404` for a case tied to no listing in
+    the workspace when its Airbnb account has no active listing.
 
     Args:
         id (str):
@@ -221,7 +224,8 @@ async def asyncio(
     list, also a transaction's `reference`). Read-only (see the list endpoint). The amounts moved are in
     the transactions ledger — join `resolutionId` to a transaction's `reference`. 404 when it isn't in
     this workspace (POST the list endpoint to refresh first). Returns `403 listing_inactive` when the
-    case's stay is on a listing that is inactive in Repull.
+    case's stay is on a listing that is inactive in Repull, and `404` for a case tied to no listing in
+    the workspace when its Airbnb account has no active listing.
 
     Args:
         id (str):

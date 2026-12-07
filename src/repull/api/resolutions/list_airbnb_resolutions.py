@@ -123,7 +123,8 @@ def sync_detailed(
     `Resolution Payout` / `Resolution Adjustment` rows sharing the same reference — join on
     `resolutionId`. Cursor-paginated, newest first. Cases whose stay is on a listing that is inactive in
     Repull are left out (they name the stay, the guest and the listing); activate the listing to see
-    them.
+    them. A case tied to no listing in the workspace is listed only when its Airbnb account has an
+    active listing.
 
     Args:
         status (ListAirbnbResolutionsStatus | Unset):
@@ -173,7 +174,8 @@ def sync(
     `Resolution Payout` / `Resolution Adjustment` rows sharing the same reference — join on
     `resolutionId`. Cursor-paginated, newest first. Cases whose stay is on a listing that is inactive in
     Repull are left out (they name the stay, the guest and the listing); activate the listing to see
-    them.
+    them. A case tied to no listing in the workspace is listed only when its Airbnb account has an
+    active listing.
 
     Args:
         status (ListAirbnbResolutionsStatus | Unset):
@@ -218,7 +220,8 @@ async def asyncio_detailed(
     `Resolution Payout` / `Resolution Adjustment` rows sharing the same reference — join on
     `resolutionId`. Cursor-paginated, newest first. Cases whose stay is on a listing that is inactive in
     Repull are left out (they name the stay, the guest and the listing); activate the listing to see
-    them.
+    them. A case tied to no listing in the workspace is listed only when its Airbnb account has an
+    active listing.
 
     Args:
         status (ListAirbnbResolutionsStatus | Unset):
@@ -268,7 +271,8 @@ async def asyncio(
     `Resolution Payout` / `Resolution Adjustment` rows sharing the same reference — join on
     `resolutionId`. Cursor-paginated, newest first. Cases whose stay is on a listing that is inactive in
     Repull are left out (they name the stay, the guest and the listing); activate the listing to see
-    them.
+    them. A case tied to no listing in the workspace is listed only when its Airbnb account has an
+    active listing.
 
     Args:
         status (ListAirbnbResolutionsStatus | Unset):

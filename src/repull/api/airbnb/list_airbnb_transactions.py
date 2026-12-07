@@ -145,7 +145,7 @@ def sync_detailed(
     cursor: str | Unset = UNSET,
 
 ) -> Response[Error | ListAirbnbTransactionsResponse200]:
-    r""" List Airbnb transactions (settlement ledger)
+    """ List Airbnb transactions (settlement ledger)
 
      The Airbnb settlement ledger for this workspace: every payout Airbnb sent to the host, each followed
     by the lines it paid — reservations and their installments, adjustments, resolution payouts and
@@ -172,12 +172,13 @@ def sync_detailed(
     **Pure DB read** — never calls Airbnb. Refresh with `POST` on this path. `dataFreshness` reports
     when each account's ledger was last refreshed.
 
-    Lines on listings that are inactive in Repull (not billed) are not served: each payout's lines on
-    them collapse into ONE `type: \"inactive_listings\"` line with their count (`collapsedLineCount`)
-    and summed `amount`, and no confirmation code, reservation, guest or listing — so the payout keeps
-    its `paidOutAmount` and its lines still sum to it. Unpaid lines on inactive listings are left out.
-    Activate the listings to see each line. Lines Repull cannot match to a reservation keep
-    `reservationId: null`.
+    Nothing about a listing that is inactive in Repull (not billed) is served — no lines, no counts, no
+    totals: its lines are left out, paid or not; a payout whose lines are all on inactive listings is
+    left out; a payout that also paid active listings shows only those lines, and its `amount` /
+    `payout.paidOutAmount` are their sum, not the bank transfer. A line tied to no listing (an account-
+    level adjustment) is served only when its account has an active listing; a line on an Airbnb listing
+    not in Repull at all is served. Activate the listings to see each line. Lines Repull cannot match to
+    a reservation keep `reservationId: null`.
 
     **Not in Airbnb's transaction history** (listed in `unavailableFields`): taxes Airbnb collects and
     remits itself, and the guest-paid total (see the reservation's financial breakdown); pass-through
@@ -238,7 +239,7 @@ def sync(
     cursor: str | Unset = UNSET,
 
 ) -> Error | ListAirbnbTransactionsResponse200 | None:
-    r""" List Airbnb transactions (settlement ledger)
+    """ List Airbnb transactions (settlement ledger)
 
      The Airbnb settlement ledger for this workspace: every payout Airbnb sent to the host, each followed
     by the lines it paid — reservations and their installments, adjustments, resolution payouts and
@@ -265,12 +266,13 @@ def sync(
     **Pure DB read** — never calls Airbnb. Refresh with `POST` on this path. `dataFreshness` reports
     when each account's ledger was last refreshed.
 
-    Lines on listings that are inactive in Repull (not billed) are not served: each payout's lines on
-    them collapse into ONE `type: \"inactive_listings\"` line with their count (`collapsedLineCount`)
-    and summed `amount`, and no confirmation code, reservation, guest or listing — so the payout keeps
-    its `paidOutAmount` and its lines still sum to it. Unpaid lines on inactive listings are left out.
-    Activate the listings to see each line. Lines Repull cannot match to a reservation keep
-    `reservationId: null`.
+    Nothing about a listing that is inactive in Repull (not billed) is served — no lines, no counts, no
+    totals: its lines are left out, paid or not; a payout whose lines are all on inactive listings is
+    left out; a payout that also paid active listings shows only those lines, and its `amount` /
+    `payout.paidOutAmount` are their sum, not the bank transfer. A line tied to no listing (an account-
+    level adjustment) is served only when its account has an active listing; a line on an Airbnb listing
+    not in Repull at all is served. Activate the listings to see each line. Lines Repull cannot match to
+    a reservation keep `reservationId: null`.
 
     **Not in Airbnb's transaction history** (listed in `unavailableFields`): taxes Airbnb collects and
     remits itself, and the guest-paid total (see the reservation's financial breakdown); pass-through
@@ -326,7 +328,7 @@ async def asyncio_detailed(
     cursor: str | Unset = UNSET,
 
 ) -> Response[Error | ListAirbnbTransactionsResponse200]:
-    r""" List Airbnb transactions (settlement ledger)
+    """ List Airbnb transactions (settlement ledger)
 
      The Airbnb settlement ledger for this workspace: every payout Airbnb sent to the host, each followed
     by the lines it paid — reservations and their installments, adjustments, resolution payouts and
@@ -353,12 +355,13 @@ async def asyncio_detailed(
     **Pure DB read** — never calls Airbnb. Refresh with `POST` on this path. `dataFreshness` reports
     when each account's ledger was last refreshed.
 
-    Lines on listings that are inactive in Repull (not billed) are not served: each payout's lines on
-    them collapse into ONE `type: \"inactive_listings\"` line with their count (`collapsedLineCount`)
-    and summed `amount`, and no confirmation code, reservation, guest or listing — so the payout keeps
-    its `paidOutAmount` and its lines still sum to it. Unpaid lines on inactive listings are left out.
-    Activate the listings to see each line. Lines Repull cannot match to a reservation keep
-    `reservationId: null`.
+    Nothing about a listing that is inactive in Repull (not billed) is served — no lines, no counts, no
+    totals: its lines are left out, paid or not; a payout whose lines are all on inactive listings is
+    left out; a payout that also paid active listings shows only those lines, and its `amount` /
+    `payout.paidOutAmount` are their sum, not the bank transfer. A line tied to no listing (an account-
+    level adjustment) is served only when its account has an active listing; a line on an Airbnb listing
+    not in Repull at all is served. Activate the listings to see each line. Lines Repull cannot match to
+    a reservation keep `reservationId: null`.
 
     **Not in Airbnb's transaction history** (listed in `unavailableFields`): taxes Airbnb collects and
     remits itself, and the guest-paid total (see the reservation's financial breakdown); pass-through
@@ -419,7 +422,7 @@ async def asyncio(
     cursor: str | Unset = UNSET,
 
 ) -> Error | ListAirbnbTransactionsResponse200 | None:
-    r""" List Airbnb transactions (settlement ledger)
+    """ List Airbnb transactions (settlement ledger)
 
      The Airbnb settlement ledger for this workspace: every payout Airbnb sent to the host, each followed
     by the lines it paid — reservations and their installments, adjustments, resolution payouts and
@@ -446,12 +449,13 @@ async def asyncio(
     **Pure DB read** — never calls Airbnb. Refresh with `POST` on this path. `dataFreshness` reports
     when each account's ledger was last refreshed.
 
-    Lines on listings that are inactive in Repull (not billed) are not served: each payout's lines on
-    them collapse into ONE `type: \"inactive_listings\"` line with their count (`collapsedLineCount`)
-    and summed `amount`, and no confirmation code, reservation, guest or listing — so the payout keeps
-    its `paidOutAmount` and its lines still sum to it. Unpaid lines on inactive listings are left out.
-    Activate the listings to see each line. Lines Repull cannot match to a reservation keep
-    `reservationId: null`.
+    Nothing about a listing that is inactive in Repull (not billed) is served — no lines, no counts, no
+    totals: its lines are left out, paid or not; a payout whose lines are all on inactive listings is
+    left out; a payout that also paid active listings shows only those lines, and its `amount` /
+    `payout.paidOutAmount` are their sum, not the bank transfer. A line tied to no listing (an account-
+    level adjustment) is served only when its account has an active listing; a line on an Airbnb listing
+    not in Repull at all is served. Activate the listings to see each line. Lines Repull cannot match to
+    a reservation keep `reservationId: null`.
 
     **Not in Airbnb's transaction history** (listed in `unavailableFields`): taxes Airbnb collects and
     remits itself, and the guest-paid total (see the reservation's financial breakdown); pass-through

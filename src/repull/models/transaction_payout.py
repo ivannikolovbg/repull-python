@@ -29,7 +29,9 @@ class TransactionPayout:
         Attributes:
             payout_id (None | str): Reference of the payout this row belongs to. Example: gkvDj0Jm9ZaA6IiO.
             payout_date (None | str):
-            paid_out_amount (float | None): On a payout row: the net paid out to the host. Example: 18597.12.
+            paid_out_amount (float | None): On a payout row: the net paid out to the host. When an Airbnb payout also paid
+                lines on listings inactive in Repull (not served), the sum of the lines served, not the bank transfer. Example:
+                18597.12.
             bank_destination (None | str | Unset): Masked destination bank account the payout was sent to (Booking.com
                 payouts, from the statement PDF). Null on channels/rows without one. Example: NO***********404.
             statement_url (None | str | Unset): Repull-hosted download link for the original payout statement PDF (the
@@ -40,7 +42,7 @@ class TransactionPayout:
             statement_unavailable_reason (None | TransactionPayoutStatementUnavailableReasonType1 |
                 TransactionPayoutStatementUnavailableReasonType2Type1 | TransactionPayoutStatementUnavailableReasonType3Type1 |
                 Unset): Why `statementUrl` is null although a statement is stored: `covers_inactive_listings` — the statement
-                lists bookings on listings inactive in Repull, and a statement cannot be redacted (`GET
+                also lists bookings on listings inactive in Repull, and a statement cannot be redacted (`GET
                 /v1/transactions/{id}/statement` answers `403 listing_inactive`). Activate those listings to download it. Null
                 otherwise.
      """

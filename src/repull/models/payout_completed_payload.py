@@ -35,7 +35,9 @@ class PayoutCompletedPayload:
             account_id (str): The Airbnb account (host id) that was paid. Example: 10000001.
             payout (AirbnbTransaction): One line of the Airbnb settlement ledger: a Payout row (`isPayout: true`) or a line
                 it paid. Money is in the payout currency; `amount` is signed (negative = taken back, e.g. an adjustment offset
-                against this payout). A payout's lines sum to its `payout.paidOutAmount`.
+                against this payout). A payout's lines sum to its `payout.paidOutAmount`. Nothing about a listing inactive in
+                Repull is served: its lines are left out, a payout that paid only such lines is left out, and a payout that also
+                paid active listings carries the sum of its active lines as its `amount` / `paidOutAmount`.
             lines (list[AirbnbTransaction]): In payout order (`payout.lineIndex`).
             account_name (None | str | Unset):
      """

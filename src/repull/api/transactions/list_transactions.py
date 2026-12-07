@@ -103,13 +103,14 @@ def sync_detailed(
     `booking` always means Booking.com however the account was connected (official API or extranet);
     there is no `booking_extranet`, and `?platform=booking` matches all of them. A payout row's `amount`
     is the net the host received; `grossAmount` is what the guest paid and `fees` the deductions
-    (commission, payments service fee, processing fee). Cursor-paginated, newest first. Rows on listings
-    that are inactive in Repull (not billed) are not served: a payout's rows on them collapse into ONE
-    `type: \"inactive_listings\"` row with their count (`collapsedLineCount`) and summed `amount`, and
-    no confirmation code, reservation or listing — so a payout's rows still sum to it; rows on inactive
-    listings that belong to no payout are left out. A payout statement that lists an inactive listing's
-    booking is not linked (`payout.statementUnavailableReason: \"covers_inactive_listings\"`). Activate
-    the listings to see each row.
+    (commission, payments service fee, processing fee). Cursor-paginated, newest first. Nothing about a
+    listing that is inactive in Repull (not billed) is served — no rows, no counts, no totals: rows on
+    inactive listings are left out; an Airbnb payout whose lines are all on inactive listings is left
+    out; a payout that also paid active listings shows only those lines, and its `amount` /
+    `payout.paidOutAmount` are their sum, not the bank transfer. A row tied to no listing (an account-
+    level adjustment) is served only when its account has an active listing. A payout statement that
+    lists a booking not served is not linked (`payout.statementUnavailableReason:
+    \"covers_inactive_listings\"`). Activate the listings to see their rows.
 
     Args:
         platform (ListTransactionsPlatform | Unset):
@@ -162,13 +163,14 @@ def sync(
     `booking` always means Booking.com however the account was connected (official API or extranet);
     there is no `booking_extranet`, and `?platform=booking` matches all of them. A payout row's `amount`
     is the net the host received; `grossAmount` is what the guest paid and `fees` the deductions
-    (commission, payments service fee, processing fee). Cursor-paginated, newest first. Rows on listings
-    that are inactive in Repull (not billed) are not served: a payout's rows on them collapse into ONE
-    `type: \"inactive_listings\"` row with their count (`collapsedLineCount`) and summed `amount`, and
-    no confirmation code, reservation or listing — so a payout's rows still sum to it; rows on inactive
-    listings that belong to no payout are left out. A payout statement that lists an inactive listing's
-    booking is not linked (`payout.statementUnavailableReason: \"covers_inactive_listings\"`). Activate
-    the listings to see each row.
+    (commission, payments service fee, processing fee). Cursor-paginated, newest first. Nothing about a
+    listing that is inactive in Repull (not billed) is served — no rows, no counts, no totals: rows on
+    inactive listings are left out; an Airbnb payout whose lines are all on inactive listings is left
+    out; a payout that also paid active listings shows only those lines, and its `amount` /
+    `payout.paidOutAmount` are their sum, not the bank transfer. A row tied to no listing (an account-
+    level adjustment) is served only when its account has an active listing. A payout statement that
+    lists a booking not served is not linked (`payout.statementUnavailableReason:
+    \"covers_inactive_listings\"`). Activate the listings to see their rows.
 
     Args:
         platform (ListTransactionsPlatform | Unset):
@@ -216,13 +218,14 @@ async def asyncio_detailed(
     `booking` always means Booking.com however the account was connected (official API or extranet);
     there is no `booking_extranet`, and `?platform=booking` matches all of them. A payout row's `amount`
     is the net the host received; `grossAmount` is what the guest paid and `fees` the deductions
-    (commission, payments service fee, processing fee). Cursor-paginated, newest first. Rows on listings
-    that are inactive in Repull (not billed) are not served: a payout's rows on them collapse into ONE
-    `type: \"inactive_listings\"` row with their count (`collapsedLineCount`) and summed `amount`, and
-    no confirmation code, reservation or listing — so a payout's rows still sum to it; rows on inactive
-    listings that belong to no payout are left out. A payout statement that lists an inactive listing's
-    booking is not linked (`payout.statementUnavailableReason: \"covers_inactive_listings\"`). Activate
-    the listings to see each row.
+    (commission, payments service fee, processing fee). Cursor-paginated, newest first. Nothing about a
+    listing that is inactive in Repull (not billed) is served — no rows, no counts, no totals: rows on
+    inactive listings are left out; an Airbnb payout whose lines are all on inactive listings is left
+    out; a payout that also paid active listings shows only those lines, and its `amount` /
+    `payout.paidOutAmount` are their sum, not the bank transfer. A row tied to no listing (an account-
+    level adjustment) is served only when its account has an active listing. A payout statement that
+    lists a booking not served is not linked (`payout.statementUnavailableReason:
+    \"covers_inactive_listings\"`). Activate the listings to see their rows.
 
     Args:
         platform (ListTransactionsPlatform | Unset):
@@ -275,13 +278,14 @@ async def asyncio(
     `booking` always means Booking.com however the account was connected (official API or extranet);
     there is no `booking_extranet`, and `?platform=booking` matches all of them. A payout row's `amount`
     is the net the host received; `grossAmount` is what the guest paid and `fees` the deductions
-    (commission, payments service fee, processing fee). Cursor-paginated, newest first. Rows on listings
-    that are inactive in Repull (not billed) are not served: a payout's rows on them collapse into ONE
-    `type: \"inactive_listings\"` row with their count (`collapsedLineCount`) and summed `amount`, and
-    no confirmation code, reservation or listing — so a payout's rows still sum to it; rows on inactive
-    listings that belong to no payout are left out. A payout statement that lists an inactive listing's
-    booking is not linked (`payout.statementUnavailableReason: \"covers_inactive_listings\"`). Activate
-    the listings to see each row.
+    (commission, payments service fee, processing fee). Cursor-paginated, newest first. Nothing about a
+    listing that is inactive in Repull (not billed) is served — no rows, no counts, no totals: rows on
+    inactive listings are left out; an Airbnb payout whose lines are all on inactive listings is left
+    out; a payout that also paid active listings shows only those lines, and its `amount` /
+    `payout.paidOutAmount` are their sum, not the bank transfer. A row tied to no listing (an account-
+    level adjustment) is served only when its account has an active listing. A payout statement that
+    lists a booking not served is not linked (`payout.statementUnavailableReason:
+    \"covers_inactive_listings\"`). Activate the listings to see their rows.
 
     Args:
         platform (ListTransactionsPlatform | Unset):

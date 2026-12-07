@@ -30,7 +30,9 @@ T = TypeVar("T", bound="AirbnbTransaction")
 class AirbnbTransaction:
     """ One line of the Airbnb settlement ledger: a Payout row (`isPayout: true`) or a line it paid. Money is in the payout
     currency; `amount` is signed (negative = taken back, e.g. an adjustment offset against this payout). A payout's
-    lines sum to its `payout.paidOutAmount`.
+    lines sum to its `payout.paidOutAmount`. Nothing about a listing inactive in Repull is served: its lines are left
+    out, a payout that paid only such lines is left out, and a payout that also paid active listings carries the sum of
+    its active lines as its `amount` / `paidOutAmount`.
 
         Attributes:
             transaction_id (str): Stable id. A Payout row: Airbnb's payout id. A settled line:
@@ -41,16 +43,12 @@ class AirbnbTransaction:
                 passed) but has not paid it out yet — the payout is held, or accumulating toward the host's next one; it becomes
                 `COMPLETED` under its payout when paid. `UPCOMING`: expected, not released yet.
             type_ (str): Airbnb's line type, verbatim: `Payout`, `Reservation`, `Adjustment`, `Resolution Payout`,
-                `Resolution Adjustment`, `Cancellation Fee`, `Pass Through Tot`, … — or `inactive_listings`: the one line that
-                stands for a payout's lines on listings inactive in Repull (see `onInactiveListing`). Example: Reservation.
+                `Resolution Adjustment`, `Cancellation Fee`, `Pass Through Tot`, …. Example: Reservation.
             is_payout (bool): `true` on the Payout row itself.
             fees (AirbnbTransactionFees):
             payout (AirbnbTransactionPayout):
-            on_inactive_listing (bool): `true` only on a `type: "inactive_listings"` line. Lines on listings that are
-                inactive in Repull (not billed) are not served: each payout's lines on them collapse into ONE
-                `inactive_listings` line carrying their count (`collapsedLineCount`) and summed `amount`, with no confirmation
-                code, reservation, guest or listing. The payout keeps its `paidOutAmount` and its lines still sum to it. Unpaid
-                lines on inactive listings are left out. Activate the listings to see each line. `false` on every other line.
+            on_inactive_listing (bool): Deprecated: always `false`. Lines on listings inactive in Repull (not billed) are
+                never served, so no line is on one. Activate the listings to see their lines.
             unavailable_fields (list[str]): What Airbnb's transaction history does not carry, so it is never filled in:
                 `taxes` (those Airbnb remits itself; pass-through tax paid to the host arrives as `Pass Through Tot` lines),
                 `guest_paid_total`, `original_transaction_id`, `currency_conversion`, `management_fee`.
@@ -69,8 +67,8 @@ class AirbnbTransaction:
                 this workspace; `null` when it does not (explicitly unlinked).
             listing_id (None | str | Unset): Airbnb listing id.
             listing_name (None | str | Unset):
-            collapsed_line_count (int | None | Unset): On a `type: "inactive_listings"` line: how many lines on inactive
-                listings it stands for. `null` on every other line.
+            collapsed_line_count (int | None | Unset): Deprecated: always `null`. Lines on inactive listings are no longer
+                summed into one line.
             guest_name (None | str | Unset):
             nights (int | None | Unset):
             reservation_start_date (datetime.date | None | Unset):

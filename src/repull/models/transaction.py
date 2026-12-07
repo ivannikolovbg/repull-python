@@ -41,9 +41,7 @@ class Transaction:
             is_payout (bool): `true` when this is money that reached the host (a payout).
             fees (TransactionFees):
             payout (TransactionPayout):
-            type_ (None | str | Unset): Transaction type: `Payout`, `Reservation`, `Refund`, … — or `inactive_listings`: the
-                one row that stands for a payout's rows on listings inactive in Repull (see `onInactiveListing`). Example:
-                Payout.
+            type_ (None | str | Unset): Transaction type: `Payout`, `Reservation`, `Refund`, …. Example: Payout.
             status (None | str | Unset): Normalized settlement status (`COMPLETED` / `UPCOMING`; the raw value passes
                 through when it maps to neither). Example: COMPLETED.
             date (None | str | Unset): Transaction / payout date (the channel's display form or ISO). Example: 27 Aug 2026.
@@ -53,13 +51,10 @@ class Transaction:
             confirmation_code (None | str | Unset):  Example: 5463377687.
             reservation_id (int | None | Unset):
             listing_id (int | None | Unset):
-            on_inactive_listing (bool | Unset): `true` only on a `type: "inactive_listings"` row. Rows on listings inactive
-                in Repull (not billed) are not served: a payout's rows on them collapse into ONE `inactive_listings` row with
-                their count (`collapsedLineCount`) and summed `amount`, and no confirmation code, reservation, listing or
-                Booking.com breakdown, so a payout's rows still sum to it. Rows on inactive listings that belong to no payout
-                are left out. Activate the listings to see each row.
-            collapsed_line_count (int | None | Unset): On a `type: "inactive_listings"` row: how many rows on inactive
-                listings it stands for. `null` on every other row.
+            on_inactive_listing (bool | Unset): Deprecated: always `false`. Rows on listings inactive in Repull (not billed)
+                are never served, so no row is on one. Activate the listings to see their rows.
+            collapsed_line_count (int | None | Unset): Deprecated: always `null`. Rows on inactive listings are no longer
+                summed into one row.
             synced_at (datetime.datetime | None | Unset):
             booking_payments_api (None | TransactionBookingPaymentsApiType0 | Unset): Booking.com only: the booking's payout
                 and price breakdown as Booking.com's Payments API reports it (read when Booking.com notifies a payout change).

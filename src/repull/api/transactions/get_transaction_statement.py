@@ -124,11 +124,12 @@ def sync_detailed(
     `booking_payout_5463377687_bank_transfer`). Repull serves the stored bytes itself (no channel
     session), so unlike the channel's own link it never expires or leaks a session. PDF by default; pass
     `?format=csv` for the CSV remittance. Returns `404` when no statement was captured for the payout
-    (e.g. an upcoming payout, or a channel that has none). Returns `403 listing_inactive` (with `reason:
-    \"statement_covers_inactive_listings\"`) when the payout paid a booking on a listing that is
-    inactive in Repull: a statement is the channel's original document and cannot be redacted, so it is
-    served only when every listing it covers is active. The ledger shows that payout with its lines on
-    inactive listings summed into one line.
+    (e.g. an upcoming payout, or a channel that has none). A statement is the channel's original
+    document and cannot be redacted, so it is served only when every booking it lists is on an active
+    listing: `404 not_found` when the payout paid only bookings on listings inactive in Repull (the
+    ledger does not serve that payout either), and `403 listing_inactive` (with `reason:
+    \"statement_covers_inactive_listings\"`) when it also paid some on active listings (the ledger shows
+    those only).
 
     Args:
         id (str):
@@ -173,11 +174,12 @@ def sync(
     `booking_payout_5463377687_bank_transfer`). Repull serves the stored bytes itself (no channel
     session), so unlike the channel's own link it never expires or leaks a session. PDF by default; pass
     `?format=csv` for the CSV remittance. Returns `404` when no statement was captured for the payout
-    (e.g. an upcoming payout, or a channel that has none). Returns `403 listing_inactive` (with `reason:
-    \"statement_covers_inactive_listings\"`) when the payout paid a booking on a listing that is
-    inactive in Repull: a statement is the channel's original document and cannot be redacted, so it is
-    served only when every listing it covers is active. The ledger shows that payout with its lines on
-    inactive listings summed into one line.
+    (e.g. an upcoming payout, or a channel that has none). A statement is the channel's original
+    document and cannot be redacted, so it is served only when every booking it lists is on an active
+    listing: `404 not_found` when the payout paid only bookings on listings inactive in Repull (the
+    ledger does not serve that payout either), and `403 listing_inactive` (with `reason:
+    \"statement_covers_inactive_listings\"`) when it also paid some on active listings (the ledger shows
+    those only).
 
     Args:
         id (str):
@@ -217,11 +219,12 @@ async def asyncio_detailed(
     `booking_payout_5463377687_bank_transfer`). Repull serves the stored bytes itself (no channel
     session), so unlike the channel's own link it never expires or leaks a session. PDF by default; pass
     `?format=csv` for the CSV remittance. Returns `404` when no statement was captured for the payout
-    (e.g. an upcoming payout, or a channel that has none). Returns `403 listing_inactive` (with `reason:
-    \"statement_covers_inactive_listings\"`) when the payout paid a booking on a listing that is
-    inactive in Repull: a statement is the channel's original document and cannot be redacted, so it is
-    served only when every listing it covers is active. The ledger shows that payout with its lines on
-    inactive listings summed into one line.
+    (e.g. an upcoming payout, or a channel that has none). A statement is the channel's original
+    document and cannot be redacted, so it is served only when every booking it lists is on an active
+    listing: `404 not_found` when the payout paid only bookings on listings inactive in Repull (the
+    ledger does not serve that payout either), and `403 listing_inactive` (with `reason:
+    \"statement_covers_inactive_listings\"`) when it also paid some on active listings (the ledger shows
+    those only).
 
     Args:
         id (str):
@@ -266,11 +269,12 @@ async def asyncio(
     `booking_payout_5463377687_bank_transfer`). Repull serves the stored bytes itself (no channel
     session), so unlike the channel's own link it never expires or leaks a session. PDF by default; pass
     `?format=csv` for the CSV remittance. Returns `404` when no statement was captured for the payout
-    (e.g. an upcoming payout, or a channel that has none). Returns `403 listing_inactive` (with `reason:
-    \"statement_covers_inactive_listings\"`) when the payout paid a booking on a listing that is
-    inactive in Repull: a statement is the channel's original document and cannot be redacted, so it is
-    served only when every listing it covers is active. The ledger shows that payout with its lines on
-    inactive listings summed into one line.
+    (e.g. an upcoming payout, or a channel that has none). A statement is the channel's original
+    document and cannot be redacted, so it is served only when every booking it lists is on an active
+    listing: `404 not_found` when the payout paid only bookings on listings inactive in Repull (the
+    ledger does not serve that payout either), and `403 listing_inactive` (with `reason:
+    \"statement_covers_inactive_listings\"`) when it also paid some on active listings (the ledger shows
+    those only).
 
     Args:
         id (str):

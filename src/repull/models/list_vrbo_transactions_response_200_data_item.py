@@ -47,11 +47,10 @@ class ListVrboTransactionsResponse200DataItem:
             reservation_id (int | None | Unset): The Repull reservation, when the booking is in the workspace.
             listing_id (int | None | Unset):
             vrbo_listing_number (None | str | Unset):
-            on_inactive_listing (bool | Unset): `true` only on a `type: "inactive_listings"` line: the one line that stands
-                for a deposit's bookings on listings inactive in Repull (count in `collapsedLineCount`, amounts summed, no
-                booking, guest or listing). `false` on every other line.
-            collapsed_line_count (int | None | Unset): On a `type: "inactive_listings"` line: how many lines it stands for.
-                `null` on every other line.
+            on_inactive_listing (bool | Unset): Deprecated: always `false`. Lines on listings inactive in Repull are never
+                served, so no line is on one.
+            collapsed_line_count (int | None | Unset): Deprecated: always `null`. Lines on inactive listings are no longer
+                summed into one line.
             guest_name (None | str | Unset):
             upcoming_status (None | str | Unset): On an UPCOMING line: Vrbo's status for the payout (`Scheduled`, `Blocked`,
                 …).

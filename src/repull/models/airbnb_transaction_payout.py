@@ -31,7 +31,9 @@ class AirbnbTransactionPayout:
                 a stable one.
             payout_date (datetime.date | None):
             line_index (int | None): Position within the payout, from 1. `null` on the Payout row and on unpaid lines.
-            paid_out_amount (float | None): On the Payout row only: the amount paid out. Its lines sum to it.
+            paid_out_amount (float | None): On the Payout row only: the amount paid out. Its lines sum to it. When the
+                payout also paid lines on listings inactive in Repull (not served), the sum of the lines served, not the bank
+                transfer.
      """
 
     payout_id: None | str
