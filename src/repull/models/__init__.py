@@ -251,6 +251,23 @@ from .booking_connect_room import BookingConnectRoom
 from .booking_connect_rooms_response import BookingConnectRoomsResponse
 from .booking_connect_rooms_response_missing_capabilities_item import BookingConnectRoomsResponseMissingCapabilitiesItem
 from .booking_connect_rooms_response_status import BookingConnectRoomsResponseStatus
+from .booking_content_facility import BookingContentFacility
+from .booking_content_facility_instances_item import BookingContentFacilityInstancesItem
+from .booking_content_facility_state import BookingContentFacilityState
+from .booking_content_policy import BookingContentPolicy
+from .booking_content_policy_rate_plans_item import BookingContentPolicyRatePlansItem
+from .booking_content_response import BookingContentResponse
+from .booking_content_response_contacts_item import BookingContentResponseContactsItem
+from .booking_content_response_description_type_0 import BookingContentResponseDescriptionType0
+from .booking_content_response_photos_item import BookingContentResponsePhotosItem
+from .booking_content_response_settings_type_0 import BookingContentResponseSettingsType0
+from .booking_content_response_source import BookingContentResponseSource
+from .booking_content_rules import BookingContentRules
+from .booking_content_rules_age_restriction_type_0 import BookingContentRulesAgeRestrictionType0
+from .booking_content_rules_check_in import BookingContentRulesCheckIn
+from .booking_content_rules_check_out import BookingContentRulesCheckOut
+from .booking_content_rules_children import BookingContentRulesChildren
+from .booking_content_rules_children_rules_item import BookingContentRulesChildrenRulesItem
 from .booking_conversation import BookingConversation
 from .booking_derived_pricing_update import BookingDerivedPricingUpdate
 from .booking_derived_pricing_write_response import BookingDerivedPricingWriteResponse
@@ -1929,6 +1946,7 @@ from .reservation_created_event import ReservationCreatedEvent
 from .reservation_created_event_event import ReservationCreatedEventEvent
 from .reservation_created_payload import ReservationCreatedPayload
 from .reservation_financials import ReservationFinancials
+from .reservation_financials_rate_plan_type_0 import ReservationFinancialsRatePlanType0
 from .reservation_guest_details import ReservationGuestDetails
 from .reservation_guest_financials import ReservationGuestFinancials
 from .reservation_guest_input import ReservationGuestInput
@@ -3087,6 +3105,23 @@ __all__ = (
     "BookingConnectRoomsResponse",
     "BookingConnectRoomsResponseMissingCapabilitiesItem",
     "BookingConnectRoomsResponseStatus",
+    "BookingContentFacility",
+    "BookingContentFacilityInstancesItem",
+    "BookingContentFacilityState",
+    "BookingContentPolicy",
+    "BookingContentPolicyRatePlansItem",
+    "BookingContentResponse",
+    "BookingContentResponseContactsItem",
+    "BookingContentResponseDescriptionType0",
+    "BookingContentResponsePhotosItem",
+    "BookingContentResponseSettingsType0",
+    "BookingContentResponseSource",
+    "BookingContentRules",
+    "BookingContentRulesAgeRestrictionType0",
+    "BookingContentRulesCheckIn",
+    "BookingContentRulesCheckOut",
+    "BookingContentRulesChildren",
+    "BookingContentRulesChildrenRulesItem",
     "BookingConversation",
     "BookingDerivedPricingUpdate",
     "BookingDerivedPricingWriteResponse",
@@ -4765,6 +4800,7 @@ __all__ = (
     "ReservationCreateResponseReservationsItemUnitType0",
     "ReservationCreateResponseUnitType0",
     "ReservationFinancials",
+    "ReservationFinancialsRatePlanType0",
     "ReservationGuestDetails",
     "ReservationGuestFinancials",
     "ReservationGuestInput",

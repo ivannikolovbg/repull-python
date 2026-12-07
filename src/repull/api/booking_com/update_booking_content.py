@@ -119,8 +119,9 @@ def sync_detailed(
     What each `type` takes:
 
     - `description`: `text`, optional `language` (default `en`).
-    - `facilities`: `facilities: [{ facility_id | room_facility_id, state: \"PRESENT\" | \"MISSING\",
-    instances? }]`. Facilities you do not send stay as they are.
+    - `facilities`: `facilities: [{ facilityId | roomFacilityId, state: \"PRESENT\" | \"MISSING\",
+    instances? }]` — the ids `GET ?type=facilities` returns. Facilities you do not send stay as they
+    are.
     - `photos`: `photos: [{ url }]`, uploaded in the background. With `room_id`, send `photo_ids`
     instead to add photos that have finished processing to that room.
     - `settings`: `settings: { <block>: {…} }`, for example `{ \"pets\": { \"pets_allowed\":
@@ -197,8 +198,9 @@ def sync(
     What each `type` takes:
 
     - `description`: `text`, optional `language` (default `en`).
-    - `facilities`: `facilities: [{ facility_id | room_facility_id, state: \"PRESENT\" | \"MISSING\",
-    instances? }]`. Facilities you do not send stay as they are.
+    - `facilities`: `facilities: [{ facilityId | roomFacilityId, state: \"PRESENT\" | \"MISSING\",
+    instances? }]` — the ids `GET ?type=facilities` returns. Facilities you do not send stay as they
+    are.
     - `photos`: `photos: [{ url }]`, uploaded in the background. With `room_id`, send `photo_ids`
     instead to add photos that have finished processing to that room.
     - `settings`: `settings: { <block>: {…} }`, for example `{ \"pets\": { \"pets_allowed\":
@@ -270,8 +272,9 @@ async def asyncio_detailed(
     What each `type` takes:
 
     - `description`: `text`, optional `language` (default `en`).
-    - `facilities`: `facilities: [{ facility_id | room_facility_id, state: \"PRESENT\" | \"MISSING\",
-    instances? }]`. Facilities you do not send stay as they are.
+    - `facilities`: `facilities: [{ facilityId | roomFacilityId, state: \"PRESENT\" | \"MISSING\",
+    instances? }]` — the ids `GET ?type=facilities` returns. Facilities you do not send stay as they
+    are.
     - `photos`: `photos: [{ url }]`, uploaded in the background. With `room_id`, send `photo_ids`
     instead to add photos that have finished processing to that room.
     - `settings`: `settings: { <block>: {…} }`, for example `{ \"pets\": { \"pets_allowed\":
@@ -348,8 +351,9 @@ async def asyncio(
     What each `type` takes:
 
     - `description`: `text`, optional `language` (default `en`).
-    - `facilities`: `facilities: [{ facility_id | room_facility_id, state: \"PRESENT\" | \"MISSING\",
-    instances? }]`. Facilities you do not send stay as they are.
+    - `facilities`: `facilities: [{ facilityId | roomFacilityId, state: \"PRESENT\" | \"MISSING\",
+    instances? }]` — the ids `GET ?type=facilities` returns. Facilities you do not send stay as they
+    are.
     - `photos`: `photos: [{ url }]`, uploaded in the background. With `room_id`, send `photo_ids`
     instead to add photos that have finished processing to that room.
     - `settings`: `settings: { <block>: {…} }`, for example `{ \"pets\": { \"pets_allowed\":

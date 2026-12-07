@@ -68,6 +68,12 @@ class AirbnbReservationDetail:
             cancellation_policy (None | str | Unset):
             cancellation_reason (None | str | Unset):
             cancellation_date (datetime.datetime | None | Unset):
+            free_cancellation_until (datetime.datetime | None | Unset): The last moment the guest can cancel free of charge;
+                null when not stated. Same value as `financials.freeCancellationUntil` on `GET /v1/reservations/{id}`.
+            rate_plan_id (None | str | Unset): The channel rate plan id the booking was sold on; null when not stated. Same
+                as `financials.ratePlan.id` on `GET /v1/reservations/{id}`.
+            rate_plan_name (None | str | Unset): The rate plan's name; null when not stated. Same as
+                `financials.ratePlan.name` on `GET /v1/reservations/{id}`.
             host_notes (None | str | Unset):
             guest_notes (None | str | Unset):
             internal_notes (None | str | Unset):
@@ -111,6 +117,9 @@ class AirbnbReservationDetail:
     cancellation_policy: None | str | Unset = UNSET
     cancellation_reason: None | str | Unset = UNSET
     cancellation_date: datetime.datetime | None | Unset = UNSET
+    free_cancellation_until: datetime.datetime | None | Unset = UNSET
+    rate_plan_id: None | str | Unset = UNSET
+    rate_plan_name: None | str | Unset = UNSET
     host_notes: None | str | Unset = UNSET
     guest_notes: None | str | Unset = UNSET
     internal_notes: None | str | Unset = UNSET
@@ -266,6 +275,26 @@ class AirbnbReservationDetail:
         else:
             cancellation_date = self.cancellation_date
 
+        free_cancellation_until: None | str | Unset
+        if isinstance(self.free_cancellation_until, Unset):
+            free_cancellation_until = UNSET
+        elif isinstance(self.free_cancellation_until, datetime.datetime):
+            free_cancellation_until = self.free_cancellation_until.isoformat()
+        else:
+            free_cancellation_until = self.free_cancellation_until
+
+        rate_plan_id: None | str | Unset
+        if isinstance(self.rate_plan_id, Unset):
+            rate_plan_id = UNSET
+        else:
+            rate_plan_id = self.rate_plan_id
+
+        rate_plan_name: None | str | Unset
+        if isinstance(self.rate_plan_name, Unset):
+            rate_plan_name = UNSET
+        else:
+            rate_plan_name = self.rate_plan_name
+
         host_notes: None | str | Unset
         if isinstance(self.host_notes, Unset):
             host_notes = UNSET
@@ -378,6 +407,12 @@ class AirbnbReservationDetail:
             field_dict["cancellationReason"] = cancellation_reason
         if cancellation_date is not UNSET:
             field_dict["cancellationDate"] = cancellation_date
+        if free_cancellation_until is not UNSET:
+            field_dict["freeCancellationUntil"] = free_cancellation_until
+        if rate_plan_id is not UNSET:
+            field_dict["ratePlanId"] = rate_plan_id
+        if rate_plan_name is not UNSET:
+            field_dict["ratePlanName"] = rate_plan_name
         if host_notes is not UNSET:
             field_dict["hostNotes"] = host_notes
         if guest_notes is not UNSET:
@@ -692,6 +727,46 @@ class AirbnbReservationDetail:
         cancellation_date = _parse_cancellation_date(d.pop("cancellationDate", UNSET))
 
 
+        def _parse_free_cancellation_until(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                free_cancellation_until_type_0 = isoparse(data)
+
+
+
+                return free_cancellation_until_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        free_cancellation_until = _parse_free_cancellation_until(d.pop("freeCancellationUntil", UNSET))
+
+
+        def _parse_rate_plan_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        rate_plan_id = _parse_rate_plan_id(d.pop("ratePlanId", UNSET))
+
+
+        def _parse_rate_plan_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        rate_plan_name = _parse_rate_plan_name(d.pop("ratePlanName", UNSET))
+
+
         def _parse_host_notes(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -843,6 +918,9 @@ class AirbnbReservationDetail:
             cancellation_policy=cancellation_policy,
             cancellation_reason=cancellation_reason,
             cancellation_date=cancellation_date,
+            free_cancellation_until=free_cancellation_until,
+            rate_plan_id=rate_plan_id,
+            rate_plan_name=rate_plan_name,
             host_notes=host_notes,
             guest_notes=guest_notes,
             internal_notes=internal_notes,

@@ -9,9 +9,12 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..types import UNSET, Unset
+from dateutil.parser import isoparse
 from typing import cast
+import datetime
 
 if TYPE_CHECKING:
+  from ..models.reservation_financials_rate_plan_type_0 import ReservationFinancialsRatePlanType0
   from ..models.reservation_guest_financials import ReservationGuestFinancials
   from ..models.reservation_host_financials import ReservationHostFinancials
 
@@ -43,9 +46,19 @@ class ReservationFinancials:
                 payout. Number, not string. For the host payout see `financials.host.revenue`. Example: 1250.
             currency (None | str | Unset): ISO 4217 currency code. Example: USD.
             payment_status (None | str | Unset): Payment lifecycle status (e.g. `pending`, `paid`, `refunded`).
-            cancellation_policy (str | Unset): Channel cancellation policy code, verbatim from the reservation. Airbnb codes
-                look like `strict_14_with_grace_period`, `moderate`, `flexible`, `tiered_pricing_non_refundable`; Booking.com
-                reports a numeric policy id. Omitted when the channel did not supply one. Example: strict_14_with_grace_period.
+            cancellation_policy (str | Unset): The cancellation policy the booking was made under, verbatim from the
+                channel. Airbnb codes look like `strict_14_with_grace_period`, `moderate`, `flexible`,
+                `tiered_pricing_non_refundable`. Booking.com reports a numeric policy id on an official connection, and on an
+                Extranet connection the policy exactly as Booking.com shows it on the reservation (e.g. `The guest can cancel
+                free of charge until 7 days before arrival. The guest will be charged 50% of the total price if they cancel in
+                the 7 days before arrival.`). Omitted when the channel did not supply one. Example: strict_14_with_grace_period.
+            free_cancellation_until (datetime.datetime | None | Unset): The last moment the guest can cancel free of charge
+                (ISO 8601, UTC), worked out from the policy against the check-in date in the property's own time zone. `null`
+                when cancelling is never free (non-refundable, or charged from the moment of booking) or the channel did not
+                state the policy. Filled for Booking.com Extranet reservations. Example: 2026-12-18T22:00:00.000Z.
+            rate_plan (None | ReservationFinancialsRatePlanType0 | Unset): The channel rate plan the booking was sold on.
+                `null` when the channel did not state it. Filled for Booking.com Extranet reservations; `id` is the Booking.com
+                rate id, or `null` when the rate plan no longer exists on the property.
             host (ReservationHostFinancials | Unset): HOST-side view of the stay — what it looks like on the host ledger.
                 Projected from the reservation's own stored price breakdown, so it is available on every channel (Airbnb,
                 Booking.com, VRBO, direct, owner), not just Airbnb.
@@ -61,6 +74,8 @@ class ReservationFinancials:
     currency: None | str | Unset = UNSET
     payment_status: None | str | Unset = UNSET
     cancellation_policy: str | Unset = UNSET
+    free_cancellation_until: datetime.datetime | None | Unset = UNSET
+    rate_plan: None | ReservationFinancialsRatePlanType0 | Unset = UNSET
     host: ReservationHostFinancials | Unset = UNSET
     guest: ReservationGuestFinancials | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -70,6 +85,7 @@ class ReservationFinancials:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.reservation_financials_rate_plan_type_0 import ReservationFinancialsRatePlanType0
         from ..models.reservation_guest_financials import ReservationGuestFinancials
         from ..models.reservation_host_financials import ReservationHostFinancials
         total_price: float | None | Unset
@@ -92,6 +108,22 @@ class ReservationFinancials:
 
         cancellation_policy = self.cancellation_policy
 
+        free_cancellation_until: None | str | Unset
+        if isinstance(self.free_cancellation_until, Unset):
+            free_cancellation_until = UNSET
+        elif isinstance(self.free_cancellation_until, datetime.datetime):
+            free_cancellation_until = self.free_cancellation_until.isoformat()
+        else:
+            free_cancellation_until = self.free_cancellation_until
+
+        rate_plan: dict[str, Any] | None | Unset
+        if isinstance(self.rate_plan, Unset):
+            rate_plan = UNSET
+        elif isinstance(self.rate_plan, ReservationFinancialsRatePlanType0):
+            rate_plan = self.rate_plan.to_dict()
+        else:
+            rate_plan = self.rate_plan
+
         host: dict[str, Any] | Unset = UNSET
         if not isinstance(self.host, Unset):
             host = self.host.to_dict()
@@ -113,6 +145,10 @@ class ReservationFinancials:
             field_dict["paymentStatus"] = payment_status
         if cancellation_policy is not UNSET:
             field_dict["cancellationPolicy"] = cancellation_policy
+        if free_cancellation_until is not UNSET:
+            field_dict["freeCancellationUntil"] = free_cancellation_until
+        if rate_plan is not UNSET:
+            field_dict["ratePlan"] = rate_plan
         if host is not UNSET:
             field_dict["host"] = host
         if guest is not UNSET:
@@ -124,6 +160,7 @@ class ReservationFinancials:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.reservation_financials_rate_plan_type_0 import ReservationFinancialsRatePlanType0
         from ..models.reservation_guest_financials import ReservationGuestFinancials
         from ..models.reservation_host_financials import ReservationHostFinancials
         d = dict(src_dict)
@@ -159,6 +196,46 @@ class ReservationFinancials:
 
         cancellation_policy = d.pop("cancellationPolicy", UNSET)
 
+        def _parse_free_cancellation_until(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                free_cancellation_until_type_0 = isoparse(data)
+
+
+
+                return free_cancellation_until_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        free_cancellation_until = _parse_free_cancellation_until(d.pop("freeCancellationUntil", UNSET))
+
+
+        def _parse_rate_plan(data: object) -> None | ReservationFinancialsRatePlanType0 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                rate_plan_type_0 = ReservationFinancialsRatePlanType0.from_dict(data)
+
+
+
+                return rate_plan_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ReservationFinancialsRatePlanType0 | Unset, data)
+
+        rate_plan = _parse_rate_plan(d.pop("ratePlan", UNSET))
+
+
         _host = d.pop("host", UNSET)
         host: ReservationHostFinancials | Unset
         if isinstance(_host,  Unset):
@@ -184,6 +261,8 @@ class ReservationFinancials:
             currency=currency,
             payment_status=payment_status,
             cancellation_policy=cancellation_policy,
+            free_cancellation_until=free_cancellation_until,
+            rate_plan=rate_plan,
             host=host,
             guest=guest,
         )

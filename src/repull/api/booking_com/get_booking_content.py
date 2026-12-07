@@ -8,6 +8,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
+from ...models.booking_content_response import BookingContentResponse
 from ...models.error import Error
 from ...models.get_booking_content_type import GetBookingContentType
 from ...types import UNSET, Unset
@@ -53,9 +54,12 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | Error | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> BookingContentResponse | Error | None:
     if response.status_code == 200:
-        response_200 = cast(Any, None)
+        response_200 = BookingContentResponse.from_dict(response.json())
+
+
+
         return response_200
 
     if response.status_code == 401:
@@ -79,6 +83,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_404
 
+    if response.status_code == 409:
+        response_409 = Error.from_dict(response.json())
+
+
+
+        return response_409
+
     if response.status_code == 422:
         response_422 = Error.from_dict(response.json())
 
@@ -92,7 +103,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | Error]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[BookingContentResponse | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -108,8 +119,8 @@ def sync_detailed(
     type_: GetBookingContentType | Unset = GetBookingContentType.PHOTOS,
     room_id: str | Unset = UNSET,
 
-) -> Response[Any | Error]:
-    """ Get Booking.com content
+) -> Response[BookingContentResponse | Error]:
+    r""" Get Booking.com content
 
      Read one kind of content for a Booking.com property, straight from Booking.com.
 
@@ -128,6 +139,16 @@ def sync_detailed(
 
     `amenities` is accepted as another name for `facilities`, and `descriptions` for `description`.
 
+    **Properties connected through the Booking.com Extranet login.** Booking.com's content API does not
+    answer for them, so `facilities` and `policies` come from what Repull reads off the Extranet once a
+    day, in the same shape, with `source: \"extranet\"` and `readAt`. Facilities list only what is
+    present, with each one's `name` and `category`; `room_id` returns that room's amenities. Policies
+    add each policy's `name`, `prepaymentDescription`, `nonRefundable` and the `ratePlans` that use it
+    (`policyCode` is null), and the response adds `rules`: check-in and check-out times, house rules,
+    children, age limit, internet, parking, damage deposit, extra charges, accepted cards and how guests
+    get in. Other types, and every write, answer `422 not_available_on_extranet`; before the first read,
+    `409 content_not_synced`. Neither means the connection needs reconnecting.
+
     `property_id` must be a Booking.com property connected to this workspace (`GET
     /v1/channels/booking/properties` lists them). Any other id — including one connected to a different
     workspace — returns `404 not_found`, the same answer as an id that does not exist.
@@ -145,7 +166,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | Error]
+        Response[BookingContentResponse | Error]
      """
 
 
@@ -169,8 +190,8 @@ def sync(
     type_: GetBookingContentType | Unset = GetBookingContentType.PHOTOS,
     room_id: str | Unset = UNSET,
 
-) -> Any | Error | None:
-    """ Get Booking.com content
+) -> BookingContentResponse | Error | None:
+    r""" Get Booking.com content
 
      Read one kind of content for a Booking.com property, straight from Booking.com.
 
@@ -189,6 +210,16 @@ def sync(
 
     `amenities` is accepted as another name for `facilities`, and `descriptions` for `description`.
 
+    **Properties connected through the Booking.com Extranet login.** Booking.com's content API does not
+    answer for them, so `facilities` and `policies` come from what Repull reads off the Extranet once a
+    day, in the same shape, with `source: \"extranet\"` and `readAt`. Facilities list only what is
+    present, with each one's `name` and `category`; `room_id` returns that room's amenities. Policies
+    add each policy's `name`, `prepaymentDescription`, `nonRefundable` and the `ratePlans` that use it
+    (`policyCode` is null), and the response adds `rules`: check-in and check-out times, house rules,
+    children, age limit, internet, parking, damage deposit, extra charges, accepted cards and how guests
+    get in. Other types, and every write, answer `422 not_available_on_extranet`; before the first read,
+    `409 content_not_synced`. Neither means the connection needs reconnecting.
+
     `property_id` must be a Booking.com property connected to this workspace (`GET
     /v1/channels/booking/properties` lists them). Any other id — including one connected to a different
     workspace — returns `404 not_found`, the same answer as an id that does not exist.
@@ -206,7 +237,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | Error
+        BookingContentResponse | Error
      """
 
 
@@ -225,8 +256,8 @@ async def asyncio_detailed(
     type_: GetBookingContentType | Unset = GetBookingContentType.PHOTOS,
     room_id: str | Unset = UNSET,
 
-) -> Response[Any | Error]:
-    """ Get Booking.com content
+) -> Response[BookingContentResponse | Error]:
+    r""" Get Booking.com content
 
      Read one kind of content for a Booking.com property, straight from Booking.com.
 
@@ -245,6 +276,16 @@ async def asyncio_detailed(
 
     `amenities` is accepted as another name for `facilities`, and `descriptions` for `description`.
 
+    **Properties connected through the Booking.com Extranet login.** Booking.com's content API does not
+    answer for them, so `facilities` and `policies` come from what Repull reads off the Extranet once a
+    day, in the same shape, with `source: \"extranet\"` and `readAt`. Facilities list only what is
+    present, with each one's `name` and `category`; `room_id` returns that room's amenities. Policies
+    add each policy's `name`, `prepaymentDescription`, `nonRefundable` and the `ratePlans` that use it
+    (`policyCode` is null), and the response adds `rules`: check-in and check-out times, house rules,
+    children, age limit, internet, parking, damage deposit, extra charges, accepted cards and how guests
+    get in. Other types, and every write, answer `422 not_available_on_extranet`; before the first read,
+    `409 content_not_synced`. Neither means the connection needs reconnecting.
+
     `property_id` must be a Booking.com property connected to this workspace (`GET
     /v1/channels/booking/properties` lists them). Any other id — including one connected to a different
     workspace — returns `404 not_found`, the same answer as an id that does not exist.
@@ -262,7 +303,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | Error]
+        Response[BookingContentResponse | Error]
      """
 
 
@@ -286,8 +327,8 @@ async def asyncio(
     type_: GetBookingContentType | Unset = GetBookingContentType.PHOTOS,
     room_id: str | Unset = UNSET,
 
-) -> Any | Error | None:
-    """ Get Booking.com content
+) -> BookingContentResponse | Error | None:
+    r""" Get Booking.com content
 
      Read one kind of content for a Booking.com property, straight from Booking.com.
 
@@ -306,6 +347,16 @@ async def asyncio(
 
     `amenities` is accepted as another name for `facilities`, and `descriptions` for `description`.
 
+    **Properties connected through the Booking.com Extranet login.** Booking.com's content API does not
+    answer for them, so `facilities` and `policies` come from what Repull reads off the Extranet once a
+    day, in the same shape, with `source: \"extranet\"` and `readAt`. Facilities list only what is
+    present, with each one's `name` and `category`; `room_id` returns that room's amenities. Policies
+    add each policy's `name`, `prepaymentDescription`, `nonRefundable` and the `ratePlans` that use it
+    (`policyCode` is null), and the response adds `rules`: check-in and check-out times, house rules,
+    children, age limit, internet, parking, damage deposit, extra charges, accepted cards and how guests
+    get in. Other types, and every write, answer `422 not_available_on_extranet`; before the first read,
+    `409 content_not_synced`. Neither means the connection needs reconnecting.
+
     `property_id` must be a Booking.com property connected to this workspace (`GET
     /v1/channels/booking/properties` lists them). Any other id — including one connected to a different
     workspace — returns `404 not_found`, the same answer as an id that does not exist.
@@ -323,7 +374,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | Error
+        BookingContentResponse | Error
      """
 
 

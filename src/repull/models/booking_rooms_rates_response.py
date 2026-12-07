@@ -10,7 +10,9 @@ from ..types import UNSET, Unset
 
 from ..models.booking_rooms_rates_response_source import BookingRoomsRatesResponseSource
 from ..types import UNSET, Unset
+from dateutil.parser import isoparse
 from typing import cast
+import datetime
 
 if TYPE_CHECKING:
   from ..models.booking_rooms_rates_response_rooms_item import BookingRoomsRatesResponseRoomsItem
@@ -39,8 +41,13 @@ class BookingRoomsRatesResponse:
                 Booking.com just now. `mirror` — Booking.com returned nothing usable, so these are the rooms and rate plans
                 recorded at the last import; the ids are Booking.com's own and are safe to write against, but they can be stale
                 and `maxPersons`, `policy`, `policyId`, `pricingType` and `isChildRate` come back `null` because only the live
-                feed states them.
-            mirror_reason (None | str | Unset): Why the live read was not used. Null when `source` is `booking`.
+                feed states them. `extranet` — the property is connected with the Booking.com Extranet login: rooms and rate
+                plans, with each rate plan's `policy` and `policyId`, as last read off the Extranet (once a day, see `readAt`);
+                `maxPersons` and `pricingType` are `null`.
+            mirror_reason (None | str | Unset): Why the live read was not used. Null when `source` is `booking`. With
+                `source: extranet`, set only while the rate plans have not been read yet.
+            read_at (datetime.datetime | None | Unset): When the rooms and rate plans were read off the Extranet. Present
+                only with `source: extranet`.
             rooms (list[BookingRoomsRatesResponseRoomsItem] | Unset): Empty only when Booking.com reports no rooms for this
                 property AND nothing was recorded at the last import. A failed read is never an empty list — it is an error.
      """
@@ -50,6 +57,7 @@ class BookingRoomsRatesResponse:
     other_hotel_ids: list[str] | Unset = UNSET
     source: BookingRoomsRatesResponseSource | Unset = UNSET
     mirror_reason: None | str | Unset = UNSET
+    read_at: datetime.datetime | None | Unset = UNSET
     rooms: list[BookingRoomsRatesResponseRoomsItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -80,6 +88,14 @@ class BookingRoomsRatesResponse:
         else:
             mirror_reason = self.mirror_reason
 
+        read_at: None | str | Unset
+        if isinstance(self.read_at, Unset):
+            read_at = UNSET
+        elif isinstance(self.read_at, datetime.datetime):
+            read_at = self.read_at.isoformat()
+        else:
+            read_at = self.read_at
+
         rooms: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.rooms, Unset):
             rooms = []
@@ -104,6 +120,8 @@ class BookingRoomsRatesResponse:
             field_dict["source"] = source
         if mirror_reason is not UNSET:
             field_dict["mirrorReason"] = mirror_reason
+        if read_at is not UNSET:
+            field_dict["readAt"] = read_at
         if rooms is not UNSET:
             field_dict["rooms"] = rooms
 
@@ -142,6 +160,26 @@ class BookingRoomsRatesResponse:
         mirror_reason = _parse_mirror_reason(d.pop("mirrorReason", UNSET))
 
 
+        def _parse_read_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                read_at_type_0 = isoparse(data)
+
+
+
+                return read_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        read_at = _parse_read_at(d.pop("readAt", UNSET))
+
+
         _rooms = d.pop("rooms", UNSET)
         rooms: list[BookingRoomsRatesResponseRoomsItem] | Unset = UNSET
         if _rooms is not UNSET:
@@ -160,6 +198,7 @@ class BookingRoomsRatesResponse:
             other_hotel_ids=other_hotel_ids,
             source=source,
             mirror_reason=mirror_reason,
+            read_at=read_at,
             rooms=rooms,
         )
 
