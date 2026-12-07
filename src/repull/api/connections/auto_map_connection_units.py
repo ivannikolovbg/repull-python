@@ -10,6 +10,7 @@ from ... import errors
 
 from ...models.auto_map_connection_units_body import AutoMapConnectionUnitsBody
 from ...models.auto_map_connection_units_response_200 import AutoMapConnectionUnitsResponse200
+from ...models.error import Error
 from ...types import UNSET, Unset
 from typing import cast
 
@@ -45,7 +46,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> AutoMapConnectionUnitsResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> AutoMapConnectionUnitsResponse200 | Error | None:
     if response.status_code == 200:
         response_200 = AutoMapConnectionUnitsResponse200.from_dict(response.json())
 
@@ -53,13 +54,34 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 409:
+        response_409 = Error.from_dict(response.json())
+
+
+
+        return response_409
+
+    if response.status_code == 502:
+        response_502 = Error.from_dict(response.json())
+
+
+
+        return response_502
+
+    if response.status_code == 503:
+        response_503 = Error.from_dict(response.json())
+
+
+
+        return response_503
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[AutoMapConnectionUnitsResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[AutoMapConnectionUnitsResponse200 | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -74,7 +96,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: AutoMapConnectionUnitsBody | Unset = UNSET,
 
-) -> Response[AutoMapConnectionUnitsResponse200]:
+) -> Response[AutoMapConnectionUnitsResponse200 | Error]:
     """ Auto-map units by exact name
 
      Proposes (or with `apply: true` applies) mappings where a unit's name exactly matches one listing.
@@ -91,7 +113,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AutoMapConnectionUnitsResponse200]
+        Response[AutoMapConnectionUnitsResponse200 | Error]
      """
 
 
@@ -113,7 +135,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: AutoMapConnectionUnitsBody | Unset = UNSET,
 
-) -> AutoMapConnectionUnitsResponse200 | None:
+) -> AutoMapConnectionUnitsResponse200 | Error | None:
     """ Auto-map units by exact name
 
      Proposes (or with `apply: true` applies) mappings where a unit's name exactly matches one listing.
@@ -130,7 +152,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AutoMapConnectionUnitsResponse200
+        AutoMapConnectionUnitsResponse200 | Error
      """
 
 
@@ -147,7 +169,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: AutoMapConnectionUnitsBody | Unset = UNSET,
 
-) -> Response[AutoMapConnectionUnitsResponse200]:
+) -> Response[AutoMapConnectionUnitsResponse200 | Error]:
     """ Auto-map units by exact name
 
      Proposes (or with `apply: true` applies) mappings where a unit's name exactly matches one listing.
@@ -164,7 +186,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AutoMapConnectionUnitsResponse200]
+        Response[AutoMapConnectionUnitsResponse200 | Error]
      """
 
 
@@ -186,7 +208,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: AutoMapConnectionUnitsBody | Unset = UNSET,
 
-) -> AutoMapConnectionUnitsResponse200 | None:
+) -> AutoMapConnectionUnitsResponse200 | Error | None:
     """ Auto-map units by exact name
 
      Proposes (or with `apply: true` applies) mappings where a unit's name exactly matches one listing.
@@ -203,7 +225,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AutoMapConnectionUnitsResponse200
+        AutoMapConnectionUnitsResponse200 | Error
      """
 
 
