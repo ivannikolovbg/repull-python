@@ -121,35 +121,40 @@ def sync_detailed(
 ) -> Response[Error | StartConnectionImportResponse200 | StartConnectionImportResponse202]:
     r""" Start or resume an import of a connection
 
-     Start an import of a connected account now. Airbnb takes two scopes:
+     Start an import of a connected account now. Airbnb and PMS connections (Hostaway, Guesty, Smoobu,
+    Tokeet, Cloudbeds, Mews, Lodgify, OwnerRez, Hospitable and the other PMSs Repull connects) take two
+    scopes:
 
-    **`full`** — the import that runs when an account is first connected, again: listings with their
-    calendars (pricing and availability), reservations, then payouts, reviews and conversations. For an
-    account that has never fully imported, e.g. a first import that never started or stalled. Returns
-    `409 conflict` once the account has been fully imported (everything keeps syncing on its own after
-    that).
+    **`full`** — the import that runs when an account is first connected, again. Airbnb: listings with
+    their calendars (pricing and availability), reservations, then payouts, reviews and conversations.
+    PMS: listings, reservations and calendars. For an account that has never fully imported, e.g. a
+    first import that never started or stalled. Returns `409 conflict` once the account has been fully
+    imported (everything keeps syncing on its own after that).
 
-    **`listings`** — picks up listings you've added on Airbnb since you connected. Re-reads the
-    connected account's listings now: a new property comes in as a new listing, together with its
-    calendar (pricing and availability), and existing listings are refreshed. On a full-access
-    connection Repull is the source of your calendars, so the calendars of listings already in Repull
-    are not re-read from Airbnb; on read-only and messaging connections they are. Nothing else is re-
-    imported. The same import runs on its own once a day for every connected Airbnb account, and when
-    the host reconnects.
+    **`listings`** — picks up listings you've added on Airbnb or in your PMS since you connected. Re-
+    reads the connected account's listings now: a new property comes in as a new listing, together with
+    its calendar (pricing and availability), and existing listings are refreshed. On an Airbnb full-
+    access connection Repull is the source of your calendars, so the calendars of listings already in
+    Repull are not re-read from Airbnb; on read-only and messaging connections they are. On a PMS
+    connection, when new properties come in, their reservations are imported too. Nothing else is re-
+    imported. The same import runs on its own once a day for every connected Airbnb and PMS account (on
+    a PMS, new properties only), and when an Airbnb host reconnects. A booking on a PMS property Repull
+    has not imported yet also brings that property in at once.
 
     With no body, Repull chooses: `full` for an account that has never fully imported, `listings`
     otherwise.
 
-    New listings obey your plan's active-listing limit: past it, and when the property is unlisted on
-    Airbnb, they arrive inactive. Existing listings keep their status.
+    New listings obey your plan's active-listing limit: past it they arrive inactive (not billed) and
+    you can activate them with `PATCH /v1/listings/{id}`; on Airbnb an unlisted property also arrives
+    inactive. Existing listings keep their status.
 
     Every scope runs in the background (`202`) and is recorded like any other import: follow it on `GET
     /v1/connections/{id}/imports` (`importId`, when returned, is its id there) or wait for
     `account.import.completed`. An import no worker picks up within 10 minutes ends `failed` with reason
-    `did_not_start` (and `account.import.failed`); call this again. A `full` request also replaces such
-    an import itself (`replacedImportId`).
+    `did_not_start` (and `account.import.failed`); call this again. A new request also replaces such an
+    import itself (`replacedImportId`).
 
-    Airbnb: returns `409 conflict` while an import of the account is already running, and `409
+    Airbnb and PMS: returns `409 conflict` while an import of the account is already running, and `409
     connection_reauth_required` when the account is disconnected.
 
     **Booking.com Extranet, Vrbo and Expedia: resume an import.** For a `booking_extranet`, `vrbo` or
@@ -167,8 +172,8 @@ def sync_detailed(
     - `409 connection_reauth_required`: the login is signed out, so only the host can fix it. Send them
     to the connection's `fixUrl` on `GET /v1/connect`.
 
-    `scope` is always `full` for these channels (`listings` is Airbnb-only). Expedia re-reads the
-    account's properties and their reservations; Expedia imports are not recorded on `GET
+    `scope` is always `full` for these channels (`listings` is for Airbnb and PMS connections). Expedia
+    re-reads the account's properties and their reservations; Expedia imports are not recorded on `GET
     /v1/connections/{id}/imports` yet, so its `importId` is `null`. The same resume is behind the
     `import_incomplete` action and its `fixUrl` on `GET /v1/connect`. See [Resume an
     import](https://repull.dev/docs/imports#resume-an-import).
@@ -207,35 +212,40 @@ def sync(
 ) -> Error | StartConnectionImportResponse200 | StartConnectionImportResponse202 | None:
     r""" Start or resume an import of a connection
 
-     Start an import of a connected account now. Airbnb takes two scopes:
+     Start an import of a connected account now. Airbnb and PMS connections (Hostaway, Guesty, Smoobu,
+    Tokeet, Cloudbeds, Mews, Lodgify, OwnerRez, Hospitable and the other PMSs Repull connects) take two
+    scopes:
 
-    **`full`** — the import that runs when an account is first connected, again: listings with their
-    calendars (pricing and availability), reservations, then payouts, reviews and conversations. For an
-    account that has never fully imported, e.g. a first import that never started or stalled. Returns
-    `409 conflict` once the account has been fully imported (everything keeps syncing on its own after
-    that).
+    **`full`** — the import that runs when an account is first connected, again. Airbnb: listings with
+    their calendars (pricing and availability), reservations, then payouts, reviews and conversations.
+    PMS: listings, reservations and calendars. For an account that has never fully imported, e.g. a
+    first import that never started or stalled. Returns `409 conflict` once the account has been fully
+    imported (everything keeps syncing on its own after that).
 
-    **`listings`** — picks up listings you've added on Airbnb since you connected. Re-reads the
-    connected account's listings now: a new property comes in as a new listing, together with its
-    calendar (pricing and availability), and existing listings are refreshed. On a full-access
-    connection Repull is the source of your calendars, so the calendars of listings already in Repull
-    are not re-read from Airbnb; on read-only and messaging connections they are. Nothing else is re-
-    imported. The same import runs on its own once a day for every connected Airbnb account, and when
-    the host reconnects.
+    **`listings`** — picks up listings you've added on Airbnb or in your PMS since you connected. Re-
+    reads the connected account's listings now: a new property comes in as a new listing, together with
+    its calendar (pricing and availability), and existing listings are refreshed. On an Airbnb full-
+    access connection Repull is the source of your calendars, so the calendars of listings already in
+    Repull are not re-read from Airbnb; on read-only and messaging connections they are. On a PMS
+    connection, when new properties come in, their reservations are imported too. Nothing else is re-
+    imported. The same import runs on its own once a day for every connected Airbnb and PMS account (on
+    a PMS, new properties only), and when an Airbnb host reconnects. A booking on a PMS property Repull
+    has not imported yet also brings that property in at once.
 
     With no body, Repull chooses: `full` for an account that has never fully imported, `listings`
     otherwise.
 
-    New listings obey your plan's active-listing limit: past it, and when the property is unlisted on
-    Airbnb, they arrive inactive. Existing listings keep their status.
+    New listings obey your plan's active-listing limit: past it they arrive inactive (not billed) and
+    you can activate them with `PATCH /v1/listings/{id}`; on Airbnb an unlisted property also arrives
+    inactive. Existing listings keep their status.
 
     Every scope runs in the background (`202`) and is recorded like any other import: follow it on `GET
     /v1/connections/{id}/imports` (`importId`, when returned, is its id there) or wait for
     `account.import.completed`. An import no worker picks up within 10 minutes ends `failed` with reason
-    `did_not_start` (and `account.import.failed`); call this again. A `full` request also replaces such
-    an import itself (`replacedImportId`).
+    `did_not_start` (and `account.import.failed`); call this again. A new request also replaces such an
+    import itself (`replacedImportId`).
 
-    Airbnb: returns `409 conflict` while an import of the account is already running, and `409
+    Airbnb and PMS: returns `409 conflict` while an import of the account is already running, and `409
     connection_reauth_required` when the account is disconnected.
 
     **Booking.com Extranet, Vrbo and Expedia: resume an import.** For a `booking_extranet`, `vrbo` or
@@ -253,8 +263,8 @@ def sync(
     - `409 connection_reauth_required`: the login is signed out, so only the host can fix it. Send them
     to the connection's `fixUrl` on `GET /v1/connect`.
 
-    `scope` is always `full` for these channels (`listings` is Airbnb-only). Expedia re-reads the
-    account's properties and their reservations; Expedia imports are not recorded on `GET
+    `scope` is always `full` for these channels (`listings` is for Airbnb and PMS connections). Expedia
+    re-reads the account's properties and their reservations; Expedia imports are not recorded on `GET
     /v1/connections/{id}/imports` yet, so its `importId` is `null`. The same resume is behind the
     `import_incomplete` action and its `fixUrl` on `GET /v1/connect`. See [Resume an
     import](https://repull.dev/docs/imports#resume-an-import).
@@ -288,35 +298,40 @@ async def asyncio_detailed(
 ) -> Response[Error | StartConnectionImportResponse200 | StartConnectionImportResponse202]:
     r""" Start or resume an import of a connection
 
-     Start an import of a connected account now. Airbnb takes two scopes:
+     Start an import of a connected account now. Airbnb and PMS connections (Hostaway, Guesty, Smoobu,
+    Tokeet, Cloudbeds, Mews, Lodgify, OwnerRez, Hospitable and the other PMSs Repull connects) take two
+    scopes:
 
-    **`full`** — the import that runs when an account is first connected, again: listings with their
-    calendars (pricing and availability), reservations, then payouts, reviews and conversations. For an
-    account that has never fully imported, e.g. a first import that never started or stalled. Returns
-    `409 conflict` once the account has been fully imported (everything keeps syncing on its own after
-    that).
+    **`full`** — the import that runs when an account is first connected, again. Airbnb: listings with
+    their calendars (pricing and availability), reservations, then payouts, reviews and conversations.
+    PMS: listings, reservations and calendars. For an account that has never fully imported, e.g. a
+    first import that never started or stalled. Returns `409 conflict` once the account has been fully
+    imported (everything keeps syncing on its own after that).
 
-    **`listings`** — picks up listings you've added on Airbnb since you connected. Re-reads the
-    connected account's listings now: a new property comes in as a new listing, together with its
-    calendar (pricing and availability), and existing listings are refreshed. On a full-access
-    connection Repull is the source of your calendars, so the calendars of listings already in Repull
-    are not re-read from Airbnb; on read-only and messaging connections they are. Nothing else is re-
-    imported. The same import runs on its own once a day for every connected Airbnb account, and when
-    the host reconnects.
+    **`listings`** — picks up listings you've added on Airbnb or in your PMS since you connected. Re-
+    reads the connected account's listings now: a new property comes in as a new listing, together with
+    its calendar (pricing and availability), and existing listings are refreshed. On an Airbnb full-
+    access connection Repull is the source of your calendars, so the calendars of listings already in
+    Repull are not re-read from Airbnb; on read-only and messaging connections they are. On a PMS
+    connection, when new properties come in, their reservations are imported too. Nothing else is re-
+    imported. The same import runs on its own once a day for every connected Airbnb and PMS account (on
+    a PMS, new properties only), and when an Airbnb host reconnects. A booking on a PMS property Repull
+    has not imported yet also brings that property in at once.
 
     With no body, Repull chooses: `full` for an account that has never fully imported, `listings`
     otherwise.
 
-    New listings obey your plan's active-listing limit: past it, and when the property is unlisted on
-    Airbnb, they arrive inactive. Existing listings keep their status.
+    New listings obey your plan's active-listing limit: past it they arrive inactive (not billed) and
+    you can activate them with `PATCH /v1/listings/{id}`; on Airbnb an unlisted property also arrives
+    inactive. Existing listings keep their status.
 
     Every scope runs in the background (`202`) and is recorded like any other import: follow it on `GET
     /v1/connections/{id}/imports` (`importId`, when returned, is its id there) or wait for
     `account.import.completed`. An import no worker picks up within 10 minutes ends `failed` with reason
-    `did_not_start` (and `account.import.failed`); call this again. A `full` request also replaces such
-    an import itself (`replacedImportId`).
+    `did_not_start` (and `account.import.failed`); call this again. A new request also replaces such an
+    import itself (`replacedImportId`).
 
-    Airbnb: returns `409 conflict` while an import of the account is already running, and `409
+    Airbnb and PMS: returns `409 conflict` while an import of the account is already running, and `409
     connection_reauth_required` when the account is disconnected.
 
     **Booking.com Extranet, Vrbo and Expedia: resume an import.** For a `booking_extranet`, `vrbo` or
@@ -334,8 +349,8 @@ async def asyncio_detailed(
     - `409 connection_reauth_required`: the login is signed out, so only the host can fix it. Send them
     to the connection's `fixUrl` on `GET /v1/connect`.
 
-    `scope` is always `full` for these channels (`listings` is Airbnb-only). Expedia re-reads the
-    account's properties and their reservations; Expedia imports are not recorded on `GET
+    `scope` is always `full` for these channels (`listings` is for Airbnb and PMS connections). Expedia
+    re-reads the account's properties and their reservations; Expedia imports are not recorded on `GET
     /v1/connections/{id}/imports` yet, so its `importId` is `null`. The same resume is behind the
     `import_incomplete` action and its `fixUrl` on `GET /v1/connect`. See [Resume an
     import](https://repull.dev/docs/imports#resume-an-import).
@@ -374,35 +389,40 @@ async def asyncio(
 ) -> Error | StartConnectionImportResponse200 | StartConnectionImportResponse202 | None:
     r""" Start or resume an import of a connection
 
-     Start an import of a connected account now. Airbnb takes two scopes:
+     Start an import of a connected account now. Airbnb and PMS connections (Hostaway, Guesty, Smoobu,
+    Tokeet, Cloudbeds, Mews, Lodgify, OwnerRez, Hospitable and the other PMSs Repull connects) take two
+    scopes:
 
-    **`full`** — the import that runs when an account is first connected, again: listings with their
-    calendars (pricing and availability), reservations, then payouts, reviews and conversations. For an
-    account that has never fully imported, e.g. a first import that never started or stalled. Returns
-    `409 conflict` once the account has been fully imported (everything keeps syncing on its own after
-    that).
+    **`full`** — the import that runs when an account is first connected, again. Airbnb: listings with
+    their calendars (pricing and availability), reservations, then payouts, reviews and conversations.
+    PMS: listings, reservations and calendars. For an account that has never fully imported, e.g. a
+    first import that never started or stalled. Returns `409 conflict` once the account has been fully
+    imported (everything keeps syncing on its own after that).
 
-    **`listings`** — picks up listings you've added on Airbnb since you connected. Re-reads the
-    connected account's listings now: a new property comes in as a new listing, together with its
-    calendar (pricing and availability), and existing listings are refreshed. On a full-access
-    connection Repull is the source of your calendars, so the calendars of listings already in Repull
-    are not re-read from Airbnb; on read-only and messaging connections they are. Nothing else is re-
-    imported. The same import runs on its own once a day for every connected Airbnb account, and when
-    the host reconnects.
+    **`listings`** — picks up listings you've added on Airbnb or in your PMS since you connected. Re-
+    reads the connected account's listings now: a new property comes in as a new listing, together with
+    its calendar (pricing and availability), and existing listings are refreshed. On an Airbnb full-
+    access connection Repull is the source of your calendars, so the calendars of listings already in
+    Repull are not re-read from Airbnb; on read-only and messaging connections they are. On a PMS
+    connection, when new properties come in, their reservations are imported too. Nothing else is re-
+    imported. The same import runs on its own once a day for every connected Airbnb and PMS account (on
+    a PMS, new properties only), and when an Airbnb host reconnects. A booking on a PMS property Repull
+    has not imported yet also brings that property in at once.
 
     With no body, Repull chooses: `full` for an account that has never fully imported, `listings`
     otherwise.
 
-    New listings obey your plan's active-listing limit: past it, and when the property is unlisted on
-    Airbnb, they arrive inactive. Existing listings keep their status.
+    New listings obey your plan's active-listing limit: past it they arrive inactive (not billed) and
+    you can activate them with `PATCH /v1/listings/{id}`; on Airbnb an unlisted property also arrives
+    inactive. Existing listings keep their status.
 
     Every scope runs in the background (`202`) and is recorded like any other import: follow it on `GET
     /v1/connections/{id}/imports` (`importId`, when returned, is its id there) or wait for
     `account.import.completed`. An import no worker picks up within 10 minutes ends `failed` with reason
-    `did_not_start` (and `account.import.failed`); call this again. A `full` request also replaces such
-    an import itself (`replacedImportId`).
+    `did_not_start` (and `account.import.failed`); call this again. A new request also replaces such an
+    import itself (`replacedImportId`).
 
-    Airbnb: returns `409 conflict` while an import of the account is already running, and `409
+    Airbnb and PMS: returns `409 conflict` while an import of the account is already running, and `409
     connection_reauth_required` when the account is disconnected.
 
     **Booking.com Extranet, Vrbo and Expedia: resume an import.** For a `booking_extranet`, `vrbo` or
@@ -420,8 +440,8 @@ async def asyncio(
     - `409 connection_reauth_required`: the login is signed out, so only the host can fix it. Send them
     to the connection's `fixUrl` on `GET /v1/connect`.
 
-    `scope` is always `full` for these channels (`listings` is Airbnb-only). Expedia re-reads the
-    account's properties and their reservations; Expedia imports are not recorded on `GET
+    `scope` is always `full` for these channels (`listings` is for Airbnb and PMS connections). Expedia
+    re-reads the account's properties and their reservations; Expedia imports are not recorded on `GET
     /v1/connections/{id}/imports` yet, so its `importId` is `null`. The same resume is behind the
     `import_incomplete` action and its `fixUrl` on `GET /v1/connect`. See [Resume an
     import](https://repull.dev/docs/imports#resume-an-import).
