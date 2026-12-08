@@ -5,6 +5,11 @@ All notable changes to the `repull` Python SDK are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.2.80 — 2026-12-08
+
+- Regenerated from the live spec: `syncEnabled` removed from the Airbnb and Booking.com listing-map requests (`map_airbnb_listing`, `map_booking_room`); the API ignores it if sent.
+- Regenerated from the live spec (automated spec refresh).
+
 ## 0.2.79 — 2026-12-07
 
 - Regenerated from the live spec: `start_connection_import` (`POST /v1/connections/{id}/imports`) now documents PMS connections (Hostaway, Guesty, Smoobu and the rest): the `full` and `listings` scopes, PMS connection handles for `id`, and `replaced_import_id` for PMS imports. Doc comments only; no signature changes.
