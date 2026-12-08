@@ -60,6 +60,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_404
 
+    if response.status_code == 422:
+        response_422 = Error.from_dict(response.json())
+
+
+
+        return response_422
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -82,7 +89,14 @@ def sync_detailed(
 ) -> Response[Error | list[BookingConversation]]:
     """ List Booking.com conversations
 
-     List Booking.com guest conversations. Cursor-paginated. Use the messaging POST to send a reply.
+     **Official Booking.com connection only (raw Booking.com data).** This reads Booking.com's own
+    messaging API, so it answers only for properties on the official Booking.com connection. To read
+    guest messages from every channel and connection type, use `GET /v1/conversations`
+    (`platform=booking` for Booking.com only) and `GET /v1/conversations/{id}/messages`. For a property
+    connected through the Booking.com Extranet login it answers `422 not_available_on_extranet` with the
+    endpoint to use instead.
+
+    List Booking.com guest conversations. Cursor-paginated. Use the messaging POST to send a reply.
 
     Scoped to this workspace. With `property_id`, the property must be connected to this workspace — any
     other id returns `404 not_found`. Without it, only messages for this workspace's own Booking.com
@@ -117,7 +131,14 @@ def sync(
 ) -> Error | list[BookingConversation] | None:
     """ List Booking.com conversations
 
-     List Booking.com guest conversations. Cursor-paginated. Use the messaging POST to send a reply.
+     **Official Booking.com connection only (raw Booking.com data).** This reads Booking.com's own
+    messaging API, so it answers only for properties on the official Booking.com connection. To read
+    guest messages from every channel and connection type, use `GET /v1/conversations`
+    (`platform=booking` for Booking.com only) and `GET /v1/conversations/{id}/messages`. For a property
+    connected through the Booking.com Extranet login it answers `422 not_available_on_extranet` with the
+    endpoint to use instead.
+
+    List Booking.com guest conversations. Cursor-paginated. Use the messaging POST to send a reply.
 
     Scoped to this workspace. With `property_id`, the property must be connected to this workspace — any
     other id returns `404 not_found`. Without it, only messages for this workspace's own Booking.com
@@ -147,7 +168,14 @@ async def asyncio_detailed(
 ) -> Response[Error | list[BookingConversation]]:
     """ List Booking.com conversations
 
-     List Booking.com guest conversations. Cursor-paginated. Use the messaging POST to send a reply.
+     **Official Booking.com connection only (raw Booking.com data).** This reads Booking.com's own
+    messaging API, so it answers only for properties on the official Booking.com connection. To read
+    guest messages from every channel and connection type, use `GET /v1/conversations`
+    (`platform=booking` for Booking.com only) and `GET /v1/conversations/{id}/messages`. For a property
+    connected through the Booking.com Extranet login it answers `422 not_available_on_extranet` with the
+    endpoint to use instead.
+
+    List Booking.com guest conversations. Cursor-paginated. Use the messaging POST to send a reply.
 
     Scoped to this workspace. With `property_id`, the property must be connected to this workspace — any
     other id returns `404 not_found`. Without it, only messages for this workspace's own Booking.com
@@ -182,7 +210,14 @@ async def asyncio(
 ) -> Error | list[BookingConversation] | None:
     """ List Booking.com conversations
 
-     List Booking.com guest conversations. Cursor-paginated. Use the messaging POST to send a reply.
+     **Official Booking.com connection only (raw Booking.com data).** This reads Booking.com's own
+    messaging API, so it answers only for properties on the official Booking.com connection. To read
+    guest messages from every channel and connection type, use `GET /v1/conversations`
+    (`platform=booking` for Booking.com only) and `GET /v1/conversations/{id}/messages`. For a property
+    connected through the Booking.com Extranet login it answers `422 not_available_on_extranet` with the
+    endpoint to use instead.
+
+    List Booking.com guest conversations. Cursor-paginated. Use the messaging POST to send a reply.
 
     Scoped to this workspace. With `property_id`, the property must be connected to this workspace — any
     other id returns `404 not_found`. Without it, only messages for this workspace's own Booking.com

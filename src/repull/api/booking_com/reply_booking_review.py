@@ -108,7 +108,13 @@ def sync_detailed(
 ) -> Response[Error | ReplyBookingReviewResponse200]:
     """ Reply to Booking.com review
 
-     Post a public host reply to a guest review on Booking.com. Booking allows one host reply per review
+     **Official Booking.com connection only (raw Booking.com data).** This writes through Booking.com's
+    own reviews API, so it works only for properties on the official Booking.com connection. To reply on
+    any channel and connection type, use `POST /v1/reviews/{id}/reply`. For a property connected through
+    the Booking.com Extranet login it answers `422 not_available_on_extranet` with the endpoint to use
+    instead.
+
+    Post a public host reply to a guest review on Booking.com. Booking allows one host reply per review
     — repeated POSTs are rejected by upstream.
 
     Booking.com does NOT support host-authored reviews of guests via the API (platform-level
@@ -152,7 +158,13 @@ def sync(
 ) -> Error | ReplyBookingReviewResponse200 | None:
     """ Reply to Booking.com review
 
-     Post a public host reply to a guest review on Booking.com. Booking allows one host reply per review
+     **Official Booking.com connection only (raw Booking.com data).** This writes through Booking.com's
+    own reviews API, so it works only for properties on the official Booking.com connection. To reply on
+    any channel and connection type, use `POST /v1/reviews/{id}/reply`. For a property connected through
+    the Booking.com Extranet login it answers `422 not_available_on_extranet` with the endpoint to use
+    instead.
+
+    Post a public host reply to a guest review on Booking.com. Booking allows one host reply per review
     — repeated POSTs are rejected by upstream.
 
     Booking.com does NOT support host-authored reviews of guests via the API (platform-level
@@ -191,7 +203,13 @@ async def asyncio_detailed(
 ) -> Response[Error | ReplyBookingReviewResponse200]:
     """ Reply to Booking.com review
 
-     Post a public host reply to a guest review on Booking.com. Booking allows one host reply per review
+     **Official Booking.com connection only (raw Booking.com data).** This writes through Booking.com's
+    own reviews API, so it works only for properties on the official Booking.com connection. To reply on
+    any channel and connection type, use `POST /v1/reviews/{id}/reply`. For a property connected through
+    the Booking.com Extranet login it answers `422 not_available_on_extranet` with the endpoint to use
+    instead.
+
+    Post a public host reply to a guest review on Booking.com. Booking allows one host reply per review
     — repeated POSTs are rejected by upstream.
 
     Booking.com does NOT support host-authored reviews of guests via the API (platform-level
@@ -235,7 +253,13 @@ async def asyncio(
 ) -> Error | ReplyBookingReviewResponse200 | None:
     """ Reply to Booking.com review
 
-     Post a public host reply to a guest review on Booking.com. Booking allows one host reply per review
+     **Official Booking.com connection only (raw Booking.com data).** This writes through Booking.com's
+    own reviews API, so it works only for properties on the official Booking.com connection. To reply on
+    any channel and connection type, use `POST /v1/reviews/{id}/reply`. For a property connected through
+    the Booking.com Extranet login it answers `422 not_available_on_extranet` with the endpoint to use
+    instead.
+
+    Post a public host reply to a guest review on Booking.com. Booking allows one host reply per review
     — repeated POSTs are rejected by upstream.
 
     Booking.com does NOT support host-authored reviews of guests via the API (platform-level

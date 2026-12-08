@@ -74,6 +74,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_404
 
+    if response.status_code == 422:
+        response_422 = Error.from_dict(response.json())
+
+
+
+        return response_422
+
     if response.status_code == 500:
         response_500 = Error.from_dict(response.json())
 
@@ -104,7 +111,13 @@ def sync_detailed(
 ) -> Response[Any | Error]:
     """ Get Booking.com charges
 
-     Fetch the extra-charge set (cleaning fee, resort fee, city tax, etc.) configured for a Booking.com
+     **Official Booking.com connection only (raw Booking.com data).** This reads Booking.com's own
+    charges API, which is available only on the official Booking.com connection; there is no unified
+    equivalent. What a guest was charged on a stay is in the reservation's price breakdown on `GET
+    /v1/reservations/{id}`. For a property connected through the Booking.com Extranet login it answers
+    `422 not_available_on_extranet` with the endpoint to use instead.
+
+    Fetch the extra-charge set (cleaning fee, resort fee, city tax, etc.) configured for a Booking.com
     property. Pass the Booking.com `property_id` as a query param — required.
 
     `property_id` must be a Booking.com property connected to this workspace (`GET
@@ -145,7 +158,13 @@ def sync(
 ) -> Any | Error | None:
     """ Get Booking.com charges
 
-     Fetch the extra-charge set (cleaning fee, resort fee, city tax, etc.) configured for a Booking.com
+     **Official Booking.com connection only (raw Booking.com data).** This reads Booking.com's own
+    charges API, which is available only on the official Booking.com connection; there is no unified
+    equivalent. What a guest was charged on a stay is in the reservation's price breakdown on `GET
+    /v1/reservations/{id}`. For a property connected through the Booking.com Extranet login it answers
+    `422 not_available_on_extranet` with the endpoint to use instead.
+
+    Fetch the extra-charge set (cleaning fee, resort fee, city tax, etc.) configured for a Booking.com
     property. Pass the Booking.com `property_id` as a query param — required.
 
     `property_id` must be a Booking.com property connected to this workspace (`GET
@@ -181,7 +200,13 @@ async def asyncio_detailed(
 ) -> Response[Any | Error]:
     """ Get Booking.com charges
 
-     Fetch the extra-charge set (cleaning fee, resort fee, city tax, etc.) configured for a Booking.com
+     **Official Booking.com connection only (raw Booking.com data).** This reads Booking.com's own
+    charges API, which is available only on the official Booking.com connection; there is no unified
+    equivalent. What a guest was charged on a stay is in the reservation's price breakdown on `GET
+    /v1/reservations/{id}`. For a property connected through the Booking.com Extranet login it answers
+    `422 not_available_on_extranet` with the endpoint to use instead.
+
+    Fetch the extra-charge set (cleaning fee, resort fee, city tax, etc.) configured for a Booking.com
     property. Pass the Booking.com `property_id` as a query param — required.
 
     `property_id` must be a Booking.com property connected to this workspace (`GET
@@ -222,7 +247,13 @@ async def asyncio(
 ) -> Any | Error | None:
     """ Get Booking.com charges
 
-     Fetch the extra-charge set (cleaning fee, resort fee, city tax, etc.) configured for a Booking.com
+     **Official Booking.com connection only (raw Booking.com data).** This reads Booking.com's own
+    charges API, which is available only on the official Booking.com connection; there is no unified
+    equivalent. What a guest was charged on a stay is in the reservation's price breakdown on `GET
+    /v1/reservations/{id}`. For a property connected through the Booking.com Extranet login it answers
+    `422 not_available_on_extranet` with the endpoint to use instead.
+
+    Fetch the extra-charge set (cleaning fee, resort fee, city tax, etc.) configured for a Booking.com
     property. Pass the Booking.com `property_id` as a query param — required.
 
     `property_id` must be a Booking.com property connected to this workspace (`GET

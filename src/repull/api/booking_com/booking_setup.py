@@ -122,7 +122,12 @@ def sync_detailed(
 ) -> Response[Any | Error]:
     r""" Booking.com property setup actions
 
-     Action-router for putting a property onto Booking.com — including building one from nothing. Select
+     **Official Booking.com connection only (raw Booking.com data).** Every action uses Booking.com's own
+    property management API, so it works only for properties on the official Booking.com connection. An
+    action on a `property_id` connected through the Booking.com Extranet login answers `422
+    not_available_on_extranet`.
+
+    Action-router for putting a property onto Booking.com — including building one from nothing. Select
     the step with `action`.
 
     ## Opening a property
@@ -261,7 +266,12 @@ def sync(
 ) -> Any | Error | None:
     r""" Booking.com property setup actions
 
-     Action-router for putting a property onto Booking.com — including building one from nothing. Select
+     **Official Booking.com connection only (raw Booking.com data).** Every action uses Booking.com's own
+    property management API, so it works only for properties on the official Booking.com connection. An
+    action on a `property_id` connected through the Booking.com Extranet login answers `422
+    not_available_on_extranet`.
+
+    Action-router for putting a property onto Booking.com — including building one from nothing. Select
     the step with `action`.
 
     ## Opening a property
@@ -395,7 +405,12 @@ async def asyncio_detailed(
 ) -> Response[Any | Error]:
     r""" Booking.com property setup actions
 
-     Action-router for putting a property onto Booking.com — including building one from nothing. Select
+     **Official Booking.com connection only (raw Booking.com data).** Every action uses Booking.com's own
+    property management API, so it works only for properties on the official Booking.com connection. An
+    action on a `property_id` connected through the Booking.com Extranet login answers `422
+    not_available_on_extranet`.
+
+    Action-router for putting a property onto Booking.com — including building one from nothing. Select
     the step with `action`.
 
     ## Opening a property
@@ -534,7 +549,12 @@ async def asyncio(
 ) -> Any | Error | None:
     r""" Booking.com property setup actions
 
-     Action-router for putting a property onto Booking.com — including building one from nothing. Select
+     **Official Booking.com connection only (raw Booking.com data).** Every action uses Booking.com's own
+    property management API, so it works only for properties on the official Booking.com connection. An
+    action on a `property_id` connected through the Booking.com Extranet login answers `422
+    not_available_on_extranet`.
+
+    Action-router for putting a property onto Booking.com — including building one from nothing. Select
     the step with `action`.
 
     ## Opening a property

@@ -67,6 +67,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_404
 
+    if response.status_code == 422:
+        response_422 = Error.from_dict(response.json())
+
+
+
+        return response_422
+
     if response.status_code == 500:
         response_500 = Error.from_dict(response.json())
 
@@ -97,7 +104,13 @@ def sync_detailed(
 ) -> Response[Any | Error]:
     """ List Booking.com reviews
 
-     List guest reviews for a Booking.com property. Pass `property_id` (the Booking.com hotel id) as a
+     **Official Booking.com connection only (raw Booking.com data).** This reads Booking.com's own
+    reviews API, so it answers only for properties on the official Booking.com connection. To read
+    reviews from every channel and connection type, use `GET /v1/reviews` (`platform=booking` for
+    Booking.com only). For a property connected through the Booking.com Extranet login it answers `422
+    not_available_on_extranet` with the endpoint to use instead.
+
+    List guest reviews for a Booking.com property. Pass `property_id` (the Booking.com hotel id) as a
     query param — required.
 
     `property_id` must be a Booking.com property connected to this workspace (`GET
@@ -138,7 +151,13 @@ def sync(
 ) -> Any | Error | None:
     """ List Booking.com reviews
 
-     List guest reviews for a Booking.com property. Pass `property_id` (the Booking.com hotel id) as a
+     **Official Booking.com connection only (raw Booking.com data).** This reads Booking.com's own
+    reviews API, so it answers only for properties on the official Booking.com connection. To read
+    reviews from every channel and connection type, use `GET /v1/reviews` (`platform=booking` for
+    Booking.com only). For a property connected through the Booking.com Extranet login it answers `422
+    not_available_on_extranet` with the endpoint to use instead.
+
+    List guest reviews for a Booking.com property. Pass `property_id` (the Booking.com hotel id) as a
     query param — required.
 
     `property_id` must be a Booking.com property connected to this workspace (`GET
@@ -174,7 +193,13 @@ async def asyncio_detailed(
 ) -> Response[Any | Error]:
     """ List Booking.com reviews
 
-     List guest reviews for a Booking.com property. Pass `property_id` (the Booking.com hotel id) as a
+     **Official Booking.com connection only (raw Booking.com data).** This reads Booking.com's own
+    reviews API, so it answers only for properties on the official Booking.com connection. To read
+    reviews from every channel and connection type, use `GET /v1/reviews` (`platform=booking` for
+    Booking.com only). For a property connected through the Booking.com Extranet login it answers `422
+    not_available_on_extranet` with the endpoint to use instead.
+
+    List guest reviews for a Booking.com property. Pass `property_id` (the Booking.com hotel id) as a
     query param — required.
 
     `property_id` must be a Booking.com property connected to this workspace (`GET
@@ -215,7 +240,13 @@ async def asyncio(
 ) -> Any | Error | None:
     """ List Booking.com reviews
 
-     List guest reviews for a Booking.com property. Pass `property_id` (the Booking.com hotel id) as a
+     **Official Booking.com connection only (raw Booking.com data).** This reads Booking.com's own
+    reviews API, so it answers only for properties on the official Booking.com connection. To read
+    reviews from every channel and connection type, use `GET /v1/reviews` (`platform=booking` for
+    Booking.com only). For a property connected through the Booking.com Extranet login it answers `422
+    not_available_on_extranet` with the endpoint to use instead.
+
+    List guest reviews for a Booking.com property. Pass `property_id` (the Booking.com hotel id) as a
     query param — required.
 
     `property_id` must be a Booking.com property connected to this workspace (`GET

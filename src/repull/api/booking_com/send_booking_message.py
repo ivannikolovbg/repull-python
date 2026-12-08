@@ -111,7 +111,13 @@ def sync_detailed(
 ) -> Response[Any | Error]:
     """ Send Booking.com message
 
-     Send a text message in a Booking.com conversation as the host. Booking enforces content rules
+     **Official Booking.com connection only (raw Booking.com data).** This sends through Booking.com's
+    own messaging API, so it works only for properties on the official Booking.com connection. To
+    message a guest on any channel and connection type, use `POST /v1/conversations/{id}/messages`. For
+    a property connected through the Booking.com Extranet login it answers `422
+    not_available_on_extranet` with the endpoint to use instead.
+
+    Send a text message in a Booking.com conversation as the host. Booking enforces content rules
     similar to Airbnb.
 
     **Text only.** To send photos, use `POST /v1/conversations/{id}/messages` with `attachments` (JPEG
@@ -157,7 +163,13 @@ def sync(
 ) -> Any | Error | None:
     """ Send Booking.com message
 
-     Send a text message in a Booking.com conversation as the host. Booking enforces content rules
+     **Official Booking.com connection only (raw Booking.com data).** This sends through Booking.com's
+    own messaging API, so it works only for properties on the official Booking.com connection. To
+    message a guest on any channel and connection type, use `POST /v1/conversations/{id}/messages`. For
+    a property connected through the Booking.com Extranet login it answers `422
+    not_available_on_extranet` with the endpoint to use instead.
+
+    Send a text message in a Booking.com conversation as the host. Booking enforces content rules
     similar to Airbnb.
 
     **Text only.** To send photos, use `POST /v1/conversations/{id}/messages` with `attachments` (JPEG
@@ -198,7 +210,13 @@ async def asyncio_detailed(
 ) -> Response[Any | Error]:
     """ Send Booking.com message
 
-     Send a text message in a Booking.com conversation as the host. Booking enforces content rules
+     **Official Booking.com connection only (raw Booking.com data).** This sends through Booking.com's
+    own messaging API, so it works only for properties on the official Booking.com connection. To
+    message a guest on any channel and connection type, use `POST /v1/conversations/{id}/messages`. For
+    a property connected through the Booking.com Extranet login it answers `422
+    not_available_on_extranet` with the endpoint to use instead.
+
+    Send a text message in a Booking.com conversation as the host. Booking enforces content rules
     similar to Airbnb.
 
     **Text only.** To send photos, use `POST /v1/conversations/{id}/messages` with `attachments` (JPEG
@@ -244,7 +262,13 @@ async def asyncio(
 ) -> Any | Error | None:
     """ Send Booking.com message
 
-     Send a text message in a Booking.com conversation as the host. Booking enforces content rules
+     **Official Booking.com connection only (raw Booking.com data).** This sends through Booking.com's
+    own messaging API, so it works only for properties on the official Booking.com connection. To
+    message a guest on any channel and connection type, use `POST /v1/conversations/{id}/messages`. For
+    a property connected through the Booking.com Extranet login it answers `422
+    not_available_on_extranet` with the endpoint to use instead.
+
+    Send a text message in a Booking.com conversation as the host. Booking enforces content rules
     similar to Airbnb.
 
     **Text only.** To send photos, use `POST /v1/conversations/{id}/messages` with `attachments` (JPEG

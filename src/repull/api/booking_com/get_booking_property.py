@@ -102,7 +102,9 @@ def sync_detailed(
     `id` is a **Repull listing id**, not a Booking.com hotel id, despite the `properties` segment. (The
     hotel-id surface is `/v1/channels/booking/availability`.) The mapping is read from wherever the
     Connect flow recorded it — `listings_booking_rooms` for anything mapped through `POST
-    /v1/connect/booking/map-rooms`, which is essentially every live mapping.
+    /v1/connect/booking/map-rooms`, which is essentially every live mapping. A listing on a room of a
+    property connected through the Booking.com Extranet login is returned the same way, as `GET
+    /v1/channels/booking/properties` lists it (each row's `id` is then the Extranet connection's id).
 
     An ARRAY, because one listing can be published under several Booking.com properties at once;
     `mappedVia` says which record carries each mapping. A listing with no Booking.com mapping returns
@@ -148,7 +150,9 @@ def sync(
     `id` is a **Repull listing id**, not a Booking.com hotel id, despite the `properties` segment. (The
     hotel-id surface is `/v1/channels/booking/availability`.) The mapping is read from wherever the
     Connect flow recorded it — `listings_booking_rooms` for anything mapped through `POST
-    /v1/connect/booking/map-rooms`, which is essentially every live mapping.
+    /v1/connect/booking/map-rooms`, which is essentially every live mapping. A listing on a room of a
+    property connected through the Booking.com Extranet login is returned the same way, as `GET
+    /v1/channels/booking/properties` lists it (each row's `id` is then the Extranet connection's id).
 
     An ARRAY, because one listing can be published under several Booking.com properties at once;
     `mappedVia` says which record carries each mapping. A listing with no Booking.com mapping returns
@@ -189,7 +193,9 @@ async def asyncio_detailed(
     `id` is a **Repull listing id**, not a Booking.com hotel id, despite the `properties` segment. (The
     hotel-id surface is `/v1/channels/booking/availability`.) The mapping is read from wherever the
     Connect flow recorded it — `listings_booking_rooms` for anything mapped through `POST
-    /v1/connect/booking/map-rooms`, which is essentially every live mapping.
+    /v1/connect/booking/map-rooms`, which is essentially every live mapping. A listing on a room of a
+    property connected through the Booking.com Extranet login is returned the same way, as `GET
+    /v1/channels/booking/properties` lists it (each row's `id` is then the Extranet connection's id).
 
     An ARRAY, because one listing can be published under several Booking.com properties at once;
     `mappedVia` says which record carries each mapping. A listing with no Booking.com mapping returns
@@ -235,7 +241,9 @@ async def asyncio(
     `id` is a **Repull listing id**, not a Booking.com hotel id, despite the `properties` segment. (The
     hotel-id surface is `/v1/channels/booking/availability`.) The mapping is read from wherever the
     Connect flow recorded it — `listings_booking_rooms` for anything mapped through `POST
-    /v1/connect/booking/map-rooms`, which is essentially every live mapping.
+    /v1/connect/booking/map-rooms`, which is essentially every live mapping. A listing on a room of a
+    property connected through the Booking.com Extranet login is returned the same way, as `GET
+    /v1/channels/booking/properties` lists it (each row's `id` is then the Extranet connection's id).
 
     An ARRAY, because one listing can be published under several Booking.com properties at once;
     `mappedVia` says which record carries each mapping. A listing with no Booking.com mapping returns

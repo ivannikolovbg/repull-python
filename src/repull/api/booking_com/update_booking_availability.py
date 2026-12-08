@@ -158,7 +158,13 @@ def sync_detailed(
 ) -> Response[BookingDerivedPricingWriteResponse | BookingPricingUpdateResponse | BookingRestrictionWriteResponse | Error]:
     r""" Update Booking.com rates/availability
 
-     Write rates, availability and restrictions to a Booking.com property. `type` selects the write:
+     **Official Booking.com connection only (raw Booking.com data).** This writes through Booking.com's
+    own rates and availability API, so it works only for properties on the official Booking.com
+    connection. To change a listing's calendar on any channel, use `PUT /v1/availability/{propertyId}`.
+    For a property connected through the Booking.com Extranet login it answers `422
+    not_available_on_extranet` with the endpoint to use instead.
+
+    Write rates, availability and restrictions to a Booking.com property. `type` selects the write:
 
     - `rates` — nightly prices, plus any length-of-stay / arrival restrictions sent with them.
     - `availability` — inventory (`availableRooms`), the stop-sell flag (`closed`), and restrictions.
@@ -261,7 +267,13 @@ def sync(
 ) -> BookingDerivedPricingWriteResponse | BookingPricingUpdateResponse | BookingRestrictionWriteResponse | Error | None:
     r""" Update Booking.com rates/availability
 
-     Write rates, availability and restrictions to a Booking.com property. `type` selects the write:
+     **Official Booking.com connection only (raw Booking.com data).** This writes through Booking.com's
+    own rates and availability API, so it works only for properties on the official Booking.com
+    connection. To change a listing's calendar on any channel, use `PUT /v1/availability/{propertyId}`.
+    For a property connected through the Booking.com Extranet login it answers `422
+    not_available_on_extranet` with the endpoint to use instead.
+
+    Write rates, availability and restrictions to a Booking.com property. `type` selects the write:
 
     - `rates` — nightly prices, plus any length-of-stay / arrival restrictions sent with them.
     - `availability` — inventory (`availableRooms`), the stop-sell flag (`closed`), and restrictions.
@@ -359,7 +371,13 @@ async def asyncio_detailed(
 ) -> Response[BookingDerivedPricingWriteResponse | BookingPricingUpdateResponse | BookingRestrictionWriteResponse | Error]:
     r""" Update Booking.com rates/availability
 
-     Write rates, availability and restrictions to a Booking.com property. `type` selects the write:
+     **Official Booking.com connection only (raw Booking.com data).** This writes through Booking.com's
+    own rates and availability API, so it works only for properties on the official Booking.com
+    connection. To change a listing's calendar on any channel, use `PUT /v1/availability/{propertyId}`.
+    For a property connected through the Booking.com Extranet login it answers `422
+    not_available_on_extranet` with the endpoint to use instead.
+
+    Write rates, availability and restrictions to a Booking.com property. `type` selects the write:
 
     - `rates` — nightly prices, plus any length-of-stay / arrival restrictions sent with them.
     - `availability` — inventory (`availableRooms`), the stop-sell flag (`closed`), and restrictions.
@@ -462,7 +480,13 @@ async def asyncio(
 ) -> BookingDerivedPricingWriteResponse | BookingPricingUpdateResponse | BookingRestrictionWriteResponse | Error | None:
     r""" Update Booking.com rates/availability
 
-     Write rates, availability and restrictions to a Booking.com property. `type` selects the write:
+     **Official Booking.com connection only (raw Booking.com data).** This writes through Booking.com's
+    own rates and availability API, so it works only for properties on the official Booking.com
+    connection. To change a listing's calendar on any channel, use `PUT /v1/availability/{propertyId}`.
+    For a property connected through the Booking.com Extranet login it answers `422
+    not_available_on_extranet` with the endpoint to use instead.
+
+    Write rates, availability and restrictions to a Booking.com property. `type` selects the write:
 
     - `rates` — nightly prices, plus any length-of-stay / arrival restrictions sent with them.
     - `availability` — inventory (`availableRooms`), the stop-sell flag (`closed`), and restrictions.

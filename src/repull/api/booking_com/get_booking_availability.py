@@ -96,6 +96,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_404
 
+    if response.status_code == 422:
+        response_422 = Error.from_dict(response.json())
+
+
+
+        return response_422
+
     if response.status_code == 500:
         response_500 = Error.from_dict(response.json())
 
@@ -137,7 +144,13 @@ def sync_detailed(
 ) -> Response[BookingAvailabilityStateResponse | Error]:
     """ Read current Booking.com rates/availability/restrictions
 
-     Read the current rate, availability, and restriction state for a Booking.com property so you can
+     **Official Booking.com connection only (raw Booking.com data).** This reads Booking.com's own rates
+    and availability API, so it answers only for properties on the official Booking.com connection. To
+    read a listing's calendar on any channel and connection type, use `GET
+    /v1/availability/{propertyId}`. For a property connected through the Booking.com Extranet login it
+    answers `422 not_available_on_extranet` with the endpoint to use instead.
+
+    Read the current rate, availability, and restriction state for a Booking.com property so you can
     reconcile before writing with the PUT on this path. Keyed by `property_id` (the Booking hotel id),
     symmetric with the PUT.
 
@@ -195,7 +208,13 @@ def sync(
 ) -> BookingAvailabilityStateResponse | Error | None:
     """ Read current Booking.com rates/availability/restrictions
 
-     Read the current rate, availability, and restriction state for a Booking.com property so you can
+     **Official Booking.com connection only (raw Booking.com data).** This reads Booking.com's own rates
+    and availability API, so it answers only for properties on the official Booking.com connection. To
+    read a listing's calendar on any channel and connection type, use `GET
+    /v1/availability/{propertyId}`. For a property connected through the Booking.com Extranet login it
+    answers `422 not_available_on_extranet` with the endpoint to use instead.
+
+    Read the current rate, availability, and restriction state for a Booking.com property so you can
     reconcile before writing with the PUT on this path. Keyed by `property_id` (the Booking hotel id),
     symmetric with the PUT.
 
@@ -248,7 +267,13 @@ async def asyncio_detailed(
 ) -> Response[BookingAvailabilityStateResponse | Error]:
     """ Read current Booking.com rates/availability/restrictions
 
-     Read the current rate, availability, and restriction state for a Booking.com property so you can
+     **Official Booking.com connection only (raw Booking.com data).** This reads Booking.com's own rates
+    and availability API, so it answers only for properties on the official Booking.com connection. To
+    read a listing's calendar on any channel and connection type, use `GET
+    /v1/availability/{propertyId}`. For a property connected through the Booking.com Extranet login it
+    answers `422 not_available_on_extranet` with the endpoint to use instead.
+
+    Read the current rate, availability, and restriction state for a Booking.com property so you can
     reconcile before writing with the PUT on this path. Keyed by `property_id` (the Booking hotel id),
     symmetric with the PUT.
 
@@ -306,7 +331,13 @@ async def asyncio(
 ) -> BookingAvailabilityStateResponse | Error | None:
     """ Read current Booking.com rates/availability/restrictions
 
-     Read the current rate, availability, and restriction state for a Booking.com property so you can
+     **Official Booking.com connection only (raw Booking.com data).** This reads Booking.com's own rates
+    and availability API, so it answers only for properties on the official Booking.com connection. To
+    read a listing's calendar on any channel and connection type, use `GET
+    /v1/availability/{propertyId}`. For a property connected through the Booking.com Extranet login it
+    answers `422 not_available_on_extranet` with the endpoint to use instead.
+
+    Read the current rate, availability, and restriction state for a Booking.com property so you can
     reconcile before writing with the PUT on this path. Keyed by `property_id` (the Booking hotel id),
     symmetric with the PUT.
 

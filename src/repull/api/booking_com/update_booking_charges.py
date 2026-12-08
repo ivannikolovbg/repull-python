@@ -74,6 +74,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_404
 
+    if response.status_code == 422:
+        response_422 = Error.from_dict(response.json())
+
+
+
+        return response_422
+
     if response.status_code == 500:
         response_500 = Error.from_dict(response.json())
 
@@ -104,7 +111,13 @@ def sync_detailed(
 ) -> Response[Any | Error]:
     """ Set Booking.com charges
 
-     Replace the extra-charge set for a Booking.com property. The body carries the target `property_id`
+     **Official Booking.com connection only (raw Booking.com data).** This writes through Booking.com's
+    own charges API, which is available only on the official Booking.com connection. On an Extranet
+    connection, change charges in the Booking.com Extranet. For a property connected through the
+    Booking.com Extranet login it answers `422 not_available_on_extranet` with the endpoint to use
+    instead.
+
+    Replace the extra-charge set for a Booking.com property. The body carries the target `property_id`
     and the full `charges` array — Booking treats the write as a full replacement, so include every
     charge you want to keep.
 
@@ -146,7 +159,13 @@ def sync(
 ) -> Any | Error | None:
     """ Set Booking.com charges
 
-     Replace the extra-charge set for a Booking.com property. The body carries the target `property_id`
+     **Official Booking.com connection only (raw Booking.com data).** This writes through Booking.com's
+    own charges API, which is available only on the official Booking.com connection. On an Extranet
+    connection, change charges in the Booking.com Extranet. For a property connected through the
+    Booking.com Extranet login it answers `422 not_available_on_extranet` with the endpoint to use
+    instead.
+
+    Replace the extra-charge set for a Booking.com property. The body carries the target `property_id`
     and the full `charges` array — Booking treats the write as a full replacement, so include every
     charge you want to keep.
 
@@ -183,7 +202,13 @@ async def asyncio_detailed(
 ) -> Response[Any | Error]:
     """ Set Booking.com charges
 
-     Replace the extra-charge set for a Booking.com property. The body carries the target `property_id`
+     **Official Booking.com connection only (raw Booking.com data).** This writes through Booking.com's
+    own charges API, which is available only on the official Booking.com connection. On an Extranet
+    connection, change charges in the Booking.com Extranet. For a property connected through the
+    Booking.com Extranet login it answers `422 not_available_on_extranet` with the endpoint to use
+    instead.
+
+    Replace the extra-charge set for a Booking.com property. The body carries the target `property_id`
     and the full `charges` array — Booking treats the write as a full replacement, so include every
     charge you want to keep.
 
@@ -225,7 +250,13 @@ async def asyncio(
 ) -> Any | Error | None:
     """ Set Booking.com charges
 
-     Replace the extra-charge set for a Booking.com property. The body carries the target `property_id`
+     **Official Booking.com connection only (raw Booking.com data).** This writes through Booking.com's
+    own charges API, which is available only on the official Booking.com connection. On an Extranet
+    connection, change charges in the Booking.com Extranet. For a property connected through the
+    Booking.com Extranet login it answers `422 not_available_on_extranet` with the endpoint to use
+    instead.
+
+    Replace the extra-charge set for a Booking.com property. The body carries the target `property_id`
     and the full `charges` array — Booking treats the write as a full replacement, so include every
     charge you want to keep.
 

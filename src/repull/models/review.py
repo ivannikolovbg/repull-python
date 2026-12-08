@@ -51,9 +51,10 @@ class Review:
                 from a directly connected channel. Example: guesty.
             listing_id (None | str | Unset): Internal Repull listing id the review is attached to.
             provider_property_id (None | str | Unset): The source channel's own listing/property id for this review
-                (Booking.com hotel/property id, Airbnb listing id, …). Pass this as `property_id` to `POST
-                /v1/channels/booking/reviews` to post a host reply — it is the bridge from a unified review straight to the
-                provider-specific reply call. `null` when the source listing id has not been mirrored yet.
+                (Booking.com hotel/property id, Airbnb listing id, …). To post a host reply on any channel and connection type,
+                use `POST /v1/reviews/{id}/reply`; this id is what the raw `POST /v1/channels/booking/reviews` takes as
+                `property_id` (official Booking.com connection only). `null` when the source listing id has not been mirrored
+                yet.
             reservation_id (None | str | Unset):
             reservation_confirmation_code (None | str | Unset): Channel-side confirmation code for the reservation being
                 reviewed.
