@@ -29,13 +29,11 @@ class MapAirbnbListingRequest:
                 numeric string is also accepted.
             host_id (str | Unset): Optional. When present, must match the Airbnb listing's host id — guards against mapping
                 the wrong host's listing.
-            sync_enabled (bool | Unset): Whether the resulting platform link has sync enabled. Default: True.
      """
 
     airbnb_id: str
     listing_id: int
     host_id: str | Unset = UNSET
-    sync_enabled: bool | Unset = True
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -49,8 +47,6 @@ class MapAirbnbListingRequest:
 
         host_id = self.host_id
 
-        sync_enabled = self.sync_enabled
-
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -60,8 +56,6 @@ class MapAirbnbListingRequest:
         })
         if host_id is not UNSET:
             field_dict["hostId"] = host_id
-        if sync_enabled is not UNSET:
-            field_dict["syncEnabled"] = sync_enabled
 
         return field_dict
 
@@ -76,13 +70,10 @@ class MapAirbnbListingRequest:
 
         host_id = d.pop("hostId", UNSET)
 
-        sync_enabled = d.pop("syncEnabled", UNSET)
-
         map_airbnb_listing_request = cls(
             airbnb_id=airbnb_id,
             listing_id=listing_id,
             host_id=host_id,
-            sync_enabled=sync_enabled,
         )
 
 

@@ -32,13 +32,11 @@ class MapBookingRoomRequest:
                 an unmap.
             hotel_id (str | Unset): Optional. When present, must be the Booking.com property the room belongs to — guards
                 against mapping a room of the wrong property when looping over several.
-            sync_enabled (bool | Unset): Whether the resulting channel link has sync enabled. Default: True.
      """
 
     room_booking_id: str
     listing_id: int | None
     hotel_id: str | Unset = UNSET
-    sync_enabled: bool | Unset = True
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -53,8 +51,6 @@ class MapBookingRoomRequest:
 
         hotel_id = self.hotel_id
 
-        sync_enabled = self.sync_enabled
-
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -64,8 +60,6 @@ class MapBookingRoomRequest:
         })
         if hotel_id is not UNSET:
             field_dict["hotelId"] = hotel_id
-        if sync_enabled is not UNSET:
-            field_dict["syncEnabled"] = sync_enabled
 
         return field_dict
 
@@ -86,13 +80,10 @@ class MapBookingRoomRequest:
 
         hotel_id = d.pop("hotelId", UNSET)
 
-        sync_enabled = d.pop("syncEnabled", UNSET)
-
         map_booking_room_request = cls(
             room_booking_id=room_booking_id,
             listing_id=listing_id,
             hotel_id=hotel_id,
-            sync_enabled=sync_enabled,
         )
 
 
