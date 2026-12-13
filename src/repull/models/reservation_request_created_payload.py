@@ -46,8 +46,9 @@ class ReservationRequestCreatedPayload:
                 All three are `null` when the source channel did not supply them. They are never defaulted: a fabricated policy
                 is worse than a missing one.
             request_status (ReservationRequestCreatedPayloadRequestStatus): Always `pending` on this event.
-            respond_by (datetime.datetime | None | Unset): When the request lapses if nobody answers — Airbnb gives the host
-                24 hours from the request. `null` on channels without a request clock. Example: 2026-09-23T09:00:00.000Z.
+            respond_by (datetime.datetime | None | Unset): When the request lapses if nobody answers — Airbnb, Vrbo and
+                Booking.com give the host 24 hours from the request. `null` on channels without a request clock. Example:
+                2026-09-23T09:00:00.000Z.
             occurred_at (datetime.datetime | Unset): When the request was recorded. Example: 2026-09-22T09:00:05.000Z.
             revision (datetime.datetime | None | Unset): The reservation's `updatedAt` — order two deliveries about it
                 without parsing the body.

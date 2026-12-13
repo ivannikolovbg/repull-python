@@ -71,8 +71,11 @@ class ConversationDetail:
             capabilities (ConversationCapabilities | Unset): What the inquiry actions can do on this conversation right now
                 — one set of endpoints for every channel, so an app shows the right actions instead of learning from a `422`.
                 All `false` / `null` when nothing applies (a booked or closed inquiry, Booking.com, direct, an Airbnb inquiry
-                relayed by a PMS). Example: {'canPreApprove': False, 'canWithdraw': True, 'canSendOffer': True, 'offerPrice':
-                'breakdown', 'canPreviewOffer': True}.
+                relayed by a PMS). These are the inquiry actions only: replying works on every conversation that takes messages,
+                Booking.com included, and a Booking.com booking request is answered on its reservation with `POST
+                /v1/reservations/{id}/accept` / `/decline` — Booking.com has no pre-approvals or special offers. Example:
+                {'canPreApprove': False, 'canWithdraw': True, 'canSendOffer': True, 'offerPrice': 'breakdown',
+                'canPreviewOffer': True}.
      """
 
     account: None | RecordAccountType0 | Unset = UNSET

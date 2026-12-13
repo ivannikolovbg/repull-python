@@ -9,11 +9,11 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..models.decline_reservation_request_response_200_action import DeclineReservationRequestResponse200Action
-from ..models.decline_reservation_request_response_200_channel import DeclineReservationRequestResponse200Channel
 from ..models.decline_reservation_request_response_200_decline_reason_type_1 import DeclineReservationRequestResponse200DeclineReasonType1
 from ..models.decline_reservation_request_response_200_decline_reason_type_2_type_1 import DeclineReservationRequestResponse200DeclineReasonType2Type1
 from ..models.decline_reservation_request_response_200_decline_reason_type_3_type_1 import DeclineReservationRequestResponse200DeclineReasonType3Type1
 from ..models.decline_reservation_request_response_200_status import DeclineReservationRequestResponse200Status
+from ..types import UNSET, Unset
 from typing import cast
 
 
@@ -31,23 +31,28 @@ class DeclineReservationRequestResponse200:
         Attributes:
             reservation_id (str):  Example: 236354.
             confirmation_code (str):  Example: HM9J2MFR3W.
-            channel (DeclineReservationRequestResponse200Channel):
+            channel (str): The channel the request came from: `airbnb`, `vrbo` or `booking` (Booking.com) when it was
+                answered on the channel. A request relayed by a PMS (`pms` is set) carries the channel that PMS reported for it,
+                which can be any reservation `platform` value. Example: airbnb.
             action (DeclineReservationRequestResponse200Action):
-            status (DeclineReservationRequestResponse200Status): What Airbnb was asked to do and did not refuse. The
-                reservation itself moves when Airbnb’s own notification lands, usually within seconds — that is when
+            status (DeclineReservationRequestResponse200Status): What the channel was asked to do and did not refuse. The
+                reservation itself moves when the channel’s own update lands, usually within seconds — that is when
                 `reservation.request.updated` fires (`requestStatus` `accepted` or `declined`), plus `reservation.created` for
                 an accepted request.
             decline_reason (DeclineReservationRequestResponse200DeclineReasonType1 |
                 DeclineReservationRequestResponse200DeclineReasonType2Type1 |
                 DeclineReservationRequestResponse200DeclineReasonType3Type1 | None):
+            pms (str | Unset): Present only when the request came through a PMS and was answered in it: the PMS (e.g.
+                `guesty`). Example: guesty.
      """
 
     reservation_id: str
     confirmation_code: str
-    channel: DeclineReservationRequestResponse200Channel
+    channel: str
     action: DeclineReservationRequestResponse200Action
     status: DeclineReservationRequestResponse200Status
     decline_reason: DeclineReservationRequestResponse200DeclineReasonType1 | DeclineReservationRequestResponse200DeclineReasonType2Type1 | DeclineReservationRequestResponse200DeclineReasonType3Type1 | None
+    pms: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -59,7 +64,7 @@ class DeclineReservationRequestResponse200:
 
         confirmation_code = self.confirmation_code
 
-        channel = self.channel.value
+        channel = self.channel
 
         action = self.action.value
 
@@ -75,6 +80,8 @@ class DeclineReservationRequestResponse200:
         else:
             decline_reason = self.decline_reason
 
+        pms = self.pms
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -86,6 +93,8 @@ class DeclineReservationRequestResponse200:
             "status": status,
             "declineReason": decline_reason,
         })
+        if pms is not UNSET:
+            field_dict["pms"] = pms
 
         return field_dict
 
@@ -98,10 +107,7 @@ class DeclineReservationRequestResponse200:
 
         confirmation_code = d.pop("confirmationCode")
 
-        channel = DeclineReservationRequestResponse200Channel(d.pop("channel"))
-
-
-
+        channel = d.pop("channel")
 
         action = DeclineReservationRequestResponse200Action(d.pop("action"))
 
@@ -151,6 +157,8 @@ class DeclineReservationRequestResponse200:
         decline_reason = _parse_decline_reason(d.pop("declineReason"))
 
 
+        pms = d.pop("pms", UNSET)
+
         decline_reservation_request_response_200 = cls(
             reservation_id=reservation_id,
             confirmation_code=confirmation_code,
@@ -158,6 +166,7 @@ class DeclineReservationRequestResponse200:
             action=action,
             status=status,
             decline_reason=decline_reason,
+            pms=pms,
         )
 
 

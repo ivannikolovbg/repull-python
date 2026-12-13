@@ -137,19 +137,27 @@ def sync_detailed(
 ) -> Response[DeclineReservationRequestResponse200 | Error]:
     """ Decline a booking request
 
-     Decline a pending Airbnb or Vrbo booking request (a reservation with status `pending`; find them
-    with `GET /v1/reservations?status=pending`).
+     Decline a pending Airbnb, Vrbo or Booking.com booking request (a reservation with status `pending`;
+    find them with `GET /v1/reservations?status=pending`).
 
     `reason` must be one of Airbnb’s own decline reasons. `message` is required: the channel sends it to
-    the guest with the decline (Airbnb: at most 500 characters; Vrbo: 250). It is not defaulted — a
-    canned message would put words in your mouth.
+    the guest with the decline (Airbnb: at most 500 characters; Vrbo: 250; Booking.com: as a message in
+    the request’s conversation). It is not defaulted — a canned message would put words in your mouth.
+
+    **Booking.com** takes the same reasons, each sent as Booking’s own rejection reason:
+    `dates_not_available` and `different_dates_needed` → `DATES_NOT_AVAILABLE`; `listing_not_ready` →
+    `POLICY_DONT_FIT_NEEDS`; `not_comfortable` and `spam` → `NOT_COMFORTABLE`; `other` →
+    `MISSING_INFORMATION`. Booking.com’s rejection carries no text to the guest, so `message` is posted
+    to the guest in the request’s conversation. Official Booking.com connection only (an Extranet login
+    cannot answer requests), and the host must see Booking.com’s non-discrimination notice when
+    declining — see `POST /v1/reservations/{id}/accept`.
 
     **Vrbo** has its own decline reasons: `dates_not_available` is sent as Vrbo’s “dates unavailable”
     (and blocks the dates, as Vrbo does); any other reason is refused with `422 invalid_params` pointing
     at `POST /v1/channels/vrbo/reservations/{code}`, which takes Vrbo’s reasons directly.
 
-    Airbnb confirms asynchronously; the reservation’s status moves, and `reservation.updated` fires,
-    when its notification lands. Same channel and status rules as `POST /v1/reservations/{id}/accept`.
+    The channel confirms asynchronously; the reservation’s status moves, and `reservation.updated`
+    fires, when its update lands. Same channel and status rules as `POST /v1/reservations/{id}/accept`.
 
     Send `Idempotency-Key`: a repeat with the same key replays the first response instead of acting
     twice (a `409 idempotency_key_in_use` while the first is still running). A 5xx, a `429
@@ -193,19 +201,27 @@ def sync(
 ) -> DeclineReservationRequestResponse200 | Error | None:
     """ Decline a booking request
 
-     Decline a pending Airbnb or Vrbo booking request (a reservation with status `pending`; find them
-    with `GET /v1/reservations?status=pending`).
+     Decline a pending Airbnb, Vrbo or Booking.com booking request (a reservation with status `pending`;
+    find them with `GET /v1/reservations?status=pending`).
 
     `reason` must be one of Airbnb’s own decline reasons. `message` is required: the channel sends it to
-    the guest with the decline (Airbnb: at most 500 characters; Vrbo: 250). It is not defaulted — a
-    canned message would put words in your mouth.
+    the guest with the decline (Airbnb: at most 500 characters; Vrbo: 250; Booking.com: as a message in
+    the request’s conversation). It is not defaulted — a canned message would put words in your mouth.
+
+    **Booking.com** takes the same reasons, each sent as Booking’s own rejection reason:
+    `dates_not_available` and `different_dates_needed` → `DATES_NOT_AVAILABLE`; `listing_not_ready` →
+    `POLICY_DONT_FIT_NEEDS`; `not_comfortable` and `spam` → `NOT_COMFORTABLE`; `other` →
+    `MISSING_INFORMATION`. Booking.com’s rejection carries no text to the guest, so `message` is posted
+    to the guest in the request’s conversation. Official Booking.com connection only (an Extranet login
+    cannot answer requests), and the host must see Booking.com’s non-discrimination notice when
+    declining — see `POST /v1/reservations/{id}/accept`.
 
     **Vrbo** has its own decline reasons: `dates_not_available` is sent as Vrbo’s “dates unavailable”
     (and blocks the dates, as Vrbo does); any other reason is refused with `422 invalid_params` pointing
     at `POST /v1/channels/vrbo/reservations/{code}`, which takes Vrbo’s reasons directly.
 
-    Airbnb confirms asynchronously; the reservation’s status moves, and `reservation.updated` fires,
-    when its notification lands. Same channel and status rules as `POST /v1/reservations/{id}/accept`.
+    The channel confirms asynchronously; the reservation’s status moves, and `reservation.updated`
+    fires, when its update lands. Same channel and status rules as `POST /v1/reservations/{id}/accept`.
 
     Send `Idempotency-Key`: a repeat with the same key replays the first response instead of acting
     twice (a `409 idempotency_key_in_use` while the first is still running). A 5xx, a `429
@@ -244,19 +260,27 @@ async def asyncio_detailed(
 ) -> Response[DeclineReservationRequestResponse200 | Error]:
     """ Decline a booking request
 
-     Decline a pending Airbnb or Vrbo booking request (a reservation with status `pending`; find them
-    with `GET /v1/reservations?status=pending`).
+     Decline a pending Airbnb, Vrbo or Booking.com booking request (a reservation with status `pending`;
+    find them with `GET /v1/reservations?status=pending`).
 
     `reason` must be one of Airbnb’s own decline reasons. `message` is required: the channel sends it to
-    the guest with the decline (Airbnb: at most 500 characters; Vrbo: 250). It is not defaulted — a
-    canned message would put words in your mouth.
+    the guest with the decline (Airbnb: at most 500 characters; Vrbo: 250; Booking.com: as a message in
+    the request’s conversation). It is not defaulted — a canned message would put words in your mouth.
+
+    **Booking.com** takes the same reasons, each sent as Booking’s own rejection reason:
+    `dates_not_available` and `different_dates_needed` → `DATES_NOT_AVAILABLE`; `listing_not_ready` →
+    `POLICY_DONT_FIT_NEEDS`; `not_comfortable` and `spam` → `NOT_COMFORTABLE`; `other` →
+    `MISSING_INFORMATION`. Booking.com’s rejection carries no text to the guest, so `message` is posted
+    to the guest in the request’s conversation. Official Booking.com connection only (an Extranet login
+    cannot answer requests), and the host must see Booking.com’s non-discrimination notice when
+    declining — see `POST /v1/reservations/{id}/accept`.
 
     **Vrbo** has its own decline reasons: `dates_not_available` is sent as Vrbo’s “dates unavailable”
     (and blocks the dates, as Vrbo does); any other reason is refused with `422 invalid_params` pointing
     at `POST /v1/channels/vrbo/reservations/{code}`, which takes Vrbo’s reasons directly.
 
-    Airbnb confirms asynchronously; the reservation’s status moves, and `reservation.updated` fires,
-    when its notification lands. Same channel and status rules as `POST /v1/reservations/{id}/accept`.
+    The channel confirms asynchronously; the reservation’s status moves, and `reservation.updated`
+    fires, when its update lands. Same channel and status rules as `POST /v1/reservations/{id}/accept`.
 
     Send `Idempotency-Key`: a repeat with the same key replays the first response instead of acting
     twice (a `409 idempotency_key_in_use` while the first is still running). A 5xx, a `429
@@ -300,19 +324,27 @@ async def asyncio(
 ) -> DeclineReservationRequestResponse200 | Error | None:
     """ Decline a booking request
 
-     Decline a pending Airbnb or Vrbo booking request (a reservation with status `pending`; find them
-    with `GET /v1/reservations?status=pending`).
+     Decline a pending Airbnb, Vrbo or Booking.com booking request (a reservation with status `pending`;
+    find them with `GET /v1/reservations?status=pending`).
 
     `reason` must be one of Airbnb’s own decline reasons. `message` is required: the channel sends it to
-    the guest with the decline (Airbnb: at most 500 characters; Vrbo: 250). It is not defaulted — a
-    canned message would put words in your mouth.
+    the guest with the decline (Airbnb: at most 500 characters; Vrbo: 250; Booking.com: as a message in
+    the request’s conversation). It is not defaulted — a canned message would put words in your mouth.
+
+    **Booking.com** takes the same reasons, each sent as Booking’s own rejection reason:
+    `dates_not_available` and `different_dates_needed` → `DATES_NOT_AVAILABLE`; `listing_not_ready` →
+    `POLICY_DONT_FIT_NEEDS`; `not_comfortable` and `spam` → `NOT_COMFORTABLE`; `other` →
+    `MISSING_INFORMATION`. Booking.com’s rejection carries no text to the guest, so `message` is posted
+    to the guest in the request’s conversation. Official Booking.com connection only (an Extranet login
+    cannot answer requests), and the host must see Booking.com’s non-discrimination notice when
+    declining — see `POST /v1/reservations/{id}/accept`.
 
     **Vrbo** has its own decline reasons: `dates_not_available` is sent as Vrbo’s “dates unavailable”
     (and blocks the dates, as Vrbo does); any other reason is refused with `422 invalid_params` pointing
     at `POST /v1/channels/vrbo/reservations/{code}`, which takes Vrbo’s reasons directly.
 
-    Airbnb confirms asynchronously; the reservation’s status moves, and `reservation.updated` fires,
-    when its notification lands. Same channel and status rules as `POST /v1/reservations/{id}/accept`.
+    The channel confirms asynchronously; the reservation’s status moves, and `reservation.updated`
+    fires, when its update lands. Same channel and status rules as `POST /v1/reservations/{id}/accept`.
 
     Send `Idempotency-Key`: a repeat with the same key replays the first response instead of acting
     twice (a `409 idempotency_key_in_use` while the first is still running). A 5xx, a `429

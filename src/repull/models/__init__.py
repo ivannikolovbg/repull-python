@@ -3,7 +3,6 @@
 from .accept_airbnb_alteration_body import AcceptAirbnbAlterationBody
 from .accept_reservation_request_response_200 import AcceptReservationRequestResponse200
 from .accept_reservation_request_response_200_action import AcceptReservationRequestResponse200Action
-from .accept_reservation_request_response_200_channel import AcceptReservationRequestResponse200Channel
 from .accept_reservation_request_response_200_decline_reason_type_1 import AcceptReservationRequestResponse200DeclineReasonType1
 from .accept_reservation_request_response_200_decline_reason_type_2_type_1 import AcceptReservationRequestResponse200DeclineReasonType2Type1
 from .accept_reservation_request_response_200_decline_reason_type_3_type_1 import AcceptReservationRequestResponse200DeclineReasonType3Type1
@@ -558,7 +557,6 @@ from .decline_reservation_request_body import DeclineReservationRequestBody
 from .decline_reservation_request_body_reason import DeclineReservationRequestBodyReason
 from .decline_reservation_request_response_200 import DeclineReservationRequestResponse200
 from .decline_reservation_request_response_200_action import DeclineReservationRequestResponse200Action
-from .decline_reservation_request_response_200_channel import DeclineReservationRequestResponse200Channel
 from .decline_reservation_request_response_200_decline_reason_type_1 import DeclineReservationRequestResponse200DeclineReasonType1
 from .decline_reservation_request_response_200_decline_reason_type_2_type_1 import DeclineReservationRequestResponse200DeclineReasonType2Type1
 from .decline_reservation_request_response_200_decline_reason_type_3_type_1 import DeclineReservationRequestResponse200DeclineReasonType3Type1
@@ -2857,7 +2855,6 @@ __all__ = (
     "AcceptAirbnbAlterationBody",
     "AcceptReservationRequestResponse200",
     "AcceptReservationRequestResponse200Action",
-    "AcceptReservationRequestResponse200Channel",
     "AcceptReservationRequestResponse200DeclineReasonType1",
     "AcceptReservationRequestResponse200DeclineReasonType2Type1",
     "AcceptReservationRequestResponse200DeclineReasonType3Type1",
@@ -3412,7 +3409,6 @@ __all__ = (
     "DeclineReservationRequestBodyReason",
     "DeclineReservationRequestResponse200",
     "DeclineReservationRequestResponse200Action",
-    "DeclineReservationRequestResponse200Channel",
     "DeclineReservationRequestResponse200DeclineReasonType1",
     "DeclineReservationRequestResponse200DeclineReasonType2Type1",
     "DeclineReservationRequestResponse200DeclineReasonType3Type1",

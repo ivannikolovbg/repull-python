@@ -27,8 +27,12 @@ class DeclineReservationRequestBody:
                 dates are taken; `not_comfortable` — you are not comfortable with the booking; `listing_not_ready` — the listing
                 cannot be booked right now; `different_dates_needed` — you want different dates; `spam` — the request is spam;
                 `other` — anything else (explain in `message`).
-            message (str): Sent to the guest by Airbnb with the decline. Example: Sorry, those dates are no longer
-                available..
+
+                On Booking.com each is sent as Booking’s own rejection reason: `dates_not_available` and
+                `different_dates_needed` → `DATES_NOT_AVAILABLE`; `listing_not_ready` → `POLICY_DONT_FIT_NEEDS`;
+                `not_comfortable` and `spam` → `NOT_COMFORTABLE`; `other` → `MISSING_INFORMATION`.
+            message (str): Sent to the guest with the decline (on Booking.com, as a message in the request’s conversation).
+                Example: Sorry, those dates are no longer available..
      """
 
     reason: DeclineReservationRequestBodyReason
