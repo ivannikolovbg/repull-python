@@ -34,6 +34,7 @@ class WebhookEventType(str, Enum):
     RESERVATION_ALTERATION_CREATED = "reservation.alteration.created"
     RESERVATION_ALTERATION_RESPONDED = "reservation.alteration.responded"
     RESERVATION_CANCELLED = "reservation.cancelled"
+    RESERVATION_CARD_STATUS_CHANGED = "reservation.card.status_changed"
     RESERVATION_CREATED = "reservation.created"
     RESERVATION_MESSAGE_REACTION = "reservation.message.reaction"
     RESERVATION_MESSAGE_READ = "reservation.message.read"

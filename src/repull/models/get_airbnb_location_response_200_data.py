@@ -32,6 +32,10 @@ class GetAirbnbLocationResponse200Data:
             lng (float | None | Unset):
             show_exact_location (bool | None | Unset):
             directions (None | str | Unset):
+            airbnb_property_id (None | str | Unset): The Airbnb property this listing is grouped into (B&B and serviced-
+                apartment listings sharing a host and an address), else `null`. Example: 900001.
+            property_fields (list[str] | Unset): The fields read live from the Airbnb property (grouped listings only).
+                Empty when the listing is not grouped, or when the property could not be read and the stored copy is shown.
      """
 
     address: GetAirbnbLocationResponse200DataAddressType0 | None | Unset = UNSET
@@ -40,6 +44,8 @@ class GetAirbnbLocationResponse200Data:
     lng: float | None | Unset = UNSET
     show_exact_location: bool | None | Unset = UNSET
     directions: None | str | Unset = UNSET
+    airbnb_property_id: None | str | Unset = UNSET
+    property_fields: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -82,6 +88,18 @@ class GetAirbnbLocationResponse200Data:
         else:
             directions = self.directions
 
+        airbnb_property_id: None | str | Unset
+        if isinstance(self.airbnb_property_id, Unset):
+            airbnb_property_id = UNSET
+        else:
+            airbnb_property_id = self.airbnb_property_id
+
+        property_fields: list[str] | Unset = UNSET
+        if not isinstance(self.property_fields, Unset):
+            property_fields = self.property_fields
+
+
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -99,6 +117,10 @@ class GetAirbnbLocationResponse200Data:
             field_dict["showExactLocation"] = show_exact_location
         if directions is not UNSET:
             field_dict["directions"] = directions
+        if airbnb_property_id is not UNSET:
+            field_dict["airbnbPropertyId"] = airbnb_property_id
+        if property_fields is not UNSET:
+            field_dict["propertyFields"] = property_fields
 
         return field_dict
 
@@ -170,6 +192,19 @@ class GetAirbnbLocationResponse200Data:
         directions = _parse_directions(d.pop("directions", UNSET))
 
 
+        def _parse_airbnb_property_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        airbnb_property_id = _parse_airbnb_property_id(d.pop("airbnbPropertyId", UNSET))
+
+
+        property_fields = cast(list[str], d.pop("propertyFields", UNSET))
+
+
         get_airbnb_location_response_200_data = cls(
             address=address,
             address_editable=address_editable,
@@ -177,6 +212,8 @@ class GetAirbnbLocationResponse200Data:
             lng=lng,
             show_exact_location=show_exact_location,
             directions=directions,
+            airbnb_property_id=airbnb_property_id,
+            property_fields=property_fields,
         )
 
 

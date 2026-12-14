@@ -23,11 +23,13 @@ T = TypeVar("T", bound="ListingHotelType0")
 
 @_attrs_define
 class ListingHotelType0:
-    """ The hotel the listing belongs to: a hotel PMS hotel (Cloudbeds, Mews) or a Booking.com property with several room
-    types or rooms. `null` for a standalone home. `GET /v1/hotels/{id}` lists its room types.
+    """ The hotel the listing belongs to: a hotel PMS hotel (Cloudbeds, Mews), a Booking.com property with several room
+    types or rooms, or an Airbnb property the listing is grouped into. `null` for a standalone home. `GET
+    /v1/hotels/{id}` lists its room types.
 
         Attributes:
-            id (str | Unset): A Repull hotel id, or `booking:<hotelId>` for a Booking.com property. Example: booking:255832.
+            id (str | Unset): A Repull hotel id, `booking:<hotelId>` for a Booking.com property, or `airbnb:<propertyId>`
+                for an Airbnb property (listings Airbnb grouped by host and address). Example: booking:255832.
             name (None | str | Unset):
             source (ListingHotelType0Source | Unset):
      """

@@ -8,11 +8,13 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.listing_active_response_kind import ListingActiveResponseKind
 from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
   from ..models.booking_property_open_result import BookingPropertyOpenResult
+  from ..models.listing_active_response_multi_unit import ListingActiveResponseMultiUnit
 
 
 
@@ -28,6 +30,10 @@ class ListingActiveResponse:
         Attributes:
             id (str | Unset): The listing id (id fields are serialized as strings to preserve precision).
             active (bool | Unset): The resulting active state after the toggle.
+            unit_count (int | Unset): Only with `unitCount` in the request: the units the listing now sells.
+            kind (ListingActiveResponseKind | Unset): Only with `unitCount`: the listing is now a multi-unit listing.
+            multi_unit (ListingActiveResponseMultiUnit | Unset): Only with `unitCount`: what was sent to Airbnb and the
+                recount pushed to every channel.
             booking_properties (list[BookingPropertyOpenResult] | Unset): Only when activating: what happened to the
                 Booking.com properties this listing is mapped to. Activating a listing opens its Booking.com property if
                 Booking.com still has it in a build stage. Empty when the listing has no Booking.com property.
@@ -35,6 +41,9 @@ class ListingActiveResponse:
 
     id: str | Unset = UNSET
     active: bool | Unset = UNSET
+    unit_count: int | Unset = UNSET
+    kind: ListingActiveResponseKind | Unset = UNSET
+    multi_unit: ListingActiveResponseMultiUnit | Unset = UNSET
     booking_properties: list[BookingPropertyOpenResult] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -44,9 +53,21 @@ class ListingActiveResponse:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.booking_property_open_result import BookingPropertyOpenResult
+        from ..models.listing_active_response_multi_unit import ListingActiveResponseMultiUnit
         id = self.id
 
         active = self.active
+
+        unit_count = self.unit_count
+
+        kind: str | Unset = UNSET
+        if not isinstance(self.kind, Unset):
+            kind = self.kind.value
+
+
+        multi_unit: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.multi_unit, Unset):
+            multi_unit = self.multi_unit.to_dict()
 
         booking_properties: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.booking_properties, Unset):
@@ -66,6 +87,12 @@ class ListingActiveResponse:
             field_dict["id"] = id
         if active is not UNSET:
             field_dict["active"] = active
+        if unit_count is not UNSET:
+            field_dict["unitCount"] = unit_count
+        if kind is not UNSET:
+            field_dict["kind"] = kind
+        if multi_unit is not UNSET:
+            field_dict["multiUnit"] = multi_unit
         if booking_properties is not UNSET:
             field_dict["bookingProperties"] = booking_properties
 
@@ -76,10 +103,33 @@ class ListingActiveResponse:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.booking_property_open_result import BookingPropertyOpenResult
+        from ..models.listing_active_response_multi_unit import ListingActiveResponseMultiUnit
         d = dict(src_dict)
         id = d.pop("id", UNSET)
 
         active = d.pop("active", UNSET)
+
+        unit_count = d.pop("unitCount", UNSET)
+
+        _kind = d.pop("kind", UNSET)
+        kind: ListingActiveResponseKind | Unset
+        if isinstance(_kind,  Unset):
+            kind = UNSET
+        else:
+            kind = ListingActiveResponseKind(_kind)
+
+
+
+
+        _multi_unit = d.pop("multiUnit", UNSET)
+        multi_unit: ListingActiveResponseMultiUnit | Unset
+        if isinstance(_multi_unit,  Unset):
+            multi_unit = UNSET
+        else:
+            multi_unit = ListingActiveResponseMultiUnit.from_dict(_multi_unit)
+
+
+
 
         _booking_properties = d.pop("bookingProperties", UNSET)
         booking_properties: list[BookingPropertyOpenResult] | Unset = UNSET
@@ -96,6 +146,9 @@ class ListingActiveResponse:
         listing_active_response = cls(
             id=id,
             active=active,
+            unit_count=unit_count,
+            kind=kind,
+            multi_unit=multi_unit,
             booking_properties=booking_properties,
         )
 

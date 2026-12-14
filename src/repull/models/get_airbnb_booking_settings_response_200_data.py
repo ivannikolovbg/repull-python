@@ -45,6 +45,12 @@ class GetAirbnbBookingSettingsResponse200Data:
                 nights blocked between two stays.
             booking_window (GetAirbnbBookingSettingsResponse200DataBookingWindow | Unset): How far ahead guests may book.
             cancellation (GetAirbnbBookingSettingsResponse200DataCancellation | Unset):
+            airbnb_property_id (None | str | Unset): The Airbnb property this listing is grouped into (B&B and serviced-
+                apartment listings sharing a host and an address), else `null`. For a grouped listing the property owns check-
+                in/out, Instant Book and the cancellation policy, and they are the same for every room. Example: 900001.
+            property_fields (list[str] | Unset): The fields read live from the Airbnb property (grouped listings only), e.g.
+                `checkIn`, `instantBook`, `cancellation.shortStayPolicy`. Empty when the listing is not grouped, or when the
+                property could not be read and the stored copy is shown.
      """
 
     booking_mode: GetAirbnbBookingSettingsResponse200DataBookingMode | Unset = UNSET
@@ -55,6 +61,8 @@ class GetAirbnbBookingSettingsResponse200Data:
     preparation_time: GetAirbnbBookingSettingsResponse200DataPreparationTime | Unset = UNSET
     booking_window: GetAirbnbBookingSettingsResponse200DataBookingWindow | Unset = UNSET
     cancellation: GetAirbnbBookingSettingsResponse200DataCancellation | Unset = UNSET
+    airbnb_property_id: None | str | Unset = UNSET
+    property_fields: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -102,6 +110,18 @@ class GetAirbnbBookingSettingsResponse200Data:
         if not isinstance(self.cancellation, Unset):
             cancellation = self.cancellation.to_dict()
 
+        airbnb_property_id: None | str | Unset
+        if isinstance(self.airbnb_property_id, Unset):
+            airbnb_property_id = UNSET
+        else:
+            airbnb_property_id = self.airbnb_property_id
+
+        property_fields: list[str] | Unset = UNSET
+        if not isinstance(self.property_fields, Unset):
+            property_fields = self.property_fields
+
+
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -123,6 +143,10 @@ class GetAirbnbBookingSettingsResponse200Data:
             field_dict["bookingWindow"] = booking_window
         if cancellation is not UNSET:
             field_dict["cancellation"] = cancellation
+        if airbnb_property_id is not UNSET:
+            field_dict["airbnbPropertyId"] = airbnb_property_id
+        if property_fields is not UNSET:
+            field_dict["propertyFields"] = property_fields
 
         return field_dict
 
@@ -218,6 +242,19 @@ class GetAirbnbBookingSettingsResponse200Data:
 
 
 
+        def _parse_airbnb_property_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        airbnb_property_id = _parse_airbnb_property_id(d.pop("airbnbPropertyId", UNSET))
+
+
+        property_fields = cast(list[str], d.pop("propertyFields", UNSET))
+
+
         get_airbnb_booking_settings_response_200_data = cls(
             booking_mode=booking_mode,
             instant_book=instant_book,
@@ -227,6 +264,8 @@ class GetAirbnbBookingSettingsResponse200Data:
             preparation_time=preparation_time,
             booking_window=booking_window,
             cancellation=cancellation,
+            airbnb_property_id=airbnb_property_id,
+            property_fields=property_fields,
         )
 
 

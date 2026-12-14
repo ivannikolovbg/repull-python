@@ -152,6 +152,19 @@ def sync_detailed(
     the new ones block, the conversation's cached listing is invalidated, and `reservation.updated`
     fires — which is what revokes and re-issues the door code.
 
+    **A Booking.com booking after check-in** (connected directly on the official Booking.com connection,
+    confirmed, check-in date today or earlier in the property's time zone): `checkOut` and/or `total` —
+    and nothing else — change the stay **on Booking.com** (a stay change: the guest leaves earlier or
+    later, at a new total for the whole stay). Booking.com does not recount availability for it, so
+    Repull reprices and recounts the nights and pushes them to your channels; the response carries
+    `stayChange` with Booking.com's answer. Booking.com refuses it for properties on Booking.com
+    payments (Repull cannot see which those are): that comes back as `422 channel_rejected` with
+    Booking.com's text, as does any other refusal. A property connected only through the Booking.com
+    Extranet login answers `422 not_available_on_extranet`. Any other change to a Booking.com booking,
+    and every change before check-in, is the channel's (`409 reservation_owned_by_channel`). `total` on
+    any other reservation is refused by name (`422 unsupported_field`). `GET /v1/reservations/{id}` →
+    `capabilities.canChangeStay` says whether it applies.
+
     Supply at least one field; an empty body returns 422 rather than a 200 that changed nothing.
 
     **Moving and re-dating in one call is one operation.** Send `listingId` together with
@@ -167,7 +180,8 @@ def sync_detailed(
     | `guest` / `guestDetails` | Guest name, email and phone live on the guest record. The underlying
     command has no branch for them, so accepting them would return a success that changed nothing. |
     | `pricing` / `totalPrice` / `currency` | Repricing writes the price breakdown, the pricing row and
-    a pricing-history entry. It belongs to its own endpoint. |
+    a pricing-history entry. It belongs to its own endpoint. (The one exception is `total` in a
+    Booking.com stay change, above.) |
     | `status` | Not a field. Cancelling, confirming and checking out are separate operations with
     materially different side effects — cancellation issues a credit refund and revokes access codes. |
     | `platform` | Immutable: it records where the booking actually originated. |
@@ -239,6 +253,19 @@ def sync(
     the new ones block, the conversation's cached listing is invalidated, and `reservation.updated`
     fires — which is what revokes and re-issues the door code.
 
+    **A Booking.com booking after check-in** (connected directly on the official Booking.com connection,
+    confirmed, check-in date today or earlier in the property's time zone): `checkOut` and/or `total` —
+    and nothing else — change the stay **on Booking.com** (a stay change: the guest leaves earlier or
+    later, at a new total for the whole stay). Booking.com does not recount availability for it, so
+    Repull reprices and recounts the nights and pushes them to your channels; the response carries
+    `stayChange` with Booking.com's answer. Booking.com refuses it for properties on Booking.com
+    payments (Repull cannot see which those are): that comes back as `422 channel_rejected` with
+    Booking.com's text, as does any other refusal. A property connected only through the Booking.com
+    Extranet login answers `422 not_available_on_extranet`. Any other change to a Booking.com booking,
+    and every change before check-in, is the channel's (`409 reservation_owned_by_channel`). `total` on
+    any other reservation is refused by name (`422 unsupported_field`). `GET /v1/reservations/{id}` →
+    `capabilities.canChangeStay` says whether it applies.
+
     Supply at least one field; an empty body returns 422 rather than a 200 that changed nothing.
 
     **Moving and re-dating in one call is one operation.** Send `listingId` together with
@@ -254,7 +281,8 @@ def sync(
     | `guest` / `guestDetails` | Guest name, email and phone live on the guest record. The underlying
     command has no branch for them, so accepting them would return a success that changed nothing. |
     | `pricing` / `totalPrice` / `currency` | Repricing writes the price breakdown, the pricing row and
-    a pricing-history entry. It belongs to its own endpoint. |
+    a pricing-history entry. It belongs to its own endpoint. (The one exception is `total` in a
+    Booking.com stay change, above.) |
     | `status` | Not a field. Cancelling, confirming and checking out are separate operations with
     materially different side effects — cancellation issues a credit refund and revokes access codes. |
     | `platform` | Immutable: it records where the booking actually originated. |
@@ -321,6 +349,19 @@ async def asyncio_detailed(
     the new ones block, the conversation's cached listing is invalidated, and `reservation.updated`
     fires — which is what revokes and re-issues the door code.
 
+    **A Booking.com booking after check-in** (connected directly on the official Booking.com connection,
+    confirmed, check-in date today or earlier in the property's time zone): `checkOut` and/or `total` —
+    and nothing else — change the stay **on Booking.com** (a stay change: the guest leaves earlier or
+    later, at a new total for the whole stay). Booking.com does not recount availability for it, so
+    Repull reprices and recounts the nights and pushes them to your channels; the response carries
+    `stayChange` with Booking.com's answer. Booking.com refuses it for properties on Booking.com
+    payments (Repull cannot see which those are): that comes back as `422 channel_rejected` with
+    Booking.com's text, as does any other refusal. A property connected only through the Booking.com
+    Extranet login answers `422 not_available_on_extranet`. Any other change to a Booking.com booking,
+    and every change before check-in, is the channel's (`409 reservation_owned_by_channel`). `total` on
+    any other reservation is refused by name (`422 unsupported_field`). `GET /v1/reservations/{id}` →
+    `capabilities.canChangeStay` says whether it applies.
+
     Supply at least one field; an empty body returns 422 rather than a 200 that changed nothing.
 
     **Moving and re-dating in one call is one operation.** Send `listingId` together with
@@ -336,7 +377,8 @@ async def asyncio_detailed(
     | `guest` / `guestDetails` | Guest name, email and phone live on the guest record. The underlying
     command has no branch for them, so accepting them would return a success that changed nothing. |
     | `pricing` / `totalPrice` / `currency` | Repricing writes the price breakdown, the pricing row and
-    a pricing-history entry. It belongs to its own endpoint. |
+    a pricing-history entry. It belongs to its own endpoint. (The one exception is `total` in a
+    Booking.com stay change, above.) |
     | `status` | Not a field. Cancelling, confirming and checking out are separate operations with
     materially different side effects — cancellation issues a credit refund and revokes access codes. |
     | `platform` | Immutable: it records where the booking actually originated. |
@@ -408,6 +450,19 @@ async def asyncio(
     the new ones block, the conversation's cached listing is invalidated, and `reservation.updated`
     fires — which is what revokes and re-issues the door code.
 
+    **A Booking.com booking after check-in** (connected directly on the official Booking.com connection,
+    confirmed, check-in date today or earlier in the property's time zone): `checkOut` and/or `total` —
+    and nothing else — change the stay **on Booking.com** (a stay change: the guest leaves earlier or
+    later, at a new total for the whole stay). Booking.com does not recount availability for it, so
+    Repull reprices and recounts the nights and pushes them to your channels; the response carries
+    `stayChange` with Booking.com's answer. Booking.com refuses it for properties on Booking.com
+    payments (Repull cannot see which those are): that comes back as `422 channel_rejected` with
+    Booking.com's text, as does any other refusal. A property connected only through the Booking.com
+    Extranet login answers `422 not_available_on_extranet`. Any other change to a Booking.com booking,
+    and every change before check-in, is the channel's (`409 reservation_owned_by_channel`). `total` on
+    any other reservation is refused by name (`422 unsupported_field`). `GET /v1/reservations/{id}` →
+    `capabilities.canChangeStay` says whether it applies.
+
     Supply at least one field; an empty body returns 422 rather than a 200 that changed nothing.
 
     **Moving and re-dating in one call is one operation.** Send `listingId` together with
@@ -423,7 +478,8 @@ async def asyncio(
     | `guest` / `guestDetails` | Guest name, email and phone live on the guest record. The underlying
     command has no branch for them, so accepting them would return a success that changed nothing. |
     | `pricing` / `totalPrice` / `currency` | Repricing writes the price breakdown, the pricing row and
-    a pricing-history entry. It belongs to its own endpoint. |
+    a pricing-history entry. It belongs to its own endpoint. (The one exception is `total` in a
+    Booking.com stay change, above.) |
     | `status` | Not a field. Cancelling, confirming and checking out are separate operations with
     materially different side effects — cancellation issues a credit refund and revokes access codes. |
     | `platform` | Immutable: it records where the booking actually originated. |

@@ -58,18 +58,21 @@ class Listing:
             capabilities (ListingCapabilities | Unset): `GET /v1/listings/{id}` only. What the API can do with this listing:
                 `reservations` (bookings, incl. several units in one booking), `inventory` (unit blocks and group holds). `pms`
                 is present when a connected PMS manages it.
-            kind (ListingKind | Unset): `room_type` when the listing sells several units (a hotel room type or a Guesty
-                multi-unit listing: `unitCount` > 1) or is a hotel PMS room type; `home` otherwise. See the Hotels & multi-unit
+            kind (ListingKind | Unset): `room_type` when the listing is a multi-unit listing — it sells several identical
+                units (a hotel room type, a Guesty multi-unit listing, a Booking.com room with several rooms, an Airbnb multi-
+                unit listing: `unitCount` > 1) — or is a hotel PMS room type; `home` otherwise. See the Hotels & multi-unit
                 guide.
             parent (ListingParentType0 | None | Unset): The multi-unit listing this listing is one unit of (a Guesty multi-
                 unit listing's unit, which has its own calendar and stays). The parent lists it in `units[]` with this listing's
                 id as `units[].listingId`. `null` otherwise.
-            hotel (ListingHotelType0 | None | Unset): The hotel the listing belongs to: a hotel PMS hotel (Cloudbeds, Mews)
-                or a Booking.com property with several room types or rooms. `null` for a standalone home. `GET /v1/hotels/{id}`
-                lists its room types.
+            hotel (ListingHotelType0 | None | Unset): The hotel the listing belongs to: a hotel PMS hotel (Cloudbeds, Mews),
+                a Booking.com property with several room types or rooms, or an Airbnb property the listing is grouped into.
+                `null` for a standalone home. `GET /v1/hotels/{id}` lists its room types.
             unit_count (int | Unset): How many units (rooms) this listing sells: the hotel PMS rooms of the room type, the
-                units of a Guesty multi-unit listing, the room count on Booking.com, or 1 for a home. Units left per night are
-                `availableUnits` on `GET /v1/availability/{propertyId}`, and which unit is free is `units` there.
+                units of a Guesty multi-unit listing, the room count on Booking.com, the units Airbnb sells on this listing, or
+                1 for a home. Set it on an Airbnb listing with `PATCH /v1/listings/{id}` `{ "unitCount": N }` to turn on multi-
+                unit writes. Units left per night are `availableUnits` on `GET /v1/availability/{propertyId}`, and which unit is
+                free is `units` there.
             units (list[ListingUnitsItem] | Unset): `GET /v1/listings/{id}` only. The units under the listing: a Mews or
                 Cloudbeds room type's rooms, or a Guesty multi-unit listing's units; empty for a single home. Same items as `GET
                 /v1/listings/{id}/units`.

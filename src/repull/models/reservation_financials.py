@@ -8,6 +8,9 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.reservation_financials_card_status_type_1 import ReservationFinancialsCardStatusType1
+from ..models.reservation_financials_card_status_type_2_type_1 import ReservationFinancialsCardStatusType2Type1
+from ..models.reservation_financials_card_status_type_3_type_1 import ReservationFinancialsCardStatusType3Type1
 from ..types import UNSET, Unset
 from dateutil.parser import isoparse
 from typing import cast
@@ -68,6 +71,13 @@ class ReservationFinancials:
                 reported an empty collection.
             guest (ReservationGuestFinancials | Unset): GUEST-side view of the stay — what the guest was actually charged.
                 Same non-fabrication rule as `ReservationHostFinancials`: absent components are omitted, never zero-filled.
+            card_status (None | ReservationFinancialsCardStatusType1 | ReservationFinancialsCardStatusType2Type1 |
+                ReservationFinancialsCardStatusType3Type1 | Unset): Booking.com bookings (Smart Pay at Property): Booking.com's
+                view of the guest's card. `verified` — the card checked out; `check_failed` — Booking.com's first card check
+                failed; `invalid` — the card was reported or found invalid; `pending_update` — the guest was asked for a new
+                card and has not given one; `unknown` — Booking.com could not tell. `null` on every other channel, and on a
+                Booking.com booking until Booking.com reports one. When it changes, `reservation.card.status_changed` fires.
+                Example: verified.
      """
 
     total_price: float | None | Unset = UNSET
@@ -78,6 +88,7 @@ class ReservationFinancials:
     rate_plan: None | ReservationFinancialsRatePlanType0 | Unset = UNSET
     host: ReservationHostFinancials | Unset = UNSET
     guest: ReservationGuestFinancials | Unset = UNSET
+    card_status: None | ReservationFinancialsCardStatusType1 | ReservationFinancialsCardStatusType2Type1 | ReservationFinancialsCardStatusType3Type1 | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -132,6 +143,18 @@ class ReservationFinancials:
         if not isinstance(self.guest, Unset):
             guest = self.guest.to_dict()
 
+        card_status: None | str | Unset
+        if isinstance(self.card_status, Unset):
+            card_status = UNSET
+        elif isinstance(self.card_status, ReservationFinancialsCardStatusType1):
+            card_status = self.card_status.value
+        elif isinstance(self.card_status, ReservationFinancialsCardStatusType2Type1):
+            card_status = self.card_status.value
+        elif isinstance(self.card_status, ReservationFinancialsCardStatusType3Type1):
+            card_status = self.card_status.value
+        else:
+            card_status = self.card_status
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -153,6 +176,8 @@ class ReservationFinancials:
             field_dict["host"] = host
         if guest is not UNSET:
             field_dict["guest"] = guest
+        if card_status is not UNSET:
+            field_dict["cardStatus"] = card_status
 
         return field_dict
 
@@ -256,6 +281,46 @@ class ReservationFinancials:
 
 
 
+        def _parse_card_status(data: object) -> None | ReservationFinancialsCardStatusType1 | ReservationFinancialsCardStatusType2Type1 | ReservationFinancialsCardStatusType3Type1 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                card_status_type_1 = ReservationFinancialsCardStatusType1(data)
+
+
+
+                return card_status_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                card_status_type_2_type_1 = ReservationFinancialsCardStatusType2Type1(data)
+
+
+
+                return card_status_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                card_status_type_3_type_1 = ReservationFinancialsCardStatusType3Type1(data)
+
+
+
+                return card_status_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ReservationFinancialsCardStatusType1 | ReservationFinancialsCardStatusType2Type1 | ReservationFinancialsCardStatusType3Type1 | Unset, data)
+
+        card_status = _parse_card_status(d.pop("cardStatus", UNSET))
+
+
         reservation_financials = cls(
             total_price=total_price,
             currency=currency,
@@ -265,6 +330,7 @@ class ReservationFinancials:
             rate_plan=rate_plan,
             host=host,
             guest=guest,
+            card_status=card_status,
         )
 
 

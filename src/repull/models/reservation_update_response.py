@@ -15,6 +15,7 @@ import datetime
 
 if TYPE_CHECKING:
   from ..models.reservation_pms_outcome import ReservationPmsOutcome
+  from ..models.reservation_update_response_stay_change import ReservationUpdateResponseStayChange
 
 
 
@@ -42,6 +43,10 @@ class ReservationUpdateResponse:
             pms (ReservationPmsOutcome | Unset): Present when the write was made in a PMS: what the PMS applied. `partial:
                 true` means the booking exists in the PMS but the steps in `failedSections` (e.g. notes, a tentative state) did
                 not apply — do not create it again.
+            stay_change (ReservationUpdateResponseStayChange | Unset): Present when the change was a Booking.com stay change
+                (a checked-in Booking.com booking with `checkOut` and/or `total`): what Booking.com answered. Booking.com does
+                not recount availability for a stay change, so Repull reprices and recounts the nights and pushes them to your
+                channels (`released`).
      """
 
     id: str | Unset = UNSET
@@ -55,6 +60,7 @@ class ReservationUpdateResponse:
     updated_at: datetime.datetime | None | Unset = UNSET
     changed: list[str] | Unset = UNSET
     pms: ReservationPmsOutcome | Unset = UNSET
+    stay_change: ReservationUpdateResponseStayChange | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -63,6 +69,7 @@ class ReservationUpdateResponse:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.reservation_pms_outcome import ReservationPmsOutcome
+        from ..models.reservation_update_response_stay_change import ReservationUpdateResponseStayChange
         id = self.id
 
         confirmation_code: None | str | Unset
@@ -129,6 +136,10 @@ class ReservationUpdateResponse:
         if not isinstance(self.pms, Unset):
             pms = self.pms.to_dict()
 
+        stay_change: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.stay_change, Unset):
+            stay_change = self.stay_change.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -156,6 +167,8 @@ class ReservationUpdateResponse:
             field_dict["changed"] = changed
         if pms is not UNSET:
             field_dict["pms"] = pms
+        if stay_change is not UNSET:
+            field_dict["stayChange"] = stay_change
 
         return field_dict
 
@@ -164,6 +177,7 @@ class ReservationUpdateResponse:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.reservation_pms_outcome import ReservationPmsOutcome
+        from ..models.reservation_update_response_stay_change import ReservationUpdateResponseStayChange
         d = dict(src_dict)
         id = d.pop("id", UNSET)
 
@@ -290,6 +304,16 @@ class ReservationUpdateResponse:
 
 
 
+        _stay_change = d.pop("stayChange", UNSET)
+        stay_change: ReservationUpdateResponseStayChange | Unset
+        if isinstance(_stay_change,  Unset):
+            stay_change = UNSET
+        else:
+            stay_change = ReservationUpdateResponseStayChange.from_dict(_stay_change)
+
+
+
+
         reservation_update_response = cls(
             id=id,
             confirmation_code=confirmation_code,
@@ -302,6 +326,7 @@ class ReservationUpdateResponse:
             updated_at=updated_at,
             changed=changed,
             pms=pms,
+            stay_change=stay_change,
         )
 
 

@@ -38,8 +38,8 @@ class PropertyAvailabilityDay:
             min_nights (int): Minimum-stay requirement for a stay starting on this date. Falls back to the listing-level
                 default min-nights when the calendar row carries none. Example: 2.
             available_units (int): Units still sellable that night. 1 or 0 for a single home. For a listing with units (a
-                Mews or Cloudbeds room type, a Guesty multi-unit listing) the units left, e.g. 3 of 5 — see `GET
-                /v1/listings/{id}/units`. `available` is false whenever this is 0. Example: 1.
+                Mews or Cloudbeds room type, a Guesty multi-unit listing, a Booking.com or Airbnb multi-unit listing) the units
+                left, e.g. 3 of 5 — see `GET /v1/listings/{id}/units`. `available` is false whenever this is 0. Example: 1.
             units (list[PropertyAvailabilityUnit] | Unset): Only on a listing with units (a Mews or Cloudbeds room type, a
                 Guesty multi-unit listing): each active unit and whether it is free that night. A unit is taken when a stay is
                 on it, a room block covers it, or (for a unit that is a listing of its own) its own calendar is closed. Ids are

@@ -156,6 +156,13 @@ def sync_detailed(
 
     Returns `403 listing_inactive` when the listing is inactive.
 
+    **Grouped listings (Airbnb properties).** When Airbnb has grouped the listing into a property
+    (`airbnbPropertyId` on `GET /v1/channels/airbnb/listings/{id}`), `neighborhood_overview` and
+    `transit` belong to the property: Repull writes them there, so they apply to **every room** of it —
+    the property keeps one copy, not one per `locale` — and writes `name`, `summary`, `space`, `access`,
+    `interaction`, `notes` and `house_rules` to this listing in `locale`. `appliedTo` says which went
+    where.
+
     Args:
         id (str):
         idempotency_key (str | Unset):  Example: 9f1c2f7e-4a3b-4f2e-9c8d-1b6a0e5d7c31.
@@ -221,6 +228,13 @@ def sync(
 
     Returns `403 listing_inactive` when the listing is inactive.
 
+    **Grouped listings (Airbnb properties).** When Airbnb has grouped the listing into a property
+    (`airbnbPropertyId` on `GET /v1/channels/airbnb/listings/{id}`), `neighborhood_overview` and
+    `transit` belong to the property: Repull writes them there, so they apply to **every room** of it —
+    the property keeps one copy, not one per `locale` — and writes `name`, `summary`, `space`, `access`,
+    `interaction`, `notes` and `house_rules` to this listing in `locale`. `appliedTo` says which went
+    where.
+
     Args:
         id (str):
         idempotency_key (str | Unset):  Example: 9f1c2f7e-4a3b-4f2e-9c8d-1b6a0e5d7c31.
@@ -280,6 +294,13 @@ async def asyncio_detailed(
     Send `Idempotency-Key` to make a retry safe.
 
     Returns `403 listing_inactive` when the listing is inactive.
+
+    **Grouped listings (Airbnb properties).** When Airbnb has grouped the listing into a property
+    (`airbnbPropertyId` on `GET /v1/channels/airbnb/listings/{id}`), `neighborhood_overview` and
+    `transit` belong to the property: Repull writes them there, so they apply to **every room** of it —
+    the property keeps one copy, not one per `locale` — and writes `name`, `summary`, `space`, `access`,
+    `interaction`, `notes` and `house_rules` to this listing in `locale`. `appliedTo` says which went
+    where.
 
     Args:
         id (str):
@@ -345,6 +366,13 @@ async def asyncio(
     Send `Idempotency-Key` to make a retry safe.
 
     Returns `403 listing_inactive` when the listing is inactive.
+
+    **Grouped listings (Airbnb properties).** When Airbnb has grouped the listing into a property
+    (`airbnbPropertyId` on `GET /v1/channels/airbnb/listings/{id}`), `neighborhood_overview` and
+    `transit` belong to the property: Repull writes them there, so they apply to **every room** of it —
+    the property keeps one copy, not one per `locale` — and writes `name`, `summary`, `space`, `access`,
+    `interaction`, `notes` and `house_rules` to this listing in `locale`. `appliedTo` says which went
+    where.
 
     Args:
         id (str):

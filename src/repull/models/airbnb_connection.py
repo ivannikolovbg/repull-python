@@ -62,6 +62,12 @@ class AirbnbConnection:
             writable (bool | Unset): Whether Repull will send a write for this listing to Airbnb. `false` exactly when
                 `syncCategory` is `none` — such a write is refused with `403 listing_not_api_connected` before anything reaches
                 Airbnb. Check this before a portfolio-wide push instead of discovering it one 403 at a time. Example: True.
+            airbnb_property_id (None | str | Unset): `GET /v1/channels/airbnb/listings/{id}`. The Airbnb property this
+                listing is grouped into, else `null`. Airbnb groups B&B and serviced-apartment listings that share a host and an
+                address into a property; the property then owns check-in/out, pets and events, Instant Book, the cancellation
+                policy (non-refundable option included), the location, directions and the house manual, and a change to those
+                reaches every room. Repull routes such writes to the property and reports it in `appliedTo`. Also the hotel id
+                `airbnb:<propertyId>` in `GET /v1/hotels`. Refreshed daily. Example: 900001.
             created_at (datetime.datetime | Unset):
             locked_fields (list[str] | Unset): Fields Airbnb will NOT let you change on this listing —
                 `property_type_category`, `name`, `check_in_option`, `summary`, `space`, individual amenities, … Airbnb does not
@@ -92,6 +98,7 @@ class AirbnbConnection:
     markup: None | str | Unset = UNSET
     sync_category: AirbnbConnectionSyncCategory | Unset = UNSET
     writable: bool | Unset = UNSET
+    airbnb_property_id: None | str | Unset = UNSET
     created_at: datetime.datetime | Unset = UNSET
     locked_fields: list[str] | Unset = UNSET
     amenities: list[AirbnbConnectionAmenitiesType0Item] | None | Unset = UNSET
@@ -151,6 +158,12 @@ class AirbnbConnection:
 
 
         writable = self.writable
+
+        airbnb_property_id: None | str | Unset
+        if isinstance(self.airbnb_property_id, Unset):
+            airbnb_property_id = UNSET
+        else:
+            airbnb_property_id = self.airbnb_property_id
 
         created_at: str | Unset = UNSET
         if not isinstance(self.created_at, Unset):
@@ -217,6 +230,8 @@ class AirbnbConnection:
             field_dict["syncCategory"] = sync_category
         if writable is not UNSET:
             field_dict["writable"] = writable
+        if airbnb_property_id is not UNSET:
+            field_dict["airbnbPropertyId"] = airbnb_property_id
         if created_at is not UNSET:
             field_dict["createdAt"] = created_at
         if locked_fields is not UNSET:
@@ -307,6 +322,16 @@ class AirbnbConnection:
 
         writable = d.pop("writable", UNSET)
 
+        def _parse_airbnb_property_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        airbnb_property_id = _parse_airbnb_property_id(d.pop("airbnbPropertyId", UNSET))
+
+
         _created_at = d.pop("createdAt", UNSET)
         created_at: datetime.datetime | Unset
         if isinstance(_created_at,  Unset):
@@ -383,6 +408,7 @@ class AirbnbConnection:
             markup=markup,
             sync_category=sync_category,
             writable=writable,
+            airbnb_property_id=airbnb_property_id,
             created_at=created_at,
             locked_fields=locked_fields,
             amenities=amenities,

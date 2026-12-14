@@ -32,6 +32,11 @@ class InventoryCapabilities:
                 /v1/unit-blocks/{id}`.
             unit_block_holds (bool | Unset): `type: "hold"` — units kept for a named guest for `holdHours`.
             group_holds (bool | Unset): `POST /v1/group-holds`, `DELETE /v1/group-holds/{id}`.
+            units_to_sell (bool | Unset): On `GET /v1/listings/{id}`: Repull writes units to sell for this listing — `PUT
+                /v1/availability/{propertyId}` `availableUnits` above 1. True for a multi-unit listing no PMS owns (a
+                Booking.com room with several rooms, a room type created through Repull, an Airbnb multi-unit listing turned on
+                with `PATCH /v1/listings/{id}` `unitCount`). False for a hotel PMS room type (`409 managed_by_pms`) and for a
+                listing whose units only Airbnb counts.
             notes (str | Unset):
      """
 
@@ -39,6 +44,7 @@ class InventoryCapabilities:
     unit_blocks: bool | Unset = UNSET
     unit_block_holds: bool | Unset = UNSET
     group_holds: bool | Unset = UNSET
+    units_to_sell: bool | Unset = UNSET
     notes: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -59,6 +65,8 @@ class InventoryCapabilities:
 
         group_holds = self.group_holds
 
+        units_to_sell = self.units_to_sell
+
         notes = self.notes
 
 
@@ -74,6 +82,8 @@ class InventoryCapabilities:
             field_dict["unitBlockHolds"] = unit_block_holds
         if group_holds is not UNSET:
             field_dict["groupHolds"] = group_holds
+        if units_to_sell is not UNSET:
+            field_dict["unitsToSell"] = units_to_sell
         if notes is not UNSET:
             field_dict["notes"] = notes
 
@@ -100,6 +110,8 @@ class InventoryCapabilities:
 
         group_holds = d.pop("groupHolds", UNSET)
 
+        units_to_sell = d.pop("unitsToSell", UNSET)
+
         notes = d.pop("notes", UNSET)
 
         inventory_capabilities = cls(
@@ -107,6 +119,7 @@ class InventoryCapabilities:
             unit_blocks=unit_blocks,
             unit_block_holds=unit_block_holds,
             group_holds=group_holds,
+            units_to_sell=units_to_sell,
             notes=notes,
         )
 

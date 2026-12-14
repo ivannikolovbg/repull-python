@@ -43,7 +43,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | ListingActiveResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | Error | ListingActiveResponse | None:
     if response.status_code == 200:
         response_200 = ListingActiveResponse.from_dict(response.json())
 
@@ -65,12 +65,26 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_402
 
+    if response.status_code == 403:
+        response_403 = Error.from_dict(response.json())
+
+
+
+        return response_403
+
     if response.status_code == 404:
         response_404 = Error.from_dict(response.json())
 
 
 
         return response_404
+
+    if response.status_code == 409:
+        response_409 = Error.from_dict(response.json())
+
+
+
+        return response_409
 
     if response.status_code == 422:
         response_422 = Error.from_dict(response.json())
@@ -79,13 +93,17 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_422
 
+    if response.status_code == 502:
+        response_502 = cast(Any, None)
+        return response_502
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | ListingActiveResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | Error | ListingActiveResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -100,8 +118,8 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: ListingActiveRequest,
 
-) -> Response[Error | ListingActiveResponse]:
-    r""" Deactivate or reactivate a listing
+) -> Response[Any | Error | ListingActiveResponse]:
+    r""" Deactivate or reactivate a listing, or set its units (Airbnb multi-unit)
 
      Toggle a listing's active state. Send `{ \"active\": false }` to **deactivate** (exclude the listing
     from Repull) or `{ \"active\": true }` to **reactivate** it.
@@ -120,16 +138,29 @@ def sync_detailed(
 
     To change many listings at once, all or nothing, use `POST /v1/listings/status`.
 
+    **Airbnb multi-unit (`unitCount`).** Send `{ \"unitCount\": N }` (2 or more) to make an Airbnb
+    listing sell N identical units, in step with every other channel. The listing must be linked to
+    Airbnb through a Full access connection and must not be an Airbnb `house`. Repull sets the total on
+    Airbnb, tags the listing with the Repull hotel id, and in the same step pushes the recount of the
+    whole calendar window to every channel in one batch, so nights holding reservations never reopen.
+    From then on every booking, change or cancellation sends the units left to Airbnb
+    (`available_count`) and Booking.com; channels without unit counts (Vrbo) stay open while at least 1
+    unit is left. Airbnb's and Booking.com's own counts never turn this on.
+    `capabilities.inventory.unitsToSell` on `GET /v1/listings/{id}` reports the result. Refusals change
+    nothing: `422 airbnb_rejected` (Airbnb `house`, or Airbnb refused the total), `409 managed_by_pms`,
+    `403 listing_not_api_connected` (Read only or Messaging & reviews connection), `409 invalid_state`
+    (units from another source), `403 forbidden` (not open to the workspace yet).
+
     Args:
         id (int):
-        body (ListingActiveRequest):
+        body (ListingActiveRequest): Send `active`, `unitCount`, or both.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | ListingActiveResponse]
+        Response[Any | Error | ListingActiveResponse]
      """
 
 
@@ -151,8 +182,8 @@ def sync(
     client: AuthenticatedClient | Client,
     body: ListingActiveRequest,
 
-) -> Error | ListingActiveResponse | None:
-    r""" Deactivate or reactivate a listing
+) -> Any | Error | ListingActiveResponse | None:
+    r""" Deactivate or reactivate a listing, or set its units (Airbnb multi-unit)
 
      Toggle a listing's active state. Send `{ \"active\": false }` to **deactivate** (exclude the listing
     from Repull) or `{ \"active\": true }` to **reactivate** it.
@@ -171,16 +202,29 @@ def sync(
 
     To change many listings at once, all or nothing, use `POST /v1/listings/status`.
 
+    **Airbnb multi-unit (`unitCount`).** Send `{ \"unitCount\": N }` (2 or more) to make an Airbnb
+    listing sell N identical units, in step with every other channel. The listing must be linked to
+    Airbnb through a Full access connection and must not be an Airbnb `house`. Repull sets the total on
+    Airbnb, tags the listing with the Repull hotel id, and in the same step pushes the recount of the
+    whole calendar window to every channel in one batch, so nights holding reservations never reopen.
+    From then on every booking, change or cancellation sends the units left to Airbnb
+    (`available_count`) and Booking.com; channels without unit counts (Vrbo) stay open while at least 1
+    unit is left. Airbnb's and Booking.com's own counts never turn this on.
+    `capabilities.inventory.unitsToSell` on `GET /v1/listings/{id}` reports the result. Refusals change
+    nothing: `422 airbnb_rejected` (Airbnb `house`, or Airbnb refused the total), `409 managed_by_pms`,
+    `403 listing_not_api_connected` (Read only or Messaging & reviews connection), `409 invalid_state`
+    (units from another source), `403 forbidden` (not open to the workspace yet).
+
     Args:
         id (int):
-        body (ListingActiveRequest):
+        body (ListingActiveRequest): Send `active`, `unitCount`, or both.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | ListingActiveResponse
+        Any | Error | ListingActiveResponse
      """
 
 
@@ -197,8 +241,8 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: ListingActiveRequest,
 
-) -> Response[Error | ListingActiveResponse]:
-    r""" Deactivate or reactivate a listing
+) -> Response[Any | Error | ListingActiveResponse]:
+    r""" Deactivate or reactivate a listing, or set its units (Airbnb multi-unit)
 
      Toggle a listing's active state. Send `{ \"active\": false }` to **deactivate** (exclude the listing
     from Repull) or `{ \"active\": true }` to **reactivate** it.
@@ -217,16 +261,29 @@ async def asyncio_detailed(
 
     To change many listings at once, all or nothing, use `POST /v1/listings/status`.
 
+    **Airbnb multi-unit (`unitCount`).** Send `{ \"unitCount\": N }` (2 or more) to make an Airbnb
+    listing sell N identical units, in step with every other channel. The listing must be linked to
+    Airbnb through a Full access connection and must not be an Airbnb `house`. Repull sets the total on
+    Airbnb, tags the listing with the Repull hotel id, and in the same step pushes the recount of the
+    whole calendar window to every channel in one batch, so nights holding reservations never reopen.
+    From then on every booking, change or cancellation sends the units left to Airbnb
+    (`available_count`) and Booking.com; channels without unit counts (Vrbo) stay open while at least 1
+    unit is left. Airbnb's and Booking.com's own counts never turn this on.
+    `capabilities.inventory.unitsToSell` on `GET /v1/listings/{id}` reports the result. Refusals change
+    nothing: `422 airbnb_rejected` (Airbnb `house`, or Airbnb refused the total), `409 managed_by_pms`,
+    `403 listing_not_api_connected` (Read only or Messaging & reviews connection), `409 invalid_state`
+    (units from another source), `403 forbidden` (not open to the workspace yet).
+
     Args:
         id (int):
-        body (ListingActiveRequest):
+        body (ListingActiveRequest): Send `active`, `unitCount`, or both.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | ListingActiveResponse]
+        Response[Any | Error | ListingActiveResponse]
      """
 
 
@@ -248,8 +305,8 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: ListingActiveRequest,
 
-) -> Error | ListingActiveResponse | None:
-    r""" Deactivate or reactivate a listing
+) -> Any | Error | ListingActiveResponse | None:
+    r""" Deactivate or reactivate a listing, or set its units (Airbnb multi-unit)
 
      Toggle a listing's active state. Send `{ \"active\": false }` to **deactivate** (exclude the listing
     from Repull) or `{ \"active\": true }` to **reactivate** it.
@@ -268,16 +325,29 @@ async def asyncio(
 
     To change many listings at once, all or nothing, use `POST /v1/listings/status`.
 
+    **Airbnb multi-unit (`unitCount`).** Send `{ \"unitCount\": N }` (2 or more) to make an Airbnb
+    listing sell N identical units, in step with every other channel. The listing must be linked to
+    Airbnb through a Full access connection and must not be an Airbnb `house`. Repull sets the total on
+    Airbnb, tags the listing with the Repull hotel id, and in the same step pushes the recount of the
+    whole calendar window to every channel in one batch, so nights holding reservations never reopen.
+    From then on every booking, change or cancellation sends the units left to Airbnb
+    (`available_count`) and Booking.com; channels without unit counts (Vrbo) stay open while at least 1
+    unit is left. Airbnb's and Booking.com's own counts never turn this on.
+    `capabilities.inventory.unitsToSell` on `GET /v1/listings/{id}` reports the result. Refusals change
+    nothing: `422 airbnb_rejected` (Airbnb `house`, or Airbnb refused the total), `409 managed_by_pms`,
+    `403 listing_not_api_connected` (Read only or Messaging & reviews connection), `409 invalid_state`
+    (units from another source), `403 forbidden` (not open to the workspace yet).
+
     Args:
         id (int):
-        body (ListingActiveRequest):
+        body (ListingActiveRequest): Send `active`, `unitCount`, or both.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | ListingActiveResponse
+        Any | Error | ListingActiveResponse
      """
 
 

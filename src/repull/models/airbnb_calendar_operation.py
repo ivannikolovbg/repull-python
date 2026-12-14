@@ -48,6 +48,10 @@ class AirbnbCalendarOperation:
             closed_to_arrival (bool | None | Unset): Closed-to-arrival — no check-ins on the affected date(s).
             closed_to_departure (bool | None | Unset): Closed-to-departure — no check-outs on the affected date(s).
             notes (None | str | Unset):
+            available_count (int | None | Unset): Airbnb multi-unit listings only: units left to sell on the date(s) (0
+                closes them). Airbnb never lowers it on a booking. Refused with `409 invalid_state` on a listing that is not
+                multi-unit in Repull (turn it on with `PATCH /v1/listings/{id}` `unitCount`), `422 invalid_params` above its
+                units, `403 forbidden` while multi-unit writes are not open to the workspace.
      """
 
     start_date: datetime.date | None | Unset = UNSET
@@ -61,6 +65,7 @@ class AirbnbCalendarOperation:
     closed_to_arrival: bool | None | Unset = UNSET
     closed_to_departure: bool | None | Unset = UNSET
     notes: None | str | Unset = UNSET
+    available_count: int | None | Unset = UNSET
 
 
 
@@ -139,6 +144,12 @@ class AirbnbCalendarOperation:
         else:
             notes = self.notes
 
+        available_count: int | None | Unset
+        if isinstance(self.available_count, Unset):
+            available_count = UNSET
+        else:
+            available_count = self.available_count
+
 
         field_dict: dict[str, Any] = {}
 
@@ -166,6 +177,8 @@ class AirbnbCalendarOperation:
             field_dict["closed_to_departure"] = closed_to_departure
         if notes is not UNSET:
             field_dict["notes"] = notes
+        if available_count is not UNSET:
+            field_dict["available_count"] = available_count
 
         return field_dict
 
@@ -312,6 +325,16 @@ class AirbnbCalendarOperation:
         notes = _parse_notes(d.pop("notes", UNSET))
 
 
+        def _parse_available_count(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        available_count = _parse_available_count(d.pop("available_count", UNSET))
+
+
         airbnb_calendar_operation = cls(
             start_date=start_date,
             end_date=end_date,
@@ -324,6 +347,7 @@ class AirbnbCalendarOperation:
             closed_to_arrival=closed_to_arrival,
             closed_to_departure=closed_to_departure,
             notes=notes,
+            available_count=available_count,
         )
 
         return airbnb_calendar_operation

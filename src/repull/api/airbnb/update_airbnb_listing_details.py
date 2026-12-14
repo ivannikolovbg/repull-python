@@ -151,6 +151,11 @@ def sync_detailed(
 
     Send `Idempotency-Key` to make a retry safe.
 
+    **Grouped listings (Airbnb properties).** When Airbnb has grouped the listing into a property
+    (`airbnbPropertyId`), `house_manual` and `directions` belong to the property: Repull writes them
+    there, so they apply to **every room** of it, and the other fields to this listing. `appliedTo` says
+    which went where.
+
     Args:
         id (str):
         idempotency_key (str | Unset):  Example: 9f1c2f7e-4a3b-4f2e-9c8d-1b6a0e5d7c31.
@@ -212,6 +217,11 @@ def sync(
 
     Send `Idempotency-Key` to make a retry safe.
 
+    **Grouped listings (Airbnb properties).** When Airbnb has grouped the listing into a property
+    (`airbnbPropertyId`), `house_manual` and `directions` belong to the property: Repull writes them
+    there, so they apply to **every room** of it, and the other fields to this listing. `appliedTo` says
+    which went where.
+
     Args:
         id (str):
         idempotency_key (str | Unset):  Example: 9f1c2f7e-4a3b-4f2e-9c8d-1b6a0e5d7c31.
@@ -267,6 +277,11 @@ async def asyncio_detailed(
     /v1/listings/{id}/content` under `details`; this endpoint writes straight to Airbnb.
 
     Send `Idempotency-Key` to make a retry safe.
+
+    **Grouped listings (Airbnb properties).** When Airbnb has grouped the listing into a property
+    (`airbnbPropertyId`), `house_manual` and `directions` belong to the property: Repull writes them
+    there, so they apply to **every room** of it, and the other fields to this listing. `appliedTo` says
+    which went where.
 
     Args:
         id (str):
@@ -328,6 +343,11 @@ async def asyncio(
     /v1/listings/{id}/content` under `details`; this endpoint writes straight to Airbnb.
 
     Send `Idempotency-Key` to make a retry safe.
+
+    **Grouped listings (Airbnb properties).** When Airbnb has grouped the listing into a property
+    (`airbnbPropertyId`), `house_manual` and `directions` belong to the property: Repull writes them
+    there, so they apply to **every room** of it, and the other fields to this listing. `appliedTo` says
+    which went where.
 
     Args:
         id (str):

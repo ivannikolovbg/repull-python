@@ -55,6 +55,9 @@ class ReservationWebhookObject:
             checkin_date (datetime.date): Check-in date (local property date, no timezone). Example: 2026-06-10.
             checkout_date (datetime.date): Check-out date (local property date, no timezone). Example: 2026-06-16.
             status (str): Lifecycle status — typically `confirmed`, `cancelled`, `pending`, `inquiry`. Example: confirmed.
+            status_detail (str | Unset): On a `cancelled` reservation: how it ended, as `Reservation.statusDetail` —
+                including `no_show` (a reported no-show) and `cancelled_invalid_card` (cancelled because the card was invalid).
+                Absent otherwise. Example: no_show.
             cancellation_policy (None | str | Unset): Cancellation policy the booking was made under, **verbatim from the
                 source channel** — not normalised, because the codes do not mean the same thing across channels.
 
@@ -99,6 +102,7 @@ class ReservationWebhookObject:
     checkin_date: datetime.date
     checkout_date: datetime.date
     status: str
+    status_detail: str | Unset = UNSET
     cancellation_policy: None | str | Unset = UNSET
     check_in_time: None | str | Unset = UNSET
     check_out_time: None | str | Unset = UNSET
@@ -139,6 +143,8 @@ class ReservationWebhookObject:
         checkout_date = self.checkout_date.isoformat()
 
         status = self.status
+
+        status_detail = self.status_detail
 
         cancellation_policy: None | str | Unset
         if isinstance(self.cancellation_policy, Unset):
@@ -242,6 +248,8 @@ class ReservationWebhookObject:
             "checkoutDate": checkout_date,
             "status": status,
         })
+        if status_detail is not UNSET:
+            field_dict["statusDetail"] = status_detail
         if cancellation_policy is not UNSET:
             field_dict["cancellationPolicy"] = cancellation_policy
         if check_in_time is not UNSET:
@@ -302,6 +310,8 @@ class ReservationWebhookObject:
 
 
         status = d.pop("status")
+
+        status_detail = d.pop("statusDetail", UNSET)
 
         def _parse_cancellation_policy(data: object) -> None | str | Unset:
             if data is None:
@@ -477,6 +487,7 @@ class ReservationWebhookObject:
             checkin_date=checkin_date,
             checkout_date=checkout_date,
             status=status,
+            status_detail=status_detail,
             cancellation_policy=cancellation_policy,
             check_in_time=check_in_time,
             check_out_time=check_out_time,

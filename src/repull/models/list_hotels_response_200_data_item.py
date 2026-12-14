@@ -25,10 +25,13 @@ T = TypeVar("T", bound="ListHotelsResponse200DataItem")
 class ListHotelsResponse200DataItem:
     """ 
         Attributes:
-            id (str | Unset): A Repull hotel id, or `booking:<hotelId>` for a Booking.com property. Example: 30910.
+            id (str | Unset): A Repull hotel id, `booking:<hotelId>` for a Booking.com property, or `airbnb:<propertyId>`
+                for an Airbnb property. Example: 30910.
             name (None | str | Unset):
             source (ListHotelsResponse200DataItemSource | Unset): `pms`: a hotel PMS (Cloudbeds, Mews) owns rooms and room
-                counts. `booking`: a Booking.com property; room counts are the room count on Booking.com.
+                counts. `booking`: a Booking.com property; room counts are the room count on Booking.com. `airbnb`: listings
+                Airbnb grouped into one property (B&B and serviced apartments sharing a host and an address); the property's
+                shared settings (check-in/out, house rules, Instant Book, cancellation, location) are the same for every room.
             provider (None | str | Unset):  Example: cloudbeds.
             city (None | str | Unset):
             room_type_count (int | Unset):

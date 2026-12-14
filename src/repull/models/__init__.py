@@ -144,6 +144,7 @@ from .airbnb_connection_summary import AirbnbConnectionSummary
 from .airbnb_connection_summary_status import AirbnbConnectionSummaryStatus
 from .airbnb_connection_sync_category import AirbnbConnectionSyncCategory
 from .airbnb_content_write_response import AirbnbContentWriteResponse
+from .airbnb_content_write_response_applied_to import AirbnbContentWriteResponseAppliedTo
 from .airbnb_content_write_response_result import AirbnbContentWriteResponseResult
 from .airbnb_data_freshness import AirbnbDataFreshness
 from .airbnb_description_write_request import AirbnbDescriptionWriteRequest
@@ -1442,6 +1443,11 @@ from .list_expedia_transactions_response_202_expedia import ListExpediaTransacti
 from .list_expedia_transactions_response_202_status import ListExpediaTransactionsResponse202Status
 from .list_group_holds_response_200 import ListGroupHoldsResponse200
 from .list_group_holds_status import ListGroupHoldsStatus
+from .list_guest_misconduct_categories_response_200 import ListGuestMisconductCategoriesResponse200
+from .list_guest_misconduct_categories_response_200_data_item import ListGuestMisconductCategoriesResponse200DataItem
+from .list_guest_misconduct_categories_response_200_data_item_additional_fields_item import ListGuestMisconductCategoriesResponse200DataItemAdditionalFieldsItem
+from .list_guest_misconduct_categories_response_200_data_item_additional_fields_item_possible_values_item import ListGuestMisconductCategoriesResponse200DataItemAdditionalFieldsItemPossibleValuesItem
+from .list_guest_misconduct_categories_response_200_data_item_subcategories_item import ListGuestMisconductCategoriesResponse200DataItemSubcategoriesItem
 from .list_hotels_response_200 import ListHotelsResponse200
 from .list_hotels_response_200_data_item import ListHotelsResponse200DataItem
 from .list_hotels_response_200_data_item_source import ListHotelsResponse200DataItemSource
@@ -1499,6 +1505,10 @@ from .list_workspaces_response_200_pagination import ListWorkspacesResponse200Pa
 from .listing import Listing
 from .listing_active_request import ListingActiveRequest
 from .listing_active_response import ListingActiveResponse
+from .listing_active_response_kind import ListingActiveResponseKind
+from .listing_active_response_multi_unit import ListingActiveResponseMultiUnit
+from .listing_active_response_multi_unit_airbnb import ListingActiveResponseMultiUnitAirbnb
+from .listing_active_response_multi_unit_recount import ListingActiveResponseMultiUnitRecount
 from .listing_address import ListingAddress
 from .listing_address_readiness import ListingAddressReadiness
 from .listing_amenity import ListingAmenity
@@ -1527,6 +1537,7 @@ from .listing_content_update_request_pricing import ListingContentUpdateRequestP
 from .listing_content_update_request_rooms_type_0_item import ListingContentUpdateRequestRoomsType0Item
 from .listing_content_update_request_rooms_type_0_item_beds_type_0_item import ListingContentUpdateRequestRoomsType0ItemBedsType0Item
 from .listing_content_update_response import ListingContentUpdateResponse
+from .listing_content_update_response_applied_to import ListingContentUpdateResponseAppliedTo
 from .listing_content_update_response_pms_type_0 import ListingContentUpdateResponsePmsType0
 from .listing_content_update_response_pms_type_0_errors_item import ListingContentUpdateResponsePmsType0ErrorsItem
 from .listing_content_update_response_pms_type_0_errors_item_code import ListingContentUpdateResponsePmsType0ErrorsItemCode
@@ -1895,6 +1906,36 @@ from .reply_booking_review_body import ReplyBookingReviewBody
 from .reply_booking_review_response_200 import ReplyBookingReviewResponse200
 from .reply_to_review_body import ReplyToReviewBody
 from .reply_to_review_response_201 import ReplyToReviewResponse201
+from .report_guest_misconduct_body import ReportGuestMisconductBody
+from .report_guest_misconduct_body_damage import ReportGuestMisconductBodyDamage
+from .report_guest_misconduct_response_200 import ReportGuestMisconductResponse200
+from .report_guest_misconduct_response_200_action import ReportGuestMisconductResponse200Action
+from .report_guest_misconduct_response_200_channel import ReportGuestMisconductResponse200Channel
+from .report_guest_misconduct_response_200_channel_status_type_1 import ReportGuestMisconductResponse200ChannelStatusType1
+from .report_guest_misconduct_response_200_channel_status_type_2_type_1 import ReportGuestMisconductResponse200ChannelStatusType2Type1
+from .report_guest_misconduct_response_200_channel_status_type_3_type_1 import ReportGuestMisconductResponse200ChannelStatusType3Type1
+from .report_guest_misconduct_response_200_released_type_0 import ReportGuestMisconductResponse200ReleasedType0
+from .report_guest_misconduct_response_200_status import ReportGuestMisconductResponse200Status
+from .report_invalid_card_body import ReportInvalidCardBody
+from .report_invalid_card_response_200 import ReportInvalidCardResponse200
+from .report_invalid_card_response_200_action import ReportInvalidCardResponse200Action
+from .report_invalid_card_response_200_channel import ReportInvalidCardResponse200Channel
+from .report_invalid_card_response_200_channel_status_type_1 import ReportInvalidCardResponse200ChannelStatusType1
+from .report_invalid_card_response_200_channel_status_type_2_type_1 import ReportInvalidCardResponse200ChannelStatusType2Type1
+from .report_invalid_card_response_200_channel_status_type_3_type_1 import ReportInvalidCardResponse200ChannelStatusType3Type1
+from .report_invalid_card_response_200_released_type_0 import ReportInvalidCardResponse200ReleasedType0
+from .report_invalid_card_response_200_status import ReportInvalidCardResponse200Status
+from .report_no_show_body import ReportNoShowBody
+from .report_no_show_response_200 import ReportNoShowResponse200
+from .report_no_show_response_200_action import ReportNoShowResponse200Action
+from .report_no_show_response_200_channel import ReportNoShowResponse200Channel
+from .report_no_show_response_200_channel_status_type_1 import ReportNoShowResponse200ChannelStatusType1
+from .report_no_show_response_200_channel_status_type_2_type_1 import ReportNoShowResponse200ChannelStatusType2Type1
+from .report_no_show_response_200_channel_status_type_3_type_1 import ReportNoShowResponse200ChannelStatusType3Type1
+from .report_no_show_response_200_released_type_0 import ReportNoShowResponse200ReleasedType0
+from .report_no_show_response_200_status import ReportNoShowResponse200Status
+from .report_no_show_response_202 import ReportNoShowResponse202
+from .report_no_show_response_202_status import ReportNoShowResponse202Status
 from .repull_ping_event import RepullPingEvent
 from .repull_ping_event_event import RepullPingEventEvent
 from .repull_ping_payload import RepullPingPayload
@@ -1918,6 +1959,12 @@ from .reservation import Reservation
 from .reservation_access_code import ReservationAccessCode
 from .reservation_access_code_locks_item import ReservationAccessCodeLocksItem
 from .reservation_access_code_type import ReservationAccessCodeType
+from .reservation_action_capabilities import ReservationActionCapabilities
+from .reservation_action_capabilities_windows import ReservationActionCapabilitiesWindows
+from .reservation_action_capabilities_windows_can_change_stay_type_0 import ReservationActionCapabilitiesWindowsCanChangeStayType0
+from .reservation_action_capabilities_windows_can_report_invalid_card_type_0 import ReservationActionCapabilitiesWindowsCanReportInvalidCardType0
+from .reservation_action_capabilities_windows_can_report_misconduct_type_0 import ReservationActionCapabilitiesWindowsCanReportMisconductType0
+from .reservation_action_capabilities_windows_can_report_no_show_type_0 import ReservationActionCapabilitiesWindowsCanReportNoShowType0
 from .reservation_alteration_created_event import ReservationAlterationCreatedEvent
 from .reservation_alteration_created_event_event import ReservationAlterationCreatedEventEvent
 from .reservation_alteration_created_payload import ReservationAlterationCreatedPayload
@@ -1934,6 +1981,11 @@ from .reservation_cancelled_payload_cancelled_in import ReservationCancelledPayl
 from .reservation_capabilities import ReservationCapabilities
 from .reservation_capabilities_managed_by import ReservationCapabilitiesManagedBy
 from .reservation_capabilities_verified_against import ReservationCapabilitiesVerifiedAgainst
+from .reservation_card_status_changed_event import ReservationCardStatusChangedEvent
+from .reservation_card_status_changed_event_event import ReservationCardStatusChangedEventEvent
+from .reservation_card_status_changed_payload import ReservationCardStatusChangedPayload
+from .reservation_card_status_changed_payload_card_status import ReservationCardStatusChangedPayloadCardStatus
+from .reservation_card_status_changed_payload_previous_attributes import ReservationCardStatusChangedPayloadPreviousAttributes
 from .reservation_create_request import ReservationCreateRequest
 from .reservation_create_request_platform import ReservationCreateRequestPlatform
 from .reservation_create_request_status import ReservationCreateRequestStatus
@@ -1947,6 +1999,9 @@ from .reservation_created_payload import ReservationCreatedPayload
 from .reservation_extra_beds import ReservationExtraBeds
 from .reservation_extra_beds_charge_type_0 import ReservationExtraBedsChargeType0
 from .reservation_financials import ReservationFinancials
+from .reservation_financials_card_status_type_1 import ReservationFinancialsCardStatusType1
+from .reservation_financials_card_status_type_2_type_1 import ReservationFinancialsCardStatusType2Type1
+from .reservation_financials_card_status_type_3_type_1 import ReservationFinancialsCardStatusType3Type1
 from .reservation_financials_rate_plan_type_0 import ReservationFinancialsRatePlanType0
 from .reservation_guest_details import ReservationGuestDetails
 from .reservation_guest_financials import ReservationGuestFinancials
@@ -2017,6 +2072,12 @@ from .reservation_unit_line import ReservationUnitLine
 from .reservation_unit_type_0 import ReservationUnitType0
 from .reservation_update_request import ReservationUpdateRequest
 from .reservation_update_response import ReservationUpdateResponse
+from .reservation_update_response_stay_change import ReservationUpdateResponseStayChange
+from .reservation_update_response_stay_change_channel import ReservationUpdateResponseStayChangeChannel
+from .reservation_update_response_stay_change_channel_status_type_1 import ReservationUpdateResponseStayChangeChannelStatusType1
+from .reservation_update_response_stay_change_channel_status_type_2_type_1 import ReservationUpdateResponseStayChangeChannelStatusType2Type1
+from .reservation_update_response_stay_change_channel_status_type_3_type_1 import ReservationUpdateResponseStayChangeChannelStatusType3Type1
+from .reservation_update_response_stay_change_released_type_0 import ReservationUpdateResponseStayChangeReleasedType0
 from .reservation_updated_event import ReservationUpdatedEvent
 from .reservation_updated_event_event import ReservationUpdatedEventEvent
 from .reservation_updated_payload import ReservationUpdatedPayload
@@ -2318,6 +2379,7 @@ from .update_airbnb_booking_settings_body_preparation_time import UpdateAirbnbBo
 from .update_airbnb_booking_settings_response_200 import UpdateAirbnbBookingSettingsResponse200
 from .update_airbnb_booking_settings_response_200_data import UpdateAirbnbBookingSettingsResponse200Data
 from .update_airbnb_booking_settings_response_200_data_applied_item import UpdateAirbnbBookingSettingsResponse200DataAppliedItem
+from .update_airbnb_booking_settings_response_200_data_applied_to import UpdateAirbnbBookingSettingsResponse200DataAppliedTo
 from .update_airbnb_booking_settings_response_200_data_settings import UpdateAirbnbBookingSettingsResponse200DataSettings
 from .update_airbnb_booking_settings_response_200_data_settings_advance_notice import UpdateAirbnbBookingSettingsResponse200DataSettingsAdvanceNotice
 from .update_airbnb_booking_settings_response_200_data_settings_booking_mode import UpdateAirbnbBookingSettingsResponse200DataSettingsBookingMode
@@ -2339,6 +2401,7 @@ from .update_airbnb_checkin_guide_response_200_data import UpdateAirbnbCheckinGu
 from .update_airbnb_checkin_guide_response_200_data_steps_item import UpdateAirbnbCheckinGuideResponse200DataStepsItem
 from .update_airbnb_house_rules_body import UpdateAirbnbHouseRulesBody
 from .update_airbnb_house_rules_response_200 import UpdateAirbnbHouseRulesResponse200
+from .update_airbnb_house_rules_response_200_applied_to import UpdateAirbnbHouseRulesResponse200AppliedTo
 from .update_airbnb_listing_amenities_body import UpdateAirbnbListingAmenitiesBody
 from .update_airbnb_listing_amenities_body_accessibility_amenities_item import UpdateAirbnbListingAmenitiesBodyAccessibilityAmenitiesItem
 from .update_airbnb_listing_amenities_body_amenities_item import UpdateAirbnbListingAmenitiesBodyAmenitiesItem
@@ -2349,6 +2412,7 @@ from .update_airbnb_listing_cancellation_body_non_refundable import UpdateAirbnb
 from .update_airbnb_listing_cancellation_body_short_stay_policy import UpdateAirbnbListingCancellationBodyShortStayPolicy
 from .update_airbnb_listing_cancellation_response_200 import UpdateAirbnbListingCancellationResponse200
 from .update_airbnb_listing_cancellation_response_200_data import UpdateAirbnbListingCancellationResponse200Data
+from .update_airbnb_listing_cancellation_response_200_data_applied_to import UpdateAirbnbListingCancellationResponse200DataAppliedTo
 from .update_airbnb_listing_cancellation_response_200_data_cancellation import UpdateAirbnbListingCancellationResponse200DataCancellation
 from .update_airbnb_listing_cancellation_response_200_data_cancellation_non_refundable import UpdateAirbnbListingCancellationResponse200DataCancellationNonRefundable
 from .update_airbnb_listing_cancellation_response_200_data_cancellation_short_stay_policy import UpdateAirbnbListingCancellationResponse200DataCancellationShortStayPolicy
@@ -3004,6 +3068,7 @@ __all__ = (
     "AirbnbConnectionSummaryStatus",
     "AirbnbConnectionSyncCategory",
     "AirbnbContentWriteResponse",
+    "AirbnbContentWriteResponseAppliedTo",
     "AirbnbContentWriteResponseResult",
     "AirbnbDataFreshness",
     "AirbnbDescriptionWriteRequest",
@@ -4302,6 +4367,11 @@ __all__ = (
     "ListExpediaTransactionsResponse202Status",
     "ListGroupHoldsResponse200",
     "ListGroupHoldsStatus",
+    "ListGuestMisconductCategoriesResponse200",
+    "ListGuestMisconductCategoriesResponse200DataItem",
+    "ListGuestMisconductCategoriesResponse200DataItemAdditionalFieldsItem",
+    "ListGuestMisconductCategoriesResponse200DataItemAdditionalFieldsItemPossibleValuesItem",
+    "ListGuestMisconductCategoriesResponse200DataItemSubcategoriesItem",
     "ListHotelsResponse200",
     "ListHotelsResponse200DataItem",
     "ListHotelsResponse200DataItemSource",
@@ -4309,6 +4379,10 @@ __all__ = (
     "Listing",
     "ListingActiveRequest",
     "ListingActiveResponse",
+    "ListingActiveResponseKind",
+    "ListingActiveResponseMultiUnit",
+    "ListingActiveResponseMultiUnitAirbnb",
+    "ListingActiveResponseMultiUnitRecount",
     "ListingAddress",
     "ListingAddressReadiness",
     "ListingAmenity",
@@ -4337,6 +4411,7 @@ __all__ = (
     "ListingContentUpdateRequestRoomsType0Item",
     "ListingContentUpdateRequestRoomsType0ItemBedsType0Item",
     "ListingContentUpdateResponse",
+    "ListingContentUpdateResponseAppliedTo",
     "ListingContentUpdateResponsePmsType0",
     "ListingContentUpdateResponsePmsType0ErrorsItem",
     "ListingContentUpdateResponsePmsType0ErrorsItemCode",
@@ -4755,6 +4830,36 @@ __all__ = (
     "ReplyBookingReviewResponse200",
     "ReplyToReviewBody",
     "ReplyToReviewResponse201",
+    "ReportGuestMisconductBody",
+    "ReportGuestMisconductBodyDamage",
+    "ReportGuestMisconductResponse200",
+    "ReportGuestMisconductResponse200Action",
+    "ReportGuestMisconductResponse200Channel",
+    "ReportGuestMisconductResponse200ChannelStatusType1",
+    "ReportGuestMisconductResponse200ChannelStatusType2Type1",
+    "ReportGuestMisconductResponse200ChannelStatusType3Type1",
+    "ReportGuestMisconductResponse200ReleasedType0",
+    "ReportGuestMisconductResponse200Status",
+    "ReportInvalidCardBody",
+    "ReportInvalidCardResponse200",
+    "ReportInvalidCardResponse200Action",
+    "ReportInvalidCardResponse200Channel",
+    "ReportInvalidCardResponse200ChannelStatusType1",
+    "ReportInvalidCardResponse200ChannelStatusType2Type1",
+    "ReportInvalidCardResponse200ChannelStatusType3Type1",
+    "ReportInvalidCardResponse200ReleasedType0",
+    "ReportInvalidCardResponse200Status",
+    "ReportNoShowBody",
+    "ReportNoShowResponse200",
+    "ReportNoShowResponse200Action",
+    "ReportNoShowResponse200Channel",
+    "ReportNoShowResponse200ChannelStatusType1",
+    "ReportNoShowResponse200ChannelStatusType2Type1",
+    "ReportNoShowResponse200ChannelStatusType3Type1",
+    "ReportNoShowResponse200ReleasedType0",
+    "ReportNoShowResponse200Status",
+    "ReportNoShowResponse202",
+    "ReportNoShowResponse202Status",
     "RepullPingEvent",
     "RepullPingEventEvent",
     "RepullPingPayload",
@@ -4778,6 +4883,12 @@ __all__ = (
     "ReservationAccessCode",
     "ReservationAccessCodeLocksItem",
     "ReservationAccessCodeType",
+    "ReservationActionCapabilities",
+    "ReservationActionCapabilitiesWindows",
+    "ReservationActionCapabilitiesWindowsCanChangeStayType0",
+    "ReservationActionCapabilitiesWindowsCanReportInvalidCardType0",
+    "ReservationActionCapabilitiesWindowsCanReportMisconductType0",
+    "ReservationActionCapabilitiesWindowsCanReportNoShowType0",
     "ReservationAlterationCreatedEvent",
     "ReservationAlterationCreatedEventEvent",
     "ReservationAlterationCreatedPayload",
@@ -4794,6 +4905,11 @@ __all__ = (
     "ReservationCapabilities",
     "ReservationCapabilitiesManagedBy",
     "ReservationCapabilitiesVerifiedAgainst",
+    "ReservationCardStatusChangedEvent",
+    "ReservationCardStatusChangedEventEvent",
+    "ReservationCardStatusChangedPayload",
+    "ReservationCardStatusChangedPayloadCardStatus",
+    "ReservationCardStatusChangedPayloadPreviousAttributes",
     "ReservationCreatedEvent",
     "ReservationCreatedEventEvent",
     "ReservationCreatedPayload",
@@ -4807,6 +4923,9 @@ __all__ = (
     "ReservationExtraBeds",
     "ReservationExtraBedsChargeType0",
     "ReservationFinancials",
+    "ReservationFinancialsCardStatusType1",
+    "ReservationFinancialsCardStatusType2Type1",
+    "ReservationFinancialsCardStatusType3Type1",
     "ReservationFinancialsRatePlanType0",
     "ReservationGuestDetails",
     "ReservationGuestFinancials",
@@ -4882,6 +5001,12 @@ __all__ = (
     "ReservationUpdatedPayloadPreviousAttributes",
     "ReservationUpdateRequest",
     "ReservationUpdateResponse",
+    "ReservationUpdateResponseStayChange",
+    "ReservationUpdateResponseStayChangeChannel",
+    "ReservationUpdateResponseStayChangeChannelStatusType1",
+    "ReservationUpdateResponseStayChangeChannelStatusType2Type1",
+    "ReservationUpdateResponseStayChangeChannelStatusType3Type1",
+    "ReservationUpdateResponseStayChangeReleasedType0",
     "ReservationVirtualCard",
     "ReservationWebhookObject",
     "Resolution",
@@ -5178,6 +5303,7 @@ __all__ = (
     "UpdateAirbnbBookingSettingsResponse200",
     "UpdateAirbnbBookingSettingsResponse200Data",
     "UpdateAirbnbBookingSettingsResponse200DataAppliedItem",
+    "UpdateAirbnbBookingSettingsResponse200DataAppliedTo",
     "UpdateAirbnbBookingSettingsResponse200DataSettings",
     "UpdateAirbnbBookingSettingsResponse200DataSettingsAdvanceNotice",
     "UpdateAirbnbBookingSettingsResponse200DataSettingsBookingMode",
@@ -5199,6 +5325,7 @@ __all__ = (
     "UpdateAirbnbCheckinGuideResponse200DataStepsItem",
     "UpdateAirbnbHouseRulesBody",
     "UpdateAirbnbHouseRulesResponse200",
+    "UpdateAirbnbHouseRulesResponse200AppliedTo",
     "UpdateAirbnbListingAmenitiesBody",
     "UpdateAirbnbListingAmenitiesBodyAccessibilityAmenitiesItem",
     "UpdateAirbnbListingAmenitiesBodyAmenitiesItem",
@@ -5209,6 +5336,7 @@ __all__ = (
     "UpdateAirbnbListingCancellationBodyShortStayPolicy",
     "UpdateAirbnbListingCancellationResponse200",
     "UpdateAirbnbListingCancellationResponse200Data",
+    "UpdateAirbnbListingCancellationResponse200DataAppliedTo",
     "UpdateAirbnbListingCancellationResponse200DataCancellation",
     "UpdateAirbnbListingCancellationResponse200DataCancellationNonRefundable",
     "UpdateAirbnbListingCancellationResponse200DataCancellationShortStayPolicy",

@@ -121,6 +121,11 @@ def sync_detailed(
     listing_inactive` when the listing is inactive — an inactive listing keeps syncing but cannot be
     read or changed through the API until it is activated.
 
+    **Grouped listings (Airbnb properties).** For a listing Airbnb has grouped into a property
+    (`airbnbPropertyId`), check-in/out, Instant Book and the cancellation settings (policies and the
+    non-refundable option) are read live from the property — what guests actually see — and listed in
+    `propertyFields`; everything else is Repull's stored copy.
+
     Args:
         id (str):
 
@@ -173,6 +178,11 @@ def sync(
     listing_inactive` when the listing is inactive — an inactive listing keeps syncing but cannot be
     read or changed through the API until it is activated.
 
+    **Grouped listings (Airbnb properties).** For a listing Airbnb has grouped into a property
+    (`airbnbPropertyId`), check-in/out, Instant Book and the cancellation settings (policies and the
+    non-refundable option) are read live from the property — what guests actually see — and listed in
+    `propertyFields`; everything else is Repull's stored copy.
+
     Args:
         id (str):
 
@@ -219,6 +229,11 @@ async def asyncio_detailed(
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive — an inactive listing keeps syncing but cannot be
     read or changed through the API until it is activated.
+
+    **Grouped listings (Airbnb properties).** For a listing Airbnb has grouped into a property
+    (`airbnbPropertyId`), check-in/out, Instant Book and the cancellation settings (policies and the
+    non-refundable option) are read live from the property — what guests actually see — and listed in
+    `propertyFields`; everything else is Repull's stored copy.
 
     Args:
         id (str):
@@ -271,6 +286,11 @@ async def asyncio(
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive — an inactive listing keeps syncing but cannot be
     read or changed through the API until it is activated.
+
+    **Grouped listings (Airbnb properties).** For a listing Airbnb has grouped into a property
+    (`airbnbPropertyId`), check-in/out, Instant Book and the cancellation settings (policies and the
+    non-refundable option) are read live from the property — what guests actually see — and listed in
+    `propertyFields`; everything else is Repull's stored copy.
 
     Args:
         id (str):

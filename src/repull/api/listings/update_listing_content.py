@@ -151,6 +151,11 @@ def sync_detailed(
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
     cannot be read or changed through the API until it is activated.
 
+    **Airbnb properties.** For a listing Airbnb has grouped into a property (`airbnbPropertyId`),
+    `appliedTo.property` names the changed sections Airbnb holds at the property level (`address`,
+    `checkInOut`, `policies`): on Airbnb they are the same for every room of the property. `property` is
+    `[]` for any other listing.
+
     Args:
         id (int):
         idempotency_key (str | Unset):  Example: 9f1c2f7e-4a3b-4f2e-9c8d-1b6a0e5d7c31.
@@ -234,6 +239,11 @@ def sync(
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
     cannot be read or changed through the API until it is activated.
 
+    **Airbnb properties.** For a listing Airbnb has grouped into a property (`airbnbPropertyId`),
+    `appliedTo.property` names the changed sections Airbnb holds at the property level (`address`,
+    `checkInOut`, `policies`): on Airbnb they are the same for every room of the property. `property` is
+    `[]` for any other listing.
+
     Args:
         id (int):
         idempotency_key (str | Unset):  Example: 9f1c2f7e-4a3b-4f2e-9c8d-1b6a0e5d7c31.
@@ -311,6 +321,11 @@ async def asyncio_detailed(
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
     cannot be read or changed through the API until it is activated.
+
+    **Airbnb properties.** For a listing Airbnb has grouped into a property (`airbnbPropertyId`),
+    `appliedTo.property` names the changed sections Airbnb holds at the property level (`address`,
+    `checkInOut`, `policies`): on Airbnb they are the same for every room of the property. `property` is
+    `[]` for any other listing.
 
     Args:
         id (int):
@@ -394,6 +409,11 @@ async def asyncio(
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
     cannot be read or changed through the API until it is activated.
+
+    **Airbnb properties.** For a listing Airbnb has grouped into a property (`airbnbPropertyId`),
+    `appliedTo.property` names the changed sections Airbnb holds at the property level (`address`,
+    `checkInOut`, `policies`): on Airbnb they are the same for every room of the property. `property` is
+    `[]` for any other listing.
 
     Args:
         id (int):

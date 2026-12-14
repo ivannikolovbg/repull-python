@@ -102,6 +102,9 @@ def sync_detailed(
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.
 
+    **Grouped listings:** when Airbnb has grouped the listing into a property (`airbnbPropertyId`), the
+    fields the property owns are read live from it and named in `propertyFields`.
+
     Args:
         id (str):
 
@@ -142,6 +145,9 @@ def sync(
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.
 
+    **Grouped listings:** when Airbnb has grouped the listing into a property (`airbnbPropertyId`), the
+    fields the property owns are read live from it and named in `propertyFields`.
+
     Args:
         id (str):
 
@@ -176,6 +182,9 @@ async def asyncio_detailed(
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.
+
+    **Grouped listings:** when Airbnb has grouped the listing into a property (`airbnbPropertyId`), the
+    fields the property owns are read live from it and named in `propertyFields`.
 
     Args:
         id (str):
@@ -216,6 +225,9 @@ async def asyncio(
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.
+
+    **Grouped listings:** when Airbnb has grouped the listing into a property (`airbnbPropertyId`), the
+    fields the property owns are read live from it and named in `propertyFields`.
 
     Args:
         id (str):

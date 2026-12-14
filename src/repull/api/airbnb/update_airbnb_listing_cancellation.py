@@ -121,6 +121,11 @@ def sync_detailed(
     0–30%). The same write as `PUT …/booking-settings` `{ \"cancellation\": … }`; the answer is the
     policy Airbnb holds after it.
 
+    On a listing Airbnb has grouped into a property (`airbnbPropertyId`), the whole cancellation setting
+    — both policies and the non-refundable option — is the property's: it is written there and applies
+    to **every room** of it (`appliedTo.property`). Only policies the property is eligible for are
+    accepted — any other is a `422 invalid_params` with `valid_values`, and nothing is written.
+
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.
 
@@ -162,6 +167,11 @@ def sync(
     0–30%). The same write as `PUT …/booking-settings` `{ \"cancellation\": … }`; the answer is the
     policy Airbnb holds after it.
 
+    On a listing Airbnb has grouped into a property (`airbnbPropertyId`), the whole cancellation setting
+    — both policies and the non-refundable option — is the property's: it is written there and applies
+    to **every room** of it (`appliedTo.property`). Only policies the property is eligible for are
+    accepted — any other is a `422 invalid_params` with `valid_values`, and nothing is written.
+
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.
 
@@ -197,6 +207,11 @@ async def asyncio_detailed(
      Set any of `shortStayPolicy`, `longStayPolicy`, `nonRefundable` (`{ enabled, discountPercent }`,
     0–30%). The same write as `PUT …/booking-settings` `{ \"cancellation\": … }`; the answer is the
     policy Airbnb holds after it.
+
+    On a listing Airbnb has grouped into a property (`airbnbPropertyId`), the whole cancellation setting
+    — both policies and the non-refundable option — is the property's: it is written there and applies
+    to **every room** of it (`appliedTo.property`). Only policies the property is eligible for are
+    accepted — any other is a `422 invalid_params` with `valid_values`, and nothing is written.
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.
@@ -238,6 +253,11 @@ async def asyncio(
      Set any of `shortStayPolicy`, `longStayPolicy`, `nonRefundable` (`{ enabled, discountPercent }`,
     0–30%). The same write as `PUT …/booking-settings` `{ \"cancellation\": … }`; the answer is the
     policy Airbnb holds after it.
+
+    On a listing Airbnb has grouped into a property (`airbnbPropertyId`), the whole cancellation setting
+    — both policies and the non-refundable option — is the property's: it is written there and applies
+    to **every room** of it (`appliedTo.property`). Only policies the property is eligible for are
+    accepted — any other is a `422 invalid_params` with `valid_values`, and nothing is written.
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.

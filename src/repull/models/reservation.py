@@ -25,6 +25,7 @@ import datetime
 if TYPE_CHECKING:
   from ..models.record_account_type_0 import RecordAccountType0
   from ..models.reservation_access_code import ReservationAccessCode
+  from ..models.reservation_action_capabilities import ReservationActionCapabilities
   from ..models.reservation_booking_rate_plan import ReservationBookingRatePlan
   from ..models.reservation_extra_beds import ReservationExtraBeds
   from ..models.reservation_financials import ReservationFinancials
@@ -97,15 +98,17 @@ class Reservation:
             inquiry_id (None | str | Unset): The inquiry this booking came from (`GET /v1/inquiries`), when the guest asked
                 before booking. When an inquiry turns into a booking, `inquiry.updated` fires with `status: "booked"` and this
                 reservation's id. `null` for bookings with no inquiry. Example: 25173.
-            status_detail (ReservationStatusDetail | Unset): On a `cancelled` reservation: how it ended. `request_expired` —
-                a booking request nobody answered in time (the channel's 24-hour window passed — Airbnb, Vrbo, Booking.com — or
-                the check-in did), whether the channel reported it or we derived it. `declined` — the host declined the request.
-                `request_voided` — the request was withdrawn or voided before anyone answered it. `verification_failed` — the
-                guest failed Airbnb's identity verification. `hold_voided` — Airbnb voided a booking it was holding for the
-                guest's payment or verification. `cancelled_by_guest` / `cancelled_by_host` / `cancelled_by_platform` — a
-                booking cancelled by that party (`platform` is the channel itself, e.g. Airbnb support). Matches what the
-                webhooks report for the same change. Absent on every other status, and on a cancellation whose channel gives no
-                reason. Example: declined.
+            status_detail (ReservationStatusDetail | Unset): On a `cancelled` reservation: how it ended. `no_show` — the
+                host reported a no-show (`POST /v1/reservations/{id}/no-show`); Booking.com released the room and the booking
+                cannot change any more. `cancelled_invalid_card` — the booking was cancelled because the guest's card was
+                invalid (`POST /v1/reservations/{id}/invalid-card` with `cancel: true`). `request_expired` — a booking request
+                nobody answered in time (the channel's 24-hour window passed — Airbnb, Vrbo, Booking.com — or the check-in did),
+                whether the channel reported it or we derived it. `declined` — the host declined the request. `request_voided` —
+                the request was withdrawn or voided before anyone answered it. `verification_failed` — the guest failed Airbnb's
+                identity verification. `hold_voided` — Airbnb voided a booking it was holding for the guest's payment or
+                verification. `cancelled_by_guest` / `cancelled_by_host` / `cancelled_by_platform` — a booking cancelled by that
+                party (`platform` is the channel itself, e.g. Airbnb support). Matches what the webhooks report for the same
+                change. Absent on every other status, and on a cancellation whose channel gives no reason. Example: declined.
             pending_reason (ReservationPendingReason | Unset): Why a `pending` reservation is pending — who has to act next.
                 `host_approval`: a booking request the host must accept or decline (see `respondBy`). `guest_payment`: Airbnb is
                 waiting for the guest to pay, or the host approved a Booking.com inquiry and the guest has 24 hours to book (it
@@ -183,6 +186,22 @@ class Reservation:
                 virtual card the channel pays with. Filled for Booking.com reservations (Payments by Booking.com or a virtual
                 card → `channel`; paid to the property → `property`; Booking.com does not share the card's details, so a virtual
                 card's fields are `null`). `null` when the channel did not state it.
+            capabilities (ReservationActionCapabilities | Unset): What the reservation actions can do on this reservation
+                right now, so an app shows the right actions instead of learning from a `422` or `409`. Only on `GET
+                /v1/reservations/{id}` (not on list rows or webhooks). The flags are booleans; for the actions a channel only
+                takes inside a time window, `windows` carries that window under the same name, so an app can say when an action
+                opens or closes. The channel still decides: a refusal comes back as `422 channel_rejected` with its reason.
+
+                Booking.com reports need the official Booking.com connection (not an Extranet login). Booking.com's windows, in
+                the property's time zone: no-show from 00:00 on the check-in date until 48 hours after the check-out date;
+                invalid card from the booking until 00:00 on the check-in date; stay change from 00:00 on the check-in date;
+                guest misconduct from the check-in date until 7 days after the check-out date. Expedia: no-show from 00:00 on
+                the check-in date. Example: {'canAccept': False, 'canDecline': False, 'canCancel': False, 'canReportNoShow':
+                True, 'canReportInvalidCard': False, 'canChangeStay': True, 'canReportMisconduct': True, 'windows':
+                {'canReportNoShow': {'from': '2026-12-19T23:00:00.000Z', 'until': '2026-12-24T23:00:00.000Z'},
+                'canReportInvalidCard': {'from': '2026-11-01T10:00:00.000Z', 'until': '2026-12-19T23:00:00.000Z'},
+                'canChangeStay': {'from': '2026-12-19T23:00:00.000Z', 'until': None}, 'canReportMisconduct': {'from':
+                '2026-12-19T23:00:00.000Z', 'until': '2026-12-29T23:00:00.000Z'}}}.
      """
 
     id: str
@@ -225,6 +244,7 @@ class Reservation:
     extra_beds: None | ReservationExtraBeds | Unset = UNSET
     special_requests: list[str] | Unset = UNSET
     payment_collection: None | ReservationPaymentCollection | Unset = UNSET
+    capabilities: ReservationActionCapabilities | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -234,6 +254,7 @@ class Reservation:
     def to_dict(self) -> dict[str, Any]:
         from ..models.record_account_type_0 import RecordAccountType0
         from ..models.reservation_access_code import ReservationAccessCode
+        from ..models.reservation_action_capabilities import ReservationActionCapabilities
         from ..models.reservation_booking_rate_plan import ReservationBookingRatePlan
         from ..models.reservation_extra_beds import ReservationExtraBeds
         from ..models.reservation_financials import ReservationFinancials
@@ -460,6 +481,10 @@ class Reservation:
         else:
             payment_collection = self.payment_collection
 
+        capabilities: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.capabilities, Unset):
+            capabilities = self.capabilities.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -537,6 +562,8 @@ class Reservation:
             field_dict["specialRequests"] = special_requests
         if payment_collection is not UNSET:
             field_dict["paymentCollection"] = payment_collection
+        if capabilities is not UNSET:
+            field_dict["capabilities"] = capabilities
 
         return field_dict
 
@@ -546,6 +573,7 @@ class Reservation:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.record_account_type_0 import RecordAccountType0
         from ..models.reservation_access_code import ReservationAccessCode
+        from ..models.reservation_action_capabilities import ReservationActionCapabilities
         from ..models.reservation_booking_rate_plan import ReservationBookingRatePlan
         from ..models.reservation_extra_beds import ReservationExtraBeds
         from ..models.reservation_financials import ReservationFinancials
@@ -1016,6 +1044,16 @@ class Reservation:
         payment_collection = _parse_payment_collection(d.pop("paymentCollection", UNSET))
 
 
+        _capabilities = d.pop("capabilities", UNSET)
+        capabilities: ReservationActionCapabilities | Unset
+        if isinstance(_capabilities,  Unset):
+            capabilities = UNSET
+        else:
+            capabilities = ReservationActionCapabilities.from_dict(_capabilities)
+
+
+
+
         reservation = cls(
             id=id,
             listing_id=listing_id,
@@ -1057,6 +1095,7 @@ class Reservation:
             extra_beds=extra_beds,
             special_requests=special_requests,
             payment_collection=payment_collection,
+            capabilities=capabilities,
         )
 
 

@@ -125,6 +125,10 @@ def sync_detailed(
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.
 
+    On a listing Airbnb has grouped into a property (`airbnbPropertyId`), the written house rules still
+    belong to the listing (the property keeps no written house rules), so `appliedTo.property` is `[]`;
+    pets, events and check-in/out are the property's.
+
     Args:
         id (str):
         body (UpdateAirbnbHouseRulesBody):
@@ -167,6 +171,10 @@ def sync(
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.
 
+    On a listing Airbnb has grouped into a property (`airbnbPropertyId`), the written house rules still
+    belong to the listing (the property keeps no written house rules), so `appliedTo.property` is `[]`;
+    pets, events and check-in/out are the property's.
+
     Args:
         id (str):
         body (UpdateAirbnbHouseRulesBody):
@@ -203,6 +211,10 @@ async def asyncio_detailed(
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.
+
+    On a listing Airbnb has grouped into a property (`airbnbPropertyId`), the written house rules still
+    belong to the listing (the property keeps no written house rules), so `appliedTo.property` is `[]`;
+    pets, events and check-in/out are the property's.
 
     Args:
         id (str):
@@ -245,6 +257,10 @@ async def asyncio(
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.
+
+    On a listing Airbnb has grouped into a property (`airbnbPropertyId`), the written house rules still
+    belong to the listing (the property keeps no written house rules), so `appliedTo.property` is `[]`;
+    pets, events and check-in/out are the property's.
 
     Args:
         id (str):

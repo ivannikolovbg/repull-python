@@ -35,6 +35,9 @@ class ReservationUpdateRequest:
             guest_count (int | Unset):  Example: 3.
             listing_id (int | Unset): Move the reservation to another property in this workspace. Combined with dates, it is
                 applied as ONE move so the access code is re-issued once. Example: 4119.
+            total (float | Unset): Booking.com stay change only: the new total for the whole stay, in the booking's
+                currency, on a Booking.com booking that has checked in (with or without `checkOut`, and nothing else). Refused
+                by name (`422 unsupported_field`) on any other reservation. Example: 410.
      """
 
     check_in: datetime.date | Unset = UNSET
@@ -43,6 +46,7 @@ class ReservationUpdateRequest:
     check_out_time: str | Unset = UNSET
     guest_count: int | Unset = UNSET
     listing_id: int | Unset = UNSET
+    total: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -66,6 +70,8 @@ class ReservationUpdateRequest:
 
         listing_id = self.listing_id
 
+        total = self.total
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -83,6 +89,8 @@ class ReservationUpdateRequest:
             field_dict["guestCount"] = guest_count
         if listing_id is not UNSET:
             field_dict["listingId"] = listing_id
+        if total is not UNSET:
+            field_dict["total"] = total
 
         return field_dict
 
@@ -119,6 +127,8 @@ class ReservationUpdateRequest:
 
         listing_id = d.pop("listingId", UNSET)
 
+        total = d.pop("total", UNSET)
+
         reservation_update_request = cls(
             check_in=check_in,
             check_out=check_out,
@@ -126,6 +136,7 @@ class ReservationUpdateRequest:
             check_out_time=check_out_time,
             guest_count=guest_count,
             listing_id=listing_id,
+            total=total,
         )
 
 

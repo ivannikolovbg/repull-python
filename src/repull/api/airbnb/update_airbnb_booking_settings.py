@@ -133,6 +133,14 @@ def sync_detailed(
     first and merges your change onto them, which is why setting a preparation time does not blank the
     listing's min/max nights. The response's `applied` array names the groups that were written.
 
+    **Grouped listings (Airbnb properties).** When Airbnb has grouped the listing into a property
+    (`airbnbPropertyId` is set), Airbnb ignores a listing-level change of `instantBook`, `checkIn`,
+    `checkOut` and `cancellation` (both policies and the non-refundable option), so Repull writes those
+    to the property — **the change reaches every room of the property** — and the stay rules
+    (`advanceNotice`, `preparationTime`, `bookingWindow`) to this listing. `appliedTo` says which went
+    where. The property only accepts the cancellation policies it is eligible for: any other is a `422
+    invalid_params` with `valid_values`, and nothing is written.
+
     **Non-refundable is a percentage here, a factor on Airbnb.** Airbnb stores
     `non_refundable_price_factor` between 0.7 and 1.0; send `cancellation.nonRefundable.discountPercent`
     (0-30) and Repull converts — 10% becomes 0.9. `enabled: false` sets the factor to 1.0.
@@ -198,6 +206,14 @@ def sync(
     first and merges your change onto them, which is why setting a preparation time does not blank the
     listing's min/max nights. The response's `applied` array names the groups that were written.
 
+    **Grouped listings (Airbnb properties).** When Airbnb has grouped the listing into a property
+    (`airbnbPropertyId` is set), Airbnb ignores a listing-level change of `instantBook`, `checkIn`,
+    `checkOut` and `cancellation` (both policies and the non-refundable option), so Repull writes those
+    to the property — **the change reaches every room of the property** — and the stay rules
+    (`advanceNotice`, `preparationTime`, `bookingWindow`) to this listing. `appliedTo` says which went
+    where. The property only accepts the cancellation policies it is eligible for: any other is a `422
+    invalid_params` with `valid_values`, and nothing is written.
+
     **Non-refundable is a percentage here, a factor on Airbnb.** Airbnb stores
     `non_refundable_price_factor` between 0.7 and 1.0; send `cancellation.nonRefundable.discountPercent`
     (0-30) and Repull converts — 10% becomes 0.9. `enabled: false` sets the factor to 1.0.
@@ -257,6 +273,14 @@ async def asyncio_detailed(
     Airbnb's availability rules — Airbnb replaces that whole document, so Repull reads the current rules
     first and merges your change onto them, which is why setting a preparation time does not blank the
     listing's min/max nights. The response's `applied` array names the groups that were written.
+
+    **Grouped listings (Airbnb properties).** When Airbnb has grouped the listing into a property
+    (`airbnbPropertyId` is set), Airbnb ignores a listing-level change of `instantBook`, `checkIn`,
+    `checkOut` and `cancellation` (both policies and the non-refundable option), so Repull writes those
+    to the property — **the change reaches every room of the property** — and the stay rules
+    (`advanceNotice`, `preparationTime`, `bookingWindow`) to this listing. `appliedTo` says which went
+    where. The property only accepts the cancellation policies it is eligible for: any other is a `422
+    invalid_params` with `valid_values`, and nothing is written.
 
     **Non-refundable is a percentage here, a factor on Airbnb.** Airbnb stores
     `non_refundable_price_factor` between 0.7 and 1.0; send `cancellation.nonRefundable.discountPercent`
@@ -322,6 +346,14 @@ async def asyncio(
     Airbnb's availability rules — Airbnb replaces that whole document, so Repull reads the current rules
     first and merges your change onto them, which is why setting a preparation time does not blank the
     listing's min/max nights. The response's `applied` array names the groups that were written.
+
+    **Grouped listings (Airbnb properties).** When Airbnb has grouped the listing into a property
+    (`airbnbPropertyId` is set), Airbnb ignores a listing-level change of `instantBook`, `checkIn`,
+    `checkOut` and `cancellation` (both policies and the non-refundable option), so Repull writes those
+    to the property — **the change reaches every room of the property** — and the stay rules
+    (`advanceNotice`, `preparationTime`, `bookingWindow`) to this listing. `appliedTo` says which went
+    where. The property only accepts the cancellation policies it is eligible for: any other is a `422
+    invalid_params` with `valid_values`, and nothing is written.
 
     **Non-refundable is a percentage here, a factor on Airbnb.** Airbnb stores
     `non_refundable_price_factor` between 0.7 and 1.0; send `cancellation.nonRefundable.discountPercent`

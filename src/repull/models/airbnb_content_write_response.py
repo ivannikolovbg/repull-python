@@ -12,6 +12,7 @@ from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
+  from ..models.airbnb_content_write_response_applied_to import AirbnbContentWriteResponseAppliedTo
   from ..models.airbnb_content_write_response_result import AirbnbContentWriteResponseResult
 
 
@@ -30,11 +31,19 @@ class AirbnbContentWriteResponse:
 
         Attributes:
             listing_id (str):
-            written (list[str]): Fields that were applied.
+            written (list[str]): Fields that were applied — on the listing or, for a grouped listing, on its property (see
+                `appliedTo`).
             blocked_fields (list[str]): Fields you sent that Airbnb refused to change. Not retryable — the content is
                 managed on Airbnb.
             airbnb_listing_id (str | Unset): The Airbnb-side listing id the write went to.
             locale (str | Unset): Descriptions only — the locale written.
+            applied_to (AirbnbContentWriteResponseAppliedTo | Unset): Which written fields went to the Airbnb **property** —
+                they now apply to **every room** of it — and which to this listing only. For a listing Airbnb grouped into a
+                property, `neighborhood_overview` and `transit` (descriptions) and `house_manual` and `directions` (details)
+                belong to the property, which keeps one copy of them for all rooms and languages; Airbnb would accept them on
+                the listing with a 200 and ignore them. `property` is `[]` for a listing that is not grouped.
+            airbnb_property_id (None | str | Unset): The Airbnb property the listing is grouped into, else `null`. Example:
+                900001.
             message (str | Unset): Present only when `blockedFields` is non-empty: what was not applied.
             fix (str | Unset): Present only when `blockedFields` is non-empty: what to do about it.
             result (AirbnbContentWriteResponseResult | Unset): Airbnb's raw response.
@@ -45,6 +54,8 @@ class AirbnbContentWriteResponse:
     blocked_fields: list[str]
     airbnb_listing_id: str | Unset = UNSET
     locale: str | Unset = UNSET
+    applied_to: AirbnbContentWriteResponseAppliedTo | Unset = UNSET
+    airbnb_property_id: None | str | Unset = UNSET
     message: str | Unset = UNSET
     fix: str | Unset = UNSET
     result: AirbnbContentWriteResponseResult | Unset = UNSET
@@ -55,6 +66,7 @@ class AirbnbContentWriteResponse:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.airbnb_content_write_response_applied_to import AirbnbContentWriteResponseAppliedTo
         from ..models.airbnb_content_write_response_result import AirbnbContentWriteResponseResult
         listing_id = self.listing_id
 
@@ -69,6 +81,16 @@ class AirbnbContentWriteResponse:
         airbnb_listing_id = self.airbnb_listing_id
 
         locale = self.locale
+
+        applied_to: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.applied_to, Unset):
+            applied_to = self.applied_to.to_dict()
+
+        airbnb_property_id: None | str | Unset
+        if isinstance(self.airbnb_property_id, Unset):
+            airbnb_property_id = UNSET
+        else:
+            airbnb_property_id = self.airbnb_property_id
 
         message = self.message
 
@@ -90,6 +112,10 @@ class AirbnbContentWriteResponse:
             field_dict["airbnbListingId"] = airbnb_listing_id
         if locale is not UNSET:
             field_dict["locale"] = locale
+        if applied_to is not UNSET:
+            field_dict["appliedTo"] = applied_to
+        if airbnb_property_id is not UNSET:
+            field_dict["airbnbPropertyId"] = airbnb_property_id
         if message is not UNSET:
             field_dict["message"] = message
         if fix is not UNSET:
@@ -103,6 +129,7 @@ class AirbnbContentWriteResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.airbnb_content_write_response_applied_to import AirbnbContentWriteResponseAppliedTo
         from ..models.airbnb_content_write_response_result import AirbnbContentWriteResponseResult
         d = dict(src_dict)
         listing_id = d.pop("listingId")
@@ -116,6 +143,26 @@ class AirbnbContentWriteResponse:
         airbnb_listing_id = d.pop("airbnbListingId", UNSET)
 
         locale = d.pop("locale", UNSET)
+
+        _applied_to = d.pop("appliedTo", UNSET)
+        applied_to: AirbnbContentWriteResponseAppliedTo | Unset
+        if isinstance(_applied_to,  Unset):
+            applied_to = UNSET
+        else:
+            applied_to = AirbnbContentWriteResponseAppliedTo.from_dict(_applied_to)
+
+
+
+
+        def _parse_airbnb_property_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        airbnb_property_id = _parse_airbnb_property_id(d.pop("airbnbPropertyId", UNSET))
+
 
         message = d.pop("message", UNSET)
 
@@ -137,6 +184,8 @@ class AirbnbContentWriteResponse:
             blocked_fields=blocked_fields,
             airbnb_listing_id=airbnb_listing_id,
             locale=locale,
+            applied_to=applied_to,
+            airbnb_property_id=airbnb_property_id,
             message=message,
             fix=fix,
             result=result,

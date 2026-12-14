@@ -11,6 +11,8 @@ from ..types import UNSET, Unset
 from ..types import UNSET, Unset
 from typing import cast
 
+if TYPE_CHECKING:
+  from ..models.update_airbnb_house_rules_response_200_applied_to import UpdateAirbnbHouseRulesResponse200AppliedTo
 
 
 
@@ -29,6 +31,11 @@ class UpdateAirbnbHouseRulesResponse200:
             locale (str | Unset):
             written (list[str] | Unset):
             blocked_fields (list[str] | Unset):
+            applied_to (UpdateAirbnbHouseRulesResponse200AppliedTo | Unset): Which of the fields you sent were written to
+                the Airbnb property — they now apply to every room of it — and which to this listing only. `property` is `[]`
+                for a listing that is not grouped into a property.
+            airbnb_property_id (None | str | Unset): The Airbnb property this listing is grouped into (B&B and serviced-
+                apartment listings sharing a host and an address), else `null`. Example: 900001.
      """
 
     listing_id: str | Unset = UNSET
@@ -36,6 +43,8 @@ class UpdateAirbnbHouseRulesResponse200:
     locale: str | Unset = UNSET
     written: list[str] | Unset = UNSET
     blocked_fields: list[str] | Unset = UNSET
+    applied_to: UpdateAirbnbHouseRulesResponse200AppliedTo | Unset = UNSET
+    airbnb_property_id: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -43,6 +52,7 @@ class UpdateAirbnbHouseRulesResponse200:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.update_airbnb_house_rules_response_200_applied_to import UpdateAirbnbHouseRulesResponse200AppliedTo
         listing_id = self.listing_id
 
         airbnb_listing_id = self.airbnb_listing_id
@@ -61,6 +71,16 @@ class UpdateAirbnbHouseRulesResponse200:
 
 
 
+        applied_to: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.applied_to, Unset):
+            applied_to = self.applied_to.to_dict()
+
+        airbnb_property_id: None | str | Unset
+        if isinstance(self.airbnb_property_id, Unset):
+            airbnb_property_id = UNSET
+        else:
+            airbnb_property_id = self.airbnb_property_id
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -76,6 +96,10 @@ class UpdateAirbnbHouseRulesResponse200:
             field_dict["written"] = written
         if blocked_fields is not UNSET:
             field_dict["blockedFields"] = blocked_fields
+        if applied_to is not UNSET:
+            field_dict["appliedTo"] = applied_to
+        if airbnb_property_id is not UNSET:
+            field_dict["airbnbPropertyId"] = airbnb_property_id
 
         return field_dict
 
@@ -83,6 +107,7 @@ class UpdateAirbnbHouseRulesResponse200:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.update_airbnb_house_rules_response_200_applied_to import UpdateAirbnbHouseRulesResponse200AppliedTo
         d = dict(src_dict)
         listing_id = d.pop("listingId", UNSET)
 
@@ -96,12 +121,34 @@ class UpdateAirbnbHouseRulesResponse200:
         blocked_fields = cast(list[str], d.pop("blockedFields", UNSET))
 
 
+        _applied_to = d.pop("appliedTo", UNSET)
+        applied_to: UpdateAirbnbHouseRulesResponse200AppliedTo | Unset
+        if isinstance(_applied_to,  Unset):
+            applied_to = UNSET
+        else:
+            applied_to = UpdateAirbnbHouseRulesResponse200AppliedTo.from_dict(_applied_to)
+
+
+
+
+        def _parse_airbnb_property_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        airbnb_property_id = _parse_airbnb_property_id(d.pop("airbnbPropertyId", UNSET))
+
+
         update_airbnb_house_rules_response_200 = cls(
             listing_id=listing_id,
             airbnb_listing_id=airbnb_listing_id,
             locale=locale,
             written=written,
             blocked_fields=blocked_fields,
+            applied_to=applied_to,
+            airbnb_property_id=airbnb_property_id,
         )
 
 
