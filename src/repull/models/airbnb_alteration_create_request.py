@@ -13,6 +13,8 @@ from dateutil.parser import isoparse
 from typing import cast
 import datetime
 
+if TYPE_CHECKING:
+  from ..models.airbnb_alteration_create_request_guest_details import AirbnbAlterationCreateRequestGuestDetails
 
 
 
@@ -29,9 +31,8 @@ class AirbnbAlterationCreateRequest:
     alteration that changes nothing is not something Airbnb can act on (it is refused with `422 invalid_params`).
 
     Unknown fields are refused rather than silently dropped. The older connector-native spellings (`start_date`,
-    `end_date`, `total_price_override`, and an Airbnb guest-details object in place of `number_of_guests`) are still
-    accepted for existing integrations; send the canonical names above in new code, and never a canonical field and its
-    older spelling with different values.
+    `end_date`, `total_price_override`) are still accepted for existing integrations; send the canonical names above in
+    new code, and never a canonical field and its older spelling with different values.
 
         Attributes:
             confirmation_code (str): Airbnb confirmation code of the reservation to alter. `GET
@@ -49,6 +50,10 @@ class AirbnbAlterationCreateRequest:
             airbnb_listing_id (str | Unset): The transfer target as the **Airbnb** listing id, for callers who hold that
                 instead of the Repull id. Prefer `listing_id`. Sending both is allowed only when they name the same listing.
                 Example: 18871326.
+            guest_details (AirbnbAlterationCreateRequestGuestDetails | Unset): The new guest count broken down by type, for
+                a change that involves children, infants or pets. `number_of_guests` is required inside it and must equal the
+                top-level `number_of_guests` when both are sent. **Children need ages:** Airbnb refuses an alteration that sends
+                `number_of_children` without `child_ages` (`422 airbnb_rejected`), so send one age per child.
      """
 
     confirmation_code: str
@@ -58,12 +63,14 @@ class AirbnbAlterationCreateRequest:
     total_price: float | Unset = UNSET
     listing_id: int | Unset = UNSET
     airbnb_listing_id: str | Unset = UNSET
+    guest_details: AirbnbAlterationCreateRequestGuestDetails | Unset = UNSET
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.airbnb_alteration_create_request_guest_details import AirbnbAlterationCreateRequestGuestDetails
         confirmation_code = self.confirmation_code
 
         check_in: str | Unset = UNSET
@@ -81,6 +88,10 @@ class AirbnbAlterationCreateRequest:
         listing_id = self.listing_id
 
         airbnb_listing_id = self.airbnb_listing_id
+
+        guest_details: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.guest_details, Unset):
+            guest_details = self.guest_details.to_dict()
 
 
         field_dict: dict[str, Any] = {}
@@ -100,6 +111,8 @@ class AirbnbAlterationCreateRequest:
             field_dict["listing_id"] = listing_id
         if airbnb_listing_id is not UNSET:
             field_dict["airbnb_listing_id"] = airbnb_listing_id
+        if guest_details is not UNSET:
+            field_dict["guest_details"] = guest_details
 
         return field_dict
 
@@ -107,6 +120,7 @@ class AirbnbAlterationCreateRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.airbnb_alteration_create_request_guest_details import AirbnbAlterationCreateRequestGuestDetails
         d = dict(src_dict)
         confirmation_code = d.pop("confirmation_code")
 
@@ -138,6 +152,16 @@ class AirbnbAlterationCreateRequest:
 
         airbnb_listing_id = d.pop("airbnb_listing_id", UNSET)
 
+        _guest_details = d.pop("guest_details", UNSET)
+        guest_details: AirbnbAlterationCreateRequestGuestDetails | Unset
+        if isinstance(_guest_details,  Unset):
+            guest_details = UNSET
+        else:
+            guest_details = AirbnbAlterationCreateRequestGuestDetails.from_dict(_guest_details)
+
+
+
+
         airbnb_alteration_create_request = cls(
             confirmation_code=confirmation_code,
             check_in=check_in,
@@ -146,6 +170,7 @@ class AirbnbAlterationCreateRequest:
             total_price=total_price,
             listing_id=listing_id,
             airbnb_listing_id=airbnb_listing_id,
+            guest_details=guest_details,
         )
 
         return airbnb_alteration_create_request

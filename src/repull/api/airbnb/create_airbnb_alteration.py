@@ -151,10 +151,9 @@ def sync_detailed(
             `422 invalid_params`).
 
             Unknown fields are refused rather than silently dropped. The older connector-native
-            spellings (`start_date`, `end_date`, `total_price_override`, and an Airbnb guest-details
-            object in place of `number_of_guests`) are still accepted for existing integrations; send
-            the canonical names above in new code, and never a canonical field and its older spelling
-            with different values.
+            spellings (`start_date`, `end_date`, `total_price_override`) are still accepted for
+            existing integrations; send the canonical names above in new code, and never a canonical
+            field and its older spelling with different values.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -213,10 +212,9 @@ def sync(
             `422 invalid_params`).
 
             Unknown fields are refused rather than silently dropped. The older connector-native
-            spellings (`start_date`, `end_date`, `total_price_override`, and an Airbnb guest-details
-            object in place of `number_of_guests`) are still accepted for existing integrations; send
-            the canonical names above in new code, and never a canonical field and its older spelling
-            with different values.
+            spellings (`start_date`, `end_date`, `total_price_override`) are still accepted for
+            existing integrations; send the canonical names above in new code, and never a canonical
+            field and its older spelling with different values.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -270,10 +268,9 @@ async def asyncio_detailed(
             `422 invalid_params`).
 
             Unknown fields are refused rather than silently dropped. The older connector-native
-            spellings (`start_date`, `end_date`, `total_price_override`, and an Airbnb guest-details
-            object in place of `number_of_guests`) are still accepted for existing integrations; send
-            the canonical names above in new code, and never a canonical field and its older spelling
-            with different values.
+            spellings (`start_date`, `end_date`, `total_price_override`) are still accepted for
+            existing integrations; send the canonical names above in new code, and never a canonical
+            field and its older spelling with different values.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -332,10 +329,9 @@ async def asyncio(
             `422 invalid_params`).
 
             Unknown fields are refused rather than silently dropped. The older connector-native
-            spellings (`start_date`, `end_date`, `total_price_override`, and an Airbnb guest-details
-            object in place of `number_of_guests`) are still accepted for existing integrations; send
-            the canonical names above in new code, and never a canonical field and its older spelling
-            with different values.
+            spellings (`start_date`, `end_date`, `total_price_override`) are still accepted for
+            existing integrations; send the canonical names above in new code, and never a canonical
+            field and its older spelling with different values.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

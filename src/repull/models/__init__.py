@@ -127,6 +127,7 @@ from .airbnb_access_accounts_item_state import AirbnbAccessAccountsItemState
 from .airbnb_account_freshness import AirbnbAccountFreshness
 from .airbnb_alteration import AirbnbAlteration
 from .airbnb_alteration_create_request import AirbnbAlterationCreateRequest
+from .airbnb_alteration_create_request_guest_details import AirbnbAlterationCreateRequestGuestDetails
 from .airbnb_amenity import AirbnbAmenity
 from .airbnb_availability_write_request import AirbnbAvailabilityWriteRequest
 from .airbnb_availability_write_request_rules import AirbnbAvailabilityWriteRequestRules
@@ -3051,6 +3052,7 @@ __all__ = (
     "AirbnbAccountFreshness",
     "AirbnbAlteration",
     "AirbnbAlterationCreateRequest",
+    "AirbnbAlterationCreateRequestGuestDetails",
     "AirbnbAmenity",
     "AirbnbAvailabilityWriteRequest",
     "AirbnbAvailabilityWriteRequestRules",
