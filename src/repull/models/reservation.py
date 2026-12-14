@@ -25,10 +25,15 @@ import datetime
 if TYPE_CHECKING:
   from ..models.record_account_type_0 import RecordAccountType0
   from ..models.reservation_access_code import ReservationAccessCode
+  from ..models.reservation_booking_rate_plan import ReservationBookingRatePlan
+  from ..models.reservation_extra_beds import ReservationExtraBeds
   from ..models.reservation_financials import ReservationFinancials
   from ..models.reservation_guest_details import ReservationGuestDetails
   from ..models.reservation_occupancy import ReservationOccupancy
+  from ..models.reservation_payment_collection import ReservationPaymentCollection
   from ..models.reservation_primary_guest import ReservationPrimaryGuest
+  from ..models.reservation_promotion import ReservationPromotion
+  from ..models.reservation_sales_channel import ReservationSalesChannel
   from ..models.reservation_unit_type_0 import ReservationUnitType0
 
 
@@ -162,6 +167,22 @@ class Reservation:
                 the channel).
             guest_name (None | str | Unset): Pre-resolved display name (`firstName lastName`) from the joined guest row.
                 Undefined when no first name is available.
+            rate_plan (None | ReservationBookingRatePlan | Unset): The rate plan the booking was sold on, with what it
+                includes. `null` when the channel did not state it. Filled for Booking.com reservations that carry their rate
+                plan (`benefits` is then `[]`). `financials.ratePlan` keeps serving the id and name.
+            sales_channel (None | ReservationSalesChannel | Unset): The channel's own sales sub-channel the booking came
+                through (e.g. its mobile app). Not the platform — that is `source`. `null` when the channel does not report one.
+            promotions (list[ReservationPromotion] | Unset): Promotions the channel applied to the booking. `[]` when none
+                were applied or the channel does not report them. For the discount amounts see `financials.host.discounts`.
+            extra_beds (None | ReservationExtraBeds | Unset): Extra beds booked with the stay, and their charge. `null` when
+                none were booked or the channel does not report them.
+            special_requests (list[str] | Unset): The guest's special requests as separate items (e.g. `Non-smoking room`,
+                `Late check-in`), when the channel sends them as a list. `[]` otherwise. Free-text remarks stay in `guestNotes`.
+                Example: ['Non-smoking room', 'Late check-in'].
+            payment_collection (None | ReservationPaymentCollection | Unset): Who collects the guest's payment, and the
+                virtual card the channel pays with. Filled for Booking.com reservations (Payments by Booking.com or a virtual
+                card → `channel`; paid to the property → `property`; Booking.com does not share the card's details, so a virtual
+                card's fields are `null`). `null` when the channel did not state it.
      """
 
     id: str
@@ -198,6 +219,12 @@ class Reservation:
     guest_details: ReservationGuestDetails | Unset = UNSET
     booked_at: datetime.datetime | None | Unset = UNSET
     guest_name: None | str | Unset = UNSET
+    rate_plan: None | ReservationBookingRatePlan | Unset = UNSET
+    sales_channel: None | ReservationSalesChannel | Unset = UNSET
+    promotions: list[ReservationPromotion] | Unset = UNSET
+    extra_beds: None | ReservationExtraBeds | Unset = UNSET
+    special_requests: list[str] | Unset = UNSET
+    payment_collection: None | ReservationPaymentCollection | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -207,10 +234,15 @@ class Reservation:
     def to_dict(self) -> dict[str, Any]:
         from ..models.record_account_type_0 import RecordAccountType0
         from ..models.reservation_access_code import ReservationAccessCode
+        from ..models.reservation_booking_rate_plan import ReservationBookingRatePlan
+        from ..models.reservation_extra_beds import ReservationExtraBeds
         from ..models.reservation_financials import ReservationFinancials
         from ..models.reservation_guest_details import ReservationGuestDetails
         from ..models.reservation_occupancy import ReservationOccupancy
+        from ..models.reservation_payment_collection import ReservationPaymentCollection
         from ..models.reservation_primary_guest import ReservationPrimaryGuest
+        from ..models.reservation_promotion import ReservationPromotion
+        from ..models.reservation_sales_channel import ReservationSalesChannel
         from ..models.reservation_unit_type_0 import ReservationUnitType0
         id = self.id
 
@@ -381,6 +413,53 @@ class Reservation:
         else:
             guest_name = self.guest_name
 
+        rate_plan: dict[str, Any] | None | Unset
+        if isinstance(self.rate_plan, Unset):
+            rate_plan = UNSET
+        elif isinstance(self.rate_plan, ReservationBookingRatePlan):
+            rate_plan = self.rate_plan.to_dict()
+        else:
+            rate_plan = self.rate_plan
+
+        sales_channel: dict[str, Any] | None | Unset
+        if isinstance(self.sales_channel, Unset):
+            sales_channel = UNSET
+        elif isinstance(self.sales_channel, ReservationSalesChannel):
+            sales_channel = self.sales_channel.to_dict()
+        else:
+            sales_channel = self.sales_channel
+
+        promotions: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.promotions, Unset):
+            promotions = []
+            for promotions_item_data in self.promotions:
+                promotions_item = promotions_item_data.to_dict()
+                promotions.append(promotions_item)
+
+
+
+        extra_beds: dict[str, Any] | None | Unset
+        if isinstance(self.extra_beds, Unset):
+            extra_beds = UNSET
+        elif isinstance(self.extra_beds, ReservationExtraBeds):
+            extra_beds = self.extra_beds.to_dict()
+        else:
+            extra_beds = self.extra_beds
+
+        special_requests: list[str] | Unset = UNSET
+        if not isinstance(self.special_requests, Unset):
+            special_requests = self.special_requests
+
+
+
+        payment_collection: dict[str, Any] | None | Unset
+        if isinstance(self.payment_collection, Unset):
+            payment_collection = UNSET
+        elif isinstance(self.payment_collection, ReservationPaymentCollection):
+            payment_collection = self.payment_collection.to_dict()
+        else:
+            payment_collection = self.payment_collection
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -446,6 +525,18 @@ class Reservation:
             field_dict["bookedAt"] = booked_at
         if guest_name is not UNSET:
             field_dict["guestName"] = guest_name
+        if rate_plan is not UNSET:
+            field_dict["ratePlan"] = rate_plan
+        if sales_channel is not UNSET:
+            field_dict["salesChannel"] = sales_channel
+        if promotions is not UNSET:
+            field_dict["promotions"] = promotions
+        if extra_beds is not UNSET:
+            field_dict["extraBeds"] = extra_beds
+        if special_requests is not UNSET:
+            field_dict["specialRequests"] = special_requests
+        if payment_collection is not UNSET:
+            field_dict["paymentCollection"] = payment_collection
 
         return field_dict
 
@@ -455,10 +546,15 @@ class Reservation:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.record_account_type_0 import RecordAccountType0
         from ..models.reservation_access_code import ReservationAccessCode
+        from ..models.reservation_booking_rate_plan import ReservationBookingRatePlan
+        from ..models.reservation_extra_beds import ReservationExtraBeds
         from ..models.reservation_financials import ReservationFinancials
         from ..models.reservation_guest_details import ReservationGuestDetails
         from ..models.reservation_occupancy import ReservationOccupancy
+        from ..models.reservation_payment_collection import ReservationPaymentCollection
         from ..models.reservation_primary_guest import ReservationPrimaryGuest
+        from ..models.reservation_promotion import ReservationPromotion
+        from ..models.reservation_sales_channel import ReservationSalesChannel
         from ..models.reservation_unit_type_0 import ReservationUnitType0
         d = dict(src_dict)
         id = d.pop("id")
@@ -825,6 +921,101 @@ class Reservation:
         guest_name = _parse_guest_name(d.pop("guestName", UNSET))
 
 
+        def _parse_rate_plan(data: object) -> None | ReservationBookingRatePlan | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                rate_plan_type_1 = ReservationBookingRatePlan.from_dict(data)
+
+
+
+                return rate_plan_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ReservationBookingRatePlan | Unset, data)
+
+        rate_plan = _parse_rate_plan(d.pop("ratePlan", UNSET))
+
+
+        def _parse_sales_channel(data: object) -> None | ReservationSalesChannel | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                sales_channel_type_1 = ReservationSalesChannel.from_dict(data)
+
+
+
+                return sales_channel_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ReservationSalesChannel | Unset, data)
+
+        sales_channel = _parse_sales_channel(d.pop("salesChannel", UNSET))
+
+
+        _promotions = d.pop("promotions", UNSET)
+        promotions: list[ReservationPromotion] | Unset = UNSET
+        if _promotions is not UNSET:
+            promotions = []
+            for promotions_item_data in _promotions:
+                promotions_item = ReservationPromotion.from_dict(promotions_item_data)
+
+
+
+                promotions.append(promotions_item)
+
+
+        def _parse_extra_beds(data: object) -> None | ReservationExtraBeds | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                extra_beds_type_1 = ReservationExtraBeds.from_dict(data)
+
+
+
+                return extra_beds_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ReservationExtraBeds | Unset, data)
+
+        extra_beds = _parse_extra_beds(d.pop("extraBeds", UNSET))
+
+
+        special_requests = cast(list[str], d.pop("specialRequests", UNSET))
+
+
+        def _parse_payment_collection(data: object) -> None | ReservationPaymentCollection | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                payment_collection_type_1 = ReservationPaymentCollection.from_dict(data)
+
+
+
+                return payment_collection_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ReservationPaymentCollection | Unset, data)
+
+        payment_collection = _parse_payment_collection(d.pop("paymentCollection", UNSET))
+
+
         reservation = cls(
             id=id,
             listing_id=listing_id,
@@ -860,6 +1051,12 @@ class Reservation:
             guest_details=guest_details,
             booked_at=booked_at,
             guest_name=guest_name,
+            rate_plan=rate_plan,
+            sales_channel=sales_channel,
+            promotions=promotions,
+            extra_beds=extra_beds,
+            special_requests=special_requests,
+            payment_collection=payment_collection,
         )
 
 

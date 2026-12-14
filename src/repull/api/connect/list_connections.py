@@ -93,12 +93,16 @@ def sync_detailed(
     mapping step. A Booking.com Extranet or Vrbo login that is signed in but whose latest import stopped
     (completed `partial`, `failed`, or no progress for an hour) carries `action.reason:
     \"import_incomplete\"`: resume it with `POST /v1/connections/{id}/imports`, or send the host to
-    `fixUrl`, which opens a Resume import screen. Neither needs a new sign-in or invite. These
-    connections carry two extra fields:
+    `fixUrl`, which opens a Resume import screen. Neither needs a new sign-in or invite. A Booking.com
+    Extranet login whose sign-in Booking.com refuses (\"Sign in failed, please try again later\")
+    carries `action.reason: \"reconnect_required\"`: `fixUrl` opens a screen with the user's login,
+    where the host signs in once at Booking.com (this often unblocks it, and then the connection
+    continues on its own) or invites a new user if Booking.com refuses them too. These connections carry
+    two extra fields:
 
     - `action` — `{ required: true, reason, message }`. `reason` is a stable machine code
-    (`needs_permissions`, `needs_mapping`, `reauth_required`, `import_incomplete`); `message` is a host-
-    facing one-liner describing what to do.
+    (`needs_permissions`, `needs_mapping`, `reauth_required`, `reconnect_required`,
+    `import_incomplete`); `message` is a host-facing one-liner describing what to do.
     - `fixUrl` — a durable link that reopens the hosted Connect flow **bound to that account, on the fix
     screen** (e.g. \"grant full access\" + a Re-check button). It is safe to store and show in your own
     dashboard.
@@ -166,12 +170,16 @@ def sync(
     mapping step. A Booking.com Extranet or Vrbo login that is signed in but whose latest import stopped
     (completed `partial`, `failed`, or no progress for an hour) carries `action.reason:
     \"import_incomplete\"`: resume it with `POST /v1/connections/{id}/imports`, or send the host to
-    `fixUrl`, which opens a Resume import screen. Neither needs a new sign-in or invite. These
-    connections carry two extra fields:
+    `fixUrl`, which opens a Resume import screen. Neither needs a new sign-in or invite. A Booking.com
+    Extranet login whose sign-in Booking.com refuses (\"Sign in failed, please try again later\")
+    carries `action.reason: \"reconnect_required\"`: `fixUrl` opens a screen with the user's login,
+    where the host signs in once at Booking.com (this often unblocks it, and then the connection
+    continues on its own) or invites a new user if Booking.com refuses them too. These connections carry
+    two extra fields:
 
     - `action` — `{ required: true, reason, message }`. `reason` is a stable machine code
-    (`needs_permissions`, `needs_mapping`, `reauth_required`, `import_incomplete`); `message` is a host-
-    facing one-liner describing what to do.
+    (`needs_permissions`, `needs_mapping`, `reauth_required`, `reconnect_required`,
+    `import_incomplete`); `message` is a host-facing one-liner describing what to do.
     - `fixUrl` — a durable link that reopens the hosted Connect flow **bound to that account, on the fix
     screen** (e.g. \"grant full access\" + a Re-check button). It is safe to store and show in your own
     dashboard.
@@ -234,12 +242,16 @@ async def asyncio_detailed(
     mapping step. A Booking.com Extranet or Vrbo login that is signed in but whose latest import stopped
     (completed `partial`, `failed`, or no progress for an hour) carries `action.reason:
     \"import_incomplete\"`: resume it with `POST /v1/connections/{id}/imports`, or send the host to
-    `fixUrl`, which opens a Resume import screen. Neither needs a new sign-in or invite. These
-    connections carry two extra fields:
+    `fixUrl`, which opens a Resume import screen. Neither needs a new sign-in or invite. A Booking.com
+    Extranet login whose sign-in Booking.com refuses (\"Sign in failed, please try again later\")
+    carries `action.reason: \"reconnect_required\"`: `fixUrl` opens a screen with the user's login,
+    where the host signs in once at Booking.com (this often unblocks it, and then the connection
+    continues on its own) or invites a new user if Booking.com refuses them too. These connections carry
+    two extra fields:
 
     - `action` — `{ required: true, reason, message }`. `reason` is a stable machine code
-    (`needs_permissions`, `needs_mapping`, `reauth_required`, `import_incomplete`); `message` is a host-
-    facing one-liner describing what to do.
+    (`needs_permissions`, `needs_mapping`, `reauth_required`, `reconnect_required`,
+    `import_incomplete`); `message` is a host-facing one-liner describing what to do.
     - `fixUrl` — a durable link that reopens the hosted Connect flow **bound to that account, on the fix
     screen** (e.g. \"grant full access\" + a Re-check button). It is safe to store and show in your own
     dashboard.
@@ -307,12 +319,16 @@ async def asyncio(
     mapping step. A Booking.com Extranet or Vrbo login that is signed in but whose latest import stopped
     (completed `partial`, `failed`, or no progress for an hour) carries `action.reason:
     \"import_incomplete\"`: resume it with `POST /v1/connections/{id}/imports`, or send the host to
-    `fixUrl`, which opens a Resume import screen. Neither needs a new sign-in or invite. These
-    connections carry two extra fields:
+    `fixUrl`, which opens a Resume import screen. Neither needs a new sign-in or invite. A Booking.com
+    Extranet login whose sign-in Booking.com refuses (\"Sign in failed, please try again later\")
+    carries `action.reason: \"reconnect_required\"`: `fixUrl` opens a screen with the user's login,
+    where the host signs in once at Booking.com (this often unblocks it, and then the connection
+    continues on its own) or invites a new user if Booking.com refuses them too. These connections carry
+    two extra fields:
 
     - `action` — `{ required: true, reason, message }`. `reason` is a stable machine code
-    (`needs_permissions`, `needs_mapping`, `reauth_required`, `import_incomplete`); `message` is a host-
-    facing one-liner describing what to do.
+    (`needs_permissions`, `needs_mapping`, `reauth_required`, `reconnect_required`,
+    `import_incomplete`); `message` is a host-facing one-liner describing what to do.
     - `fixUrl` — a durable link that reopens the hosted Connect flow **bound to that account, on the fix
     screen** (e.g. \"grant full access\" + a Re-check button). It is safe to store and show in your own
     dashboard.

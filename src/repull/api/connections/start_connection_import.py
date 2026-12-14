@@ -170,7 +170,9 @@ def sync_detailed(
     `importId` is that run.
     - `200`, `status: \"up_to_date\"`: the latest import finished in full. There is nothing to resume.
     - `409 connection_reauth_required`: the login is signed out, so only the host can fix it. Send them
-    to the connection's `fixUrl` on `GET /v1/connect`.
+    to the connection's `fixUrl` on `GET /v1/connect`. When Booking.com refuses the Extranet user's
+    sign-in, the error also carries that link as `fixUrl`, and the connection's `action` (`reason:
+    \"reconnect_required\"`).
 
     `scope` is always `full` for these channels (`listings` is for Airbnb and PMS connections). Expedia
     re-reads the account's properties and their reservations; Expedia imports are not recorded on `GET
@@ -261,7 +263,9 @@ def sync(
     `importId` is that run.
     - `200`, `status: \"up_to_date\"`: the latest import finished in full. There is nothing to resume.
     - `409 connection_reauth_required`: the login is signed out, so only the host can fix it. Send them
-    to the connection's `fixUrl` on `GET /v1/connect`.
+    to the connection's `fixUrl` on `GET /v1/connect`. When Booking.com refuses the Extranet user's
+    sign-in, the error also carries that link as `fixUrl`, and the connection's `action` (`reason:
+    \"reconnect_required\"`).
 
     `scope` is always `full` for these channels (`listings` is for Airbnb and PMS connections). Expedia
     re-reads the account's properties and their reservations; Expedia imports are not recorded on `GET
@@ -347,7 +351,9 @@ async def asyncio_detailed(
     `importId` is that run.
     - `200`, `status: \"up_to_date\"`: the latest import finished in full. There is nothing to resume.
     - `409 connection_reauth_required`: the login is signed out, so only the host can fix it. Send them
-    to the connection's `fixUrl` on `GET /v1/connect`.
+    to the connection's `fixUrl` on `GET /v1/connect`. When Booking.com refuses the Extranet user's
+    sign-in, the error also carries that link as `fixUrl`, and the connection's `action` (`reason:
+    \"reconnect_required\"`).
 
     `scope` is always `full` for these channels (`listings` is for Airbnb and PMS connections). Expedia
     re-reads the account's properties and their reservations; Expedia imports are not recorded on `GET
@@ -438,7 +444,9 @@ async def asyncio(
     `importId` is that run.
     - `200`, `status: \"up_to_date\"`: the latest import finished in full. There is nothing to resume.
     - `409 connection_reauth_required`: the login is signed out, so only the host can fix it. Send them
-    to the connection's `fixUrl` on `GET /v1/connect`.
+    to the connection's `fixUrl` on `GET /v1/connect`. When Booking.com refuses the Extranet user's
+    sign-in, the error also carries that link as `fixUrl`, and the connection's `action` (`reason:
+    \"reconnect_required\"`).
 
     `scope` is always `full` for these channels (`listings` is for Airbnb and PMS connections). Expedia
     re-reads the account's properties and their reservations; Expedia imports are not recorded on `GET

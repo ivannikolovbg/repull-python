@@ -59,10 +59,12 @@ class Connection:
                 Booking.com Extranet rooms, Vrbo units; `required` is false when only some Vrbo units are left). Vrbo: when Vrbo
                 signed a login out, `reason: reconnecting` (`required: false`) while Repull signs it back in automatically, then
                 `reconnect_required` if the host is needed (a code, a new password); this comes before `needs_mapping`, and each
-                login's own is on `GET /v1/connect/vrbo-login` `accounts[]`. Booking.com Extranet and Vrbo: `reason:
-                import_incomplete` when the login is signed in but its latest import stopped (completed `partial`, `failed`, or
-                no progress for an hour). Resume it with `POST /v1/connections/{id}/imports` or send the host to `fixUrl`; no
-                new sign-in is needed. `null` when no action is pending.
+                login's own is on `GET /v1/connect/vrbo-login` `accounts[]`. Booking.com Extranet: `reason: reconnect_required`
+                while Booking.com refuses the user's sign-in; `fixUrl` opens a screen with the user's login to sign in once at
+                Booking.com, or to invite a new user. Booking.com Extranet and Vrbo: `reason: import_incomplete` when the login
+                is signed in but its latest import stopped (completed `partial`, `failed`, or no progress for an hour). Resume
+                it with `POST /v1/connections/{id}/imports` or send the host to `fixUrl`; no new sign-in is needed. `null` when
+                no action is pending.
             fix_url (None | str | Unset): Durable link that reopens the hosted Connect flow bound to this account on the fix
                 screen — send the host here to resolve `action`. For `needs_mapping` it opens the unit mapping directly (no new
                 sign-in). For `import_incomplete` it opens a Resume import screen: one button resumes the import, with no sign-

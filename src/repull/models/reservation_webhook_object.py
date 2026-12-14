@@ -13,6 +13,12 @@ from dateutil.parser import isoparse
 from typing import cast
 import datetime
 
+if TYPE_CHECKING:
+  from ..models.reservation_booking_rate_plan import ReservationBookingRatePlan
+  from ..models.reservation_extra_beds import ReservationExtraBeds
+  from ..models.reservation_payment_collection import ReservationPaymentCollection
+  from ..models.reservation_promotion import ReservationPromotion
+  from ..models.reservation_sales_channel import ReservationSalesChannel
 
 
 
@@ -76,6 +82,13 @@ class ReservationWebhookObject:
             inquiry_id (None | str | Unset): The inquiry this booking came from (`GET /v1/inquiries`), when the guest asked
                 before booking. When an inquiry turns into a booking, `inquiry.updated` fires with `status: "booked"` and this
                 reservation's id. `null` for bookings with no inquiry. Example: 25173.
+            rate_plan (None | ReservationBookingRatePlan | Unset): Same as `ratePlan` on `GET /v1/reservations/{id}`.
+            sales_channel (None | ReservationSalesChannel | Unset): Same as `salesChannel` on `GET /v1/reservations/{id}`.
+            promotions (list[ReservationPromotion] | Unset): Same as `promotions` on `GET /v1/reservations/{id}`.
+            extra_beds (None | ReservationExtraBeds | Unset): Same as `extraBeds` on `GET /v1/reservations/{id}`.
+            special_requests (list[str] | Unset): Same as `specialRequests` on `GET /v1/reservations/{id}`.
+            payment_collection (None | ReservationPaymentCollection | Unset): Same as `paymentCollection` on `GET
+                /v1/reservations/{id}`.
      """
 
     id: int
@@ -93,6 +106,12 @@ class ReservationWebhookObject:
     conversation_id: None | str | Unset = UNSET
     external_thread_id: None | str | Unset = UNSET
     inquiry_id: None | str | Unset = UNSET
+    rate_plan: None | ReservationBookingRatePlan | Unset = UNSET
+    sales_channel: None | ReservationSalesChannel | Unset = UNSET
+    promotions: list[ReservationPromotion] | Unset = UNSET
+    extra_beds: None | ReservationExtraBeds | Unset = UNSET
+    special_requests: list[str] | Unset = UNSET
+    payment_collection: None | ReservationPaymentCollection | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -100,6 +119,11 @@ class ReservationWebhookObject:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.reservation_booking_rate_plan import ReservationBookingRatePlan
+        from ..models.reservation_extra_beds import ReservationExtraBeds
+        from ..models.reservation_payment_collection import ReservationPaymentCollection
+        from ..models.reservation_promotion import ReservationPromotion
+        from ..models.reservation_sales_channel import ReservationSalesChannel
         id = self.id
 
         uid = self.uid
@@ -158,6 +182,53 @@ class ReservationWebhookObject:
         else:
             inquiry_id = self.inquiry_id
 
+        rate_plan: dict[str, Any] | None | Unset
+        if isinstance(self.rate_plan, Unset):
+            rate_plan = UNSET
+        elif isinstance(self.rate_plan, ReservationBookingRatePlan):
+            rate_plan = self.rate_plan.to_dict()
+        else:
+            rate_plan = self.rate_plan
+
+        sales_channel: dict[str, Any] | None | Unset
+        if isinstance(self.sales_channel, Unset):
+            sales_channel = UNSET
+        elif isinstance(self.sales_channel, ReservationSalesChannel):
+            sales_channel = self.sales_channel.to_dict()
+        else:
+            sales_channel = self.sales_channel
+
+        promotions: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.promotions, Unset):
+            promotions = []
+            for promotions_item_data in self.promotions:
+                promotions_item = promotions_item_data.to_dict()
+                promotions.append(promotions_item)
+
+
+
+        extra_beds: dict[str, Any] | None | Unset
+        if isinstance(self.extra_beds, Unset):
+            extra_beds = UNSET
+        elif isinstance(self.extra_beds, ReservationExtraBeds):
+            extra_beds = self.extra_beds.to_dict()
+        else:
+            extra_beds = self.extra_beds
+
+        special_requests: list[str] | Unset = UNSET
+        if not isinstance(self.special_requests, Unset):
+            special_requests = self.special_requests
+
+
+
+        payment_collection: dict[str, Any] | None | Unset
+        if isinstance(self.payment_collection, Unset):
+            payment_collection = UNSET
+        elif isinstance(self.payment_collection, ReservationPaymentCollection):
+            payment_collection = self.payment_collection.to_dict()
+        else:
+            payment_collection = self.payment_collection
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -185,6 +256,18 @@ class ReservationWebhookObject:
             field_dict["externalThreadId"] = external_thread_id
         if inquiry_id is not UNSET:
             field_dict["inquiryId"] = inquiry_id
+        if rate_plan is not UNSET:
+            field_dict["ratePlan"] = rate_plan
+        if sales_channel is not UNSET:
+            field_dict["salesChannel"] = sales_channel
+        if promotions is not UNSET:
+            field_dict["promotions"] = promotions
+        if extra_beds is not UNSET:
+            field_dict["extraBeds"] = extra_beds
+        if special_requests is not UNSET:
+            field_dict["specialRequests"] = special_requests
+        if payment_collection is not UNSET:
+            field_dict["paymentCollection"] = payment_collection
 
         return field_dict
 
@@ -192,6 +275,11 @@ class ReservationWebhookObject:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.reservation_booking_rate_plan import ReservationBookingRatePlan
+        from ..models.reservation_extra_beds import ReservationExtraBeds
+        from ..models.reservation_payment_collection import ReservationPaymentCollection
+        from ..models.reservation_promotion import ReservationPromotion
+        from ..models.reservation_sales_channel import ReservationSalesChannel
         d = dict(src_dict)
         id = d.pop("id")
 
@@ -285,6 +373,101 @@ class ReservationWebhookObject:
         inquiry_id = _parse_inquiry_id(d.pop("inquiryId", UNSET))
 
 
+        def _parse_rate_plan(data: object) -> None | ReservationBookingRatePlan | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                rate_plan_type_1 = ReservationBookingRatePlan.from_dict(data)
+
+
+
+                return rate_plan_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ReservationBookingRatePlan | Unset, data)
+
+        rate_plan = _parse_rate_plan(d.pop("ratePlan", UNSET))
+
+
+        def _parse_sales_channel(data: object) -> None | ReservationSalesChannel | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                sales_channel_type_1 = ReservationSalesChannel.from_dict(data)
+
+
+
+                return sales_channel_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ReservationSalesChannel | Unset, data)
+
+        sales_channel = _parse_sales_channel(d.pop("salesChannel", UNSET))
+
+
+        _promotions = d.pop("promotions", UNSET)
+        promotions: list[ReservationPromotion] | Unset = UNSET
+        if _promotions is not UNSET:
+            promotions = []
+            for promotions_item_data in _promotions:
+                promotions_item = ReservationPromotion.from_dict(promotions_item_data)
+
+
+
+                promotions.append(promotions_item)
+
+
+        def _parse_extra_beds(data: object) -> None | ReservationExtraBeds | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                extra_beds_type_1 = ReservationExtraBeds.from_dict(data)
+
+
+
+                return extra_beds_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ReservationExtraBeds | Unset, data)
+
+        extra_beds = _parse_extra_beds(d.pop("extraBeds", UNSET))
+
+
+        special_requests = cast(list[str], d.pop("specialRequests", UNSET))
+
+
+        def _parse_payment_collection(data: object) -> None | ReservationPaymentCollection | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                payment_collection_type_1 = ReservationPaymentCollection.from_dict(data)
+
+
+
+                return payment_collection_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ReservationPaymentCollection | Unset, data)
+
+        payment_collection = _parse_payment_collection(d.pop("paymentCollection", UNSET))
+
+
         reservation_webhook_object = cls(
             id=id,
             uid=uid,
@@ -301,6 +484,12 @@ class ReservationWebhookObject:
             conversation_id=conversation_id,
             external_thread_id=external_thread_id,
             inquiry_id=inquiry_id,
+            rate_plan=rate_plan,
+            sales_channel=sales_channel,
+            promotions=promotions,
+            extra_beds=extra_beds,
+            special_requests=special_requests,
+            payment_collection=payment_collection,
         )
 
 

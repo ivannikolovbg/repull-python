@@ -1925,6 +1925,7 @@ from .reservation_alteration_created_payload_changes import ReservationAlteratio
 from .reservation_alteration_responded_event import ReservationAlterationRespondedEvent
 from .reservation_alteration_responded_event_event import ReservationAlterationRespondedEventEvent
 from .reservation_alteration_responded_payload import ReservationAlterationRespondedPayload
+from .reservation_booking_rate_plan import ReservationBookingRatePlan
 from .reservation_cancelled_event import ReservationCancelledEvent
 from .reservation_cancelled_event_event import ReservationCancelledEventEvent
 from .reservation_cancelled_payload import ReservationCancelledPayload
@@ -1943,6 +1944,8 @@ from .reservation_create_response_unit_type_0 import ReservationCreateResponseUn
 from .reservation_created_event import ReservationCreatedEvent
 from .reservation_created_event_event import ReservationCreatedEventEvent
 from .reservation_created_payload import ReservationCreatedPayload
+from .reservation_extra_beds import ReservationExtraBeds
+from .reservation_extra_beds_charge_type_0 import ReservationExtraBedsChargeType0
 from .reservation_financials import ReservationFinancials
 from .reservation_financials_rate_plan_type_0 import ReservationFinancialsRatePlanType0
 from .reservation_guest_details import ReservationGuestDetails
@@ -1977,6 +1980,8 @@ from .reservation_message_updated_payload_from import ReservationMessageUpdatedP
 from .reservation_money_line import ReservationMoneyLine
 from .reservation_money_line_promotion_type import ReservationMoneyLinePromotionType
 from .reservation_occupancy import ReservationOccupancy
+from .reservation_payment_collection import ReservationPaymentCollection
+from .reservation_payment_collection_collected_by import ReservationPaymentCollectionCollectedBy
 from .reservation_pending_reason import ReservationPendingReason
 from .reservation_platform_type_1 import ReservationPlatformType1
 from .reservation_platform_type_2_type_1 import ReservationPlatformType2Type1
@@ -1985,6 +1990,7 @@ from .reservation_pms_outcome import ReservationPmsOutcome
 from .reservation_pms_outcome_quote import ReservationPmsOutcomeQuote
 from .reservation_pms_section_error import ReservationPmsSectionError
 from .reservation_primary_guest import ReservationPrimaryGuest
+from .reservation_promotion import ReservationPromotion
 from .reservation_quote_request import ReservationQuoteRequest
 from .reservation_quote_response import ReservationQuoteResponse
 from .reservation_quote_response_breakdown_type_0 import ReservationQuoteResponseBreakdownType0
@@ -1997,6 +2003,7 @@ from .reservation_request_updated_event_event import ReservationRequestUpdatedEv
 from .reservation_request_updated_payload import ReservationRequestUpdatedPayload
 from .reservation_request_updated_payload_previous_attributes import ReservationRequestUpdatedPayloadPreviousAttributes
 from .reservation_request_updated_payload_request_status import ReservationRequestUpdatedPayloadRequestStatus
+from .reservation_sales_channel import ReservationSalesChannel
 from .reservation_source_type_1 import ReservationSourceType1
 from .reservation_source_type_2_type_1 import ReservationSourceType2Type1
 from .reservation_source_type_3_type_1 import ReservationSourceType3Type1
@@ -2015,6 +2022,7 @@ from .reservation_updated_event_event import ReservationUpdatedEventEvent
 from .reservation_updated_payload import ReservationUpdatedPayload
 from .reservation_updated_payload_confirmed_in import ReservationUpdatedPayloadConfirmedIn
 from .reservation_updated_payload_previous_attributes import ReservationUpdatedPayloadPreviousAttributes
+from .reservation_virtual_card import ReservationVirtualCard
 from .reservation_webhook_object import ReservationWebhookObject
 from .resolution import Resolution
 from .resolution_initiator_type_0 import ResolutionInitiatorType0
@@ -4777,6 +4785,7 @@ __all__ = (
     "ReservationAlterationRespondedEvent",
     "ReservationAlterationRespondedEventEvent",
     "ReservationAlterationRespondedPayload",
+    "ReservationBookingRatePlan",
     "ReservationCancelledEvent",
     "ReservationCancelledEventEvent",
     "ReservationCancelledPayload",
@@ -4795,6 +4804,8 @@ __all__ = (
     "ReservationCreateResponseReservationsItem",
     "ReservationCreateResponseReservationsItemUnitType0",
     "ReservationCreateResponseUnitType0",
+    "ReservationExtraBeds",
+    "ReservationExtraBedsChargeType0",
     "ReservationFinancials",
     "ReservationFinancialsRatePlanType0",
     "ReservationGuestDetails",
@@ -4829,6 +4840,8 @@ __all__ = (
     "ReservationMoneyLine",
     "ReservationMoneyLinePromotionType",
     "ReservationOccupancy",
+    "ReservationPaymentCollection",
+    "ReservationPaymentCollectionCollectedBy",
     "ReservationPendingReason",
     "ReservationPlatformType1",
     "ReservationPlatformType2Type1",
@@ -4837,6 +4850,7 @@ __all__ = (
     "ReservationPmsOutcomeQuote",
     "ReservationPmsSectionError",
     "ReservationPrimaryGuest",
+    "ReservationPromotion",
     "ReservationQuoteRequest",
     "ReservationQuoteResponse",
     "ReservationQuoteResponseBreakdownType0",
@@ -4849,6 +4863,7 @@ __all__ = (
     "ReservationRequestUpdatedPayload",
     "ReservationRequestUpdatedPayloadPreviousAttributes",
     "ReservationRequestUpdatedPayloadRequestStatus",
+    "ReservationSalesChannel",
     "ReservationSourceType1",
     "ReservationSourceType2Type1",
     "ReservationSourceType3Type1",
@@ -4867,6 +4882,7 @@ __all__ = (
     "ReservationUpdatedPayloadPreviousAttributes",
     "ReservationUpdateRequest",
     "ReservationUpdateResponse",
+    "ReservationVirtualCard",
     "ReservationWebhookObject",
     "Resolution",
     "ResolutionInitiatorType0",
