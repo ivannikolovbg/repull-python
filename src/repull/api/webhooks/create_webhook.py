@@ -78,7 +78,9 @@ def sync_detailed(
     list of subscribable events. Events about an inactive listing (reservations, messages, alterations,
     reviews, payments, calendar and listing events) are not delivered. The data keeps syncing while the
     listing is inactive, but its events are never sent — including after you reactivate it; webhooks
-    resume for events that happen from reactivation on. Account-level events are always delivered.
+    resume for events that happen from reactivation on. Account-level events are always delivered. With
+    sub-workspaces, `workspaceIds` limits the endpoint to chosen workspaces — e.g. one endpoint for a
+    staging sub-workspace and another for production.
 
     Args:
         body (CreateWebhookBody):
@@ -117,7 +119,9 @@ def sync(
     list of subscribable events. Events about an inactive listing (reservations, messages, alterations,
     reviews, payments, calendar and listing events) are not delivered. The data keeps syncing while the
     listing is inactive, but its events are never sent — including after you reactivate it; webhooks
-    resume for events that happen from reactivation on. Account-level events are always delivered.
+    resume for events that happen from reactivation on. Account-level events are always delivered. With
+    sub-workspaces, `workspaceIds` limits the endpoint to chosen workspaces — e.g. one endpoint for a
+    staging sub-workspace and another for production.
 
     Args:
         body (CreateWebhookBody):
@@ -151,7 +155,9 @@ async def asyncio_detailed(
     list of subscribable events. Events about an inactive listing (reservations, messages, alterations,
     reviews, payments, calendar and listing events) are not delivered. The data keeps syncing while the
     listing is inactive, but its events are never sent — including after you reactivate it; webhooks
-    resume for events that happen from reactivation on. Account-level events are always delivered.
+    resume for events that happen from reactivation on. Account-level events are always delivered. With
+    sub-workspaces, `workspaceIds` limits the endpoint to chosen workspaces — e.g. one endpoint for a
+    staging sub-workspace and another for production.
 
     Args:
         body (CreateWebhookBody):
@@ -190,7 +196,9 @@ async def asyncio(
     list of subscribable events. Events about an inactive listing (reservations, messages, alterations,
     reviews, payments, calendar and listing events) are not delivered. The data keeps syncing while the
     listing is inactive, but its events are never sent — including after you reactivate it; webhooks
-    resume for events that happen from reactivation on. Account-level events are always delivered.
+    resume for events that happen from reactivation on. Account-level events are always delivered. With
+    sub-workspaces, `workspaceIds` limits the endpoint to chosen workspaces — e.g. one endpoint for a
+    staging sub-workspace and another for production.
 
     Args:
         body (CreateWebhookBody):

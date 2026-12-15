@@ -28,12 +28,20 @@ class CreateWebhookBody:
             url (str):
             events (list[WebhookEventType]):
             description (None | str | Unset):
+            workspace_ids (list[str] | None | Unset): Only receive events from these workspaces. Ids are the strings `GET
+                /v1/workspaces` returns; your own workspace is your own workspace id (the dashboard shows it; an unknown id is
+                answered with every valid one in `valid_values`). Omit it or send `null` to receive every workspace's events
+                (your own and every sub-workspace's). Each id must be your own workspace or one of its sub-workspaces, otherwise
+                `422 invalid_params` with `field: workspaceIds`; a deactivated sub-workspace is accepted and sends nothing until
+                it is reactivated. Applies to account-level events too. Test events and pings are always sent. Set it with your
+                own workspace's key, not with `X-Workspace-Id`. Example: ['2042'].
             api_version (str | Unset):  Example: 2026-04.
      """
 
     url: str
     events: list[WebhookEventType]
     description: None | str | Unset = UNSET
+    workspace_ids: list[str] | None | Unset = UNSET
     api_version: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -57,6 +65,16 @@ class CreateWebhookBody:
         else:
             description = self.description
 
+        workspace_ids: list[str] | None | Unset
+        if isinstance(self.workspace_ids, Unset):
+            workspace_ids = UNSET
+        elif isinstance(self.workspace_ids, list):
+            workspace_ids = self.workspace_ids
+
+
+        else:
+            workspace_ids = self.workspace_ids
+
         api_version = self.api_version
 
 
@@ -68,6 +86,8 @@ class CreateWebhookBody:
         })
         if description is not UNSET:
             field_dict["description"] = description
+        if workspace_ids is not UNSET:
+            field_dict["workspaceIds"] = workspace_ids
         if api_version is not UNSET:
             field_dict["apiVersion"] = api_version
 
@@ -100,12 +120,31 @@ class CreateWebhookBody:
         description = _parse_description(d.pop("description", UNSET))
 
 
+        def _parse_workspace_ids(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                workspace_ids_type_0 = cast(list[str], data)
+
+                return workspace_ids_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        workspace_ids = _parse_workspace_ids(d.pop("workspaceIds", UNSET))
+
+
         api_version = d.pop("apiVersion", UNSET)
 
         create_webhook_body = cls(
             url=url,
             events=events,
             description=description,
+            workspace_ids=workspace_ids,
             api_version=api_version,
         )
 
