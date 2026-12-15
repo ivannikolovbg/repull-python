@@ -35,6 +35,9 @@ class WebhookSubscription:
             url (str | Unset):
             description (None | str | Unset):
             events (list[WebhookEventType] | Unset):  Example: ['reservation.created', 'reservation.updated'].
+            workspace_ids (list[str] | None | Unset): The workspaces whose events this endpoint receives: your own workspace
+                id and/or sub-workspace ids from `GET /v1/workspaces`. `null` = every workspace (your own and every sub-
+                workspace). Example: ['2042'].
             api_version (str | Unset):  Example: 2026-04.
             status (WebhookSubscriptionStatus | Unset):
             consecutive_failures (int | Unset):
@@ -54,6 +57,7 @@ class WebhookSubscription:
     url: str | Unset = UNSET
     description: None | str | Unset = UNSET
     events: list[WebhookEventType] | Unset = UNSET
+    workspace_ids: list[str] | None | Unset = UNSET
     api_version: str | Unset = UNSET
     status: WebhookSubscriptionStatus | Unset = UNSET
     consecutive_failures: int | Unset = UNSET
@@ -93,6 +97,16 @@ class WebhookSubscription:
                 events.append(events_item)
 
 
+
+        workspace_ids: list[str] | None | Unset
+        if isinstance(self.workspace_ids, Unset):
+            workspace_ids = UNSET
+        elif isinstance(self.workspace_ids, list):
+            workspace_ids = self.workspace_ids
+
+
+        else:
+            workspace_ids = self.workspace_ids
 
         api_version = self.api_version
 
@@ -174,6 +188,8 @@ class WebhookSubscription:
             field_dict["description"] = description
         if events is not UNSET:
             field_dict["events"] = events
+        if workspace_ids is not UNSET:
+            field_dict["workspaceIds"] = workspace_ids
         if api_version is not UNSET:
             field_dict["apiVersion"] = api_version
         if status is not UNSET:
@@ -238,6 +254,24 @@ class WebhookSubscription:
 
 
                 events.append(events_item)
+
+
+        def _parse_workspace_ids(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                workspace_ids_type_0 = cast(list[str], data)
+
+                return workspace_ids_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        workspace_ids = _parse_workspace_ids(d.pop("workspaceIds", UNSET))
 
 
         api_version = d.pop("apiVersion", UNSET)
@@ -389,6 +423,7 @@ class WebhookSubscription:
             url=url,
             description=description,
             events=events,
+            workspace_ids=workspace_ids,
             api_version=api_version,
             status=status,
             consecutive_failures=consecutive_failures,
