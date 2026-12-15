@@ -128,9 +128,13 @@ def sync_detailed(
     returns nothing usable for the property, the rooms and rate plans recorded at the last import are
     served instead, `source` is `mirror`, and `mirrorReason` names what went wrong live — the ids are
     Booking.com's own and can be written against, but they can be stale, and `maxPersons`, `policy`,
-    `policyId`, `pricingType` and `isChildRate` come back `null` because only the live feed states them.
-    `rooms` is empty only when Booking.com and the last import both have nothing; a read that failed is
-    an error, never an empty list.
+    `policyId`, `policyCode`, `pricingType` and `isChildRate` come back `null` because only the live
+    feed states them. `rooms` is empty only when Booking.com and the last import both have nothing; a
+    read that failed is an error, never an empty list.
+
+    Each rate plan's `policy` is named from Booking.com's cancellation code with the same names `GET
+    /v1/listings/{id}/rate-plans` uses (`flexible`, `non_refundable`, …; `policyCode` is the code
+    itself), never from Booking.com's own label for the policy, which does not follow the policy.
 
     Each rate plan carries `maxPersons` — the party size that rate plan prices, which is the `occupancy`
     a rate amount must be written at. Each room carries `maxAdults`, Booking.com's capacity for the
@@ -190,9 +194,13 @@ def sync(
     returns nothing usable for the property, the rooms and rate plans recorded at the last import are
     served instead, `source` is `mirror`, and `mirrorReason` names what went wrong live — the ids are
     Booking.com's own and can be written against, but they can be stale, and `maxPersons`, `policy`,
-    `policyId`, `pricingType` and `isChildRate` come back `null` because only the live feed states them.
-    `rooms` is empty only when Booking.com and the last import both have nothing; a read that failed is
-    an error, never an empty list.
+    `policyId`, `policyCode`, `pricingType` and `isChildRate` come back `null` because only the live
+    feed states them. `rooms` is empty only when Booking.com and the last import both have nothing; a
+    read that failed is an error, never an empty list.
+
+    Each rate plan's `policy` is named from Booking.com's cancellation code with the same names `GET
+    /v1/listings/{id}/rate-plans` uses (`flexible`, `non_refundable`, …; `policyCode` is the code
+    itself), never from Booking.com's own label for the policy, which does not follow the policy.
 
     Each rate plan carries `maxPersons` — the party size that rate plan prices, which is the `occupancy`
     a rate amount must be written at. Each room carries `maxAdults`, Booking.com's capacity for the
@@ -247,9 +255,13 @@ async def asyncio_detailed(
     returns nothing usable for the property, the rooms and rate plans recorded at the last import are
     served instead, `source` is `mirror`, and `mirrorReason` names what went wrong live — the ids are
     Booking.com's own and can be written against, but they can be stale, and `maxPersons`, `policy`,
-    `policyId`, `pricingType` and `isChildRate` come back `null` because only the live feed states them.
-    `rooms` is empty only when Booking.com and the last import both have nothing; a read that failed is
-    an error, never an empty list.
+    `policyId`, `policyCode`, `pricingType` and `isChildRate` come back `null` because only the live
+    feed states them. `rooms` is empty only when Booking.com and the last import both have nothing; a
+    read that failed is an error, never an empty list.
+
+    Each rate plan's `policy` is named from Booking.com's cancellation code with the same names `GET
+    /v1/listings/{id}/rate-plans` uses (`flexible`, `non_refundable`, …; `policyCode` is the code
+    itself), never from Booking.com's own label for the policy, which does not follow the policy.
 
     Each rate plan carries `maxPersons` — the party size that rate plan prices, which is the `occupancy`
     a rate amount must be written at. Each room carries `maxAdults`, Booking.com's capacity for the
@@ -309,9 +321,13 @@ async def asyncio(
     returns nothing usable for the property, the rooms and rate plans recorded at the last import are
     served instead, `source` is `mirror`, and `mirrorReason` names what went wrong live — the ids are
     Booking.com's own and can be written against, but they can be stale, and `maxPersons`, `policy`,
-    `policyId`, `pricingType` and `isChildRate` come back `null` because only the live feed states them.
-    `rooms` is empty only when Booking.com and the last import both have nothing; a read that failed is
-    an error, never an empty list.
+    `policyId`, `policyCode`, `pricingType` and `isChildRate` come back `null` because only the live
+    feed states them. `rooms` is empty only when Booking.com and the last import both have nothing; a
+    read that failed is an error, never an empty list.
+
+    Each rate plan's `policy` is named from Booking.com's cancellation code with the same names `GET
+    /v1/listings/{id}/rate-plans` uses (`flexible`, `non_refundable`, …; `policyCode` is the code
+    itself), never from Booking.com's own label for the policy, which does not follow the policy.
 
     Each rate plan carries `maxPersons` — the party size that rate plan prices, which is the `occupancy`
     a rate amount must be written at. Each room carries `maxAdults`, Booking.com's capacity for the

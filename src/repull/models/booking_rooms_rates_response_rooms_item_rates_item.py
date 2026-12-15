@@ -28,8 +28,16 @@ class BookingRoomsRatesResponseRoomsItemRatesItem:
         Attributes:
             rate_id (None | str | Unset): Booking.com rate-plan id — use as `rateId` in an ARI update.
             rate_name (None | str | Unset):
-            policy (None | str | Unset): Cancellation policy name.
-            policy_id (None | str | Unset):
+            policy (None | str | Unset): The cancellation policy. Read live (`source: booking`): its name from Booking.com's
+                cancellation code, the same names `GET /v1/listings/{id}/rate-plans` uses — `free_cancellation`, `flexible`,
+                `moderate`, `strict`, `super_strict_30`, `super_strict_60`, `non_refundable` — or `null` for a code outside
+                those (see `policyCode`). Booking.com's own label for the policy is not used: it does not follow the policy (a
+                flexible policy can be labelled "Non Refundable"). From the Extranet (`source: extranet`): the policy name as
+                the Extranet shows it. Example: flexible.
+            policy_id (None | str | Unset): Booking.com policy id — the `cancellationPolicy.bookingPolicyId` on rate plans.
+            policy_code (int | None | Unset): Booking.com cancellation-policy code (36 = free until 1 day before arrival, 1
+                = non-refundable, …) — the `cancellationPolicy.bookingPolicyCode` on rate plans. Null when `source` is `mirror`
+                or `extranet`. Example: 36.
             max_persons (int | None | Unset): The party size this rate plan prices. A rate amount must be written at this
                 number: above it Booking.com declines the price in silence, below it answers 400. Null when `source` is
                 `mirror`.
@@ -46,6 +54,7 @@ class BookingRoomsRatesResponseRoomsItemRatesItem:
     rate_name: None | str | Unset = UNSET
     policy: None | str | Unset = UNSET
     policy_id: None | str | Unset = UNSET
+    policy_code: int | None | Unset = UNSET
     max_persons: int | None | Unset = UNSET
     pricing_type: None | str | Unset = UNSET
     is_child_rate: bool | None | Unset = UNSET
@@ -81,6 +90,12 @@ class BookingRoomsRatesResponseRoomsItemRatesItem:
             policy_id = UNSET
         else:
             policy_id = self.policy_id
+
+        policy_code: int | None | Unset
+        if isinstance(self.policy_code, Unset):
+            policy_code = UNSET
+        else:
+            policy_code = self.policy_code
 
         max_persons: int | None | Unset
         if isinstance(self.max_persons, Unset):
@@ -126,6 +141,8 @@ class BookingRoomsRatesResponseRoomsItemRatesItem:
             field_dict["policy"] = policy
         if policy_id is not UNSET:
             field_dict["policyId"] = policy_id
+        if policy_code is not UNSET:
+            field_dict["policyCode"] = policy_code
         if max_persons is not UNSET:
             field_dict["maxPersons"] = max_persons
         if pricing_type is not UNSET:
@@ -181,6 +198,16 @@ class BookingRoomsRatesResponseRoomsItemRatesItem:
             return cast(None | str | Unset, data)
 
         policy_id = _parse_policy_id(d.pop("policyId", UNSET))
+
+
+        def _parse_policy_code(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        policy_code = _parse_policy_code(d.pop("policyCode", UNSET))
 
 
         def _parse_max_persons(data: object) -> int | None | Unset:
@@ -243,6 +270,7 @@ class BookingRoomsRatesResponseRoomsItemRatesItem:
             rate_name=rate_name,
             policy=policy,
             policy_id=policy_id,
+            policy_code=policy_code,
             max_persons=max_persons,
             pricing_type=pricing_type,
             is_child_rate=is_child_rate,
