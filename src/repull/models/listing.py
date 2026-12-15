@@ -56,8 +56,9 @@ class Listing:
 
         Attributes:
             capabilities (ListingCapabilities | Unset): `GET /v1/listings/{id}` only. What the API can do with this listing:
-                `reservations` (bookings, incl. several units in one booking), `inventory` (unit blocks and group holds). `pms`
-                is present when a connected PMS manages it.
+                `reservations` (bookings, incl. several units in one booking), `inventory` (unit blocks and group holds),
+                `ratePlans` (rate plans on its Booking.com / Expedia property). `pms` is present when a connected PMS manages
+                it.
             kind (ListingKind | Unset): `room_type` when the listing is a multi-unit listing — it sells several identical
                 units (a hotel room type, a Guesty multi-unit listing, a Booking.com room with several rooms, an Airbnb multi-
                 unit listing: `unitCount` > 1) — or is a hotel PMS room type; `home` otherwise. See the Hotels & multi-unit

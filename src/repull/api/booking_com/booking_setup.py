@@ -175,8 +175,10 @@ def sync_detailed(
     **A room with no ACTIVE rate plan is invisible.** Booking only renders rooms that have at least one
     active product linkage (room × rate plan). A room can be created successfully, return a `roomId`,
     and never appear on the property page. If `rateId` comes back `null` from `create-property` or `add-
-    room`, that is exactly what happened: activate a rate plan on the property in the Extranet, then add
-    the room again.
+    room`, that is exactly what happened: create a rate plan with `POST /v1/listings/{id}/rate-plans`
+    (or reactivate one with `PATCH /v1/listings/{id}/rate-plans/{ratePlanId}` `{\"active\": true}`),
+    then add the room again. More rate plans (non-refundable, breakfast, a derived discount) are created
+    the same way.
 
     **Room names are Booking.com's.** Travellers see one of Booking.com's standard names (\"Two-Bedroom
     Apartment\"), chosen from the listing's bedrooms. The listing's own name is kept as the operator-
@@ -319,8 +321,10 @@ def sync(
     **A room with no ACTIVE rate plan is invisible.** Booking only renders rooms that have at least one
     active product linkage (room × rate plan). A room can be created successfully, return a `roomId`,
     and never appear on the property page. If `rateId` comes back `null` from `create-property` or `add-
-    room`, that is exactly what happened: activate a rate plan on the property in the Extranet, then add
-    the room again.
+    room`, that is exactly what happened: create a rate plan with `POST /v1/listings/{id}/rate-plans`
+    (or reactivate one with `PATCH /v1/listings/{id}/rate-plans/{ratePlanId}` `{\"active\": true}`),
+    then add the room again. More rate plans (non-refundable, breakfast, a derived discount) are created
+    the same way.
 
     **Room names are Booking.com's.** Travellers see one of Booking.com's standard names (\"Two-Bedroom
     Apartment\"), chosen from the listing's bedrooms. The listing's own name is kept as the operator-
@@ -458,8 +462,10 @@ async def asyncio_detailed(
     **A room with no ACTIVE rate plan is invisible.** Booking only renders rooms that have at least one
     active product linkage (room × rate plan). A room can be created successfully, return a `roomId`,
     and never appear on the property page. If `rateId` comes back `null` from `create-property` or `add-
-    room`, that is exactly what happened: activate a rate plan on the property in the Extranet, then add
-    the room again.
+    room`, that is exactly what happened: create a rate plan with `POST /v1/listings/{id}/rate-plans`
+    (or reactivate one with `PATCH /v1/listings/{id}/rate-plans/{ratePlanId}` `{\"active\": true}`),
+    then add the room again. More rate plans (non-refundable, breakfast, a derived discount) are created
+    the same way.
 
     **Room names are Booking.com's.** Travellers see one of Booking.com's standard names (\"Two-Bedroom
     Apartment\"), chosen from the listing's bedrooms. The listing's own name is kept as the operator-
@@ -602,8 +608,10 @@ async def asyncio(
     **A room with no ACTIVE rate plan is invisible.** Booking only renders rooms that have at least one
     active product linkage (room × rate plan). A room can be created successfully, return a `roomId`,
     and never appear on the property page. If `rateId` comes back `null` from `create-property` or `add-
-    room`, that is exactly what happened: activate a rate plan on the property in the Extranet, then add
-    the room again.
+    room`, that is exactly what happened: create a rate plan with `POST /v1/listings/{id}/rate-plans`
+    (or reactivate one with `PATCH /v1/listings/{id}/rate-plans/{ratePlanId}` `{\"active\": true}`),
+    then add the room again. More rate plans (non-refundable, breakfast, a derived discount) are created
+    the same way.
 
     **Room names are Booking.com's.** Travellers see one of Booking.com's standard names (\"Two-Bedroom
     Apartment\"), chosen from the listing's bedrooms. The listing's own name is kept as the operator-

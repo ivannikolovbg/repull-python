@@ -14,6 +14,7 @@ from typing import cast
 if TYPE_CHECKING:
   from ..models.inventory_capabilities import InventoryCapabilities
   from ..models.listing_capabilities_pricing import ListingCapabilitiesPricing
+  from ..models.listing_capabilities_rate_plans import ListingCapabilitiesRatePlans
   from ..models.pms_capabilities import PmsCapabilities
   from ..models.reservation_capabilities import ReservationCapabilities
 
@@ -28,7 +29,8 @@ T = TypeVar("T", bound="ListingCapabilities")
 @_attrs_define
 class ListingCapabilities:
     """ `GET /v1/listings/{id}` only. What the API can do with this listing: `reservations` (bookings, incl. several units
-    in one booking), `inventory` (unit blocks and group holds). `pms` is present when a connected PMS manages it.
+    in one booking), `inventory` (unit blocks and group holds), `ratePlans` (rate plans on its Booking.com / Expedia
+    property). `pms` is present when a connected PMS manages it.
 
         Attributes:
             reservations (ReservationCapabilities | Unset): Which reservation writes the API performs for this listing (or,
@@ -40,12 +42,15 @@ class ListingCapabilities:
             pms (PmsCapabilities | Unset): What the API does through a connected PMS beyond reservation writes, read from
                 the same connector table the router uses — a `false` flag is a `422 pms_write_unsupported` naming the PMS.
             pricing (ListingCapabilitiesPricing | Unset):
+            rate_plans (ListingCapabilitiesRatePlans | Unset): Rate plans (`/v1/listings/{id}/rate-plans`): the channels of
+                this listing that have them. Airbnb and Vrbo have none.
      """
 
     reservations: ReservationCapabilities | Unset = UNSET
     inventory: InventoryCapabilities | Unset = UNSET
     pms: PmsCapabilities | Unset = UNSET
     pricing: ListingCapabilitiesPricing | Unset = UNSET
+    rate_plans: ListingCapabilitiesRatePlans | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -55,6 +60,7 @@ class ListingCapabilities:
     def to_dict(self) -> dict[str, Any]:
         from ..models.inventory_capabilities import InventoryCapabilities
         from ..models.listing_capabilities_pricing import ListingCapabilitiesPricing
+        from ..models.listing_capabilities_rate_plans import ListingCapabilitiesRatePlans
         from ..models.pms_capabilities import PmsCapabilities
         from ..models.reservation_capabilities import ReservationCapabilities
         reservations: dict[str, Any] | Unset = UNSET
@@ -73,6 +79,10 @@ class ListingCapabilities:
         if not isinstance(self.pricing, Unset):
             pricing = self.pricing.to_dict()
 
+        rate_plans: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.rate_plans, Unset):
+            rate_plans = self.rate_plans.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -86,6 +96,8 @@ class ListingCapabilities:
             field_dict["pms"] = pms
         if pricing is not UNSET:
             field_dict["pricing"] = pricing
+        if rate_plans is not UNSET:
+            field_dict["ratePlans"] = rate_plans
 
         return field_dict
 
@@ -95,6 +107,7 @@ class ListingCapabilities:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.inventory_capabilities import InventoryCapabilities
         from ..models.listing_capabilities_pricing import ListingCapabilitiesPricing
+        from ..models.listing_capabilities_rate_plans import ListingCapabilitiesRatePlans
         from ..models.pms_capabilities import PmsCapabilities
         from ..models.reservation_capabilities import ReservationCapabilities
         d = dict(src_dict)
@@ -138,11 +151,22 @@ class ListingCapabilities:
 
 
 
+        _rate_plans = d.pop("ratePlans", UNSET)
+        rate_plans: ListingCapabilitiesRatePlans | Unset
+        if isinstance(_rate_plans,  Unset):
+            rate_plans = UNSET
+        else:
+            rate_plans = ListingCapabilitiesRatePlans.from_dict(_rate_plans)
+
+
+
+
         listing_capabilities = cls(
             reservations=reservations,
             inventory=inventory,
             pms=pms,
             pricing=pricing,
+            rate_plans=rate_plans,
         )
 
 

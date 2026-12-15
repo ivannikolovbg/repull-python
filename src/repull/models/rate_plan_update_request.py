@@ -1,0 +1,176 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
+
+from ..models.rate_plan_update_request_cancellation_policy import RatePlanUpdateRequestCancellationPolicy
+from ..models.rate_plan_update_request_meal_plan import RatePlanUpdateRequestMealPlan
+from ..types import UNSET, Unset
+from typing import cast
+
+if TYPE_CHECKING:
+  from ..models.rate_plan_update_request_derived import RatePlanUpdateRequestDerived
+
+
+
+
+
+T = TypeVar("T", bound="RatePlanUpdateRequest")
+
+
+
+@_attrs_define
+class RatePlanUpdateRequest:
+    """ 
+        Attributes:
+            name (str | Unset):
+            derived (RatePlanUpdateRequestDerived | Unset):
+            meal_plan (RatePlanUpdateRequestMealPlan | Unset):
+            cancellation_policy (RatePlanUpdateRequestCancellationPolicy | Unset):
+            listing_ids (list[int] | Unset): The full set of listings to sell the plan on.
+            active (bool | Unset): `false` deactivates, `true` reactivates.
+            property_id (str | Unset):
+     """
+
+    name: str | Unset = UNSET
+    derived: RatePlanUpdateRequestDerived | Unset = UNSET
+    meal_plan: RatePlanUpdateRequestMealPlan | Unset = UNSET
+    cancellation_policy: RatePlanUpdateRequestCancellationPolicy | Unset = UNSET
+    listing_ids: list[int] | Unset = UNSET
+    active: bool | Unset = UNSET
+    property_id: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
+
+    def to_dict(self) -> dict[str, Any]:
+        from ..models.rate_plan_update_request_derived import RatePlanUpdateRequestDerived
+        name = self.name
+
+        derived: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.derived, Unset):
+            derived = self.derived.to_dict()
+
+        meal_plan: str | Unset = UNSET
+        if not isinstance(self.meal_plan, Unset):
+            meal_plan = self.meal_plan.value
+
+
+        cancellation_policy: str | Unset = UNSET
+        if not isinstance(self.cancellation_policy, Unset):
+            cancellation_policy = self.cancellation_policy.value
+
+
+        listing_ids: list[int] | Unset = UNSET
+        if not isinstance(self.listing_ids, Unset):
+            listing_ids = self.listing_ids
+
+
+
+        active = self.active
+
+        property_id = self.property_id
+
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update({
+        })
+        if name is not UNSET:
+            field_dict["name"] = name
+        if derived is not UNSET:
+            field_dict["derived"] = derived
+        if meal_plan is not UNSET:
+            field_dict["mealPlan"] = meal_plan
+        if cancellation_policy is not UNSET:
+            field_dict["cancellationPolicy"] = cancellation_policy
+        if listing_ids is not UNSET:
+            field_dict["listingIds"] = listing_ids
+        if active is not UNSET:
+            field_dict["active"] = active
+        if property_id is not UNSET:
+            field_dict["propertyId"] = property_id
+
+        return field_dict
+
+
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.rate_plan_update_request_derived import RatePlanUpdateRequestDerived
+        d = dict(src_dict)
+        name = d.pop("name", UNSET)
+
+        _derived = d.pop("derived", UNSET)
+        derived: RatePlanUpdateRequestDerived | Unset
+        if isinstance(_derived,  Unset):
+            derived = UNSET
+        else:
+            derived = RatePlanUpdateRequestDerived.from_dict(_derived)
+
+
+
+
+        _meal_plan = d.pop("mealPlan", UNSET)
+        meal_plan: RatePlanUpdateRequestMealPlan | Unset
+        if isinstance(_meal_plan,  Unset):
+            meal_plan = UNSET
+        else:
+            meal_plan = RatePlanUpdateRequestMealPlan(_meal_plan)
+
+
+
+
+        _cancellation_policy = d.pop("cancellationPolicy", UNSET)
+        cancellation_policy: RatePlanUpdateRequestCancellationPolicy | Unset
+        if isinstance(_cancellation_policy,  Unset):
+            cancellation_policy = UNSET
+        else:
+            cancellation_policy = RatePlanUpdateRequestCancellationPolicy(_cancellation_policy)
+
+
+
+
+        listing_ids = cast(list[int], d.pop("listingIds", UNSET))
+
+
+        active = d.pop("active", UNSET)
+
+        property_id = d.pop("propertyId", UNSET)
+
+        rate_plan_update_request = cls(
+            name=name,
+            derived=derived,
+            meal_plan=meal_plan,
+            cancellation_policy=cancellation_policy,
+            listing_ids=listing_ids,
+            active=active,
+            property_id=property_id,
+        )
+
+
+        rate_plan_update_request.additional_properties = d
+        return rate_plan_update_request
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

@@ -1,0 +1,424 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
+
+from ..models.rate_plan_channel import RatePlanChannel
+from ..models.rate_plan_managed_by import RatePlanManagedBy
+from ..models.rate_plan_meal_plan_type_1 import RatePlanMealPlanType1
+from ..models.rate_plan_meal_plan_type_2_type_1 import RatePlanMealPlanType2Type1
+from ..models.rate_plan_meal_plan_type_3_type_1 import RatePlanMealPlanType3Type1
+from ..models.rate_plan_scope import RatePlanScope
+from ..models.rate_plan_type import RatePlanType
+from ..types import UNSET, Unset
+from typing import cast
+
+if TYPE_CHECKING:
+  from ..models.rate_plan_cancellation_policy_type_0 import RatePlanCancellationPolicyType0
+  from ..models.rate_plan_derived_type_0 import RatePlanDerivedType0
+  from ..models.rate_plan_expedia import RatePlanExpedia
+  from ..models.rate_plan_rooms_item import RatePlanRoomsItem
+
+
+
+
+
+T = TypeVar("T", bound="RatePlan")
+
+
+
+@_attrs_define
+class RatePlan:
+    """ A Booking.com or Expedia rate plan.
+
+        Attributes:
+            id (str | Unset): Channel and channel id. The same value as `financials.ratePlan.id` on reservations. Example:
+                booking:70596571.
+            channel (RatePlanChannel | Unset):
+            channel_rate_plan_id (str | Unset): The id on the channel (Booking.com: the `rateId` of availability writes).
+                Example: 70596571.
+            name (None | str | Unset):
+            type_ (RatePlanType | Unset):
+            active (bool | Unset):
+            scope (RatePlanScope | Unset): Booking.com plans belong to the property and are sold on the rooms in `rooms`;
+                Expedia plans belong to one room type.
+            property_id (str | Unset): Booking.com Hotel ID / Expedia property id.
+            derived (None | RatePlanDerivedType0 | Unset):
+            cancellation_policy (None | RatePlanCancellationPolicyType0 | Unset):
+            meal_plan (None | RatePlanMealPlanType1 | RatePlanMealPlanType2Type1 | RatePlanMealPlanType3Type1 | Unset):
+            rooms (list[RatePlanRoomsItem] | Unset):
+            is_calendar_plan (bool | Unset): The plan the listing calendar prices. It can't be deactivated, unlinked or made
+                derived.
+            managed_by (RatePlanManagedBy | Unset): `api`: created through the API. `channel`: made on the channel
+                (Extranet, Partner Central) or the listing's own plan.
+            warnings (list[str] | Unset):
+            expedia (RatePlanExpedia | Unset): Expedia only: the plan as Partner Central states it.
+     """
+
+    id: str | Unset = UNSET
+    channel: RatePlanChannel | Unset = UNSET
+    channel_rate_plan_id: str | Unset = UNSET
+    name: None | str | Unset = UNSET
+    type_: RatePlanType | Unset = UNSET
+    active: bool | Unset = UNSET
+    scope: RatePlanScope | Unset = UNSET
+    property_id: str | Unset = UNSET
+    derived: None | RatePlanDerivedType0 | Unset = UNSET
+    cancellation_policy: None | RatePlanCancellationPolicyType0 | Unset = UNSET
+    meal_plan: None | RatePlanMealPlanType1 | RatePlanMealPlanType2Type1 | RatePlanMealPlanType3Type1 | Unset = UNSET
+    rooms: list[RatePlanRoomsItem] | Unset = UNSET
+    is_calendar_plan: bool | Unset = UNSET
+    managed_by: RatePlanManagedBy | Unset = UNSET
+    warnings: list[str] | Unset = UNSET
+    expedia: RatePlanExpedia | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
+
+    def to_dict(self) -> dict[str, Any]:
+        from ..models.rate_plan_cancellation_policy_type_0 import RatePlanCancellationPolicyType0
+        from ..models.rate_plan_derived_type_0 import RatePlanDerivedType0
+        from ..models.rate_plan_expedia import RatePlanExpedia
+        from ..models.rate_plan_rooms_item import RatePlanRoomsItem
+        id = self.id
+
+        channel: str | Unset = UNSET
+        if not isinstance(self.channel, Unset):
+            channel = self.channel.value
+
+
+        channel_rate_plan_id = self.channel_rate_plan_id
+
+        name: None | str | Unset
+        if isinstance(self.name, Unset):
+            name = UNSET
+        else:
+            name = self.name
+
+        type_: str | Unset = UNSET
+        if not isinstance(self.type_, Unset):
+            type_ = self.type_.value
+
+
+        active = self.active
+
+        scope: str | Unset = UNSET
+        if not isinstance(self.scope, Unset):
+            scope = self.scope.value
+
+
+        property_id = self.property_id
+
+        derived: dict[str, Any] | None | Unset
+        if isinstance(self.derived, Unset):
+            derived = UNSET
+        elif isinstance(self.derived, RatePlanDerivedType0):
+            derived = self.derived.to_dict()
+        else:
+            derived = self.derived
+
+        cancellation_policy: dict[str, Any] | None | Unset
+        if isinstance(self.cancellation_policy, Unset):
+            cancellation_policy = UNSET
+        elif isinstance(self.cancellation_policy, RatePlanCancellationPolicyType0):
+            cancellation_policy = self.cancellation_policy.to_dict()
+        else:
+            cancellation_policy = self.cancellation_policy
+
+        meal_plan: None | str | Unset
+        if isinstance(self.meal_plan, Unset):
+            meal_plan = UNSET
+        elif isinstance(self.meal_plan, RatePlanMealPlanType1):
+            meal_plan = self.meal_plan.value
+        elif isinstance(self.meal_plan, RatePlanMealPlanType2Type1):
+            meal_plan = self.meal_plan.value
+        elif isinstance(self.meal_plan, RatePlanMealPlanType3Type1):
+            meal_plan = self.meal_plan.value
+        else:
+            meal_plan = self.meal_plan
+
+        rooms: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.rooms, Unset):
+            rooms = []
+            for rooms_item_data in self.rooms:
+                rooms_item = rooms_item_data.to_dict()
+                rooms.append(rooms_item)
+
+
+
+        is_calendar_plan = self.is_calendar_plan
+
+        managed_by: str | Unset = UNSET
+        if not isinstance(self.managed_by, Unset):
+            managed_by = self.managed_by.value
+
+
+        warnings: list[str] | Unset = UNSET
+        if not isinstance(self.warnings, Unset):
+            warnings = self.warnings
+
+
+
+        expedia: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.expedia, Unset):
+            expedia = self.expedia.to_dict()
+
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update({
+        })
+        if id is not UNSET:
+            field_dict["id"] = id
+        if channel is not UNSET:
+            field_dict["channel"] = channel
+        if channel_rate_plan_id is not UNSET:
+            field_dict["channelRatePlanId"] = channel_rate_plan_id
+        if name is not UNSET:
+            field_dict["name"] = name
+        if type_ is not UNSET:
+            field_dict["type"] = type_
+        if active is not UNSET:
+            field_dict["active"] = active
+        if scope is not UNSET:
+            field_dict["scope"] = scope
+        if property_id is not UNSET:
+            field_dict["propertyId"] = property_id
+        if derived is not UNSET:
+            field_dict["derived"] = derived
+        if cancellation_policy is not UNSET:
+            field_dict["cancellationPolicy"] = cancellation_policy
+        if meal_plan is not UNSET:
+            field_dict["mealPlan"] = meal_plan
+        if rooms is not UNSET:
+            field_dict["rooms"] = rooms
+        if is_calendar_plan is not UNSET:
+            field_dict["isCalendarPlan"] = is_calendar_plan
+        if managed_by is not UNSET:
+            field_dict["managedBy"] = managed_by
+        if warnings is not UNSET:
+            field_dict["warnings"] = warnings
+        if expedia is not UNSET:
+            field_dict["expedia"] = expedia
+
+        return field_dict
+
+
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.rate_plan_cancellation_policy_type_0 import RatePlanCancellationPolicyType0
+        from ..models.rate_plan_derived_type_0 import RatePlanDerivedType0
+        from ..models.rate_plan_expedia import RatePlanExpedia
+        from ..models.rate_plan_rooms_item import RatePlanRoomsItem
+        d = dict(src_dict)
+        id = d.pop("id", UNSET)
+
+        _channel = d.pop("channel", UNSET)
+        channel: RatePlanChannel | Unset
+        if isinstance(_channel,  Unset):
+            channel = UNSET
+        else:
+            channel = RatePlanChannel(_channel)
+
+
+
+
+        channel_rate_plan_id = d.pop("channelRatePlanId", UNSET)
+
+        def _parse_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        name = _parse_name(d.pop("name", UNSET))
+
+
+        _type_ = d.pop("type", UNSET)
+        type_: RatePlanType | Unset
+        if isinstance(_type_,  Unset):
+            type_ = UNSET
+        else:
+            type_ = RatePlanType(_type_)
+
+
+
+
+        active = d.pop("active", UNSET)
+
+        _scope = d.pop("scope", UNSET)
+        scope: RatePlanScope | Unset
+        if isinstance(_scope,  Unset):
+            scope = UNSET
+        else:
+            scope = RatePlanScope(_scope)
+
+
+
+
+        property_id = d.pop("propertyId", UNSET)
+
+        def _parse_derived(data: object) -> None | RatePlanDerivedType0 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                derived_type_0 = RatePlanDerivedType0.from_dict(data)
+
+
+
+                return derived_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | RatePlanDerivedType0 | Unset, data)
+
+        derived = _parse_derived(d.pop("derived", UNSET))
+
+
+        def _parse_cancellation_policy(data: object) -> None | RatePlanCancellationPolicyType0 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                cancellation_policy_type_0 = RatePlanCancellationPolicyType0.from_dict(data)
+
+
+
+                return cancellation_policy_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | RatePlanCancellationPolicyType0 | Unset, data)
+
+        cancellation_policy = _parse_cancellation_policy(d.pop("cancellationPolicy", UNSET))
+
+
+        def _parse_meal_plan(data: object) -> None | RatePlanMealPlanType1 | RatePlanMealPlanType2Type1 | RatePlanMealPlanType3Type1 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                meal_plan_type_1 = RatePlanMealPlanType1(data)
+
+
+
+                return meal_plan_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                meal_plan_type_2_type_1 = RatePlanMealPlanType2Type1(data)
+
+
+
+                return meal_plan_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                meal_plan_type_3_type_1 = RatePlanMealPlanType3Type1(data)
+
+
+
+                return meal_plan_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | RatePlanMealPlanType1 | RatePlanMealPlanType2Type1 | RatePlanMealPlanType3Type1 | Unset, data)
+
+        meal_plan = _parse_meal_plan(d.pop("mealPlan", UNSET))
+
+
+        _rooms = d.pop("rooms", UNSET)
+        rooms: list[RatePlanRoomsItem] | Unset = UNSET
+        if _rooms is not UNSET:
+            rooms = []
+            for rooms_item_data in _rooms:
+                rooms_item = RatePlanRoomsItem.from_dict(rooms_item_data)
+
+
+
+                rooms.append(rooms_item)
+
+
+        is_calendar_plan = d.pop("isCalendarPlan", UNSET)
+
+        _managed_by = d.pop("managedBy", UNSET)
+        managed_by: RatePlanManagedBy | Unset
+        if isinstance(_managed_by,  Unset):
+            managed_by = UNSET
+        else:
+            managed_by = RatePlanManagedBy(_managed_by)
+
+
+
+
+        warnings = cast(list[str], d.pop("warnings", UNSET))
+
+
+        _expedia = d.pop("expedia", UNSET)
+        expedia: RatePlanExpedia | Unset
+        if isinstance(_expedia,  Unset):
+            expedia = UNSET
+        else:
+            expedia = RatePlanExpedia.from_dict(_expedia)
+
+
+
+
+        rate_plan = cls(
+            id=id,
+            channel=channel,
+            channel_rate_plan_id=channel_rate_plan_id,
+            name=name,
+            type_=type_,
+            active=active,
+            scope=scope,
+            property_id=property_id,
+            derived=derived,
+            cancellation_policy=cancellation_policy,
+            meal_plan=meal_plan,
+            rooms=rooms,
+            is_calendar_plan=is_calendar_plan,
+            managed_by=managed_by,
+            warnings=warnings,
+            expedia=expedia,
+        )
+
+
+        rate_plan.additional_properties = d
+        return rate_plan
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

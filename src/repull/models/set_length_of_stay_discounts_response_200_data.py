@@ -28,7 +28,7 @@ T = TypeVar("T", bound="SetLengthOfStayDiscountsResponse200Data")
 class SetLengthOfStayDiscountsResponse200Data:
     """ 
         Attributes:
-            listing_id (int | Unset):  Example: 30084.
+            listing_id (str | Unset):  Example: 30084.
             discounts (list[SetLengthOfStayDiscountsResponse200DataDiscountsItem] | Unset):
             managed (bool | Unset): False while the listing never set tiers: its weekly and monthly discounts are shown as
                 the 7- and 28-night tiers.
@@ -36,7 +36,7 @@ class SetLengthOfStayDiscountsResponse200Data:
             results (list[SetLengthOfStayDiscountsResponse200DataResultsItem] | Unset):
      """
 
-    listing_id: int | Unset = UNSET
+    listing_id: str | Unset = UNSET
     discounts: list[SetLengthOfStayDiscountsResponse200DataDiscountsItem] | Unset = UNSET
     managed: bool | Unset = UNSET
     channels: list[SetLengthOfStayDiscountsResponse200DataChannelsItem] | Unset = UNSET

@@ -1547,6 +1547,8 @@ from .list_kv_response_200 import ListKvResponse200
 from .list_kv_response_200_data_item import ListKvResponse200DataItem
 from .list_kv_response_200_pagination import ListKvResponse200Pagination
 from .list_listing_promotions_status import ListListingPromotionsStatus
+from .list_listing_rate_plans_channel import ListListingRatePlansChannel
+from .list_listing_rate_plans_status import ListListingRatePlansStatus
 from .list_listing_units_response_200 import ListListingUnitsResponse200
 from .list_listing_units_response_200_data_item import ListListingUnitsResponse200DataItem
 from .list_listings_status import ListListingsStatus
@@ -1600,6 +1602,8 @@ from .listing_address_readiness import ListingAddressReadiness
 from .listing_amenity import ListingAmenity
 from .listing_capabilities import ListingCapabilities
 from .listing_capabilities_pricing import ListingCapabilitiesPricing
+from .listing_capabilities_rate_plans import ListingCapabilitiesRatePlans
+from .listing_capabilities_rate_plans_channels_item import ListingCapabilitiesRatePlansChannelsItem
 from .listing_channel import ListingChannel
 from .listing_comp import ListingComp
 from .listing_comp_nightly import ListingCompNightly
@@ -1965,6 +1969,41 @@ from .pull_listing_from_vrbo_response_200_channel import PullListingFromVrboResp
 from .quote import Quote
 from .quote_pricing import QuotePricing
 from .quote_pricing_source import QuotePricingSource
+from .rate_plan import RatePlan
+from .rate_plan_cancellation_policy_type_0 import RatePlanCancellationPolicyType0
+from .rate_plan_cancellation_policy_type_0_code_type_1 import RatePlanCancellationPolicyType0CodeType1
+from .rate_plan_cancellation_policy_type_0_code_type_2_type_1 import RatePlanCancellationPolicyType0CodeType2Type1
+from .rate_plan_cancellation_policy_type_0_code_type_3_type_1 import RatePlanCancellationPolicyType0CodeType3Type1
+from .rate_plan_catalog_response import RatePlanCatalogResponse
+from .rate_plan_catalog_response_data import RatePlanCatalogResponseData
+from .rate_plan_catalog_response_data_channels_item import RatePlanCatalogResponseDataChannelsItem
+from .rate_plan_catalog_response_data_channels_item_cancellation_policies_item import RatePlanCatalogResponseDataChannelsItemCancellationPoliciesItem
+from .rate_plan_catalog_response_data_channels_item_capabilities import RatePlanCatalogResponseDataChannelsItemCapabilities
+from .rate_plan_catalog_response_data_channels_item_channel import RatePlanCatalogResponseDataChannelsItemChannel
+from .rate_plan_catalog_response_data_channels_item_limits import RatePlanCatalogResponseDataChannelsItemLimits
+from .rate_plan_catalog_response_data_channels_item_meal_plans_item import RatePlanCatalogResponseDataChannelsItemMealPlansItem
+from .rate_plan_channel import RatePlanChannel
+from .rate_plan_create_request import RatePlanCreateRequest
+from .rate_plan_create_request_cancellation_policy import RatePlanCreateRequestCancellationPolicy
+from .rate_plan_create_request_channel import RatePlanCreateRequestChannel
+from .rate_plan_create_request_derived import RatePlanCreateRequestDerived
+from .rate_plan_create_request_meal_plan import RatePlanCreateRequestMealPlan
+from .rate_plan_create_request_type import RatePlanCreateRequestType
+from .rate_plan_derived_type_0 import RatePlanDerivedType0
+from .rate_plan_expedia import RatePlanExpedia
+from .rate_plan_list_response import RatePlanListResponse
+from .rate_plan_managed_by import RatePlanManagedBy
+from .rate_plan_meal_plan_type_1 import RatePlanMealPlanType1
+from .rate_plan_meal_plan_type_2_type_1 import RatePlanMealPlanType2Type1
+from .rate_plan_meal_plan_type_3_type_1 import RatePlanMealPlanType3Type1
+from .rate_plan_response import RatePlanResponse
+from .rate_plan_rooms_item import RatePlanRoomsItem
+from .rate_plan_scope import RatePlanScope
+from .rate_plan_type import RatePlanType
+from .rate_plan_update_request import RatePlanUpdateRequest
+from .rate_plan_update_request_cancellation_policy import RatePlanUpdateRequestCancellationPolicy
+from .rate_plan_update_request_derived import RatePlanUpdateRequestDerived
+from .rate_plan_update_request_meal_plan import RatePlanUpdateRequestMealPlan
 from .reactivate_workspace_response_200 import ReactivateWorkspaceResponse200
 from .reactivate_workspace_response_200_data import ReactivateWorkspaceResponse200Data
 from .recheck_booking_extranet_login_body import RecheckBookingExtranetLoginBody
@@ -4667,6 +4706,8 @@ __all__ = (
     "ListingAmenity",
     "ListingCapabilities",
     "ListingCapabilitiesPricing",
+    "ListingCapabilitiesRatePlans",
+    "ListingCapabilitiesRatePlansChannelsItem",
     "ListingChannel",
     "ListingComp",
     "ListingCompNightly",
@@ -4843,6 +4884,8 @@ __all__ = (
     "ListKvResponse200DataItem",
     "ListKvResponse200Pagination",
     "ListListingPromotionsStatus",
+    "ListListingRatePlansChannel",
+    "ListListingRatePlansStatus",
     "ListListingsStatus",
     "ListListingUnitsResponse200",
     "ListListingUnitsResponse200DataItem",
@@ -5084,6 +5127,41 @@ __all__ = (
     "Quote",
     "QuotePricing",
     "QuotePricingSource",
+    "RatePlan",
+    "RatePlanCancellationPolicyType0",
+    "RatePlanCancellationPolicyType0CodeType1",
+    "RatePlanCancellationPolicyType0CodeType2Type1",
+    "RatePlanCancellationPolicyType0CodeType3Type1",
+    "RatePlanCatalogResponse",
+    "RatePlanCatalogResponseData",
+    "RatePlanCatalogResponseDataChannelsItem",
+    "RatePlanCatalogResponseDataChannelsItemCancellationPoliciesItem",
+    "RatePlanCatalogResponseDataChannelsItemCapabilities",
+    "RatePlanCatalogResponseDataChannelsItemChannel",
+    "RatePlanCatalogResponseDataChannelsItemLimits",
+    "RatePlanCatalogResponseDataChannelsItemMealPlansItem",
+    "RatePlanChannel",
+    "RatePlanCreateRequest",
+    "RatePlanCreateRequestCancellationPolicy",
+    "RatePlanCreateRequestChannel",
+    "RatePlanCreateRequestDerived",
+    "RatePlanCreateRequestMealPlan",
+    "RatePlanCreateRequestType",
+    "RatePlanDerivedType0",
+    "RatePlanExpedia",
+    "RatePlanListResponse",
+    "RatePlanManagedBy",
+    "RatePlanMealPlanType1",
+    "RatePlanMealPlanType2Type1",
+    "RatePlanMealPlanType3Type1",
+    "RatePlanResponse",
+    "RatePlanRoomsItem",
+    "RatePlanScope",
+    "RatePlanType",
+    "RatePlanUpdateRequest",
+    "RatePlanUpdateRequestCancellationPolicy",
+    "RatePlanUpdateRequestDerived",
+    "RatePlanUpdateRequestMealPlan",
     "ReactivateWorkspaceResponse200",
     "ReactivateWorkspaceResponse200Data",
     "RecheckBookingExtranetLoginBody",
