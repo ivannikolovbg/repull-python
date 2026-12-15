@@ -36,6 +36,10 @@ class ListHotelsResponse200DataItem:
             city (None | str | Unset):
             room_type_count (int | Unset):
             unit_count (int | Unset): Rooms across all room types.
+            status (None | str | Unset): Airbnb properties: `in_progress` (being set up, not visible to guests),
+                `activated`, or `published` (a room is published). Null for PMS and Booking.com hotels. Example: published.
+            host_id (None | str | Unset): Airbnb properties: the Airbnb account that owns it. Null otherwise. Example:
+                22756813.
      """
 
     id: str | Unset = UNSET
@@ -45,6 +49,8 @@ class ListHotelsResponse200DataItem:
     city: None | str | Unset = UNSET
     room_type_count: int | Unset = UNSET
     unit_count: int | Unset = UNSET
+    status: None | str | Unset = UNSET
+    host_id: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -81,6 +87,18 @@ class ListHotelsResponse200DataItem:
 
         unit_count = self.unit_count
 
+        status: None | str | Unset
+        if isinstance(self.status, Unset):
+            status = UNSET
+        else:
+            status = self.status
+
+        host_id: None | str | Unset
+        if isinstance(self.host_id, Unset):
+            host_id = UNSET
+        else:
+            host_id = self.host_id
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -100,6 +118,10 @@ class ListHotelsResponse200DataItem:
             field_dict["roomTypeCount"] = room_type_count
         if unit_count is not UNSET:
             field_dict["unitCount"] = unit_count
+        if status is not UNSET:
+            field_dict["status"] = status
+        if host_id is not UNSET:
+            field_dict["hostId"] = host_id
 
         return field_dict
 
@@ -154,6 +176,26 @@ class ListHotelsResponse200DataItem:
 
         unit_count = d.pop("unitCount", UNSET)
 
+        def _parse_status(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        status = _parse_status(d.pop("status", UNSET))
+
+
+        def _parse_host_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        host_id = _parse_host_id(d.pop("hostId", UNSET))
+
+
         list_hotels_response_200_data_item = cls(
             id=id,
             name=name,
@@ -162,6 +204,8 @@ class ListHotelsResponse200DataItem:
             city=city,
             room_type_count=room_type_count,
             unit_count=unit_count,
+            status=status,
+            host_id=host_id,
         )
 
 

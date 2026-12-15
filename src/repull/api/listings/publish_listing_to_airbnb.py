@@ -167,6 +167,7 @@ def sync_detailed(
         idempotency_key (str | Unset):  Example: 9f1c2f7e-4a3b-4f2e-9c8d-1b6a0e5d7c31.
         body (ListingPublishAirbnbRequest | Unset): Pass either `airbnbConnectionId` (update an
             already-mapped listing) or `hostId` (create a brand-new Airbnb listing under that host).
+            Add `airbnbPropertyId` to create it as a room inside an Airbnb multi-unit property.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -249,6 +250,7 @@ def sync(
         idempotency_key (str | Unset):  Example: 9f1c2f7e-4a3b-4f2e-9c8d-1b6a0e5d7c31.
         body (ListingPublishAirbnbRequest | Unset): Pass either `airbnbConnectionId` (update an
             already-mapped listing) or `hostId` (create a brand-new Airbnb listing under that host).
+            Add `airbnbPropertyId` to create it as a room inside an Airbnb multi-unit property.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -326,6 +328,7 @@ async def asyncio_detailed(
         idempotency_key (str | Unset):  Example: 9f1c2f7e-4a3b-4f2e-9c8d-1b6a0e5d7c31.
         body (ListingPublishAirbnbRequest | Unset): Pass either `airbnbConnectionId` (update an
             already-mapped listing) or `hostId` (create a brand-new Airbnb listing under that host).
+            Add `airbnbPropertyId` to create it as a room inside an Airbnb multi-unit property.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -408,6 +411,7 @@ async def asyncio(
         idempotency_key (str | Unset):  Example: 9f1c2f7e-4a3b-4f2e-9c8d-1b6a0e5d7c31.
         body (ListingPublishAirbnbRequest | Unset): Pass either `airbnbConnectionId` (update an
             already-mapped listing) or `hostId` (create a brand-new Airbnb listing under that host).
+            Add `airbnbPropertyId` to create it as a room inside an Airbnb multi-unit property.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

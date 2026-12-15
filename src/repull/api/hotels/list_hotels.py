@@ -71,10 +71,10 @@ def sync_detailed(
     """ List hotels
 
      Your workspace's hotels: hotels from a hotel PMS (Cloudbeds, Mews), Booking.com properties with
-    several room types or rooms, and Airbnb properties (listings Airbnb grouped by host and address, id
-    `airbnb:<propertyId>`). Each room type is a listing — `GET /v1/hotels/{id}` lists them with their
-    room counts. A hotel itself is never booked: availability, prices and reservations live on its room
-    types. See the Hotels & multi-unit guide.
+    several room types or rooms, and Airbnb multi-unit properties (id `airbnb:<propertyId>`, with
+    `name`, `status` and `hostId`; a property with no rooms yet is listed too). Each room type is a
+    listing — `GET /v1/hotels/{id}` lists them with their room counts. A hotel itself is never booked:
+    availability, prices and reservations live on its room types. See the Hotels & multi-unit guide.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -103,10 +103,10 @@ def sync(
     """ List hotels
 
      Your workspace's hotels: hotels from a hotel PMS (Cloudbeds, Mews), Booking.com properties with
-    several room types or rooms, and Airbnb properties (listings Airbnb grouped by host and address, id
-    `airbnb:<propertyId>`). Each room type is a listing — `GET /v1/hotels/{id}` lists them with their
-    room counts. A hotel itself is never booked: availability, prices and reservations live on its room
-    types. See the Hotels & multi-unit guide.
+    several room types or rooms, and Airbnb multi-unit properties (id `airbnb:<propertyId>`, with
+    `name`, `status` and `hostId`; a property with no rooms yet is listed too). Each room type is a
+    listing — `GET /v1/hotels/{id}` lists them with their room counts. A hotel itself is never booked:
+    availability, prices and reservations live on its room types. See the Hotels & multi-unit guide.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -130,10 +130,10 @@ async def asyncio_detailed(
     """ List hotels
 
      Your workspace's hotels: hotels from a hotel PMS (Cloudbeds, Mews), Booking.com properties with
-    several room types or rooms, and Airbnb properties (listings Airbnb grouped by host and address, id
-    `airbnb:<propertyId>`). Each room type is a listing — `GET /v1/hotels/{id}` lists them with their
-    room counts. A hotel itself is never booked: availability, prices and reservations live on its room
-    types. See the Hotels & multi-unit guide.
+    several room types or rooms, and Airbnb multi-unit properties (id `airbnb:<propertyId>`, with
+    `name`, `status` and `hostId`; a property with no rooms yet is listed too). Each room type is a
+    listing — `GET /v1/hotels/{id}` lists them with their room counts. A hotel itself is never booked:
+    availability, prices and reservations live on its room types. See the Hotels & multi-unit guide.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -162,10 +162,10 @@ async def asyncio(
     """ List hotels
 
      Your workspace's hotels: hotels from a hotel PMS (Cloudbeds, Mews), Booking.com properties with
-    several room types or rooms, and Airbnb properties (listings Airbnb grouped by host and address, id
-    `airbnb:<propertyId>`). Each room type is a listing — `GET /v1/hotels/{id}` lists them with their
-    room counts. A hotel itself is never booked: availability, prices and reservations live on its room
-    types. See the Hotels & multi-unit guide.
+    several room types or rooms, and Airbnb multi-unit properties (id `airbnb:<propertyId>`, with
+    `name`, `status` and `hostId`; a property with no rooms yet is listed too). Each room type is a
+    listing — `GET /v1/hotels/{id}` lists them with their room counts. A hotel itself is never booked:
+    availability, prices and reservations live on its room types. See the Hotels & multi-unit guide.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

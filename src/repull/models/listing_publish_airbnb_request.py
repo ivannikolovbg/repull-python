@@ -22,17 +22,25 @@ T = TypeVar("T", bound="ListingPublishAirbnbRequest")
 @_attrs_define
 class ListingPublishAirbnbRequest:
     """ Pass either `airbnbConnectionId` (update an already-mapped listing) or `hostId` (create a brand-new Airbnb listing
-    under that host).
+    under that host). Add `airbnbPropertyId` to create it as a room inside an Airbnb multi-unit property.
 
         Attributes:
             airbnb_connection_id (str | Unset): Existing Airbnb connection row id
             host_id (str | Unset): Airbnb host id (required for first-time creates)
             force (bool | Unset): Re-push every section, ignoring dirty-fields tracking Default: False.
+            airbnb_property_id (str | Unset): Create the listing as a ROOM inside this Airbnb multi-unit property (a string:
+                property ids are 19 digits). The property's account is used, so `hostId` may be left out. The room takes the
+                property's address, check-in/out, house rules, Instant Book and cancellation: they are not pushed, and
+                `propertyOwnedLeftOut` names any the listing had. A new room can refuse prices for up to 24 hours
+                (`pricingReadyAfter`); Repull sends them again after that. Cannot be combined with `airbnbConnectionId`. Errors:
+                `409 airbnb_property_full`, `422 airbnb_host_mismatch`. See https://repull.dev/docs/channels/airbnb/properties
+                Example: 1516536547027629608.
      """
 
     airbnb_connection_id: str | Unset = UNSET
     host_id: str | Unset = UNSET
     force: bool | Unset = False
+    airbnb_property_id: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -46,6 +54,8 @@ class ListingPublishAirbnbRequest:
 
         force = self.force
 
+        airbnb_property_id = self.airbnb_property_id
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -57,6 +67,8 @@ class ListingPublishAirbnbRequest:
             field_dict["hostId"] = host_id
         if force is not UNSET:
             field_dict["force"] = force
+        if airbnb_property_id is not UNSET:
+            field_dict["airbnbPropertyId"] = airbnb_property_id
 
         return field_dict
 
@@ -71,10 +83,13 @@ class ListingPublishAirbnbRequest:
 
         force = d.pop("force", UNSET)
 
+        airbnb_property_id = d.pop("airbnbPropertyId", UNSET)
+
         listing_publish_airbnb_request = cls(
             airbnb_connection_id=airbnb_connection_id,
             host_id=host_id,
             force=force,
+            airbnb_property_id=airbnb_property_id,
         )
 
 

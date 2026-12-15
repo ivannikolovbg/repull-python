@@ -10,7 +10,9 @@ from ..types import UNSET, Unset
 
 from ..models.listing_publish_airbnb_response_channel import ListingPublishAirbnbResponseChannel
 from ..types import UNSET, Unset
+from dateutil.parser import isoparse
 from typing import cast
+import datetime
 
 if TYPE_CHECKING:
   from ..models.airbnb_publish_result import AirbnbPublishResult
@@ -35,11 +37,22 @@ class ListingPublishAirbnbResponse:
 
                 **Content landing and the listing being live are two different answers.** `published` is about content; `live`
                 is about whether the listing takes bookings. Read both.
+            airbnb_property_id (str | Unset): Only when the request sent `airbnbPropertyId`: the Airbnb multi-unit property
+                the new room was created in.
+            pricing_ready_after (datetime.datetime | None | Unset): Only for a room created in a property: from when Airbnb
+                takes prices for it (24 hours after creation). Prices it refused before then are sent again automatically;
+                `result.warnings` carries `pricing_deferred` when that happened.
+            property_owned_left_out (list[str] | Unset): Only for a room created in a property: settings the listing had
+                that belong to the property (e.g. `checkIn`, `cancellation`, `houseManual`) and were not pushed. Set them with
+                `PUT /v1/channels/airbnb/properties/{id}`.
      """
 
     listing_id: str | Unset = UNSET
     channel: ListingPublishAirbnbResponseChannel | Unset = UNSET
     result: AirbnbPublishResult | Unset = UNSET
+    airbnb_property_id: str | Unset = UNSET
+    pricing_ready_after: datetime.datetime | None | Unset = UNSET
+    property_owned_left_out: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -59,6 +72,22 @@ class ListingPublishAirbnbResponse:
         if not isinstance(self.result, Unset):
             result = self.result.to_dict()
 
+        airbnb_property_id = self.airbnb_property_id
+
+        pricing_ready_after: None | str | Unset
+        if isinstance(self.pricing_ready_after, Unset):
+            pricing_ready_after = UNSET
+        elif isinstance(self.pricing_ready_after, datetime.datetime):
+            pricing_ready_after = self.pricing_ready_after.isoformat()
+        else:
+            pricing_ready_after = self.pricing_ready_after
+
+        property_owned_left_out: list[str] | Unset = UNSET
+        if not isinstance(self.property_owned_left_out, Unset):
+            property_owned_left_out = self.property_owned_left_out
+
+
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -70,6 +99,12 @@ class ListingPublishAirbnbResponse:
             field_dict["channel"] = channel
         if result is not UNSET:
             field_dict["result"] = result
+        if airbnb_property_id is not UNSET:
+            field_dict["airbnbPropertyId"] = airbnb_property_id
+        if pricing_ready_after is not UNSET:
+            field_dict["pricingReadyAfter"] = pricing_ready_after
+        if property_owned_left_out is not UNSET:
+            field_dict["propertyOwnedLeftOut"] = property_owned_left_out
 
         return field_dict
 
@@ -101,10 +136,38 @@ class ListingPublishAirbnbResponse:
 
 
 
+        airbnb_property_id = d.pop("airbnbPropertyId", UNSET)
+
+        def _parse_pricing_ready_after(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                pricing_ready_after_type_0 = isoparse(data)
+
+
+
+                return pricing_ready_after_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        pricing_ready_after = _parse_pricing_ready_after(d.pop("pricingReadyAfter", UNSET))
+
+
+        property_owned_left_out = cast(list[str], d.pop("propertyOwnedLeftOut", UNSET))
+
+
         listing_publish_airbnb_response = cls(
             listing_id=listing_id,
             channel=channel,
             result=result,
+            airbnb_property_id=airbnb_property_id,
+            pricing_ready_after=pricing_ready_after,
+            property_owned_left_out=property_owned_left_out,
         )
 
 

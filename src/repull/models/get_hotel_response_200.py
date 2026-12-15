@@ -38,6 +38,10 @@ class GetHotelResponse200:
             city (None | str | Unset):
             room_type_count (int | Unset):
             unit_count (int | Unset): Rooms across all room types.
+            status (None | str | Unset): Airbnb properties: `in_progress`, `activated` or `published`. Null for PMS and
+                Booking.com hotels. Example: in_progress.
+            host_id (None | str | Unset): Airbnb properties: the Airbnb account that owns it. Null otherwise. Full detail
+                (rooms, limit, shared settings): `GET /v1/channels/airbnb/properties/{id}`.
             room_types (list[GetHotelResponse200RoomTypesItem] | Unset):
      """
 
@@ -48,6 +52,8 @@ class GetHotelResponse200:
     city: None | str | Unset = UNSET
     room_type_count: int | Unset = UNSET
     unit_count: int | Unset = UNSET
+    status: None | str | Unset = UNSET
+    host_id: None | str | Unset = UNSET
     room_types: list[GetHotelResponse200RoomTypesItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -86,6 +92,18 @@ class GetHotelResponse200:
 
         unit_count = self.unit_count
 
+        status: None | str | Unset
+        if isinstance(self.status, Unset):
+            status = UNSET
+        else:
+            status = self.status
+
+        host_id: None | str | Unset
+        if isinstance(self.host_id, Unset):
+            host_id = UNSET
+        else:
+            host_id = self.host_id
+
         room_types: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.room_types, Unset):
             room_types = []
@@ -114,6 +132,10 @@ class GetHotelResponse200:
             field_dict["roomTypeCount"] = room_type_count
         if unit_count is not UNSET:
             field_dict["unitCount"] = unit_count
+        if status is not UNSET:
+            field_dict["status"] = status
+        if host_id is not UNSET:
+            field_dict["hostId"] = host_id
         if room_types is not UNSET:
             field_dict["roomTypes"] = room_types
 
@@ -171,6 +193,26 @@ class GetHotelResponse200:
 
         unit_count = d.pop("unitCount", UNSET)
 
+        def _parse_status(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        status = _parse_status(d.pop("status", UNSET))
+
+
+        def _parse_host_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        host_id = _parse_host_id(d.pop("hostId", UNSET))
+
+
         _room_types = d.pop("roomTypes", UNSET)
         room_types: list[GetHotelResponse200RoomTypesItem] | Unset = UNSET
         if _room_types is not UNSET:
@@ -191,6 +233,8 @@ class GetHotelResponse200:
             city=city,
             room_type_count=room_type_count,
             unit_count=unit_count,
+            status=status,
+            host_id=host_id,
             room_types=room_types,
         )
 
