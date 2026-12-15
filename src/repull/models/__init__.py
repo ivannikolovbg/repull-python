@@ -574,6 +574,8 @@ from .decline_reservation_request_response_200_decline_reason_type_1 import Decl
 from .decline_reservation_request_response_200_decline_reason_type_2_type_1 import DeclineReservationRequestResponse200DeclineReasonType2Type1
 from .decline_reservation_request_response_200_decline_reason_type_3_type_1 import DeclineReservationRequestResponse200DeclineReasonType3Type1
 from .decline_reservation_request_response_200_status import DeclineReservationRequestResponse200Status
+from .delete_airbnb_listing_contract_response_200 import DeleteAirbnbListingContractResponse200
+from .delete_airbnb_listing_contract_response_200_data import DeleteAirbnbListingContractResponse200Data
 from .delete_airbnb_listing_photo_response_200 import DeleteAirbnbListingPhotoResponse200
 from .delete_airbnb_listing_room_response_200 import DeleteAirbnbListingRoomResponse200
 from .delete_airbnb_property_photo_response_200 import DeleteAirbnbPropertyPhotoResponse200
@@ -744,6 +746,12 @@ from .get_airbnb_listing_cancellation_response_200 import GetAirbnbListingCancel
 from .get_airbnb_listing_cancellation_response_200_data import GetAirbnbListingCancellationResponse200Data
 from .get_airbnb_listing_cancellation_response_200_data_non_refundable import GetAirbnbListingCancellationResponse200DataNonRefundable
 from .get_airbnb_listing_cancellation_response_200_data_short_stay_policy import GetAirbnbListingCancellationResponse200DataShortStayPolicy
+from .get_airbnb_listing_contract_response_200 import GetAirbnbListingContractResponse200
+from .get_airbnb_listing_contract_response_200_data import GetAirbnbListingContractResponse200Data
+from .get_airbnb_listing_contract_response_200_data_files_item import GetAirbnbListingContractResponse200DataFilesItem
+from .get_airbnb_listing_contract_response_200_data_pending_uploads_item import GetAirbnbListingContractResponse200DataPendingUploadsItem
+from .get_airbnb_listing_contract_response_200_data_pending_uploads_item_state import GetAirbnbListingContractResponse200DataPendingUploadsItemState
+from .get_airbnb_listing_contract_response_200_data_reasons_item import GetAirbnbListingContractResponse200DataReasonsItem
 from .get_airbnb_listing_details_response_200 import GetAirbnbListingDetailsResponse200
 from .get_airbnb_listing_fees_response_200 import GetAirbnbListingFeesResponse200
 from .get_airbnb_listing_fees_response_200_data_item import GetAirbnbListingFeesResponse200DataItem
@@ -1610,6 +1618,10 @@ from .listing_content_update_response_applied_to import ListingContentUpdateResp
 from .listing_content_update_response_pms_type_0 import ListingContentUpdateResponsePmsType0
 from .listing_content_update_response_pms_type_0_errors_item import ListingContentUpdateResponsePmsType0ErrorsItem
 from .listing_content_update_response_pms_type_0_errors_item_code import ListingContentUpdateResponsePmsType0ErrorsItemCode
+from .listing_contract_status_changed_event import ListingContractStatusChangedEvent
+from .listing_contract_status_changed_event_event import ListingContractStatusChangedEventEvent
+from .listing_contract_status_changed_payload import ListingContractStatusChangedPayload
+from .listing_contract_status_changed_payload_status import ListingContractStatusChangedPayloadStatus
 from .listing_create_request import ListingCreateRequest
 from .listing_create_request_cancellation_policy import ListingCreateRequestCancellationPolicy
 from .listing_create_request_room_type_category import ListingCreateRequestRoomTypeCategory
@@ -2201,6 +2213,15 @@ from .send_message_response_direction import SendMessageResponseDirection
 from .send_vrbo_message_body import SendVrboMessageBody
 from .sent_attachment import SentAttachment
 from .sent_attachment_type import SentAttachmentType
+from .set_airbnb_listing_contract_reasons_body import SetAirbnbListingContractReasonsBody
+from .set_airbnb_listing_contract_reasons_body_reasons_item import SetAirbnbListingContractReasonsBodyReasonsItem
+from .set_airbnb_listing_contract_reasons_body_reasons_item_type import SetAirbnbListingContractReasonsBodyReasonsItemType
+from .set_airbnb_listing_contract_reasons_response_200 import SetAirbnbListingContractReasonsResponse200
+from .set_airbnb_listing_contract_reasons_response_200_data import SetAirbnbListingContractReasonsResponse200Data
+from .set_airbnb_listing_contract_reasons_response_200_data_files_item import SetAirbnbListingContractReasonsResponse200DataFilesItem
+from .set_airbnb_listing_contract_reasons_response_200_data_pending_uploads_item import SetAirbnbListingContractReasonsResponse200DataPendingUploadsItem
+from .set_airbnb_listing_contract_reasons_response_200_data_pending_uploads_item_state import SetAirbnbListingContractReasonsResponse200DataPendingUploadsItemState
+from .set_airbnb_listing_contract_reasons_response_200_data_reasons_item import SetAirbnbListingContractReasonsResponse200DataReasonsItem
 from .set_airbnb_listing_cover_photo_body import SetAirbnbListingCoverPhotoBody
 from .set_airbnb_listing_cover_photo_response_200 import SetAirbnbListingCoverPhotoResponse200
 from .set_airbnb_listing_cover_photo_response_200_data import SetAirbnbListingCoverPhotoResponse200Data
@@ -2975,6 +2996,12 @@ from .update_vrbo_listing_taxes_response_200_data_freshness_source import Update
 from .update_vrbo_listing_taxes_response_200_data_rules_item import UpdateVrboListingTaxesResponse200DataRulesItem
 from .update_webhook_body import UpdateWebhookBody
 from .update_webhook_body_status import UpdateWebhookBodyStatus
+from .upload_airbnb_listing_contract_body import UploadAirbnbListingContractBody
+from .upload_airbnb_listing_contract_body_reasons_item import UploadAirbnbListingContractBodyReasonsItem
+from .upload_airbnb_listing_contract_body_reasons_item_type import UploadAirbnbListingContractBodyReasonsItemType
+from .upload_airbnb_listing_contract_response_202 import UploadAirbnbListingContractResponse202
+from .upload_airbnb_listing_contract_response_202_data import UploadAirbnbListingContractResponse202Data
+from .upload_airbnb_listing_contract_response_202_data_state import UploadAirbnbListingContractResponse202DataState
 from .upload_airbnb_listing_photos_body import UploadAirbnbListingPhotosBody
 from .upload_airbnb_listing_photos_body_photos_item import UploadAirbnbListingPhotosBodyPhotosItem
 from .upload_airbnb_listing_photos_body_photos_item_category import UploadAirbnbListingPhotosBodyPhotosItemCategory
@@ -3617,6 +3644,8 @@ __all__ = (
     "DeclineReservationRequestResponse200DeclineReasonType2Type1",
     "DeclineReservationRequestResponse200DeclineReasonType3Type1",
     "DeclineReservationRequestResponse200Status",
+    "DeleteAirbnbListingContractResponse200",
+    "DeleteAirbnbListingContractResponse200Data",
     "DeleteAirbnbListingPhotoResponse200",
     "DeleteAirbnbListingRoomResponse200",
     "DeleteAirbnbPropertyPhotoResponse200",
@@ -3787,6 +3816,12 @@ __all__ = (
     "GetAirbnbListingCancellationResponse200Data",
     "GetAirbnbListingCancellationResponse200DataNonRefundable",
     "GetAirbnbListingCancellationResponse200DataShortStayPolicy",
+    "GetAirbnbListingContractResponse200",
+    "GetAirbnbListingContractResponse200Data",
+    "GetAirbnbListingContractResponse200DataFilesItem",
+    "GetAirbnbListingContractResponse200DataPendingUploadsItem",
+    "GetAirbnbListingContractResponse200DataPendingUploadsItemState",
+    "GetAirbnbListingContractResponse200DataReasonsItem",
     "GetAirbnbListingDetailsResponse200",
     "GetAirbnbListingFeesResponse200",
     "GetAirbnbListingFeesResponse200DataItem",
@@ -4603,6 +4638,10 @@ __all__ = (
     "ListingContentUpdateResponsePmsType0",
     "ListingContentUpdateResponsePmsType0ErrorsItem",
     "ListingContentUpdateResponsePmsType0ErrorsItemCode",
+    "ListingContractStatusChangedEvent",
+    "ListingContractStatusChangedEventEvent",
+    "ListingContractStatusChangedPayload",
+    "ListingContractStatusChangedPayloadStatus",
     "ListingCreatedEvent",
     "ListingCreatedEventEvent",
     "ListingCreatedPayload",
@@ -5244,6 +5283,15 @@ __all__ = (
     "SendVrboMessageBody",
     "SentAttachment",
     "SentAttachmentType",
+    "SetAirbnbListingContractReasonsBody",
+    "SetAirbnbListingContractReasonsBodyReasonsItem",
+    "SetAirbnbListingContractReasonsBodyReasonsItemType",
+    "SetAirbnbListingContractReasonsResponse200",
+    "SetAirbnbListingContractReasonsResponse200Data",
+    "SetAirbnbListingContractReasonsResponse200DataFilesItem",
+    "SetAirbnbListingContractReasonsResponse200DataPendingUploadsItem",
+    "SetAirbnbListingContractReasonsResponse200DataPendingUploadsItemState",
+    "SetAirbnbListingContractReasonsResponse200DataReasonsItem",
     "SetAirbnbListingCoverPhotoBody",
     "SetAirbnbListingCoverPhotoResponse200",
     "SetAirbnbListingCoverPhotoResponse200Data",
@@ -6018,6 +6066,12 @@ __all__ = (
     "UpdateVrboListingTaxesResponse200DataRulesItem",
     "UpdateWebhookBody",
     "UpdateWebhookBodyStatus",
+    "UploadAirbnbListingContractBody",
+    "UploadAirbnbListingContractBodyReasonsItem",
+    "UploadAirbnbListingContractBodyReasonsItemType",
+    "UploadAirbnbListingContractResponse202",
+    "UploadAirbnbListingContractResponse202Data",
+    "UploadAirbnbListingContractResponse202DataState",
     "UploadAirbnbListingPhotosBody",
     "UploadAirbnbListingPhotosBodyPhotosItem",
     "UploadAirbnbListingPhotosBodyPhotosItemCategory",

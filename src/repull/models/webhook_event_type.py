@@ -20,6 +20,7 @@ class WebhookEventType(str, Enum):
     INQUIRY_CREATED = "inquiry.created"
     INQUIRY_UPDATED = "inquiry.updated"
     LISTING_CONTENT_REVIEW_STATUS_CHANGED = "listing.content_review.status_changed"
+    LISTING_CONTRACT_STATUS_CHANGED = "listing.contract.status_changed"
     LISTING_CREATED = "listing.created"
     LISTING_DELETED = "listing.deleted"
     LISTING_ICAL_FEED_CHANGED = "listing.ical_feed_changed"
