@@ -94,12 +94,13 @@ def sync_detailed(
     """ Deactivate a workspace
 
      Offboard one of your customers. Disconnects every account still connected in the sub-workspace
-    (Airbnb hosts, Booking.com properties, Vrbo sign-ins, PMSs), deactivates its listings so they stop
-    counting toward your plan, and marks the workspace inactive. Nothing is deleted: its listings,
-    reservations and conversations are kept, and it stays in `GET /v1/workspaces` with `active: false`
-    and `deactivatedAt`. Nothing is changed on the channels themselves. Calling it again is safe. Undo
-    it with `POST /v1/workspaces/{workspaceId}/reactivate`. Workspace names don't have to be unique; the
-    `workspaceId` (or your own `externalRef`) identifies a workspace.
+    (Airbnb hosts, Booking.com properties, Booking.com Extranet logins, Vrbo sign-ins, Expedia logins,
+    PMSs), deactivates its listings so they stop counting toward your plan, and marks the workspace
+    inactive. Nothing is deleted: its listings, reservations and conversations are kept, and it stays in
+    `GET /v1/workspaces` with `active: false` and `deactivatedAt`. Nothing is changed on the channels
+    themselves. Calling it again is safe. Undo it with `POST /v1/workspaces/{workspaceId}/reactivate`.
+    Workspace names don't have to be unique; the `workspaceId` (or your own `externalRef`) identifies a
+    workspace.
 
     Args:
         workspace_id (str):
@@ -133,12 +134,13 @@ def sync(
     """ Deactivate a workspace
 
      Offboard one of your customers. Disconnects every account still connected in the sub-workspace
-    (Airbnb hosts, Booking.com properties, Vrbo sign-ins, PMSs), deactivates its listings so they stop
-    counting toward your plan, and marks the workspace inactive. Nothing is deleted: its listings,
-    reservations and conversations are kept, and it stays in `GET /v1/workspaces` with `active: false`
-    and `deactivatedAt`. Nothing is changed on the channels themselves. Calling it again is safe. Undo
-    it with `POST /v1/workspaces/{workspaceId}/reactivate`. Workspace names don't have to be unique; the
-    `workspaceId` (or your own `externalRef`) identifies a workspace.
+    (Airbnb hosts, Booking.com properties, Booking.com Extranet logins, Vrbo sign-ins, Expedia logins,
+    PMSs), deactivates its listings so they stop counting toward your plan, and marks the workspace
+    inactive. Nothing is deleted: its listings, reservations and conversations are kept, and it stays in
+    `GET /v1/workspaces` with `active: false` and `deactivatedAt`. Nothing is changed on the channels
+    themselves. Calling it again is safe. Undo it with `POST /v1/workspaces/{workspaceId}/reactivate`.
+    Workspace names don't have to be unique; the `workspaceId` (or your own `externalRef`) identifies a
+    workspace.
 
     Args:
         workspace_id (str):
@@ -167,12 +169,13 @@ async def asyncio_detailed(
     """ Deactivate a workspace
 
      Offboard one of your customers. Disconnects every account still connected in the sub-workspace
-    (Airbnb hosts, Booking.com properties, Vrbo sign-ins, PMSs), deactivates its listings so they stop
-    counting toward your plan, and marks the workspace inactive. Nothing is deleted: its listings,
-    reservations and conversations are kept, and it stays in `GET /v1/workspaces` with `active: false`
-    and `deactivatedAt`. Nothing is changed on the channels themselves. Calling it again is safe. Undo
-    it with `POST /v1/workspaces/{workspaceId}/reactivate`. Workspace names don't have to be unique; the
-    `workspaceId` (or your own `externalRef`) identifies a workspace.
+    (Airbnb hosts, Booking.com properties, Booking.com Extranet logins, Vrbo sign-ins, Expedia logins,
+    PMSs), deactivates its listings so they stop counting toward your plan, and marks the workspace
+    inactive. Nothing is deleted: its listings, reservations and conversations are kept, and it stays in
+    `GET /v1/workspaces` with `active: false` and `deactivatedAt`. Nothing is changed on the channels
+    themselves. Calling it again is safe. Undo it with `POST /v1/workspaces/{workspaceId}/reactivate`.
+    Workspace names don't have to be unique; the `workspaceId` (or your own `externalRef`) identifies a
+    workspace.
 
     Args:
         workspace_id (str):
@@ -206,12 +209,13 @@ async def asyncio(
     """ Deactivate a workspace
 
      Offboard one of your customers. Disconnects every account still connected in the sub-workspace
-    (Airbnb hosts, Booking.com properties, Vrbo sign-ins, PMSs), deactivates its listings so they stop
-    counting toward your plan, and marks the workspace inactive. Nothing is deleted: its listings,
-    reservations and conversations are kept, and it stays in `GET /v1/workspaces` with `active: false`
-    and `deactivatedAt`. Nothing is changed on the channels themselves. Calling it again is safe. Undo
-    it with `POST /v1/workspaces/{workspaceId}/reactivate`. Workspace names don't have to be unique; the
-    `workspaceId` (or your own `externalRef`) identifies a workspace.
+    (Airbnb hosts, Booking.com properties, Booking.com Extranet logins, Vrbo sign-ins, Expedia logins,
+    PMSs), deactivates its listings so they stop counting toward your plan, and marks the workspace
+    inactive. Nothing is deleted: its listings, reservations and conversations are kept, and it stays in
+    `GET /v1/workspaces` with `active: false` and `deactivatedAt`. Nothing is changed on the channels
+    themselves. Calling it again is safe. Undo it with `POST /v1/workspaces/{workspaceId}/reactivate`.
+    Workspace names don't have to be unique; the `workspaceId` (or your own `externalRef`) identifies a
+    workspace.
 
     Args:
         workspace_id (str):

@@ -9,6 +9,7 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.error import Error
+from ...models.list_workspaces_active import ListWorkspacesActive
 from ...models.list_workspaces_response_200 import ListWorkspacesResponse200
 from ...types import UNSET, Unset
 from typing import cast
@@ -20,6 +21,7 @@ def _get_kwargs(
     limit: int | Unset = 25,
     cursor: str | Unset = UNSET,
     external_ref: str | Unset = UNSET,
+    active: ListWorkspacesActive | Unset = ListWorkspacesActive.TRUE,
 
 ) -> dict[str, Any]:
     
@@ -33,6 +35,12 @@ def _get_kwargs(
     params["cursor"] = cursor
 
     params["externalRef"] = external_ref
+
+    json_active: str | Unset = UNSET
+    if not isinstance(active, Unset):
+        json_active = active.value
+
+    params["active"] = json_active
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -99,6 +107,7 @@ def sync_detailed(
     limit: int | Unset = 25,
     cursor: str | Unset = UNSET,
     external_ref: str | Unset = UNSET,
+    active: ListWorkspacesActive | Unset = ListWorkspacesActive.TRUE,
 
 ) -> Response[Error | ListWorkspacesResponse200]:
     """ List workspaces
@@ -108,10 +117,16 @@ def sync_detailed(
     sending its `workspaceId` as `X-Workspace-Id`. Its webhook events arrive on your own webhook
     endpoints, tagged with `workspaceId`. Page with `pagination.nextCursor`.
 
+    **Deactivated workspaces are hidden by default** (changed 2026-12-15; before then every workspace
+    was listed). Pass `?active=false` to list only deactivated workspaces, or `?active=all` to list
+    both. A lookup by `externalRef` without `active` still finds a deactivated workspace. The filter
+    applies before paging, so `pagination.total` and `nextCursor` count only the workspaces that match.
+
     Args:
         limit (int | Unset):  Default: 25.
         cursor (str | Unset):
         external_ref (str | Unset):
+        active (ListWorkspacesActive | Unset):  Default: ListWorkspacesActive.TRUE.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -126,6 +141,7 @@ def sync_detailed(
         limit=limit,
 cursor=cursor,
 external_ref=external_ref,
+active=active,
 
     )
 
@@ -141,6 +157,7 @@ def sync(
     limit: int | Unset = 25,
     cursor: str | Unset = UNSET,
     external_ref: str | Unset = UNSET,
+    active: ListWorkspacesActive | Unset = ListWorkspacesActive.TRUE,
 
 ) -> Error | ListWorkspacesResponse200 | None:
     """ List workspaces
@@ -150,10 +167,16 @@ def sync(
     sending its `workspaceId` as `X-Workspace-Id`. Its webhook events arrive on your own webhook
     endpoints, tagged with `workspaceId`. Page with `pagination.nextCursor`.
 
+    **Deactivated workspaces are hidden by default** (changed 2026-12-15; before then every workspace
+    was listed). Pass `?active=false` to list only deactivated workspaces, or `?active=all` to list
+    both. A lookup by `externalRef` without `active` still finds a deactivated workspace. The filter
+    applies before paging, so `pagination.total` and `nextCursor` count only the workspaces that match.
+
     Args:
         limit (int | Unset):  Default: 25.
         cursor (str | Unset):
         external_ref (str | Unset):
+        active (ListWorkspacesActive | Unset):  Default: ListWorkspacesActive.TRUE.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -169,6 +192,7 @@ def sync(
 limit=limit,
 cursor=cursor,
 external_ref=external_ref,
+active=active,
 
     ).parsed
 
@@ -178,6 +202,7 @@ async def asyncio_detailed(
     limit: int | Unset = 25,
     cursor: str | Unset = UNSET,
     external_ref: str | Unset = UNSET,
+    active: ListWorkspacesActive | Unset = ListWorkspacesActive.TRUE,
 
 ) -> Response[Error | ListWorkspacesResponse200]:
     """ List workspaces
@@ -187,10 +212,16 @@ async def asyncio_detailed(
     sending its `workspaceId` as `X-Workspace-Id`. Its webhook events arrive on your own webhook
     endpoints, tagged with `workspaceId`. Page with `pagination.nextCursor`.
 
+    **Deactivated workspaces are hidden by default** (changed 2026-12-15; before then every workspace
+    was listed). Pass `?active=false` to list only deactivated workspaces, or `?active=all` to list
+    both. A lookup by `externalRef` without `active` still finds a deactivated workspace. The filter
+    applies before paging, so `pagination.total` and `nextCursor` count only the workspaces that match.
+
     Args:
         limit (int | Unset):  Default: 25.
         cursor (str | Unset):
         external_ref (str | Unset):
+        active (ListWorkspacesActive | Unset):  Default: ListWorkspacesActive.TRUE.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -205,6 +236,7 @@ async def asyncio_detailed(
         limit=limit,
 cursor=cursor,
 external_ref=external_ref,
+active=active,
 
     )
 
@@ -220,6 +252,7 @@ async def asyncio(
     limit: int | Unset = 25,
     cursor: str | Unset = UNSET,
     external_ref: str | Unset = UNSET,
+    active: ListWorkspacesActive | Unset = ListWorkspacesActive.TRUE,
 
 ) -> Error | ListWorkspacesResponse200 | None:
     """ List workspaces
@@ -229,10 +262,16 @@ async def asyncio(
     sending its `workspaceId` as `X-Workspace-Id`. Its webhook events arrive on your own webhook
     endpoints, tagged with `workspaceId`. Page with `pagination.nextCursor`.
 
+    **Deactivated workspaces are hidden by default** (changed 2026-12-15; before then every workspace
+    was listed). Pass `?active=false` to list only deactivated workspaces, or `?active=all` to list
+    both. A lookup by `externalRef` without `active` still finds a deactivated workspace. The filter
+    applies before paging, so `pagination.total` and `nextCursor` count only the workspaces that match.
+
     Args:
         limit (int | Unset):  Default: 25.
         cursor (str | Unset):
         external_ref (str | Unset):
+        active (ListWorkspacesActive | Unset):  Default: ListWorkspacesActive.TRUE.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -248,5 +287,6 @@ async def asyncio(
 limit=limit,
 cursor=cursor,
 external_ref=external_ref,
+active=active,
 
     )).parsed

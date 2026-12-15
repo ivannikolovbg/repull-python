@@ -79,7 +79,10 @@ def sync_detailed(
     """ Update webhook subscription
 
      Update url, description, events, workspaceIds, or status (active|paused). Re-enabling clears
-    `consecutiveFailures` and `disabledAt`.
+    `consecutiveFailures` and `disabledAt`. Endpoints are managed on your main workspace: a call with
+    `X-Workspace-Id` is answered `422 invalid_params` (`field: X-Workspace-Id`). An endpoint saved
+    inside a sub-workspace before this rule receives nothing; delete it with the same `X-Workspace-Id`
+    and create it on your main workspace with `workspaceIds`.
 
     Args:
         id (UUID):
@@ -116,7 +119,10 @@ def sync(
     """ Update webhook subscription
 
      Update url, description, events, workspaceIds, or status (active|paused). Re-enabling clears
-    `consecutiveFailures` and `disabledAt`.
+    `consecutiveFailures` and `disabledAt`. Endpoints are managed on your main workspace: a call with
+    `X-Workspace-Id` is answered `422 invalid_params` (`field: X-Workspace-Id`). An endpoint saved
+    inside a sub-workspace before this rule receives nothing; delete it with the same `X-Workspace-Id`
+    and create it on your main workspace with `workspaceIds`.
 
     Args:
         id (UUID):
@@ -148,7 +154,10 @@ async def asyncio_detailed(
     """ Update webhook subscription
 
      Update url, description, events, workspaceIds, or status (active|paused). Re-enabling clears
-    `consecutiveFailures` and `disabledAt`.
+    `consecutiveFailures` and `disabledAt`. Endpoints are managed on your main workspace: a call with
+    `X-Workspace-Id` is answered `422 invalid_params` (`field: X-Workspace-Id`). An endpoint saved
+    inside a sub-workspace before this rule receives nothing; delete it with the same `X-Workspace-Id`
+    and create it on your main workspace with `workspaceIds`.
 
     Args:
         id (UUID):
@@ -185,7 +194,10 @@ async def asyncio(
     """ Update webhook subscription
 
      Update url, description, events, workspaceIds, or status (active|paused). Re-enabling clears
-    `consecutiveFailures` and `disabledAt`.
+    `consecutiveFailures` and `disabledAt`. Endpoints are managed on your main workspace: a call with
+    `X-Workspace-Id` is answered `422 invalid_params` (`field: X-Workspace-Id`). An endpoint saved
+    inside a sub-workspace before this rule receives nothing; delete it with the same `X-Workspace-Id`
+    and create it on your main workspace with `workspaceIds`.
 
     Args:
         id (UUID):

@@ -1572,6 +1572,7 @@ from .list_vrbo_transactions_response_200_data_item_payout import ListVrboTransa
 from .list_vrbo_transactions_response_200_data_item_status import ListVrboTransactionsResponse200DataItemStatus
 from .list_vrbo_transactions_status import ListVrboTransactionsStatus
 from .list_webhook_deliveries_status import ListWebhookDeliveriesStatus
+from .list_workspaces_active import ListWorkspacesActive
 from .list_workspaces_response_200 import ListWorkspacesResponse200
 from .list_workspaces_response_200_pagination import ListWorkspacesResponse200Pagination
 from .listing import Listing
@@ -4823,6 +4824,7 @@ __all__ = (
     "ListVrboTransactionsResponse200DataItemStatus",
     "ListVrboTransactionsStatus",
     "ListWebhookDeliveriesStatus",
+    "ListWorkspacesActive",
     "ListWorkspacesResponse200",
     "ListWorkspacesResponse200Pagination",
     "MapAirbnbListingRequest",
