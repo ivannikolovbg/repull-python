@@ -9,6 +9,7 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.error import Error
+from ...models.list_listing_promotions_status import ListListingPromotionsStatus
 from ...models.promotion_list_response import PromotionListResponse
 from ...types import UNSET, Unset
 from typing import cast
@@ -19,6 +20,7 @@ def _get_kwargs(
     id: int,
     *,
     refresh: bool | Unset = UNSET,
+    status: ListListingPromotionsStatus | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -28,6 +30,12 @@ def _get_kwargs(
     params: dict[str, Any] = {}
 
     params["refresh"] = refresh
+
+    json_status: str | Unset = UNSET
+    if not isinstance(status, Unset):
+        json_status = status.value
+
+    params["status"] = json_status
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -100,14 +108,18 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     refresh: bool | Unset = UNSET,
+    status: ListListingPromotionsStatus | Unset = UNSET,
 
 ) -> Response[Error | PromotionListResponse]:
     """ List a listing's promotions
 
      Airbnb and Booking.com promotions on the listing, in one model. Includes Airbnb promotions running
     or available (the new listing promotion shows as `eligible` when the listing qualifies), Airbnb
-    Custom promotions seen on bookings (read-only — they override your prices on Airbnb), and
-    Booking.com promotions covering the listing's room, including deactivated ones.
+    Custom promotions (read-only — they override your prices on Airbnb), and Booking.com promotions
+    covering the listing's room, including deactivated ones. Airbnb promotions you removed are disabled,
+    not deleted: list them with `status=disabled`. Each Airbnb promotion's `usage.lastAppliedAt` /
+    `lastAppliedAmount` come from the latest booking that names it, and the top-rated guests and mobile-
+    only discounts carry `blackoutDates` and `blackoutQuota`.
 
     Pass `refresh=true` to re-read the channels first; otherwise the stored copy is returned (kept
     current by Airbnb's notifications and a sync every 30 minutes).
@@ -118,6 +130,7 @@ def sync_detailed(
     Args:
         id (int):
         refresh (bool | Unset):
+        status (ListListingPromotionsStatus | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -131,6 +144,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         id=id,
 refresh=refresh,
+status=status,
 
     )
 
@@ -145,14 +159,18 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     refresh: bool | Unset = UNSET,
+    status: ListListingPromotionsStatus | Unset = UNSET,
 
 ) -> Error | PromotionListResponse | None:
     """ List a listing's promotions
 
      Airbnb and Booking.com promotions on the listing, in one model. Includes Airbnb promotions running
     or available (the new listing promotion shows as `eligible` when the listing qualifies), Airbnb
-    Custom promotions seen on bookings (read-only — they override your prices on Airbnb), and
-    Booking.com promotions covering the listing's room, including deactivated ones.
+    Custom promotions (read-only — they override your prices on Airbnb), and Booking.com promotions
+    covering the listing's room, including deactivated ones. Airbnb promotions you removed are disabled,
+    not deleted: list them with `status=disabled`. Each Airbnb promotion's `usage.lastAppliedAt` /
+    `lastAppliedAmount` come from the latest booking that names it, and the top-rated guests and mobile-
+    only discounts carry `blackoutDates` and `blackoutQuota`.
 
     Pass `refresh=true` to re-read the channels first; otherwise the stored copy is returned (kept
     current by Airbnb's notifications and a sync every 30 minutes).
@@ -163,6 +181,7 @@ def sync(
     Args:
         id (int):
         refresh (bool | Unset):
+        status (ListListingPromotionsStatus | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -177,6 +196,7 @@ def sync(
         id=id,
 client=client,
 refresh=refresh,
+status=status,
 
     ).parsed
 
@@ -185,14 +205,18 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     refresh: bool | Unset = UNSET,
+    status: ListListingPromotionsStatus | Unset = UNSET,
 
 ) -> Response[Error | PromotionListResponse]:
     """ List a listing's promotions
 
      Airbnb and Booking.com promotions on the listing, in one model. Includes Airbnb promotions running
     or available (the new listing promotion shows as `eligible` when the listing qualifies), Airbnb
-    Custom promotions seen on bookings (read-only — they override your prices on Airbnb), and
-    Booking.com promotions covering the listing's room, including deactivated ones.
+    Custom promotions (read-only — they override your prices on Airbnb), and Booking.com promotions
+    covering the listing's room, including deactivated ones. Airbnb promotions you removed are disabled,
+    not deleted: list them with `status=disabled`. Each Airbnb promotion's `usage.lastAppliedAt` /
+    `lastAppliedAmount` come from the latest booking that names it, and the top-rated guests and mobile-
+    only discounts carry `blackoutDates` and `blackoutQuota`.
 
     Pass `refresh=true` to re-read the channels first; otherwise the stored copy is returned (kept
     current by Airbnb's notifications and a sync every 30 minutes).
@@ -203,6 +227,7 @@ async def asyncio_detailed(
     Args:
         id (int):
         refresh (bool | Unset):
+        status (ListListingPromotionsStatus | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -216,6 +241,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         id=id,
 refresh=refresh,
+status=status,
 
     )
 
@@ -230,14 +256,18 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     refresh: bool | Unset = UNSET,
+    status: ListListingPromotionsStatus | Unset = UNSET,
 
 ) -> Error | PromotionListResponse | None:
     """ List a listing's promotions
 
      Airbnb and Booking.com promotions on the listing, in one model. Includes Airbnb promotions running
     or available (the new listing promotion shows as `eligible` when the listing qualifies), Airbnb
-    Custom promotions seen on bookings (read-only — they override your prices on Airbnb), and
-    Booking.com promotions covering the listing's room, including deactivated ones.
+    Custom promotions (read-only — they override your prices on Airbnb), and Booking.com promotions
+    covering the listing's room, including deactivated ones. Airbnb promotions you removed are disabled,
+    not deleted: list them with `status=disabled`. Each Airbnb promotion's `usage.lastAppliedAt` /
+    `lastAppliedAmount` come from the latest booking that names it, and the top-rated guests and mobile-
+    only discounts carry `blackoutDates` and `blackoutQuota`.
 
     Pass `refresh=true` to re-read the channels first; otherwise the stored copy is returned (kept
     current by Airbnb's notifications and a sync every 30 minutes).
@@ -248,6 +278,7 @@ async def asyncio(
     Args:
         id (int):
         refresh (bool | Unset):
+        status (ListListingPromotionsStatus | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -262,5 +293,6 @@ async def asyncio(
         id=id,
 client=client,
 refresh=refresh,
+status=status,
 
     )).parsed

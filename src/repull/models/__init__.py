@@ -1533,6 +1533,7 @@ from .list_inquiries_status import ListInquiriesStatus
 from .list_kv_response_200 import ListKvResponse200
 from .list_kv_response_200_data_item import ListKvResponse200DataItem
 from .list_kv_response_200_pagination import ListKvResponse200Pagination
+from .list_listing_promotions_status import ListListingPromotionsStatus
 from .list_listing_units_response_200 import ListListingUnitsResponse200
 from .list_listing_units_response_200_data_item import ListListingUnitsResponse200DataItem
 from .list_listings_status import ListListingsStatus
@@ -1865,6 +1866,8 @@ from .preview_conversation_special_offer_response_200_guests_type_0 import Previ
 from .preview_conversation_special_offer_response_200_lines_item import PreviewConversationSpecialOfferResponse200LinesItem
 from .promotion import Promotion
 from .promotion_applies_to_type_0 import PromotionAppliesToType0
+from .promotion_blackout_dates_change import PromotionBlackoutDatesChange
+from .promotion_blackout_quota_item import PromotionBlackoutQuotaItem
 from .promotion_bulk_request import PromotionBulkRequest
 from .promotion_bulk_request_action import PromotionBulkRequestAction
 from .promotion_bulk_response import PromotionBulkResponse
@@ -2127,6 +2130,8 @@ from .reservation_pms_outcome_quote import ReservationPmsOutcomeQuote
 from .reservation_pms_section_error import ReservationPmsSectionError
 from .reservation_primary_guest import ReservationPrimaryGuest
 from .reservation_promotion import ReservationPromotion
+from .reservation_promotion_line import ReservationPromotionLine
+from .reservation_promotion_line_promotion_type import ReservationPromotionLinePromotionType
 from .reservation_quote_request import ReservationQuoteRequest
 from .reservation_quote_response import ReservationQuoteResponse
 from .reservation_quote_response_breakdown_type_0 import ReservationQuoteResponseBreakdownType0
@@ -4779,6 +4784,7 @@ __all__ = (
     "ListKvResponse200",
     "ListKvResponse200DataItem",
     "ListKvResponse200Pagination",
+    "ListListingPromotionsStatus",
     "ListListingsStatus",
     "ListListingUnitsResponse200",
     "ListListingUnitsResponse200DataItem",
@@ -4935,6 +4941,8 @@ __all__ = (
     "PreviewConversationSpecialOfferResponse200LinesItem",
     "Promotion",
     "PromotionAppliesToType0",
+    "PromotionBlackoutDatesChange",
+    "PromotionBlackoutQuotaItem",
     "PromotionBulkRequest",
     "PromotionBulkRequestAction",
     "PromotionBulkResponse",
@@ -5197,6 +5205,8 @@ __all__ = (
     "ReservationPmsSectionError",
     "ReservationPrimaryGuest",
     "ReservationPromotion",
+    "ReservationPromotionLine",
+    "ReservationPromotionLinePromotionType",
     "ReservationQuoteRequest",
     "ReservationQuoteResponse",
     "ReservationQuoteResponseBreakdownType0",

@@ -123,10 +123,21 @@ def sync_detailed(
 ) -> Response[Any | Error | PromotionResponse]:
     """ Change a promotion
 
-     Booking.com promotions only — Airbnb's have nothing to change. `rules`, when sent, replaces the
-    promotion's rules whole. A promotion that also covers other listings' rooms changes for them too, so
-    it needs `confirmShared: true` (otherwise `409 promotion_shared_promotion`). Promotions that come
-    from the listing's weekly or monthly discount are changed in its pricing settings.
+     Booking.com promotions, and blackout dates on Airbnb discounts. **Airbnb blackout dates:** on the
+    top-rated guests and mobile-only discounts, send `blackoutDates: { add: [...], remove: [...] }`
+    (YYYY-MM-DD) alone. Airbnb allows 30 blackout dates per discount, listing and calendar year (no
+    rollover; a removed date frees its place); dates must be from today and at most 2 years ahead; dates
+    that already have bookings are fine. The answer is the promotion read back from Airbnb, with
+    `blackoutDates` and `blackoutQuota` per year. Over the quota: `422
+    promotion_blackout_quota_exceeded` with `remaining` per year, and nothing is changed; a past date:
+    `422 promotion_blackout_date_in_past`; over 2 years ahead: `422 promotion_blackout_date_too_far`.
+    Airbnb Custom promotions are refused with `422 promotion_channel_managed`. Other Airbnb promotions
+    have nothing to change.
+
+    **Booking.com:** `rules`, when sent, replaces the promotion's rules whole. A promotion that also
+    covers other listings' rooms changes for them too, so it needs `confirmShared: true` (otherwise `409
+    promotion_shared_promotion`). Promotions that come from the listing's weekly or monthly discount are
+    changed in its pricing settings.
 
     A request a channel can't take is refused with `422` and a `promotion_*` code; the message names the
     channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes
@@ -172,10 +183,21 @@ def sync(
 ) -> Any | Error | PromotionResponse | None:
     """ Change a promotion
 
-     Booking.com promotions only — Airbnb's have nothing to change. `rules`, when sent, replaces the
-    promotion's rules whole. A promotion that also covers other listings' rooms changes for them too, so
-    it needs `confirmShared: true` (otherwise `409 promotion_shared_promotion`). Promotions that come
-    from the listing's weekly or monthly discount are changed in its pricing settings.
+     Booking.com promotions, and blackout dates on Airbnb discounts. **Airbnb blackout dates:** on the
+    top-rated guests and mobile-only discounts, send `blackoutDates: { add: [...], remove: [...] }`
+    (YYYY-MM-DD) alone. Airbnb allows 30 blackout dates per discount, listing and calendar year (no
+    rollover; a removed date frees its place); dates must be from today and at most 2 years ahead; dates
+    that already have bookings are fine. The answer is the promotion read back from Airbnb, with
+    `blackoutDates` and `blackoutQuota` per year. Over the quota: `422
+    promotion_blackout_quota_exceeded` with `remaining` per year, and nothing is changed; a past date:
+    `422 promotion_blackout_date_in_past`; over 2 years ahead: `422 promotion_blackout_date_too_far`.
+    Airbnb Custom promotions are refused with `422 promotion_channel_managed`. Other Airbnb promotions
+    have nothing to change.
+
+    **Booking.com:** `rules`, when sent, replaces the promotion's rules whole. A promotion that also
+    covers other listings' rooms changes for them too, so it needs `confirmShared: true` (otherwise `409
+    promotion_shared_promotion`). Promotions that come from the listing's weekly or monthly discount are
+    changed in its pricing settings.
 
     A request a channel can't take is refused with `422` and a `promotion_*` code; the message names the
     channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes
@@ -216,10 +238,21 @@ async def asyncio_detailed(
 ) -> Response[Any | Error | PromotionResponse]:
     """ Change a promotion
 
-     Booking.com promotions only — Airbnb's have nothing to change. `rules`, when sent, replaces the
-    promotion's rules whole. A promotion that also covers other listings' rooms changes for them too, so
-    it needs `confirmShared: true` (otherwise `409 promotion_shared_promotion`). Promotions that come
-    from the listing's weekly or monthly discount are changed in its pricing settings.
+     Booking.com promotions, and blackout dates on Airbnb discounts. **Airbnb blackout dates:** on the
+    top-rated guests and mobile-only discounts, send `blackoutDates: { add: [...], remove: [...] }`
+    (YYYY-MM-DD) alone. Airbnb allows 30 blackout dates per discount, listing and calendar year (no
+    rollover; a removed date frees its place); dates must be from today and at most 2 years ahead; dates
+    that already have bookings are fine. The answer is the promotion read back from Airbnb, with
+    `blackoutDates` and `blackoutQuota` per year. Over the quota: `422
+    promotion_blackout_quota_exceeded` with `remaining` per year, and nothing is changed; a past date:
+    `422 promotion_blackout_date_in_past`; over 2 years ahead: `422 promotion_blackout_date_too_far`.
+    Airbnb Custom promotions are refused with `422 promotion_channel_managed`. Other Airbnb promotions
+    have nothing to change.
+
+    **Booking.com:** `rules`, when sent, replaces the promotion's rules whole. A promotion that also
+    covers other listings' rooms changes for them too, so it needs `confirmShared: true` (otherwise `409
+    promotion_shared_promotion`). Promotions that come from the listing's weekly or monthly discount are
+    changed in its pricing settings.
 
     A request a channel can't take is refused with `422` and a `promotion_*` code; the message names the
     channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes
@@ -265,10 +298,21 @@ async def asyncio(
 ) -> Any | Error | PromotionResponse | None:
     """ Change a promotion
 
-     Booking.com promotions only — Airbnb's have nothing to change. `rules`, when sent, replaces the
-    promotion's rules whole. A promotion that also covers other listings' rooms changes for them too, so
-    it needs `confirmShared: true` (otherwise `409 promotion_shared_promotion`). Promotions that come
-    from the listing's weekly or monthly discount are changed in its pricing settings.
+     Booking.com promotions, and blackout dates on Airbnb discounts. **Airbnb blackout dates:** on the
+    top-rated guests and mobile-only discounts, send `blackoutDates: { add: [...], remove: [...] }`
+    (YYYY-MM-DD) alone. Airbnb allows 30 blackout dates per discount, listing and calendar year (no
+    rollover; a removed date frees its place); dates must be from today and at most 2 years ahead; dates
+    that already have bookings are fine. The answer is the promotion read back from Airbnb, with
+    `blackoutDates` and `blackoutQuota` per year. Over the quota: `422
+    promotion_blackout_quota_exceeded` with `remaining` per year, and nothing is changed; a past date:
+    `422 promotion_blackout_date_in_past`; over 2 years ahead: `422 promotion_blackout_date_too_far`.
+    Airbnb Custom promotions are refused with `422 promotion_channel_managed`. Other Airbnb promotions
+    have nothing to change.
+
+    **Booking.com:** `rules`, when sent, replaces the promotion's rules whole. A promotion that also
+    covers other listings' rooms changes for them too, so it needs `confirmShared: true` (otherwise `409
+    promotion_shared_promotion`). Promotions that come from the listing's weekly or monthly discount are
+    changed in its pricing settings.
 
     A request a channel can't take is refused with `422` and a `promotion_*` code; the message names the
     channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes

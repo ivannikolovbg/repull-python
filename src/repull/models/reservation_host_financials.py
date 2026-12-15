@@ -13,6 +13,7 @@ from typing import cast
 
 if TYPE_CHECKING:
   from ..models.reservation_money_line import ReservationMoneyLine
+  from ..models.reservation_promotion_line import ReservationPromotionLine
 
 
 
@@ -35,6 +36,8 @@ class ReservationHostFinancials:
             accommodation (float | Unset): Accommodation subtotal before fees, taxes and discounts. Example: 485.
             discounts (list[ReservationMoneyLine] | Unset): Discounts applied to the stay (length-of-stay, non-refundable,
                 promotional). Amounts are positive magnitudes of the reduction.
+            promotions (list[ReservationPromotionLine] | Unset): Each channel promotion applied to the stay, by its id
+                (Airbnb bookings made since December 2026). Informational: the same money is already in `discounts`.
             guest_fees (list[ReservationMoneyLine] | Unset): The guest-side platform service fee as it appears on the host
                 statement. Present only on channels that report it (Airbnb).
             host_fees (list[ReservationMoneyLine] | Unset): Fees the channel charged the HOST — host service fee /
@@ -48,6 +51,7 @@ class ReservationHostFinancials:
 
     accommodation: float | Unset = UNSET
     discounts: list[ReservationMoneyLine] | Unset = UNSET
+    promotions: list[ReservationPromotionLine] | Unset = UNSET
     guest_fees: list[ReservationMoneyLine] | Unset = UNSET
     host_fees: list[ReservationMoneyLine] | Unset = UNSET
     taxes: list[ReservationMoneyLine] | Unset = UNSET
@@ -60,6 +64,7 @@ class ReservationHostFinancials:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.reservation_money_line import ReservationMoneyLine
+        from ..models.reservation_promotion_line import ReservationPromotionLine
         accommodation = self.accommodation
 
         discounts: list[dict[str, Any]] | Unset = UNSET
@@ -68,6 +73,15 @@ class ReservationHostFinancials:
             for discounts_item_data in self.discounts:
                 discounts_item = discounts_item_data.to_dict()
                 discounts.append(discounts_item)
+
+
+
+        promotions: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.promotions, Unset):
+            promotions = []
+            for promotions_item_data in self.promotions:
+                promotions_item = promotions_item_data.to_dict()
+                promotions.append(promotions_item)
 
 
 
@@ -109,6 +123,8 @@ class ReservationHostFinancials:
             field_dict["accommodation"] = accommodation
         if discounts is not UNSET:
             field_dict["discounts"] = discounts
+        if promotions is not UNSET:
+            field_dict["promotions"] = promotions
         if guest_fees is not UNSET:
             field_dict["guestFees"] = guest_fees
         if host_fees is not UNSET:
@@ -125,6 +141,7 @@ class ReservationHostFinancials:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.reservation_money_line import ReservationMoneyLine
+        from ..models.reservation_promotion_line import ReservationPromotionLine
         d = dict(src_dict)
         accommodation = d.pop("accommodation", UNSET)
 
@@ -138,6 +155,18 @@ class ReservationHostFinancials:
 
 
                 discounts.append(discounts_item)
+
+
+        _promotions = d.pop("promotions", UNSET)
+        promotions: list[ReservationPromotionLine] | Unset = UNSET
+        if _promotions is not UNSET:
+            promotions = []
+            for promotions_item_data in _promotions:
+                promotions_item = ReservationPromotionLine.from_dict(promotions_item_data)
+
+
+
+                promotions.append(promotions_item)
 
 
         _guest_fees = d.pop("guestFees", UNSET)
@@ -181,6 +210,7 @@ class ReservationHostFinancials:
         reservation_host_financials = cls(
             accommodation=accommodation,
             discounts=discounts,
+            promotions=promotions,
             guest_fees=guest_fees,
             host_fees=host_fees,
             taxes=taxes,

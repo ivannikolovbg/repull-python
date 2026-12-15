@@ -41,8 +41,11 @@ class PromotionRules:
             early_booker_days (int | Unset):
             min_nights (int | Unset):
             non_refundable (bool | Unset):
-            blackout_dates (list[datetime.date] | Unset): Airbnb — not yet available.
-            blackout_dates_quota (PromotionRulesBlackoutDatesQuota | Unset):
+            blackout_dates (list[datetime.date] | Unset): Airbnb top-rated guests and mobile-only discounts, as read (prefer
+                the promotion’s top-level `blackoutDates`). Not taken on create — set them with `PATCH` and `blackoutDates: {
+                add, remove }`.
+            blackout_dates_quota (PromotionRulesBlackoutDatesQuota | Unset): Airbnb’s own quota answer. Prefer the
+                promotion’s `blackoutQuota`, per year.
      """
 
     campaign: str | Unset = UNSET

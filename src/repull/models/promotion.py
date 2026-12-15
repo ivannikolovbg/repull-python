@@ -20,6 +20,7 @@ import datetime
 
 if TYPE_CHECKING:
   from ..models.promotion_applies_to_type_0 import PromotionAppliesToType0
+  from ..models.promotion_blackout_quota_item import PromotionBlackoutQuotaItem
   from ..models.promotion_discount import PromotionDiscount
   from ..models.promotion_rules import PromotionRules
   from ..models.promotion_usage_type_0 import PromotionUsageType0
@@ -67,6 +68,10 @@ class Promotion:
             usage (None | PromotionUsageType0 | Unset):
             expires_at (datetime.datetime | None | Unset):
             synced_at (datetime.datetime | Unset):
+            blackout_dates (list[datetime.date] | Unset): Airbnb top-rated guests and mobile-only discounts only: the dates
+                the discount skips, sorted. Change them with `PATCH` and `blackoutDates: { add, remove }`.
+            blackout_quota (list[PromotionBlackoutQuotaItem] | Unset): With `blackoutDates`: Airbnb’s quota of 30 dates per
+                calendar year, for this year and the next two.
      """
 
     id: str | Unset = UNSET
@@ -88,6 +93,8 @@ class Promotion:
     usage: None | PromotionUsageType0 | Unset = UNSET
     expires_at: datetime.datetime | None | Unset = UNSET
     synced_at: datetime.datetime | Unset = UNSET
+    blackout_dates: list[datetime.date] | Unset = UNSET
+    blackout_quota: list[PromotionBlackoutQuotaItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -96,6 +103,7 @@ class Promotion:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.promotion_applies_to_type_0 import PromotionAppliesToType0
+        from ..models.promotion_blackout_quota_item import PromotionBlackoutQuotaItem
         from ..models.promotion_discount import PromotionDiscount
         from ..models.promotion_rules import PromotionRules
         from ..models.promotion_usage_type_0 import PromotionUsageType0
@@ -180,6 +188,24 @@ class Promotion:
         if not isinstance(self.synced_at, Unset):
             synced_at = self.synced_at.isoformat()
 
+        blackout_dates: list[str] | Unset = UNSET
+        if not isinstance(self.blackout_dates, Unset):
+            blackout_dates = []
+            for blackout_dates_item_data in self.blackout_dates:
+                blackout_dates_item = blackout_dates_item_data.isoformat()
+                blackout_dates.append(blackout_dates_item)
+
+
+
+        blackout_quota: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.blackout_quota, Unset):
+            blackout_quota = []
+            for blackout_quota_item_data in self.blackout_quota:
+                blackout_quota_item = blackout_quota_item_data.to_dict()
+                blackout_quota.append(blackout_quota_item)
+
+
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -223,6 +249,10 @@ class Promotion:
             field_dict["expiresAt"] = expires_at
         if synced_at is not UNSET:
             field_dict["syncedAt"] = synced_at
+        if blackout_dates is not UNSET:
+            field_dict["blackoutDates"] = blackout_dates
+        if blackout_quota is not UNSET:
+            field_dict["blackoutQuota"] = blackout_quota
 
         return field_dict
 
@@ -231,6 +261,7 @@ class Promotion:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.promotion_applies_to_type_0 import PromotionAppliesToType0
+        from ..models.promotion_blackout_quota_item import PromotionBlackoutQuotaItem
         from ..models.promotion_discount import PromotionDiscount
         from ..models.promotion_rules import PromotionRules
         from ..models.promotion_usage_type_0 import PromotionUsageType0
@@ -399,6 +430,30 @@ class Promotion:
 
 
 
+        _blackout_dates = d.pop("blackoutDates", UNSET)
+        blackout_dates: list[datetime.date] | Unset = UNSET
+        if _blackout_dates is not UNSET:
+            blackout_dates = []
+            for blackout_dates_item_data in _blackout_dates:
+                blackout_dates_item = isoparse(blackout_dates_item_data).date()
+
+
+
+                blackout_dates.append(blackout_dates_item)
+
+
+        _blackout_quota = d.pop("blackoutQuota", UNSET)
+        blackout_quota: list[PromotionBlackoutQuotaItem] | Unset = UNSET
+        if _blackout_quota is not UNSET:
+            blackout_quota = []
+            for blackout_quota_item_data in _blackout_quota:
+                blackout_quota_item = PromotionBlackoutQuotaItem.from_dict(blackout_quota_item_data)
+
+
+
+                blackout_quota.append(blackout_quota_item)
+
+
         promotion = cls(
             id=id,
             listing_id=listing_id,
@@ -419,6 +474,8 @@ class Promotion:
             usage=usage,
             expires_at=expires_at,
             synced_at=synced_at,
+            blackout_dates=blackout_dates,
+            blackout_quota=blackout_quota,
         )
 
 

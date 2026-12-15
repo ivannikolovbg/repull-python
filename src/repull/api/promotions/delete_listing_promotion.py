@@ -113,9 +113,11 @@ def sync_detailed(
 ) -> Response[Any | Error | PromotionDeleteResponse]:
     """ Remove a promotion from a listing
 
-     Airbnb: ends the listing's enrolment. Booking.com: takes the listing's room off the promotion — it
-    keeps running for any other rooms it covers, and is deactivated when none are left. Airbnb Custom
-    promotions can only be ended in Airbnb.
+     Airbnb: ends the listing's enrolment. Airbnb disables the promotion rather than deleting it: it
+    keeps its id and blackout dates, lists with `GET …/promotions?status=disabled`, and adding the same
+    type again turns the same promotion (same `id`) back on. Booking.com: takes the listing's room off
+    the promotion — it keeps running for any other rooms it covers, and is deactivated when none are
+    left. Airbnb Custom promotions can only be ended in Airbnb.
 
     A request a channel can't take is refused with `422` and a `promotion_*` code; the message names the
     channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes
@@ -158,9 +160,11 @@ def sync(
 ) -> Any | Error | PromotionDeleteResponse | None:
     """ Remove a promotion from a listing
 
-     Airbnb: ends the listing's enrolment. Booking.com: takes the listing's room off the promotion — it
-    keeps running for any other rooms it covers, and is deactivated when none are left. Airbnb Custom
-    promotions can only be ended in Airbnb.
+     Airbnb: ends the listing's enrolment. Airbnb disables the promotion rather than deleting it: it
+    keeps its id and blackout dates, lists with `GET …/promotions?status=disabled`, and adding the same
+    type again turns the same promotion (same `id`) back on. Booking.com: takes the listing's room off
+    the promotion — it keeps running for any other rooms it covers, and is deactivated when none are
+    left. Airbnb Custom promotions can only be ended in Airbnb.
 
     A request a channel can't take is refused with `422` and a `promotion_*` code; the message names the
     channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes
@@ -198,9 +202,11 @@ async def asyncio_detailed(
 ) -> Response[Any | Error | PromotionDeleteResponse]:
     """ Remove a promotion from a listing
 
-     Airbnb: ends the listing's enrolment. Booking.com: takes the listing's room off the promotion — it
-    keeps running for any other rooms it covers, and is deactivated when none are left. Airbnb Custom
-    promotions can only be ended in Airbnb.
+     Airbnb: ends the listing's enrolment. Airbnb disables the promotion rather than deleting it: it
+    keeps its id and blackout dates, lists with `GET …/promotions?status=disabled`, and adding the same
+    type again turns the same promotion (same `id`) back on. Booking.com: takes the listing's room off
+    the promotion — it keeps running for any other rooms it covers, and is deactivated when none are
+    left. Airbnb Custom promotions can only be ended in Airbnb.
 
     A request a channel can't take is refused with `422` and a `promotion_*` code; the message names the
     channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes
@@ -243,9 +249,11 @@ async def asyncio(
 ) -> Any | Error | PromotionDeleteResponse | None:
     """ Remove a promotion from a listing
 
-     Airbnb: ends the listing's enrolment. Booking.com: takes the listing's room off the promotion — it
-    keeps running for any other rooms it covers, and is deactivated when none are left. Airbnb Custom
-    promotions can only be ended in Airbnb.
+     Airbnb: ends the listing's enrolment. Airbnb disables the promotion rather than deleting it: it
+    keeps its id and blackout dates, lists with `GET …/promotions?status=disabled`, and adding the same
+    type again turns the same promotion (same `id`) back on. Booking.com: takes the listing's room off
+    the promotion — it keeps running for any other rooms it covers, and is deactivated when none are
+    left. Airbnb Custom promotions can only be ended in Airbnb.
 
     A request a channel can't take is refused with `422` and a `promotion_*` code; the message names the
     channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes

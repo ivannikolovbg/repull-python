@@ -94,10 +94,12 @@ def sync_detailed(
 ) -> Response[Error | PromotionBulkResponse]:
     """ Add or remove a promotion on many listings
 
-     Applies one promotion to up to 100 listings — `add` it, or `remove` the listing's running promotion
-    of that channel and type. Each listing gets its own result with the channel's reason when refused,
-    so one refusal doesn't stop the rest. Returns `403 listing_inactive` before doing anything when any
-    listing is inactive.
+     Applies one promotion to up to 100 listings — `add` it, `remove` the listing's running promotion of
+    that channel and type, or `update` it: with `blackoutDates: { add, remove }`, set the same Airbnb
+    blackout dates on each listing's top-rated guests or mobile-only discount (30 per calendar year
+    each). Each listing gets its own result with the channel's reason when refused, so one refusal
+    doesn't stop the rest. Returns `403 listing_inactive` before doing anything when any listing is
+    inactive.
 
     Args:
         body (PromotionBulkRequest):
@@ -130,10 +132,12 @@ def sync(
 ) -> Error | PromotionBulkResponse | None:
     """ Add or remove a promotion on many listings
 
-     Applies one promotion to up to 100 listings — `add` it, or `remove` the listing's running promotion
-    of that channel and type. Each listing gets its own result with the channel's reason when refused,
-    so one refusal doesn't stop the rest. Returns `403 listing_inactive` before doing anything when any
-    listing is inactive.
+     Applies one promotion to up to 100 listings — `add` it, `remove` the listing's running promotion of
+    that channel and type, or `update` it: with `blackoutDates: { add, remove }`, set the same Airbnb
+    blackout dates on each listing's top-rated guests or mobile-only discount (30 per calendar year
+    each). Each listing gets its own result with the channel's reason when refused, so one refusal
+    doesn't stop the rest. Returns `403 listing_inactive` before doing anything when any listing is
+    inactive.
 
     Args:
         body (PromotionBulkRequest):
@@ -161,10 +165,12 @@ async def asyncio_detailed(
 ) -> Response[Error | PromotionBulkResponse]:
     """ Add or remove a promotion on many listings
 
-     Applies one promotion to up to 100 listings — `add` it, or `remove` the listing's running promotion
-    of that channel and type. Each listing gets its own result with the channel's reason when refused,
-    so one refusal doesn't stop the rest. Returns `403 listing_inactive` before doing anything when any
-    listing is inactive.
+     Applies one promotion to up to 100 listings — `add` it, `remove` the listing's running promotion of
+    that channel and type, or `update` it: with `blackoutDates: { add, remove }`, set the same Airbnb
+    blackout dates on each listing's top-rated guests or mobile-only discount (30 per calendar year
+    each). Each listing gets its own result with the channel's reason when refused, so one refusal
+    doesn't stop the rest. Returns `403 listing_inactive` before doing anything when any listing is
+    inactive.
 
     Args:
         body (PromotionBulkRequest):
@@ -197,10 +203,12 @@ async def asyncio(
 ) -> Error | PromotionBulkResponse | None:
     """ Add or remove a promotion on many listings
 
-     Applies one promotion to up to 100 listings — `add` it, or `remove` the listing's running promotion
-    of that channel and type. Each listing gets its own result with the channel's reason when refused,
-    so one refusal doesn't stop the rest. Returns `403 listing_inactive` before doing anything when any
-    listing is inactive.
+     Applies one promotion to up to 100 listings — `add` it, `remove` the listing's running promotion of
+    that channel and type, or `update` it: with `blackoutDates: { add, remove }`, set the same Airbnb
+    blackout dates on each listing's top-rated guests or mobile-only discount (30 per calendar year
+    each). Each listing gets its own result with the channel's reason when refused, so one refusal
+    doesn't stop the rest. Returns `403 listing_inactive` before doing anything when any listing is
+    inactive.
 
     Args:
         body (PromotionBulkRequest):

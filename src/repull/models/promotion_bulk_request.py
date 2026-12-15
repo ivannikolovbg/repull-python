@@ -9,9 +9,11 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..models.promotion_bulk_request_action import PromotionBulkRequestAction
+from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
+  from ..models.promotion_blackout_dates_change import PromotionBlackoutDatesChange
   from ..models.promotion_input import PromotionInput
 
 
@@ -27,13 +29,17 @@ class PromotionBulkRequest:
     """ 
         Attributes:
             listing_ids (list[int]):
-            action (PromotionBulkRequestAction):
+            action (PromotionBulkRequestAction): `update`: set `blackoutDates` on each listing’s running promotion of that
+                channel and type (Airbnb top-rated guests or mobile-only).
             promotion (PromotionInput):
+            blackout_dates (PromotionBlackoutDatesChange | Unset): Airbnb top-rated guests and mobile-only discounts:
+                blackout dates to add and remove, YYYY-MM-DD. Send alone. 30 per calendar year; from today, up to 2 years ahead.
      """
 
     listing_ids: list[int]
     action: PromotionBulkRequestAction
     promotion: PromotionInput
+    blackout_dates: PromotionBlackoutDatesChange | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -41,6 +47,7 @@ class PromotionBulkRequest:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.promotion_blackout_dates_change import PromotionBlackoutDatesChange
         from ..models.promotion_input import PromotionInput
         listing_ids = self.listing_ids
 
@@ -50,6 +57,10 @@ class PromotionBulkRequest:
 
         promotion = self.promotion.to_dict()
 
+        blackout_dates: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.blackout_dates, Unset):
+            blackout_dates = self.blackout_dates.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -58,6 +69,8 @@ class PromotionBulkRequest:
             "action": action,
             "promotion": promotion,
         })
+        if blackout_dates is not UNSET:
+            field_dict["blackoutDates"] = blackout_dates
 
         return field_dict
 
@@ -65,6 +78,7 @@ class PromotionBulkRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.promotion_blackout_dates_change import PromotionBlackoutDatesChange
         from ..models.promotion_input import PromotionInput
         d = dict(src_dict)
         listing_ids = cast(list[int], d.pop("listingIds"))
@@ -80,10 +94,21 @@ class PromotionBulkRequest:
 
 
 
+        _blackout_dates = d.pop("blackoutDates", UNSET)
+        blackout_dates: PromotionBlackoutDatesChange | Unset
+        if isinstance(_blackout_dates,  Unset):
+            blackout_dates = UNSET
+        else:
+            blackout_dates = PromotionBlackoutDatesChange.from_dict(_blackout_dates)
+
+
+
+
         promotion_bulk_request = cls(
             listing_ids=listing_ids,
             action=action,
             promotion=promotion,
+            blackout_dates=blackout_dates,
         )
 
 
