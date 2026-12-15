@@ -40,6 +40,8 @@ class ReservationMoneyLine:
             promotion_type (ReservationMoneyLinePromotionType | Unset): Discount lines only: the listing promotion that
                 produced the discount, named as in `GET /v1/listings/{id}/promotions` (Airbnb reports each applied promotion as
                 its own line). `custom` is an Airbnb Custom promotion.
+            promotion_id (str | Unset): Discount lines only: the channel’s id of the promotion behind it, when the channel
+                names it (Airbnb) — the promotion’s `externalId` in `GET /v1/listings/{id}/promotions`.
      """
 
     amount: float
@@ -49,6 +51,7 @@ class ReservationMoneyLine:
     quantity: float | Unset = UNSET
     vat: float | Unset = UNSET
     promotion_type: ReservationMoneyLinePromotionType | Unset = UNSET
+    promotion_id: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -73,6 +76,8 @@ class ReservationMoneyLine:
             promotion_type = self.promotion_type.value
 
 
+        promotion_id = self.promotion_id
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -91,6 +96,8 @@ class ReservationMoneyLine:
             field_dict["vat"] = vat
         if promotion_type is not UNSET:
             field_dict["promotionType"] = promotion_type
+        if promotion_id is not UNSET:
+            field_dict["promotionId"] = promotion_id
 
         return field_dict
 
@@ -121,6 +128,8 @@ class ReservationMoneyLine:
 
 
 
+        promotion_id = d.pop("promotionId", UNSET)
+
         reservation_money_line = cls(
             amount=amount,
             name=name,
@@ -129,6 +138,7 @@ class ReservationMoneyLine:
             quantity=quantity,
             vat=vat,
             promotion_type=promotion_type,
+            promotion_id=promotion_id,
         )
 
 

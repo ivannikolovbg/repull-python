@@ -12,6 +12,7 @@ from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
+  from ..models.promotion_blackout_dates_change import PromotionBlackoutDatesChange
   from ..models.promotion_rules import PromotionRules
 
 
@@ -31,12 +32,15 @@ class PromotionUpdateRequest:
             rules (PromotionRules | Unset): Which rules a type supports depends on the channel — see the catalog.
             confirm_shared (bool | Unset): Required when the promotion also covers other listings’ rooms — the change
                 applies to them too.
+            blackout_dates (PromotionBlackoutDatesChange | Unset): Airbnb top-rated guests and mobile-only discounts:
+                blackout dates to add and remove, YYYY-MM-DD. Send alone. 30 per calendar year; from today, up to 2 years ahead.
      """
 
     name: str | Unset = UNSET
     discount_percent: int | Unset = UNSET
     rules: PromotionRules | Unset = UNSET
     confirm_shared: bool | Unset = UNSET
+    blackout_dates: PromotionBlackoutDatesChange | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -44,6 +48,7 @@ class PromotionUpdateRequest:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.promotion_blackout_dates_change import PromotionBlackoutDatesChange
         from ..models.promotion_rules import PromotionRules
         name = self.name
 
@@ -54,6 +59,10 @@ class PromotionUpdateRequest:
             rules = self.rules.to_dict()
 
         confirm_shared = self.confirm_shared
+
+        blackout_dates: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.blackout_dates, Unset):
+            blackout_dates = self.blackout_dates.to_dict()
 
 
         field_dict: dict[str, Any] = {}
@@ -68,6 +77,8 @@ class PromotionUpdateRequest:
             field_dict["rules"] = rules
         if confirm_shared is not UNSET:
             field_dict["confirmShared"] = confirm_shared
+        if blackout_dates is not UNSET:
+            field_dict["blackoutDates"] = blackout_dates
 
         return field_dict
 
@@ -75,6 +86,7 @@ class PromotionUpdateRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.promotion_blackout_dates_change import PromotionBlackoutDatesChange
         from ..models.promotion_rules import PromotionRules
         d = dict(src_dict)
         name = d.pop("name", UNSET)
@@ -93,11 +105,22 @@ class PromotionUpdateRequest:
 
         confirm_shared = d.pop("confirmShared", UNSET)
 
+        _blackout_dates = d.pop("blackoutDates", UNSET)
+        blackout_dates: PromotionBlackoutDatesChange | Unset
+        if isinstance(_blackout_dates,  Unset):
+            blackout_dates = UNSET
+        else:
+            blackout_dates = PromotionBlackoutDatesChange.from_dict(_blackout_dates)
+
+
+
+
         promotion_update_request = cls(
             name=name,
             discount_percent=discount_percent,
             rules=rules,
             confirm_shared=confirm_shared,
+            blackout_dates=blackout_dates,
         )
 
 

@@ -33,7 +33,8 @@ class PromotionUsageType0:
             room_nights (int | Unset):
             cancellations (int | Unset):
             revenue (PromotionUsageType0Revenue | Unset):
-            last_applied_at (datetime.datetime | Unset): Airbnb Custom promotion: when it was last applied to a booking.
+            last_applied_at (datetime.datetime | Unset): Airbnb: when the latest booking (last 180 days) that names this
+                promotion was made.
             last_applied_amount (PromotionUsageType0LastAppliedAmount | Unset):
      """
 
