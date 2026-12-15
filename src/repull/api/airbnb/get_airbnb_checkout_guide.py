@@ -104,6 +104,9 @@ def sync_detailed(
     `listings_airbnb_checkout_tasks`. Returns `404` when the listing has no Airbnb connection in this
     workspace.
 
+    `contentReview` is Airbnb's review of the checkout additional requests: what it flagged and how to
+    fix it (`null` until Airbnb reviews them; full detail at `GET …/content-reviews`).
+
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
     cannot be read or changed through the API until it is activated.
 
@@ -142,6 +145,9 @@ def sync(
     `listings_airbnb_checkout_tasks`. Returns `404` when the listing has no Airbnb connection in this
     workspace.
 
+    `contentReview` is Airbnb's review of the checkout additional requests: what it flagged and how to
+    fix it (`null` until Airbnb reviews them; full detail at `GET …/content-reviews`).
+
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
     cannot be read or changed through the API until it is activated.
 
@@ -174,6 +180,9 @@ async def asyncio_detailed(
      Return the checkout tasks an Airbnb listing shows guests at departure. **Pure DB read** from
     `listings_airbnb_checkout_tasks`. Returns `404` when the listing has no Airbnb connection in this
     workspace.
+
+    `contentReview` is Airbnb's review of the checkout additional requests: what it flagged and how to
+    fix it (`null` until Airbnb reviews them; full detail at `GET …/content-reviews`).
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
     cannot be read or changed through the API until it is activated.
@@ -212,6 +221,9 @@ async def asyncio(
      Return the checkout tasks an Airbnb listing shows guests at departure. **Pure DB read** from
     `listings_airbnb_checkout_tasks`. Returns `404` when the listing has no Airbnb connection in this
     workspace.
+
+    `contentReview` is Airbnb's review of the checkout additional requests: what it flagged and how to
+    fix it (`null` until Airbnb reviews them; full detail at `GET …/content-reviews`).
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
     cannot be read or changed through the API until it is activated.

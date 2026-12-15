@@ -13,6 +13,7 @@ from typing import cast
 
 if TYPE_CHECKING:
   from ..models.get_airbnb_house_rules_response_200_data_children import GetAirbnbHouseRulesResponse200DataChildren
+  from ..models.get_airbnb_house_rules_response_200_data_content_review_type_0 import GetAirbnbHouseRulesResponse200DataContentReviewType0
   from ..models.get_airbnb_house_rules_response_200_data_events import GetAirbnbHouseRulesResponse200DataEvents
   from ..models.get_airbnb_house_rules_response_200_data_expectations_item import GetAirbnbHouseRulesResponse200DataExpectationsItem
   from ..models.get_airbnb_house_rules_response_200_data_house_rules_item import GetAirbnbHouseRulesResponse200DataHouseRulesItem
@@ -47,6 +48,9 @@ class GetAirbnbHouseRulesResponse200Data:
                 apartment listings sharing a host and an address), else `null`. Example: 900001.
             property_fields (list[str] | Unset): The fields read live from the Airbnb property (grouped listings only).
                 Empty when the listing is not grouped, or when the property could not be read and the stored copy is shown.
+            content_review (GetAirbnbHouseRulesResponse200DataContentReviewType0 | None | Unset): Airbnb's content review of
+                this text (`null` when Airbnb has not reviewed it). Full detail: `GET /v1/channels/airbnb/listings/{id}/content-
+                reviews`. See https://repull.dev/docs/channels/airbnb/content-review.
      """
 
     check_in_time: None | str | Unset = UNSET
@@ -62,6 +66,7 @@ class GetAirbnbHouseRulesResponse200Data:
     house_rules: list[GetAirbnbHouseRulesResponse200DataHouseRulesItem] | Unset = UNSET
     airbnb_property_id: None | str | Unset = UNSET
     property_fields: list[str] | Unset = UNSET
+    content_review: GetAirbnbHouseRulesResponse200DataContentReviewType0 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -70,6 +75,7 @@ class GetAirbnbHouseRulesResponse200Data:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.get_airbnb_house_rules_response_200_data_children import GetAirbnbHouseRulesResponse200DataChildren
+        from ..models.get_airbnb_house_rules_response_200_data_content_review_type_0 import GetAirbnbHouseRulesResponse200DataContentReviewType0
         from ..models.get_airbnb_house_rules_response_200_data_events import GetAirbnbHouseRulesResponse200DataEvents
         from ..models.get_airbnb_house_rules_response_200_data_expectations_item import GetAirbnbHouseRulesResponse200DataExpectationsItem
         from ..models.get_airbnb_house_rules_response_200_data_house_rules_item import GetAirbnbHouseRulesResponse200DataHouseRulesItem
@@ -150,6 +156,14 @@ class GetAirbnbHouseRulesResponse200Data:
 
 
 
+        content_review: dict[str, Any] | None | Unset
+        if isinstance(self.content_review, Unset):
+            content_review = UNSET
+        elif isinstance(self.content_review, GetAirbnbHouseRulesResponse200DataContentReviewType0):
+            content_review = self.content_review.to_dict()
+        else:
+            content_review = self.content_review
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -181,6 +195,8 @@ class GetAirbnbHouseRulesResponse200Data:
             field_dict["airbnbPropertyId"] = airbnb_property_id
         if property_fields is not UNSET:
             field_dict["propertyFields"] = property_fields
+        if content_review is not UNSET:
+            field_dict["contentReview"] = content_review
 
         return field_dict
 
@@ -189,6 +205,7 @@ class GetAirbnbHouseRulesResponse200Data:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.get_airbnb_house_rules_response_200_data_children import GetAirbnbHouseRulesResponse200DataChildren
+        from ..models.get_airbnb_house_rules_response_200_data_content_review_type_0 import GetAirbnbHouseRulesResponse200DataContentReviewType0
         from ..models.get_airbnb_house_rules_response_200_data_events import GetAirbnbHouseRulesResponse200DataEvents
         from ..models.get_airbnb_house_rules_response_200_data_expectations_item import GetAirbnbHouseRulesResponse200DataExpectationsItem
         from ..models.get_airbnb_house_rules_response_200_data_house_rules_item import GetAirbnbHouseRulesResponse200DataHouseRulesItem
@@ -323,6 +340,26 @@ class GetAirbnbHouseRulesResponse200Data:
         property_fields = cast(list[str], d.pop("propertyFields", UNSET))
 
 
+        def _parse_content_review(data: object) -> GetAirbnbHouseRulesResponse200DataContentReviewType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                content_review_type_0 = GetAirbnbHouseRulesResponse200DataContentReviewType0.from_dict(data)
+
+
+
+                return content_review_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(GetAirbnbHouseRulesResponse200DataContentReviewType0 | None | Unset, data)
+
+        content_review = _parse_content_review(d.pop("contentReview", UNSET))
+
+
         get_airbnb_house_rules_response_200_data = cls(
             check_in_time=check_in_time,
             check_in_time_end=check_in_time_end,
@@ -337,6 +374,7 @@ class GetAirbnbHouseRulesResponse200Data:
             house_rules=house_rules,
             airbnb_property_id=airbnb_property_id,
             property_fields=property_fields,
+            content_review=content_review,
         )
 
 

@@ -8,10 +8,12 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
   from ..models.airbnb_data_freshness import AirbnbDataFreshness
+  from ..models.get_airbnb_checkout_guide_response_200_content_review_type_0 import GetAirbnbCheckoutGuideResponse200ContentReviewType0
   from ..models.get_airbnb_checkout_guide_response_200_data_item import GetAirbnbCheckoutGuideResponse200DataItem
 
 
@@ -35,10 +37,14 @@ class GetAirbnbCheckoutGuideResponse200:
                 A workspace can connect several Airbnb accounts, so the answer has two levels. `accounts[]` carries the verdict
                 per account; the top-level fields aggregate it. Scope a request with `?account_id=` and `accounts[]` holds
                 exactly that account, with the top-level fields mirroring it.
+            content_review (GetAirbnbCheckoutGuideResponse200ContentReviewType0 | None | Unset): Airbnb's content review of
+                this text (`null` when Airbnb has not reviewed it). Full detail: `GET /v1/channels/airbnb/listings/{id}/content-
+                reviews`. See https://repull.dev/docs/channels/airbnb/content-review.
      """
 
     data: list[GetAirbnbCheckoutGuideResponse200DataItem]
     data_freshness: AirbnbDataFreshness
+    content_review: GetAirbnbCheckoutGuideResponse200ContentReviewType0 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -47,6 +53,7 @@ class GetAirbnbCheckoutGuideResponse200:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.airbnb_data_freshness import AirbnbDataFreshness
+        from ..models.get_airbnb_checkout_guide_response_200_content_review_type_0 import GetAirbnbCheckoutGuideResponse200ContentReviewType0
         from ..models.get_airbnb_checkout_guide_response_200_data_item import GetAirbnbCheckoutGuideResponse200DataItem
         data = []
         for data_item_data in self.data:
@@ -57,6 +64,14 @@ class GetAirbnbCheckoutGuideResponse200:
 
         data_freshness = self.data_freshness.to_dict()
 
+        content_review: dict[str, Any] | None | Unset
+        if isinstance(self.content_review, Unset):
+            content_review = UNSET
+        elif isinstance(self.content_review, GetAirbnbCheckoutGuideResponse200ContentReviewType0):
+            content_review = self.content_review.to_dict()
+        else:
+            content_review = self.content_review
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -64,6 +79,8 @@ class GetAirbnbCheckoutGuideResponse200:
             "data": data,
             "dataFreshness": data_freshness,
         })
+        if content_review is not UNSET:
+            field_dict["contentReview"] = content_review
 
         return field_dict
 
@@ -72,6 +89,7 @@ class GetAirbnbCheckoutGuideResponse200:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.airbnb_data_freshness import AirbnbDataFreshness
+        from ..models.get_airbnb_checkout_guide_response_200_content_review_type_0 import GetAirbnbCheckoutGuideResponse200ContentReviewType0
         from ..models.get_airbnb_checkout_guide_response_200_data_item import GetAirbnbCheckoutGuideResponse200DataItem
         d = dict(src_dict)
         data = []
@@ -89,9 +107,30 @@ class GetAirbnbCheckoutGuideResponse200:
 
 
 
+        def _parse_content_review(data: object) -> GetAirbnbCheckoutGuideResponse200ContentReviewType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                content_review_type_0 = GetAirbnbCheckoutGuideResponse200ContentReviewType0.from_dict(data)
+
+
+
+                return content_review_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(GetAirbnbCheckoutGuideResponse200ContentReviewType0 | None | Unset, data)
+
+        content_review = _parse_content_review(d.pop("contentReview", UNSET))
+
+
         get_airbnb_checkout_guide_response_200 = cls(
             data=data,
             data_freshness=data_freshness,
+            content_review=content_review,
         )
 
 

@@ -96,8 +96,10 @@ def sync_detailed(
      The listing's house rules under the names Vrbo's `GET /v1/channels/vrbo/listings/{id}/house-rules`
     uses: check-in and check-out times, guest capacity, whether children, infants, pets, smoking and
     events are allowed, Airbnb's \"things to know\" (`expectations`), and the written rules per
-    language. **Repull's stored copy**, like every Airbnb read: check `dataFreshness` before treating a
-    value as current. `POST /v1/listings/{id}/pull/airbnb` refreshes it from Airbnb.
+    language. `contentReview` is Airbnb's review of the written rules — what it flagged and how to fix
+    it (`GET …/content-reviews` has the full detail). **Repull's stored copy**, like every Airbnb read:
+    check `dataFreshness` before treating a value as current. `POST /v1/listings/{id}/pull/airbnb`
+    refreshes it from Airbnb.
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.
@@ -139,8 +141,10 @@ def sync(
      The listing's house rules under the names Vrbo's `GET /v1/channels/vrbo/listings/{id}/house-rules`
     uses: check-in and check-out times, guest capacity, whether children, infants, pets, smoking and
     events are allowed, Airbnb's \"things to know\" (`expectations`), and the written rules per
-    language. **Repull's stored copy**, like every Airbnb read: check `dataFreshness` before treating a
-    value as current. `POST /v1/listings/{id}/pull/airbnb` refreshes it from Airbnb.
+    language. `contentReview` is Airbnb's review of the written rules — what it flagged and how to fix
+    it (`GET …/content-reviews` has the full detail). **Repull's stored copy**, like every Airbnb read:
+    check `dataFreshness` before treating a value as current. `POST /v1/listings/{id}/pull/airbnb`
+    refreshes it from Airbnb.
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.
@@ -177,8 +181,10 @@ async def asyncio_detailed(
      The listing's house rules under the names Vrbo's `GET /v1/channels/vrbo/listings/{id}/house-rules`
     uses: check-in and check-out times, guest capacity, whether children, infants, pets, smoking and
     events are allowed, Airbnb's \"things to know\" (`expectations`), and the written rules per
-    language. **Repull's stored copy**, like every Airbnb read: check `dataFreshness` before treating a
-    value as current. `POST /v1/listings/{id}/pull/airbnb` refreshes it from Airbnb.
+    language. `contentReview` is Airbnb's review of the written rules — what it flagged and how to fix
+    it (`GET …/content-reviews` has the full detail). **Repull's stored copy**, like every Airbnb read:
+    check `dataFreshness` before treating a value as current. `POST /v1/listings/{id}/pull/airbnb`
+    refreshes it from Airbnb.
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.
@@ -220,8 +226,10 @@ async def asyncio(
      The listing's house rules under the names Vrbo's `GET /v1/channels/vrbo/listings/{id}/house-rules`
     uses: check-in and check-out times, guest capacity, whether children, infants, pets, smoking and
     events are allowed, Airbnb's \"things to know\" (`expectations`), and the written rules per
-    language. **Repull's stored copy**, like every Airbnb read: check `dataFreshness` before treating a
-    value as current. `POST /v1/listings/{id}/pull/airbnb` refreshes it from Airbnb.
+    language. `contentReview` is Airbnb's review of the written rules — what it flagged and how to fix
+    it (`GET …/content-reviews` has the full detail). **Repull's stored copy**, like every Airbnb read:
+    check `dataFreshness` before treating a value as current. `POST /v1/listings/{id}/pull/airbnb`
+    refreshes it from Airbnb.
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.
