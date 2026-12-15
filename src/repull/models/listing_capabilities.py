@@ -13,6 +13,7 @@ from typing import cast
 
 if TYPE_CHECKING:
   from ..models.inventory_capabilities import InventoryCapabilities
+  from ..models.listing_capabilities_pricing import ListingCapabilitiesPricing
   from ..models.pms_capabilities import PmsCapabilities
   from ..models.reservation_capabilities import ReservationCapabilities
 
@@ -38,11 +39,13 @@ class ListingCapabilities:
                 `false` flag answers `422 pms_write_unsupported` (or `409 pms_writes_off` / `no_connection`, as `notes` says).
             pms (PmsCapabilities | Unset): What the API does through a connected PMS beyond reservation writes, read from
                 the same connector table the router uses — a `false` flag is a `422 pms_write_unsupported` naming the PMS.
+            pricing (ListingCapabilitiesPricing | Unset):
      """
 
     reservations: ReservationCapabilities | Unset = UNSET
     inventory: InventoryCapabilities | Unset = UNSET
     pms: PmsCapabilities | Unset = UNSET
+    pricing: ListingCapabilitiesPricing | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -51,6 +54,7 @@ class ListingCapabilities:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.inventory_capabilities import InventoryCapabilities
+        from ..models.listing_capabilities_pricing import ListingCapabilitiesPricing
         from ..models.pms_capabilities import PmsCapabilities
         from ..models.reservation_capabilities import ReservationCapabilities
         reservations: dict[str, Any] | Unset = UNSET
@@ -65,6 +69,10 @@ class ListingCapabilities:
         if not isinstance(self.pms, Unset):
             pms = self.pms.to_dict()
 
+        pricing: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.pricing, Unset):
+            pricing = self.pricing.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -76,6 +84,8 @@ class ListingCapabilities:
             field_dict["inventory"] = inventory
         if pms is not UNSET:
             field_dict["pms"] = pms
+        if pricing is not UNSET:
+            field_dict["pricing"] = pricing
 
         return field_dict
 
@@ -84,6 +94,7 @@ class ListingCapabilities:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.inventory_capabilities import InventoryCapabilities
+        from ..models.listing_capabilities_pricing import ListingCapabilitiesPricing
         from ..models.pms_capabilities import PmsCapabilities
         from ..models.reservation_capabilities import ReservationCapabilities
         d = dict(src_dict)
@@ -117,10 +128,21 @@ class ListingCapabilities:
 
 
 
+        _pricing = d.pop("pricing", UNSET)
+        pricing: ListingCapabilitiesPricing | Unset
+        if isinstance(_pricing,  Unset):
+            pricing = UNSET
+        else:
+            pricing = ListingCapabilitiesPricing.from_dict(_pricing)
+
+
+
+
         listing_capabilities = cls(
             reservations=reservations,
             inventory=inventory,
             pms=pms,
+            pricing=pricing,
         )
 
 

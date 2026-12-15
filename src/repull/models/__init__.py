@@ -969,6 +969,12 @@ from .get_hotel_response_200 import GetHotelResponse200
 from .get_hotel_response_200_room_types_item import GetHotelResponse200RoomTypesItem
 from .get_hotel_response_200_source import GetHotelResponse200Source
 from .get_kv_response_200 import GetKvResponse200
+from .get_length_of_stay_discounts_response_200 import GetLengthOfStayDiscountsResponse200
+from .get_length_of_stay_discounts_response_200_data import GetLengthOfStayDiscountsResponse200Data
+from .get_length_of_stay_discounts_response_200_data_channels_item import GetLengthOfStayDiscountsResponse200DataChannelsItem
+from .get_length_of_stay_discounts_response_200_data_channels_item_channel import GetLengthOfStayDiscountsResponse200DataChannelsItemChannel
+from .get_length_of_stay_discounts_response_200_data_channels_item_supported_min_nights_type_0 import GetLengthOfStayDiscountsResponse200DataChannelsItemSupportedMinNightsType0
+from .get_length_of_stay_discounts_response_200_data_discounts_item import GetLengthOfStayDiscountsResponse200DataDiscountsItem
 from .get_listing_calendar_sync_response_200 import GetListingCalendarSyncResponse200
 from .get_listing_calendar_sync_response_200_channels_item import GetListingCalendarSyncResponse200ChannelsItem
 from .get_listing_calendar_sync_response_200_channels_item_off_reason import GetListingCalendarSyncResponse200ChannelsItemOffReason
@@ -1440,6 +1446,13 @@ from .invite_booking_extranet_user_response_200 import InviteBookingExtranetUser
 from .kept_closed_night import KeptClosedNight
 from .kept_closed_night_reason import KeptClosedNightReason
 from .kept_closed_night_reservation_type_0 import KeptClosedNightReservationType0
+from .length_of_stay_capabilities import LengthOfStayCapabilities
+from .length_of_stay_capabilities_discount_min_nights import LengthOfStayCapabilitiesDiscountMinNights
+from .length_of_stay_capabilities_discount_min_nights_airbnb import LengthOfStayCapabilitiesDiscountMinNightsAirbnb
+from .length_of_stay_capabilities_discount_min_nights_booking import LengthOfStayCapabilitiesDiscountMinNightsBooking
+from .length_of_stay_capabilities_discounts import LengthOfStayCapabilitiesDiscounts
+from .length_of_stay_capabilities_prices import LengthOfStayCapabilitiesPrices
+from .length_of_stay_capabilities_prices_channels_item import LengthOfStayCapabilitiesPricesChannelsItem
 from .list_airbnb_alterations_response_200 import ListAirbnbAlterationsResponse200
 from .list_airbnb_alterations_type import ListAirbnbAlterationsType
 from .list_airbnb_listing_amenities_response_200 import ListAirbnbListingAmenitiesResponse200
@@ -1586,6 +1599,7 @@ from .listing_address import ListingAddress
 from .listing_address_readiness import ListingAddressReadiness
 from .listing_amenity import ListingAmenity
 from .listing_capabilities import ListingCapabilities
+from .listing_capabilities_pricing import ListingCapabilitiesPricing
 from .listing_channel import ListingChannel
 from .listing_comp import ListingComp
 from .listing_comp_nightly import ListingCompNightly
@@ -2270,6 +2284,35 @@ from .set_expedia_sync_body import SetExpediaSyncBody
 from .set_expedia_sync_response_200 import SetExpediaSyncResponse200
 from .set_kv_body import SetKvBody
 from .set_kv_response_200 import SetKvResponse200
+from .set_length_of_stay_discounts_body import SetLengthOfStayDiscountsBody
+from .set_length_of_stay_discounts_body_channels_item import SetLengthOfStayDiscountsBodyChannelsItem
+from .set_length_of_stay_discounts_body_discounts_item import SetLengthOfStayDiscountsBodyDiscountsItem
+from .set_length_of_stay_discounts_response_200 import SetLengthOfStayDiscountsResponse200
+from .set_length_of_stay_discounts_response_200_data import SetLengthOfStayDiscountsResponse200Data
+from .set_length_of_stay_discounts_response_200_data_channels_item import SetLengthOfStayDiscountsResponse200DataChannelsItem
+from .set_length_of_stay_discounts_response_200_data_channels_item_channel import SetLengthOfStayDiscountsResponse200DataChannelsItemChannel
+from .set_length_of_stay_discounts_response_200_data_channels_item_supported_min_nights_type_0 import SetLengthOfStayDiscountsResponse200DataChannelsItemSupportedMinNightsType0
+from .set_length_of_stay_discounts_response_200_data_discounts_item import SetLengthOfStayDiscountsResponse200DataDiscountsItem
+from .set_length_of_stay_discounts_response_200_data_results_item import SetLengthOfStayDiscountsResponse200DataResultsItem
+from .set_length_of_stay_discounts_response_200_data_results_item_channel import SetLengthOfStayDiscountsResponse200DataResultsItemChannel
+from .set_length_of_stay_discounts_response_200_data_results_item_discounts_item import SetLengthOfStayDiscountsResponse200DataResultsItemDiscountsItem
+from .set_length_of_stay_discounts_response_200_data_results_item_error import SetLengthOfStayDiscountsResponse200DataResultsItemError
+from .set_length_of_stay_discounts_response_200_data_results_item_promotions_item import SetLengthOfStayDiscountsResponse200DataResultsItemPromotionsItem
+from .set_length_of_stay_discounts_response_200_data_results_item_promotions_item_action import SetLengthOfStayDiscountsResponse200DataResultsItemPromotionsItemAction
+from .set_length_of_stay_discounts_response_200_data_results_item_status import SetLengthOfStayDiscountsResponse200DataResultsItemStatus
+from .set_length_of_stay_prices_body import SetLengthOfStayPricesBody
+from .set_length_of_stay_prices_body_channels_item import SetLengthOfStayPricesBodyChannelsItem
+from .set_length_of_stay_prices_body_rates_item import SetLengthOfStayPricesBodyRatesItem
+from .set_length_of_stay_prices_body_rates_item_check_in import SetLengthOfStayPricesBodyRatesItemCheckIn
+from .set_length_of_stay_prices_body_rates_item_prices_item import SetLengthOfStayPricesBodyRatesItemPricesItem
+from .set_length_of_stay_prices_response_200 import SetLengthOfStayPricesResponse200
+from .set_length_of_stay_prices_response_200_data import SetLengthOfStayPricesResponse200Data
+from .set_length_of_stay_prices_response_200_data_applied import SetLengthOfStayPricesResponse200DataApplied
+from .set_length_of_stay_prices_response_200_data_results_item import SetLengthOfStayPricesResponse200DataResultsItem
+from .set_length_of_stay_prices_response_200_data_results_item_applied import SetLengthOfStayPricesResponse200DataResultsItemApplied
+from .set_length_of_stay_prices_response_200_data_results_item_channel import SetLengthOfStayPricesResponse200DataResultsItemChannel
+from .set_length_of_stay_prices_response_200_data_results_item_error import SetLengthOfStayPricesResponse200DataResultsItemError
+from .set_length_of_stay_prices_response_200_data_results_item_status import SetLengthOfStayPricesResponse200DataResultsItemStatus
 from .set_listing_markup_body import SetListingMarkupBody
 from .set_listing_markup_body_channel import SetListingMarkupBodyChannel
 from .set_usage_spend_cap_body import SetUsageSpendCapBody
@@ -4045,6 +4088,12 @@ __all__ = (
     "GetHotelResponse200RoomTypesItem",
     "GetHotelResponse200Source",
     "GetKvResponse200",
+    "GetLengthOfStayDiscountsResponse200",
+    "GetLengthOfStayDiscountsResponse200Data",
+    "GetLengthOfStayDiscountsResponse200DataChannelsItem",
+    "GetLengthOfStayDiscountsResponse200DataChannelsItemChannel",
+    "GetLengthOfStayDiscountsResponse200DataChannelsItemSupportedMinNightsType0",
+    "GetLengthOfStayDiscountsResponse200DataDiscountsItem",
     "GetListingCalendarSyncResponse200",
     "GetListingCalendarSyncResponse200ChannelsItem",
     "GetListingCalendarSyncResponse200ChannelsItemOffReason",
@@ -4516,6 +4565,13 @@ __all__ = (
     "KeptClosedNight",
     "KeptClosedNightReason",
     "KeptClosedNightReservationType0",
+    "LengthOfStayCapabilities",
+    "LengthOfStayCapabilitiesDiscountMinNights",
+    "LengthOfStayCapabilitiesDiscountMinNightsAirbnb",
+    "LengthOfStayCapabilitiesDiscountMinNightsBooking",
+    "LengthOfStayCapabilitiesDiscounts",
+    "LengthOfStayCapabilitiesPrices",
+    "LengthOfStayCapabilitiesPricesChannelsItem",
     "ListAirbnbAlterationsResponse200",
     "ListAirbnbAlterationsType",
     "ListAirbnbListingAmenitiesResponse200",
@@ -4610,6 +4666,7 @@ __all__ = (
     "ListingAddressReadiness",
     "ListingAmenity",
     "ListingCapabilities",
+    "ListingCapabilitiesPricing",
     "ListingChannel",
     "ListingComp",
     "ListingCompNightly",
@@ -5346,6 +5403,35 @@ __all__ = (
     "SetExpediaSyncResponse200",
     "SetKvBody",
     "SetKvResponse200",
+    "SetLengthOfStayDiscountsBody",
+    "SetLengthOfStayDiscountsBodyChannelsItem",
+    "SetLengthOfStayDiscountsBodyDiscountsItem",
+    "SetLengthOfStayDiscountsResponse200",
+    "SetLengthOfStayDiscountsResponse200Data",
+    "SetLengthOfStayDiscountsResponse200DataChannelsItem",
+    "SetLengthOfStayDiscountsResponse200DataChannelsItemChannel",
+    "SetLengthOfStayDiscountsResponse200DataChannelsItemSupportedMinNightsType0",
+    "SetLengthOfStayDiscountsResponse200DataDiscountsItem",
+    "SetLengthOfStayDiscountsResponse200DataResultsItem",
+    "SetLengthOfStayDiscountsResponse200DataResultsItemChannel",
+    "SetLengthOfStayDiscountsResponse200DataResultsItemDiscountsItem",
+    "SetLengthOfStayDiscountsResponse200DataResultsItemError",
+    "SetLengthOfStayDiscountsResponse200DataResultsItemPromotionsItem",
+    "SetLengthOfStayDiscountsResponse200DataResultsItemPromotionsItemAction",
+    "SetLengthOfStayDiscountsResponse200DataResultsItemStatus",
+    "SetLengthOfStayPricesBody",
+    "SetLengthOfStayPricesBodyChannelsItem",
+    "SetLengthOfStayPricesBodyRatesItem",
+    "SetLengthOfStayPricesBodyRatesItemCheckIn",
+    "SetLengthOfStayPricesBodyRatesItemPricesItem",
+    "SetLengthOfStayPricesResponse200",
+    "SetLengthOfStayPricesResponse200Data",
+    "SetLengthOfStayPricesResponse200DataApplied",
+    "SetLengthOfStayPricesResponse200DataResultsItem",
+    "SetLengthOfStayPricesResponse200DataResultsItemApplied",
+    "SetLengthOfStayPricesResponse200DataResultsItemChannel",
+    "SetLengthOfStayPricesResponse200DataResultsItemError",
+    "SetLengthOfStayPricesResponse200DataResultsItemStatus",
     "SetListingMarkupBody",
     "SetListingMarkupBodyChannel",
     "SetUsageSpendCapBody",
