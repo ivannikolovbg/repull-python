@@ -54,7 +54,8 @@ class ReservationMessageUpdatedPayload:
             direction (ReservationMessageUpdatedPayloadDirection | Unset):
             sender_type (None | str | Unset):
             sender_name (None | str | Unset):
-            sender_avatar (None | str | Unset):
+            sender_avatar (None | str | Unset): Photo of the teammate who wrote the message, when one is on file. Always
+                `null` for a guest's message: Airbnb, Booking.com and Vrbo do not share guest photos.
             translated_body (None | str | Unset):
             attachments (list[ConversationMessageAttachment] | Unset):
             is_automated (bool | Unset):

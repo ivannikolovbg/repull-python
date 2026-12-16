@@ -55,7 +55,8 @@ class ReservationMessageSentPayload:
             sender_type (None | str | Unset): Sender role as stored, the same as on `GET /v1/conversations/{id}/messages`
                 (`user` for a message sent through Repull). Example: host.
             sender_name (None | str | Unset):
-            sender_avatar (None | str | Unset):
+            sender_avatar (None | str | Unset): Photo of the teammate who wrote the message, when one is on file. Always
+                `null` for a guest's message: Airbnb, Booking.com and Vrbo do not share guest photos.
             translated_body (None | str | Unset):
             attachments (list[ConversationMessageAttachment] | Unset):
             is_automated (bool | Unset):
