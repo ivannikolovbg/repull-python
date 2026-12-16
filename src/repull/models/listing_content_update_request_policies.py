@@ -14,6 +14,7 @@ from typing import cast
 
 if TYPE_CHECKING:
   from ..models.airbnb_safety_disclosure import AirbnbSafetyDisclosure
+  from ..models.listing_content_update_request_policies_booking_type_0 import ListingContentUpdateRequestPoliciesBookingType0
 
 
 
@@ -49,6 +50,9 @@ class ListingContentUpdateRequestPolicies:
                 cameras, noise monitors, stairs, pets, an unfenced pool. FULL replacement of the canonical set: omit to leave
                 untouched, send `[]` to clear. Canonical storage only — distributing them to Airbnb is `PUT
                 /v1/channels/airbnb/listings/{id}/safety-disclosures`, which merges rather than replaces.
+            booking (ListingContentUpdateRequestPoliciesBookingType0 | None | Unset): Booking.com-only policy overrides,
+                applied to every Booking.com property the listing is mapped to. Airbnb and the other channels keep following the
+                fields above.
      """
 
     check_in_time_start: None | str | Unset = UNSET
@@ -67,6 +71,7 @@ class ListingContentUpdateRequestPolicies:
     check_in_method: ListingContentUpdateRequestPoliciesCheckInMethod | Unset = UNSET
     check_in_instruction: None | str | Unset = UNSET
     guest_safety_disclosures: list[AirbnbSafetyDisclosure] | None | Unset = UNSET
+    booking: ListingContentUpdateRequestPoliciesBookingType0 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -75,6 +80,7 @@ class ListingContentUpdateRequestPolicies:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.airbnb_safety_disclosure import AirbnbSafetyDisclosure
+        from ..models.listing_content_update_request_policies_booking_type_0 import ListingContentUpdateRequestPoliciesBookingType0
         check_in_time_start: None | str | Unset
         if isinstance(self.check_in_time_start, Unset):
             check_in_time_start = UNSET
@@ -177,6 +183,14 @@ class ListingContentUpdateRequestPolicies:
         else:
             guest_safety_disclosures = self.guest_safety_disclosures
 
+        booking: dict[str, Any] | None | Unset
+        if isinstance(self.booking, Unset):
+            booking = UNSET
+        elif isinstance(self.booking, ListingContentUpdateRequestPoliciesBookingType0):
+            booking = self.booking.to_dict()
+        else:
+            booking = self.booking
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -214,6 +228,8 @@ class ListingContentUpdateRequestPolicies:
             field_dict["checkInInstruction"] = check_in_instruction
         if guest_safety_disclosures is not UNSET:
             field_dict["guestSafetyDisclosures"] = guest_safety_disclosures
+        if booking is not UNSET:
+            field_dict["booking"] = booking
 
         return field_dict
 
@@ -222,6 +238,7 @@ class ListingContentUpdateRequestPolicies:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.airbnb_safety_disclosure import AirbnbSafetyDisclosure
+        from ..models.listing_content_update_request_policies_booking_type_0 import ListingContentUpdateRequestPoliciesBookingType0
         d = dict(src_dict)
         def _parse_check_in_time_start(data: object) -> None | str | Unset:
             if data is None:
@@ -398,6 +415,26 @@ class ListingContentUpdateRequestPolicies:
         guest_safety_disclosures = _parse_guest_safety_disclosures(d.pop("guestSafetyDisclosures", UNSET))
 
 
+        def _parse_booking(data: object) -> ListingContentUpdateRequestPoliciesBookingType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                booking_type_0 = ListingContentUpdateRequestPoliciesBookingType0.from_dict(data)
+
+
+
+                return booking_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(ListingContentUpdateRequestPoliciesBookingType0 | None | Unset, data)
+
+        booking = _parse_booking(d.pop("booking", UNSET))
+
+
         listing_content_update_request_policies = cls(
             check_in_time_start=check_in_time_start,
             check_in_time_end=check_in_time_end,
@@ -415,6 +452,7 @@ class ListingContentUpdateRequestPolicies:
             check_in_method=check_in_method,
             check_in_instruction=check_in_instruction,
             guest_safety_disclosures=guest_safety_disclosures,
+            booking=booking,
         )
 
 

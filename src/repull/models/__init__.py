@@ -1644,6 +1644,7 @@ from .listing_content_update_request_occupancy import ListingContentUpdateReques
 from .listing_content_update_request_photos_item_type_1 import ListingContentUpdateRequestPhotosItemType1
 from .listing_content_update_request_photos_mode import ListingContentUpdateRequestPhotosMode
 from .listing_content_update_request_policies import ListingContentUpdateRequestPolicies
+from .listing_content_update_request_policies_booking_type_0 import ListingContentUpdateRequestPoliciesBookingType0
 from .listing_content_update_request_policies_check_in_method import ListingContentUpdateRequestPoliciesCheckInMethod
 from .listing_content_update_request_pricing import ListingContentUpdateRequestPricing
 from .listing_content_update_request_rooms_type_0_item import ListingContentUpdateRequestRoomsType0Item
@@ -2710,7 +2711,9 @@ from .update_airbnb_property_response_200_property_type_0_status_type_2_type_1 i
 from .update_airbnb_property_response_200_property_type_0_status_type_3_type_1 import UpdateAirbnbPropertyResponse200PropertyType0StatusType3Type1
 from .update_airbnb_property_response_200_warnings_item import UpdateAirbnbPropertyResponse200WarningsItem
 from .update_booking_charges_body import UpdateBookingChargesBody
-from .update_booking_charges_body_charges_item import UpdateBookingChargesBodyChargesItem
+from .update_booking_charges_body_charges import UpdateBookingChargesBodyCharges
+from .update_booking_charges_body_charges_property_charges_item import UpdateBookingChargesBodyChargesPropertyChargesItem
+from .update_booking_charges_body_charges_room_charges_item import UpdateBookingChargesBodyChargesRoomChargesItem
 from .update_booking_content_body import UpdateBookingContentBody
 from .update_booking_content_body_contacts_item import UpdateBookingContentBodyContactsItem
 from .update_booking_content_body_content_data_item import UpdateBookingContentBodyContentDataItem
@@ -4791,6 +4794,7 @@ __all__ = (
     "ListingContentUpdateRequestPhotosItemType1",
     "ListingContentUpdateRequestPhotosMode",
     "ListingContentUpdateRequestPolicies",
+    "ListingContentUpdateRequestPoliciesBookingType0",
     "ListingContentUpdateRequestPoliciesCheckInMethod",
     "ListingContentUpdateRequestPricing",
     "ListingContentUpdateRequestRoomsType0Item",
@@ -5911,7 +5915,9 @@ __all__ = (
     "UpdateAirbnbPropertyResponse200PropertyType0StatusType3Type1",
     "UpdateAirbnbPropertyResponse200WarningsItem",
     "UpdateBookingChargesBody",
-    "UpdateBookingChargesBodyChargesItem",
+    "UpdateBookingChargesBodyCharges",
+    "UpdateBookingChargesBodyChargesPropertyChargesItem",
+    "UpdateBookingChargesBodyChargesRoomChargesItem",
     "UpdateBookingContentBody",
     "UpdateBookingContentBodyContactsItem",
     "UpdateBookingContentBodyContentDataItem",
