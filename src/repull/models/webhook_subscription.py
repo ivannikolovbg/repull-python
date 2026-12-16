@@ -10,6 +10,7 @@ from ..types import UNSET, Unset
 
 from ..models.webhook_event_type import WebhookEventType
 from ..models.webhook_subscription_status import WebhookSubscriptionStatus
+from ..models.webhook_subscription_workspace_scope import WebhookSubscriptionWorkspaceScope
 from ..types import UNSET, Unset
 from dateutil.parser import isoparse
 from typing import cast
@@ -35,9 +36,12 @@ class WebhookSubscription:
             url (str | Unset):
             description (None | str | Unset):
             events (list[WebhookEventType] | Unset):  Example: ['reservation.created', 'reservation.updated'].
-            workspace_ids (list[str] | None | Unset): The workspaces whose events this endpoint receives: your own workspace
-                id and/or sub-workspace ids from `GET /v1/workspaces`. `null` = every workspace (your own and every sub-
-                workspace). Example: ['2042'].
+            workspace_scope (WebhookSubscriptionWorkspaceScope | Unset): `all`: every workspace's events (your own and every
+                sub-workspace's); `workspaceIds` is `null`. `attached`: only the workspaces in `workspaceIds`, which may be
+                empty — the endpoint then receives nothing. Example: attached.
+            workspace_ids (list[str] | None | Unset): With `workspaceScope: "attached"`, the workspaces whose events this
+                endpoint receives: your own workspace id and/or sub-workspace ids from `GET /v1/workspaces`; `[]` = none
+                (receives nothing). `null` with `workspaceScope: "all"` (every workspace). Example: ['2042'].
             api_version (str | Unset):  Example: 2026-04.
             status (WebhookSubscriptionStatus | Unset):
             consecutive_failures (int | Unset):
@@ -57,6 +61,7 @@ class WebhookSubscription:
     url: str | Unset = UNSET
     description: None | str | Unset = UNSET
     events: list[WebhookEventType] | Unset = UNSET
+    workspace_scope: WebhookSubscriptionWorkspaceScope | Unset = UNSET
     workspace_ids: list[str] | None | Unset = UNSET
     api_version: str | Unset = UNSET
     status: WebhookSubscriptionStatus | Unset = UNSET
@@ -96,6 +101,11 @@ class WebhookSubscription:
                 events_item = events_item_data.value
                 events.append(events_item)
 
+
+
+        workspace_scope: str | Unset = UNSET
+        if not isinstance(self.workspace_scope, Unset):
+            workspace_scope = self.workspace_scope.value
 
 
         workspace_ids: list[str] | None | Unset
@@ -188,6 +198,8 @@ class WebhookSubscription:
             field_dict["description"] = description
         if events is not UNSET:
             field_dict["events"] = events
+        if workspace_scope is not UNSET:
+            field_dict["workspaceScope"] = workspace_scope
         if workspace_ids is not UNSET:
             field_dict["workspaceIds"] = workspace_ids
         if api_version is not UNSET:
@@ -254,6 +266,16 @@ class WebhookSubscription:
 
 
                 events.append(events_item)
+
+
+        _workspace_scope = d.pop("workspaceScope", UNSET)
+        workspace_scope: WebhookSubscriptionWorkspaceScope | Unset
+        if isinstance(_workspace_scope,  Unset):
+            workspace_scope = UNSET
+        else:
+            workspace_scope = WebhookSubscriptionWorkspaceScope(_workspace_scope)
+
+
 
 
         def _parse_workspace_ids(data: object) -> list[str] | None | Unset:
@@ -423,6 +445,7 @@ class WebhookSubscription:
             url=url,
             description=description,
             events=events,
+            workspace_scope=workspace_scope,
             workspace_ids=workspace_ids,
             api_version=api_version,
             status=status,
