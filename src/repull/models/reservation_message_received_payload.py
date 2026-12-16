@@ -60,7 +60,8 @@ class ReservationMessageReceivedPayload:
             sender_type (None | str | Unset): Sender role as stored, the same as `senderType` on `GET
                 /v1/conversations/{id}/messages`. Example: guest.
             sender_name (None | str | Unset):  Example: Alex Morgan.
-            sender_avatar (None | str | Unset):
+            sender_avatar (None | str | Unset): Photo of the teammate who wrote the message, when one is on file. Always
+                `null` for a guest's message: Airbnb, Booking.com and Vrbo do not share guest photos.
             translated_body (None | str | Unset): English translation, when one has been computed.
             attachments (list[ConversationMessageAttachment] | Unset): Files the guest sent (photos, videos, documents),
                 same shape as `GET /v1/conversations/{id}/messages`. Empty array when there are none.

@@ -60,7 +60,6 @@ class Review:
                 reviewed.
             guest_id (None | str | Unset):
             guest_name (None | str | Unset):
-            guest_avatar (None | str | Unset):
             reviewer_role (ReviewReviewerRole | Unset): Who wrote the review — `guest` (about the host/property) or `host`
                 (about the guest).
             rating (float | None | Unset): Overall rating on the platform's scale (typically 1..5). May be `null` for review
@@ -90,7 +89,6 @@ class Review:
     reservation_confirmation_code: None | str | Unset = UNSET
     guest_id: None | str | Unset = UNSET
     guest_name: None | str | Unset = UNSET
-    guest_avatar: None | str | Unset = UNSET
     reviewer_role: ReviewReviewerRole | Unset = UNSET
     rating: float | None | Unset = UNSET
     categories: list[ReviewCategory] | Unset = UNSET
@@ -171,12 +169,6 @@ class Review:
             guest_name = UNSET
         else:
             guest_name = self.guest_name
-
-        guest_avatar: None | str | Unset
-        if isinstance(self.guest_avatar, Unset):
-            guest_avatar = UNSET
-        else:
-            guest_avatar = self.guest_avatar
 
         reviewer_role: str | Unset = UNSET
         if not isinstance(self.reviewer_role, Unset):
@@ -283,8 +275,6 @@ class Review:
             field_dict["guestId"] = guest_id
         if guest_name is not UNSET:
             field_dict["guestName"] = guest_name
-        if guest_avatar is not UNSET:
-            field_dict["guestAvatar"] = guest_avatar
         if reviewer_role is not UNSET:
             field_dict["reviewerRole"] = reviewer_role
         if rating is not UNSET:
@@ -422,16 +412,6 @@ class Review:
             return cast(None | str | Unset, data)
 
         guest_name = _parse_guest_name(d.pop("guestName", UNSET))
-
-
-        def _parse_guest_avatar(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        guest_avatar = _parse_guest_avatar(d.pop("guestAvatar", UNSET))
 
 
         _reviewer_role = d.pop("reviewerRole", UNSET)
@@ -600,7 +580,6 @@ class Review:
             reservation_confirmation_code=reservation_confirmation_code,
             guest_id=guest_id,
             guest_name=guest_name,
-            guest_avatar=guest_avatar,
             reviewer_role=reviewer_role,
             rating=rating,
             categories=categories,

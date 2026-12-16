@@ -28,7 +28,8 @@ class UpdateAirbnbBookingSettingsBodyAdvanceNotice:
 
         Attributes:
             hours (UpdateAirbnbBookingSettingsBodyAdvanceNoticeHours | Unset): Counted back from 11:59 PM on the check-in
-                day (listing time): `0` = same-day bookings until midnight, `1` = until 11 PM, `24` = no same-day bookings.
+                day (listing time): `0` = no advance notice (same-day bookings until midnight), `1` = until 11 PM, `24` = no
+                same-day bookings. No advance notice: `{"advanceNotice": {"hours": 0}}`.
             same_day_cutoff (None | str | Unset): The last time a same-day booking is accepted, whole hours in the listing's
                 time (`23:00` = 11 PM, `00:00` = midnight). Converted to `hours` (`23:00` = 1). Example: 23:00.
             allow_request_to_book (bool | None | Unset):

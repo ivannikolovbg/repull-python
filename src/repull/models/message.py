@@ -46,7 +46,6 @@ class Message:
             sender_type (None | str | Unset): Free-form sender role from the channel (e.g. `guest`, `host`, `system`,
                 `airbnb`). Use `direction` for binary inbound/outbound logic.
             sender_name (str | Unset):
-            sender_avatar (None | str | Unset):
             channel (None | str | Unset): Delivery channel — `airbnb`, `booking`, `sms`, `email`, etc.
             body (str | Unset): Message body in the original language.
             translated_body (None | str | Unset): English translation when the original language is non-English and a
@@ -77,7 +76,6 @@ class Message:
     status_reason: None | str | Unset = UNSET
     sender_type: None | str | Unset = UNSET
     sender_name: str | Unset = UNSET
-    sender_avatar: None | str | Unset = UNSET
     channel: None | str | Unset = UNSET
     body: str | Unset = UNSET
     translated_body: None | str | Unset = UNSET
@@ -129,12 +127,6 @@ class Message:
             sender_type = self.sender_type
 
         sender_name = self.sender_name
-
-        sender_avatar: None | str | Unset
-        if isinstance(self.sender_avatar, Unset):
-            sender_avatar = UNSET
-        else:
-            sender_avatar = self.sender_avatar
 
         channel: None | str | Unset
         if isinstance(self.channel, Unset):
@@ -219,8 +211,6 @@ class Message:
             field_dict["senderType"] = sender_type
         if sender_name is not UNSET:
             field_dict["senderName"] = sender_name
-        if sender_avatar is not UNSET:
-            field_dict["senderAvatar"] = sender_avatar
         if channel is not UNSET:
             field_dict["channel"] = channel
         if body is not UNSET:
@@ -306,16 +296,6 @@ class Message:
 
 
         sender_name = d.pop("senderName", UNSET)
-
-        def _parse_sender_avatar(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        sender_avatar = _parse_sender_avatar(d.pop("senderAvatar", UNSET))
-
 
         def _parse_channel(data: object) -> None | str | Unset:
             if data is None:
@@ -445,7 +425,6 @@ class Message:
             status_reason=status_reason,
             sender_type=sender_type,
             sender_name=sender_name,
-            sender_avatar=sender_avatar,
             channel=channel,
             body=body,
             translated_body=translated_body,

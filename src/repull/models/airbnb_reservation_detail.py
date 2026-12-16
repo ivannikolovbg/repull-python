@@ -41,6 +41,8 @@ class AirbnbReservationDetail:
             airbnb_listing_id (None | str): Airbnb's own listing id.
             account_id (None | str): The connected Airbnb account (host id, as a string).
             account_name (None | str):
+            guest_airbnb_id (None | str): The guest's Airbnb user id, as a string — the number in the guest's airbnb.com
+                profile URL. Same as `airbnb.guestAirbnbId`. `null` when Airbnb has not given it. Example: 248029928.
             status (str): Airbnb's status as stored on the reservation (`accept`, `cancelled`, `decline`, `pending_voided`,
                 …). The normalised value is `airbnb.status`. Example: accept.
             check_in (datetime.date):
@@ -53,7 +55,7 @@ class AirbnbReservationDetail:
             payout_currency (None | str):
             airbnb (AirbnbReservation | None): The Airbnb record, in the list endpoint's shape. Null only while it is still
                 being imported.
-            guest_id (None | str | Unset):
+            guest_id (None | str | Unset): The guest in Repull: `GET /v1/guests/{id}`.
             platform (None | str | Unset):  Example: airbnb.
             pms_source (None | str | Unset):
             booking_reservation_number (None | str | Unset):
@@ -94,6 +96,7 @@ class AirbnbReservationDetail:
     airbnb_listing_id: None | str
     account_id: None | str
     account_name: None | str
+    guest_airbnb_id: None | str
     status: str
     check_in: datetime.date
     check_out: datetime.date
@@ -158,6 +161,9 @@ class AirbnbReservationDetail:
 
         account_name: None | str
         account_name = self.account_name
+
+        guest_airbnb_id: None | str
+        guest_airbnb_id = self.guest_airbnb_id
 
         status = self.status
 
@@ -370,6 +376,7 @@ class AirbnbReservationDetail:
             "airbnbListingId": airbnb_listing_id,
             "accountId": account_id,
             "accountName": account_name,
+            "guestAirbnbId": guest_airbnb_id,
             "status": status,
             "checkIn": check_in,
             "checkOut": check_out,
@@ -477,6 +484,14 @@ class AirbnbReservationDetail:
             return cast(None | str, data)
 
         account_name = _parse_account_name(d.pop("accountName"))
+
+
+        def _parse_guest_airbnb_id(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        guest_airbnb_id = _parse_guest_airbnb_id(d.pop("guestAirbnbId"))
 
 
         status = d.pop("status")
@@ -895,6 +910,7 @@ class AirbnbReservationDetail:
             airbnb_listing_id=airbnb_listing_id,
             account_id=account_id,
             account_name=account_name,
+            guest_airbnb_id=guest_airbnb_id,
             status=status,
             check_in=check_in,
             check_out=check_out,

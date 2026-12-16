@@ -54,10 +54,13 @@ class AirbnbReservation:
                 `listingId` instead.
             airbnb_reservation_id (None | str | Unset): Same as `confirmationCode`.
             host_id (None | str | Unset): Same as `accountId`.
-            guest_airbnb_id (None | str | Unset): The guest's Airbnb user id.
+            guest_airbnb_id (None | str | Unset): The guest's Airbnb user id, as a string — the number in the guest's
+                airbnb.com profile URL. Not the same as `guestId`, which is the guest in Repull (`GET /v1/guests/{id}`). `null`
+                when Airbnb has not given it. Example: 248029928.
             guest_first_name (None | str | Unset):
             guest_last_name (None | str | Unset):
-            guest_profile_picture (None | str | Unset):
+            guest_profile_picture (None | str | Unset): Always `null`: Airbnb does not share guest photos with connected
+                software (its reservation, message and review data carry none). Kept for existing integrations.
             airbnb_status (None | str | Unset): Airbnb's raw status: `accept`, `pending`, `cancelled_by_guest`,
                 `cancelled_by_host`, `cancelled_by_admin`, `deny`, `failed_verification`, `pending_voided`, `checkpoint_voided`,
                 `timeout`, … Example: accept.
