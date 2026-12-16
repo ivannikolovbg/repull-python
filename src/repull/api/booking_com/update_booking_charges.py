@@ -109,7 +109,7 @@ def sync_detailed(
     body: UpdateBookingChargesBody,
 
 ) -> Response[Any | Error]:
-    """ Set Booking.com charges
+    r""" Set Booking.com charges
 
      **Official Booking.com connection only (raw Booking.com data).** This writes through Booking.com's
     own charges API, which is available only on the official Booking.com connection. On an Extranet
@@ -117,9 +117,30 @@ def sync_detailed(
     Booking.com Extranet login it answers `422 not_available_on_extranet` with the endpoint to use
     instead.
 
-    Replace the extra-charge set for a Booking.com property. The body carries the target `property_id`
-    and the full `charges` array — Booking treats the write as a full replacement, so include every
-    charge you want to keep.
+    Set or remove extra charges (cleaning fee, pet fee, taxes …) on a Booking.com property. The body
+    carries the target `property_id` and `charges` in Booking.com's Charges API shape: `{
+    \"property_charges\": [...], \"room_charges\": [...] }`, each charge a `charge_key` (`type`,
+    `guest_origin`, `travel_purpose`) and its `charge_periods`. The camelCase shape `GET` returns is
+    accepted too, and a bare array is read as `property_charges`.
+
+    **Only the charge types you name are changed.** Every other charge on the property is left as it is,
+    so you do not need to resend charges you are not changing.
+
+    **Removing a charge:** send the charge with `configuration: null` on each period to clear, using the
+    `from` date `GET` returns for that period:
+
+    ```json
+    {\"property_id\":\"17734092\",\"charges\":{\"property_charges\":[{\"charge_key\":{\"type\":\"PETFEE\
+    ",\"guest_origin\":\"ANY\",\"travel_purpose\":\"ANY\"},\"charge_periods\":[{\"applicable\":{\"from\"
+    :\"2026-11-26\"},\"configuration\":null}]}]}}
+    ```
+
+    An amount of `0` and an empty `charge_periods` do not remove a charge — Booking.com refuses both,
+    and so does this endpoint, with `422 invalid_params` naming the field. A write Booking.com refuses
+    is `422 booking_rejected` with Booking.com's own reason.
+
+    Modes Booking.com accepts on a write: `PER_STAY`, `PER_NIGHT`, `PER_PERSON_PER_STAY`,
+    `PER_PERSON_PER_NIGHT`, `PERCENTAGE` (with `base`) and `INCALCULABLE`. There is no per-pet mode.
 
     `property_id` must be a Booking.com property connected to this workspace (`GET
     /v1/channels/booking/properties` lists them). Any other id — including one connected to a different
@@ -157,7 +178,7 @@ def sync(
     body: UpdateBookingChargesBody,
 
 ) -> Any | Error | None:
-    """ Set Booking.com charges
+    r""" Set Booking.com charges
 
      **Official Booking.com connection only (raw Booking.com data).** This writes through Booking.com's
     own charges API, which is available only on the official Booking.com connection. On an Extranet
@@ -165,9 +186,30 @@ def sync(
     Booking.com Extranet login it answers `422 not_available_on_extranet` with the endpoint to use
     instead.
 
-    Replace the extra-charge set for a Booking.com property. The body carries the target `property_id`
-    and the full `charges` array — Booking treats the write as a full replacement, so include every
-    charge you want to keep.
+    Set or remove extra charges (cleaning fee, pet fee, taxes …) on a Booking.com property. The body
+    carries the target `property_id` and `charges` in Booking.com's Charges API shape: `{
+    \"property_charges\": [...], \"room_charges\": [...] }`, each charge a `charge_key` (`type`,
+    `guest_origin`, `travel_purpose`) and its `charge_periods`. The camelCase shape `GET` returns is
+    accepted too, and a bare array is read as `property_charges`.
+
+    **Only the charge types you name are changed.** Every other charge on the property is left as it is,
+    so you do not need to resend charges you are not changing.
+
+    **Removing a charge:** send the charge with `configuration: null` on each period to clear, using the
+    `from` date `GET` returns for that period:
+
+    ```json
+    {\"property_id\":\"17734092\",\"charges\":{\"property_charges\":[{\"charge_key\":{\"type\":\"PETFEE\
+    ",\"guest_origin\":\"ANY\",\"travel_purpose\":\"ANY\"},\"charge_periods\":[{\"applicable\":{\"from\"
+    :\"2026-11-26\"},\"configuration\":null}]}]}}
+    ```
+
+    An amount of `0` and an empty `charge_periods` do not remove a charge — Booking.com refuses both,
+    and so does this endpoint, with `422 invalid_params` naming the field. A write Booking.com refuses
+    is `422 booking_rejected` with Booking.com's own reason.
+
+    Modes Booking.com accepts on a write: `PER_STAY`, `PER_NIGHT`, `PER_PERSON_PER_STAY`,
+    `PER_PERSON_PER_NIGHT`, `PERCENTAGE` (with `base`) and `INCALCULABLE`. There is no per-pet mode.
 
     `property_id` must be a Booking.com property connected to this workspace (`GET
     /v1/channels/booking/properties` lists them). Any other id — including one connected to a different
@@ -200,7 +242,7 @@ async def asyncio_detailed(
     body: UpdateBookingChargesBody,
 
 ) -> Response[Any | Error]:
-    """ Set Booking.com charges
+    r""" Set Booking.com charges
 
      **Official Booking.com connection only (raw Booking.com data).** This writes through Booking.com's
     own charges API, which is available only on the official Booking.com connection. On an Extranet
@@ -208,9 +250,30 @@ async def asyncio_detailed(
     Booking.com Extranet login it answers `422 not_available_on_extranet` with the endpoint to use
     instead.
 
-    Replace the extra-charge set for a Booking.com property. The body carries the target `property_id`
-    and the full `charges` array — Booking treats the write as a full replacement, so include every
-    charge you want to keep.
+    Set or remove extra charges (cleaning fee, pet fee, taxes …) on a Booking.com property. The body
+    carries the target `property_id` and `charges` in Booking.com's Charges API shape: `{
+    \"property_charges\": [...], \"room_charges\": [...] }`, each charge a `charge_key` (`type`,
+    `guest_origin`, `travel_purpose`) and its `charge_periods`. The camelCase shape `GET` returns is
+    accepted too, and a bare array is read as `property_charges`.
+
+    **Only the charge types you name are changed.** Every other charge on the property is left as it is,
+    so you do not need to resend charges you are not changing.
+
+    **Removing a charge:** send the charge with `configuration: null` on each period to clear, using the
+    `from` date `GET` returns for that period:
+
+    ```json
+    {\"property_id\":\"17734092\",\"charges\":{\"property_charges\":[{\"charge_key\":{\"type\":\"PETFEE\
+    ",\"guest_origin\":\"ANY\",\"travel_purpose\":\"ANY\"},\"charge_periods\":[{\"applicable\":{\"from\"
+    :\"2026-11-26\"},\"configuration\":null}]}]}}
+    ```
+
+    An amount of `0` and an empty `charge_periods` do not remove a charge — Booking.com refuses both,
+    and so does this endpoint, with `422 invalid_params` naming the field. A write Booking.com refuses
+    is `422 booking_rejected` with Booking.com's own reason.
+
+    Modes Booking.com accepts on a write: `PER_STAY`, `PER_NIGHT`, `PER_PERSON_PER_STAY`,
+    `PER_PERSON_PER_NIGHT`, `PERCENTAGE` (with `base`) and `INCALCULABLE`. There is no per-pet mode.
 
     `property_id` must be a Booking.com property connected to this workspace (`GET
     /v1/channels/booking/properties` lists them). Any other id — including one connected to a different
@@ -248,7 +311,7 @@ async def asyncio(
     body: UpdateBookingChargesBody,
 
 ) -> Any | Error | None:
-    """ Set Booking.com charges
+    r""" Set Booking.com charges
 
      **Official Booking.com connection only (raw Booking.com data).** This writes through Booking.com's
     own charges API, which is available only on the official Booking.com connection. On an Extranet
@@ -256,9 +319,30 @@ async def asyncio(
     Booking.com Extranet login it answers `422 not_available_on_extranet` with the endpoint to use
     instead.
 
-    Replace the extra-charge set for a Booking.com property. The body carries the target `property_id`
-    and the full `charges` array — Booking treats the write as a full replacement, so include every
-    charge you want to keep.
+    Set or remove extra charges (cleaning fee, pet fee, taxes …) on a Booking.com property. The body
+    carries the target `property_id` and `charges` in Booking.com's Charges API shape: `{
+    \"property_charges\": [...], \"room_charges\": [...] }`, each charge a `charge_key` (`type`,
+    `guest_origin`, `travel_purpose`) and its `charge_periods`. The camelCase shape `GET` returns is
+    accepted too, and a bare array is read as `property_charges`.
+
+    **Only the charge types you name are changed.** Every other charge on the property is left as it is,
+    so you do not need to resend charges you are not changing.
+
+    **Removing a charge:** send the charge with `configuration: null` on each period to clear, using the
+    `from` date `GET` returns for that period:
+
+    ```json
+    {\"property_id\":\"17734092\",\"charges\":{\"property_charges\":[{\"charge_key\":{\"type\":\"PETFEE\
+    ",\"guest_origin\":\"ANY\",\"travel_purpose\":\"ANY\"},\"charge_periods\":[{\"applicable\":{\"from\"
+    :\"2026-11-26\"},\"configuration\":null}]}]}}
+    ```
+
+    An amount of `0` and an empty `charge_periods` do not remove a charge — Booking.com refuses both,
+    and so does this endpoint, with `422 invalid_params` naming the field. A write Booking.com refuses
+    is `422 booking_rejected` with Booking.com's own reason.
+
+    Modes Booking.com accepts on a write: `PER_STAY`, `PER_NIGHT`, `PER_PERSON_PER_STAY`,
+    `PER_PERSON_PER_NIGHT`, `PERCENTAGE` (with `base`) and `INCALCULABLE`. There is no per-pet mode.
 
     `property_id` must be a Booking.com property connected to this workspace (`GET
     /v1/channels/booking/properties` lists them). Any other id — including one connected to a different

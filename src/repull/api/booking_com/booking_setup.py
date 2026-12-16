@@ -138,7 +138,10 @@ def sync_detailed(
     details and the facilities, seeds availability and rates, syncs the calendar, then runs
     Booking.com's readiness check and reports what still blocks opening in `warnings`. Send `contact`
     (`name`, `email`, `phone` in international form); without it the workspace owner is used, and a
-    workspace with no usable contact is refused before anything is created. Returns 201.
+    workspace with no usable contact is refused before anything is created. The listing's cleaning fee
+    and pet fee are copied to the property as Booking.com charges (a pet fee only when the listing
+    allows pets); send `copy_fees: false` to create it without them and set its charges yourself with
+    `PUT /v1/channels/booking/charges` — later publishes then leave its charges alone. Returns 201.
     - `add-room` — add another room type (and its sellable product) to a property (`listing_id`,
     `property_id`). Returns 201.
     - `add-unit` — raise the number of identical units on an existing room (`listing_id`, `property_id`,
@@ -284,7 +287,10 @@ def sync(
     details and the facilities, seeds availability and rates, syncs the calendar, then runs
     Booking.com's readiness check and reports what still blocks opening in `warnings`. Send `contact`
     (`name`, `email`, `phone` in international form); without it the workspace owner is used, and a
-    workspace with no usable contact is refused before anything is created. Returns 201.
+    workspace with no usable contact is refused before anything is created. The listing's cleaning fee
+    and pet fee are copied to the property as Booking.com charges (a pet fee only when the listing
+    allows pets); send `copy_fees: false` to create it without them and set its charges yourself with
+    `PUT /v1/channels/booking/charges` — later publishes then leave its charges alone. Returns 201.
     - `add-room` — add another room type (and its sellable product) to a property (`listing_id`,
     `property_id`). Returns 201.
     - `add-unit` — raise the number of identical units on an existing room (`listing_id`, `property_id`,
@@ -425,7 +431,10 @@ async def asyncio_detailed(
     details and the facilities, seeds availability and rates, syncs the calendar, then runs
     Booking.com's readiness check and reports what still blocks opening in `warnings`. Send `contact`
     (`name`, `email`, `phone` in international form); without it the workspace owner is used, and a
-    workspace with no usable contact is refused before anything is created. Returns 201.
+    workspace with no usable contact is refused before anything is created. The listing's cleaning fee
+    and pet fee are copied to the property as Booking.com charges (a pet fee only when the listing
+    allows pets); send `copy_fees: false` to create it without them and set its charges yourself with
+    `PUT /v1/channels/booking/charges` — later publishes then leave its charges alone. Returns 201.
     - `add-room` — add another room type (and its sellable product) to a property (`listing_id`,
     `property_id`). Returns 201.
     - `add-unit` — raise the number of identical units on an existing room (`listing_id`, `property_id`,
@@ -571,7 +580,10 @@ async def asyncio(
     details and the facilities, seeds availability and rates, syncs the calendar, then runs
     Booking.com's readiness check and reports what still blocks opening in `warnings`. Send `contact`
     (`name`, `email`, `phone` in international form); without it the workspace owner is used, and a
-    workspace with no usable contact is refused before anything is created. Returns 201.
+    workspace with no usable contact is refused before anything is created. The listing's cleaning fee
+    and pet fee are copied to the property as Booking.com charges (a pet fee only when the listing
+    allows pets); send `copy_fees: false` to create it without them and set its charges yourself with
+    `PUT /v1/channels/booking/charges` — later publishes then leave its charges alone. Returns 201.
     - `add-room` — add another room type (and its sellable product) to a property (`listing_id`,
     `property_id`). Returns 201.
     - `add-unit` — raise the number of identical units on an existing room (`listing_id`, `property_id`,

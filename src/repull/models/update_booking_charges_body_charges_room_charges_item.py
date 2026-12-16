@@ -14,12 +14,12 @@ from ..types import UNSET, Unset
 
 
 
-T = TypeVar("T", bound="UpdateBookingChargesBodyChargesItem")
+T = TypeVar("T", bound="UpdateBookingChargesBodyChargesRoomChargesItem")
 
 
 
 @_attrs_define
-class UpdateBookingChargesBodyChargesItem:
+class UpdateBookingChargesBodyChargesRoomChargesItem:
     """ 
      """
 
@@ -41,12 +41,12 @@ class UpdateBookingChargesBodyChargesItem:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        update_booking_charges_body_charges_item = cls(
+        update_booking_charges_body_charges_room_charges_item = cls(
         )
 
 
-        update_booking_charges_body_charges_item.additional_properties = d
-        return update_booking_charges_body_charges_item
+        update_booking_charges_body_charges_room_charges_item.additional_properties = d
+        return update_booking_charges_body_charges_room_charges_item
 
     @property
     def additional_keys(self) -> list[str]:

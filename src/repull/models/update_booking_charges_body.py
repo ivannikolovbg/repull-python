@@ -11,7 +11,7 @@ from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
-  from ..models.update_booking_charges_body_charges_item import UpdateBookingChargesBodyChargesItem
+  from ..models.update_booking_charges_body_charges import UpdateBookingChargesBodyCharges
 
 
 
@@ -26,11 +26,12 @@ class UpdateBookingChargesBody:
     """ 
         Attributes:
             property_id (str): Booking.com hotel/property id.
-            charges (list[UpdateBookingChargesBodyChargesItem]): Full charge set to apply.
+            charges (UpdateBookingChargesBodyCharges): Charges to set or remove, in Booking.com's Charges API shape. Only
+                the charge types named are changed. A period with `configuration: null` removes the charge for that period.
      """
 
     property_id: str
-    charges: list[UpdateBookingChargesBodyChargesItem]
+    charges: UpdateBookingChargesBodyCharges
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -38,15 +39,10 @@ class UpdateBookingChargesBody:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.update_booking_charges_body_charges_item import UpdateBookingChargesBodyChargesItem
+        from ..models.update_booking_charges_body_charges import UpdateBookingChargesBodyCharges
         property_id = self.property_id
 
-        charges = []
-        for charges_item_data in self.charges:
-            charges_item = charges_item_data.to_dict()
-            charges.append(charges_item)
-
-
+        charges = self.charges.to_dict()
 
 
         field_dict: dict[str, Any] = {}
@@ -62,18 +58,13 @@ class UpdateBookingChargesBody:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.update_booking_charges_body_charges_item import UpdateBookingChargesBodyChargesItem
+        from ..models.update_booking_charges_body_charges import UpdateBookingChargesBodyCharges
         d = dict(src_dict)
         property_id = d.pop("property_id")
 
-        charges = []
-        _charges = d.pop("charges")
-        for charges_item_data in (_charges):
-            charges_item = UpdateBookingChargesBodyChargesItem.from_dict(charges_item_data)
+        charges = UpdateBookingChargesBodyCharges.from_dict(d.pop("charges"))
 
 
-
-            charges.append(charges_item)
 
 
         update_booking_charges_body = cls(

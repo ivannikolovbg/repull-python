@@ -41,6 +41,9 @@ class BookingSetupBody:
             legal_entity (BookingSetupBodyLegalEntity | Unset): Used by `create-property` ONLY when this workspace has no
                 legal entity yet — one is registered with Booking.com from these details and used for the property. Ignored when
                 the workspace already has one, so a second is never registered.
+            copy_fees (bool | Unset): `create-property` only. `false` creates the property without copying the listing's
+                fees (cleaning fee, pet fee) as Booking.com charges, now or on later publishes; set them with `PUT
+                /v1/channels/booking/charges`. Default `true`. `copyFees` is accepted as an alias.
             leid (int | Unset): Legal entity id — required for `check-legal-status`, which always answers 404.
             contacts (list[BookingSetupBodyContactsItem] | Unset): Contacts payload for `set-contacts`.
      """
@@ -51,6 +54,7 @@ class BookingSetupBody:
     room_id: int | Unset = UNSET
     legal_entity_id: int | Unset = UNSET
     legal_entity: BookingSetupBodyLegalEntity | Unset = UNSET
+    copy_fees: bool | Unset = UNSET
     leid: int | Unset = UNSET
     contacts: list[BookingSetupBodyContactsItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -75,6 +79,8 @@ class BookingSetupBody:
         legal_entity: dict[str, Any] | Unset = UNSET
         if not isinstance(self.legal_entity, Unset):
             legal_entity = self.legal_entity.to_dict()
+
+        copy_fees = self.copy_fees
 
         leid = self.leid
 
@@ -103,6 +109,8 @@ class BookingSetupBody:
             field_dict["legal_entity_id"] = legal_entity_id
         if legal_entity is not UNSET:
             field_dict["legal_entity"] = legal_entity
+        if copy_fees is not UNSET:
+            field_dict["copy_fees"] = copy_fees
         if leid is not UNSET:
             field_dict["leid"] = leid
         if contacts is not UNSET:
@@ -140,6 +148,8 @@ class BookingSetupBody:
 
 
 
+        copy_fees = d.pop("copy_fees", UNSET)
+
         leid = d.pop("leid", UNSET)
 
         _contacts = d.pop("contacts", UNSET)
@@ -161,6 +171,7 @@ class BookingSetupBody:
             room_id=room_id,
             legal_entity_id=legal_entity_id,
             legal_entity=legal_entity,
+            copy_fees=copy_fees,
             leid=leid,
             contacts=contacts,
         )
