@@ -85,7 +85,12 @@ def sync_detailed(
 ) -> Response[VrboReservationListResponse]:
     """ List VRBO reservations
 
-     Cursor-paginated list of Vrbo reservations imported from the host's connected Vrbo account (host
+     **Deprecated** — use `GET /v1/reservations?platform=vrbo`, which does the same for every channel.
+    This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the
+    [migration guide](https://repull.dev/docs/channel-endpoints-migration#vrbo-reservations). It is
+    removed only once no one calls it.
+
+    Cursor-paginated list of Vrbo reservations imported from the host's connected Vrbo account (host
     sign-in, beta). The full normalised record — guest, price breakdown, policy — is on `GET
     /v1/reservations?platform=vrbo`. `?offset=` is accepted as a first-class alias for `?cursor=`
     (mutually exclusive; offset capped at 10000).
@@ -133,7 +138,12 @@ def sync(
 ) -> VrboReservationListResponse | None:
     """ List VRBO reservations
 
-     Cursor-paginated list of Vrbo reservations imported from the host's connected Vrbo account (host
+     **Deprecated** — use `GET /v1/reservations?platform=vrbo`, which does the same for every channel.
+    This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the
+    [migration guide](https://repull.dev/docs/channel-endpoints-migration#vrbo-reservations). It is
+    removed only once no one calls it.
+
+    Cursor-paginated list of Vrbo reservations imported from the host's connected Vrbo account (host
     sign-in, beta). The full normalised record — guest, price breakdown, policy — is on `GET
     /v1/reservations?platform=vrbo`. `?offset=` is accepted as a first-class alias for `?cursor=`
     (mutually exclusive; offset capped at 10000).
@@ -176,7 +186,12 @@ async def asyncio_detailed(
 ) -> Response[VrboReservationListResponse]:
     """ List VRBO reservations
 
-     Cursor-paginated list of Vrbo reservations imported from the host's connected Vrbo account (host
+     **Deprecated** — use `GET /v1/reservations?platform=vrbo`, which does the same for every channel.
+    This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the
+    [migration guide](https://repull.dev/docs/channel-endpoints-migration#vrbo-reservations). It is
+    removed only once no one calls it.
+
+    Cursor-paginated list of Vrbo reservations imported from the host's connected Vrbo account (host
     sign-in, beta). The full normalised record — guest, price breakdown, policy — is on `GET
     /v1/reservations?platform=vrbo`. `?offset=` is accepted as a first-class alias for `?cursor=`
     (mutually exclusive; offset capped at 10000).
@@ -224,7 +239,12 @@ async def asyncio(
 ) -> VrboReservationListResponse | None:
     """ List VRBO reservations
 
-     Cursor-paginated list of Vrbo reservations imported from the host's connected Vrbo account (host
+     **Deprecated** — use `GET /v1/reservations?platform=vrbo`, which does the same for every channel.
+    This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the
+    [migration guide](https://repull.dev/docs/channel-endpoints-migration#vrbo-reservations). It is
+    removed only once no one calls it.
+
+    Cursor-paginated list of Vrbo reservations imported from the host's connected Vrbo account (host
     sign-in, beta). The full normalised record — guest, price breakdown, policy — is on `GET
     /v1/reservations?platform=vrbo`. `?offset=` is accepted as a first-class alias for `?cursor=`
     (mutually exclusive; offset capped at 10000).

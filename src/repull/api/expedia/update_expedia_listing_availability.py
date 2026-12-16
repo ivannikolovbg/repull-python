@@ -103,7 +103,12 @@ def sync_detailed(
 ) -> Response[Error | UpdateExpediaListingAvailabilityResponse200]:
     """ Set the listing's Expedia availability
 
-     Writes the listing's calendar for `dates` (the same writer as `PUT /v1/availability/{propertyId}`)
+     **Deprecated** — use `PUT /v1/availability/{id}`, which does the same for every channel. This
+    endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#expedia-availability). It is removed only
+    once no one calls it.
+
+    Writes the listing's calendar for `dates` (the same writer as `PUT /v1/availability/{propertyId}`)
     and marks its Expedia room type's nights for the next rates & availability push, which recomputes
     the room type from all its units. The calendar is the listing's own: every channel the listing is on
     gets the change. The `expedia` entry in `synced.channels` is `queued`.
@@ -142,7 +147,12 @@ def sync(
 ) -> Error | UpdateExpediaListingAvailabilityResponse200 | None:
     """ Set the listing's Expedia availability
 
-     Writes the listing's calendar for `dates` (the same writer as `PUT /v1/availability/{propertyId}`)
+     **Deprecated** — use `PUT /v1/availability/{id}`, which does the same for every channel. This
+    endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#expedia-availability). It is removed only
+    once no one calls it.
+
+    Writes the listing's calendar for `dates` (the same writer as `PUT /v1/availability/{propertyId}`)
     and marks its Expedia room type's nights for the next rates & availability push, which recomputes
     the room type from all its units. The calendar is the listing's own: every channel the listing is on
     gets the change. The `expedia` entry in `synced.channels` is `queued`.
@@ -176,7 +186,12 @@ async def asyncio_detailed(
 ) -> Response[Error | UpdateExpediaListingAvailabilityResponse200]:
     """ Set the listing's Expedia availability
 
-     Writes the listing's calendar for `dates` (the same writer as `PUT /v1/availability/{propertyId}`)
+     **Deprecated** — use `PUT /v1/availability/{id}`, which does the same for every channel. This
+    endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#expedia-availability). It is removed only
+    once no one calls it.
+
+    Writes the listing's calendar for `dates` (the same writer as `PUT /v1/availability/{propertyId}`)
     and marks its Expedia room type's nights for the next rates & availability push, which recomputes
     the room type from all its units. The calendar is the listing's own: every channel the listing is on
     gets the change. The `expedia` entry in `synced.channels` is `queued`.
@@ -215,7 +230,12 @@ async def asyncio(
 ) -> Error | UpdateExpediaListingAvailabilityResponse200 | None:
     """ Set the listing's Expedia availability
 
-     Writes the listing's calendar for `dates` (the same writer as `PUT /v1/availability/{propertyId}`)
+     **Deprecated** — use `PUT /v1/availability/{id}`, which does the same for every channel. This
+    endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#expedia-availability). It is removed only
+    once no one calls it.
+
+    Writes the listing's calendar for `dates` (the same writer as `PUT /v1/availability/{propertyId}`)
     and marks its Expedia room type's nights for the next rates & availability push, which recomputes
     the room type from all its units. The calendar is the listing's own: every channel the listing is on
     gets the change. The `expedia` entry in `synced.channels` is `queued`.

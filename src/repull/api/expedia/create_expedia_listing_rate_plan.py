@@ -128,7 +128,12 @@ def sync_detailed(
 ) -> Response[CreateExpediaListingRatePlanResponse201 | CreateExpediaListingRatePlanResponse202 | Error]:
     r""" Create a rate plan
 
-     A new rate plan on the room type: Partner Central makes the standalone plan and its linked package
+     **Deprecated** — use `POST /v1/listings/{id}/rate-plans`, which does the same for every channel.
+    This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the
+    [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates). It is removed
+    only once no one calls it.
+
+    A new rate plan on the room type: Partner Central makes the standalone plan and its linked package
     plan (10% package discount by default). Names may not contain \"_\".
 
     Args:
@@ -168,7 +173,12 @@ def sync(
 ) -> CreateExpediaListingRatePlanResponse201 | CreateExpediaListingRatePlanResponse202 | Error | None:
     r""" Create a rate plan
 
-     A new rate plan on the room type: Partner Central makes the standalone plan and its linked package
+     **Deprecated** — use `POST /v1/listings/{id}/rate-plans`, which does the same for every channel.
+    This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the
+    [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates). It is removed
+    only once no one calls it.
+
+    A new rate plan on the room type: Partner Central makes the standalone plan and its linked package
     plan (10% package discount by default). Names may not contain \"_\".
 
     Args:
@@ -203,7 +213,12 @@ async def asyncio_detailed(
 ) -> Response[CreateExpediaListingRatePlanResponse201 | CreateExpediaListingRatePlanResponse202 | Error]:
     r""" Create a rate plan
 
-     A new rate plan on the room type: Partner Central makes the standalone plan and its linked package
+     **Deprecated** — use `POST /v1/listings/{id}/rate-plans`, which does the same for every channel.
+    This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the
+    [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates). It is removed
+    only once no one calls it.
+
+    A new rate plan on the room type: Partner Central makes the standalone plan and its linked package
     plan (10% package discount by default). Names may not contain \"_\".
 
     Args:
@@ -243,7 +258,12 @@ async def asyncio(
 ) -> CreateExpediaListingRatePlanResponse201 | CreateExpediaListingRatePlanResponse202 | Error | None:
     r""" Create a rate plan
 
-     A new rate plan on the room type: Partner Central makes the standalone plan and its linked package
+     **Deprecated** — use `POST /v1/listings/{id}/rate-plans`, which does the same for every channel.
+    This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the
+    [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates). It is removed
+    only once no one calls it.
+
+    A new rate plan on the room type: Partner Central makes the standalone plan and its linked package
     plan (10% package discount by default). Names may not contain \"_\".
 
     Args:

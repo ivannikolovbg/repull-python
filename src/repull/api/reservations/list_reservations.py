@@ -37,6 +37,10 @@ def _get_kwargs(
     checkInBefore: datetime.date | Unset = UNSET,
     checkOutAfter: datetime.date | Unset = UNSET,
     checkOutBefore: datetime.date | Unset = UNSET,
+    confirmation_code: str | Unset = UNSET,
+    confirmationCode: str | Unset = UNSET,
+    start_date: datetime.date | Unset = UNSET,
+    end_date: datetime.date | Unset = UNSET,
     updated_since: datetime.datetime | Unset = UNSET,
     include_total: bool | Unset = True,
     x_schema: str | Unset = UNSET,
@@ -120,6 +124,20 @@ def _get_kwargs(
         json_checkOutBefore = checkOutBefore.isoformat()
     params["checkOutBefore"] = json_checkOutBefore
 
+    params["confirmation_code"] = confirmation_code
+
+    params["confirmationCode"] = confirmationCode
+
+    json_start_date: str | Unset = UNSET
+    if not isinstance(start_date, Unset):
+        json_start_date = start_date.isoformat()
+    params["start_date"] = json_start_date
+
+    json_end_date: str | Unset = UNSET
+    if not isinstance(end_date, Unset):
+        json_end_date = end_date.isoformat()
+    params["end_date"] = json_end_date
+
     json_updated_since: str | Unset = UNSET
     if not isinstance(updated_since, Unset):
         json_updated_since = updated_since.isoformat()
@@ -200,6 +218,10 @@ def sync_detailed(
     checkInBefore: datetime.date | Unset = UNSET,
     checkOutAfter: datetime.date | Unset = UNSET,
     checkOutBefore: datetime.date | Unset = UNSET,
+    confirmation_code: str | Unset = UNSET,
+    confirmationCode: str | Unset = UNSET,
+    start_date: datetime.date | Unset = UNSET,
+    end_date: datetime.date | Unset = UNSET,
     updated_since: datetime.datetime | Unset = UNSET,
     include_total: bool | Unset = True,
     x_schema: str | Unset = UNSET,
@@ -246,6 +268,10 @@ def sync_detailed(
         checkInBefore (datetime.date | Unset):
         checkOutAfter (datetime.date | Unset):
         checkOutBefore (datetime.date | Unset):
+        confirmation_code (str | Unset):  Example: HMABCD1234.
+        confirmationCode (str | Unset):
+        start_date (datetime.date | Unset):
+        end_date (datetime.date | Unset):
         updated_since (datetime.datetime | Unset):  Example: 2026-08-01T00:00:00Z.
         include_total (bool | Unset):  Default: True.
         x_schema (str | Unset):  Example: my-app-schema.
@@ -277,6 +303,10 @@ checkInAfter=checkInAfter,
 checkInBefore=checkInBefore,
 checkOutAfter=checkOutAfter,
 checkOutBefore=checkOutBefore,
+confirmation_code=confirmation_code,
+confirmationCode=confirmationCode,
+start_date=start_date,
+end_date=end_date,
 updated_since=updated_since,
 include_total=include_total,
 x_schema=x_schema,
@@ -309,6 +339,10 @@ def sync(
     checkInBefore: datetime.date | Unset = UNSET,
     checkOutAfter: datetime.date | Unset = UNSET,
     checkOutBefore: datetime.date | Unset = UNSET,
+    confirmation_code: str | Unset = UNSET,
+    confirmationCode: str | Unset = UNSET,
+    start_date: datetime.date | Unset = UNSET,
+    end_date: datetime.date | Unset = UNSET,
     updated_since: datetime.datetime | Unset = UNSET,
     include_total: bool | Unset = True,
     x_schema: str | Unset = UNSET,
@@ -355,6 +389,10 @@ def sync(
         checkInBefore (datetime.date | Unset):
         checkOutAfter (datetime.date | Unset):
         checkOutBefore (datetime.date | Unset):
+        confirmation_code (str | Unset):  Example: HMABCD1234.
+        confirmationCode (str | Unset):
+        start_date (datetime.date | Unset):
+        end_date (datetime.date | Unset):
         updated_since (datetime.datetime | Unset):  Example: 2026-08-01T00:00:00Z.
         include_total (bool | Unset):  Default: True.
         x_schema (str | Unset):  Example: my-app-schema.
@@ -387,6 +425,10 @@ checkInAfter=checkInAfter,
 checkInBefore=checkInBefore,
 checkOutAfter=checkOutAfter,
 checkOutBefore=checkOutBefore,
+confirmation_code=confirmation_code,
+confirmationCode=confirmationCode,
+start_date=start_date,
+end_date=end_date,
 updated_since=updated_since,
 include_total=include_total,
 x_schema=x_schema,
@@ -413,6 +455,10 @@ async def asyncio_detailed(
     checkInBefore: datetime.date | Unset = UNSET,
     checkOutAfter: datetime.date | Unset = UNSET,
     checkOutBefore: datetime.date | Unset = UNSET,
+    confirmation_code: str | Unset = UNSET,
+    confirmationCode: str | Unset = UNSET,
+    start_date: datetime.date | Unset = UNSET,
+    end_date: datetime.date | Unset = UNSET,
     updated_since: datetime.datetime | Unset = UNSET,
     include_total: bool | Unset = True,
     x_schema: str | Unset = UNSET,
@@ -459,6 +505,10 @@ async def asyncio_detailed(
         checkInBefore (datetime.date | Unset):
         checkOutAfter (datetime.date | Unset):
         checkOutBefore (datetime.date | Unset):
+        confirmation_code (str | Unset):  Example: HMABCD1234.
+        confirmationCode (str | Unset):
+        start_date (datetime.date | Unset):
+        end_date (datetime.date | Unset):
         updated_since (datetime.datetime | Unset):  Example: 2026-08-01T00:00:00Z.
         include_total (bool | Unset):  Default: True.
         x_schema (str | Unset):  Example: my-app-schema.
@@ -490,6 +540,10 @@ checkInAfter=checkInAfter,
 checkInBefore=checkInBefore,
 checkOutAfter=checkOutAfter,
 checkOutBefore=checkOutBefore,
+confirmation_code=confirmation_code,
+confirmationCode=confirmationCode,
+start_date=start_date,
+end_date=end_date,
 updated_since=updated_since,
 include_total=include_total,
 x_schema=x_schema,
@@ -522,6 +576,10 @@ async def asyncio(
     checkInBefore: datetime.date | Unset = UNSET,
     checkOutAfter: datetime.date | Unset = UNSET,
     checkOutBefore: datetime.date | Unset = UNSET,
+    confirmation_code: str | Unset = UNSET,
+    confirmationCode: str | Unset = UNSET,
+    start_date: datetime.date | Unset = UNSET,
+    end_date: datetime.date | Unset = UNSET,
     updated_since: datetime.datetime | Unset = UNSET,
     include_total: bool | Unset = True,
     x_schema: str | Unset = UNSET,
@@ -568,6 +626,10 @@ async def asyncio(
         checkInBefore (datetime.date | Unset):
         checkOutAfter (datetime.date | Unset):
         checkOutBefore (datetime.date | Unset):
+        confirmation_code (str | Unset):  Example: HMABCD1234.
+        confirmationCode (str | Unset):
+        start_date (datetime.date | Unset):
+        end_date (datetime.date | Unset):
         updated_since (datetime.datetime | Unset):  Example: 2026-08-01T00:00:00Z.
         include_total (bool | Unset):  Default: True.
         x_schema (str | Unset):  Example: my-app-schema.
@@ -600,6 +662,10 @@ checkInAfter=checkInAfter,
 checkInBefore=checkInBefore,
 checkOutAfter=checkOutAfter,
 checkOutBefore=checkOutBefore,
+confirmation_code=confirmation_code,
+confirmationCode=confirmationCode,
+start_date=start_date,
+end_date=end_date,
 updated_since=updated_since,
 include_total=include_total,
 x_schema=x_schema,

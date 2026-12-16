@@ -116,7 +116,12 @@ def sync_detailed(
 ) -> Response[Error | GetExpediaListingAvailabilityResponse200]:
     """ Get the listing's Expedia availability
 
-     The listing's nights as they are sold on Expedia. Expedia sells a room type, not a listing: each
+     **Deprecated** — use `GET /v1/availability/{id}`, which does the same for every channel. This
+    endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#expedia-availability). It is removed only
+    once no one calls it.
+
+    The listing's nights as they are sold on Expedia. Expedia sells a room type, not a listing: each
     night its units are the mapped listings that are free, its rate the rate-source listing's price (or
     the lowest free unit's). So this listing's calendar is its Expedia inventory.
     `coverage.missingDates` lists nights with no calendar row; a `warning` says when sync is off for the
@@ -159,7 +164,12 @@ def sync(
 ) -> Error | GetExpediaListingAvailabilityResponse200 | None:
     """ Get the listing's Expedia availability
 
-     The listing's nights as they are sold on Expedia. Expedia sells a room type, not a listing: each
+     **Deprecated** — use `GET /v1/availability/{id}`, which does the same for every channel. This
+    endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#expedia-availability). It is removed only
+    once no one calls it.
+
+    The listing's nights as they are sold on Expedia. Expedia sells a room type, not a listing: each
     night its units are the mapped listings that are free, its rate the rate-source listing's price (or
     the lowest free unit's). So this listing's calendar is its Expedia inventory.
     `coverage.missingDates` lists nights with no calendar row; a `warning` says when sync is off for the
@@ -197,7 +207,12 @@ async def asyncio_detailed(
 ) -> Response[Error | GetExpediaListingAvailabilityResponse200]:
     """ Get the listing's Expedia availability
 
-     The listing's nights as they are sold on Expedia. Expedia sells a room type, not a listing: each
+     **Deprecated** — use `GET /v1/availability/{id}`, which does the same for every channel. This
+    endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#expedia-availability). It is removed only
+    once no one calls it.
+
+    The listing's nights as they are sold on Expedia. Expedia sells a room type, not a listing: each
     night its units are the mapped listings that are free, its rate the rate-source listing's price (or
     the lowest free unit's). So this listing's calendar is its Expedia inventory.
     `coverage.missingDates` lists nights with no calendar row; a `warning` says when sync is off for the
@@ -240,7 +255,12 @@ async def asyncio(
 ) -> Error | GetExpediaListingAvailabilityResponse200 | None:
     """ Get the listing's Expedia availability
 
-     The listing's nights as they are sold on Expedia. Expedia sells a room type, not a listing: each
+     **Deprecated** — use `GET /v1/availability/{id}`, which does the same for every channel. This
+    endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#expedia-availability). It is removed only
+    once no one calls it.
+
+    The listing's nights as they are sold on Expedia. Expedia sells a room type, not a listing: each
     night its units are the mapped listings that are free, its rate the rate-source listing's price (or
     the lowest free unit's). So this listing's calendar is its Expedia inventory.
     `coverage.missingDates` lists nights with no calendar row; a `warning` says when sync is off for the

@@ -130,7 +130,12 @@ def sync_detailed(
 ) -> Response[Error | SetExpediaListingRatePlanStatusResponse200 | SetExpediaListingRatePlanStatusResponse202]:
     """ Activate or deactivate a rate plan
 
-     `active: false` deactivates, `true` reactivates. A linked package plan follows its parent.
+     **Deprecated** — use `PATCH /v1/listings/{id}/rate-plans/expedia:{ratePlanId} with `active``, which
+    does the same for every channel. This endpoint keeps working; every response carries `Deprecation:
+    true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-
+    migration#expedia-rates). It is removed only once no one calls it.
+
+    `active: false` deactivates, `true` reactivates. A linked package plan follows its parent.
 
     Args:
         id (int):
@@ -172,7 +177,12 @@ def sync(
 ) -> Error | SetExpediaListingRatePlanStatusResponse200 | SetExpediaListingRatePlanStatusResponse202 | None:
     """ Activate or deactivate a rate plan
 
-     `active: false` deactivates, `true` reactivates. A linked package plan follows its parent.
+     **Deprecated** — use `PATCH /v1/listings/{id}/rate-plans/expedia:{ratePlanId} with `active``, which
+    does the same for every channel. This endpoint keeps working; every response carries `Deprecation:
+    true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-
+    migration#expedia-rates). It is removed only once no one calls it.
+
+    `active: false` deactivates, `true` reactivates. A linked package plan follows its parent.
 
     Args:
         id (int):
@@ -209,7 +219,12 @@ async def asyncio_detailed(
 ) -> Response[Error | SetExpediaListingRatePlanStatusResponse200 | SetExpediaListingRatePlanStatusResponse202]:
     """ Activate or deactivate a rate plan
 
-     `active: false` deactivates, `true` reactivates. A linked package plan follows its parent.
+     **Deprecated** — use `PATCH /v1/listings/{id}/rate-plans/expedia:{ratePlanId} with `active``, which
+    does the same for every channel. This endpoint keeps working; every response carries `Deprecation:
+    true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-
+    migration#expedia-rates). It is removed only once no one calls it.
+
+    `active: false` deactivates, `true` reactivates. A linked package plan follows its parent.
 
     Args:
         id (int):
@@ -251,7 +266,12 @@ async def asyncio(
 ) -> Error | SetExpediaListingRatePlanStatusResponse200 | SetExpediaListingRatePlanStatusResponse202 | None:
     """ Activate or deactivate a rate plan
 
-     `active: false` deactivates, `true` reactivates. A linked package plan follows its parent.
+     **Deprecated** — use `PATCH /v1/listings/{id}/rate-plans/expedia:{ratePlanId} with `active``, which
+    does the same for every channel. This endpoint keeps working; every response carries `Deprecation:
+    true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-
+    migration#expedia-rates). It is removed only once no one calls it.
+
+    `active: false` deactivates, `true` reactivates. A linked package plan follows its parent.
 
     Args:
         id (int):

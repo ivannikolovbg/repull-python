@@ -40,6 +40,9 @@ class PropertyAvailabilityDay:
             available_units (int): Units still sellable that night. 1 or 0 for a single home. For a listing with units (a
                 Mews or Cloudbeds room type, a Guesty multi-unit listing, a Booking.com or Airbnb multi-unit listing) the units
                 left, e.g. 3 of 5 — see `GET /v1/listings/{id}/units`. `available` is false whenever this is 0. Example: 1.
+            max_nights (int | None | Unset): Longest stay allowed starting on this date; null when none is set. Example: 30.
+            closed_to_arrival (bool | Unset): No arrival on this date.
+            closed_to_departure (bool | Unset): No departure on this date.
             units (list[PropertyAvailabilityUnit] | Unset): Only on a listing with units (a Mews or Cloudbeds room type, a
                 Guesty multi-unit listing): each active unit and whether it is free that night. A unit is taken when a stay is
                 on it, a room block covers it, or (for a unit that is a listing of its own) its own calendar is closed. Ids are
@@ -52,6 +55,9 @@ class PropertyAvailabilityDay:
     price: float
     min_nights: int
     available_units: int
+    max_nights: int | None | Unset = UNSET
+    closed_to_arrival: bool | Unset = UNSET
+    closed_to_departure: bool | Unset = UNSET
     units: list[PropertyAvailabilityUnit] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -70,6 +76,16 @@ class PropertyAvailabilityDay:
         min_nights = self.min_nights
 
         available_units = self.available_units
+
+        max_nights: int | None | Unset
+        if isinstance(self.max_nights, Unset):
+            max_nights = UNSET
+        else:
+            max_nights = self.max_nights
+
+        closed_to_arrival = self.closed_to_arrival
+
+        closed_to_departure = self.closed_to_departure
 
         units: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.units, Unset):
@@ -90,6 +106,12 @@ class PropertyAvailabilityDay:
             "minNights": min_nights,
             "availableUnits": available_units,
         })
+        if max_nights is not UNSET:
+            field_dict["maxNights"] = max_nights
+        if closed_to_arrival is not UNSET:
+            field_dict["closedToArrival"] = closed_to_arrival
+        if closed_to_departure is not UNSET:
+            field_dict["closedToDeparture"] = closed_to_departure
         if units is not UNSET:
             field_dict["units"] = units
 
@@ -114,6 +136,20 @@ class PropertyAvailabilityDay:
 
         available_units = d.pop("availableUnits")
 
+        def _parse_max_nights(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        max_nights = _parse_max_nights(d.pop("maxNights", UNSET))
+
+
+        closed_to_arrival = d.pop("closedToArrival", UNSET)
+
+        closed_to_departure = d.pop("closedToDeparture", UNSET)
+
         _units = d.pop("units", UNSET)
         units: list[PropertyAvailabilityUnit] | Unset = UNSET
         if _units is not UNSET:
@@ -132,6 +168,9 @@ class PropertyAvailabilityDay:
             price=price,
             min_nights=min_nights,
             available_units=available_units,
+            max_nights=max_nights,
+            closed_to_arrival=closed_to_arrival,
+            closed_to_departure=closed_to_departure,
             units=units,
         )
 
