@@ -15,12 +15,12 @@ from typing import cast
 
 
 
-T = TypeVar("T", bound="UpdateAirbnbHouseRulesResponse200AppliedTo")
+T = TypeVar("T", bound="UpdateAirbnbHouseRulesResponse200Type1AppliedTo")
 
 
 
 @_attrs_define
-class UpdateAirbnbHouseRulesResponse200AppliedTo:
+class UpdateAirbnbHouseRulesResponse200Type1AppliedTo:
     """ Which of the fields you sent were written to the Airbnb property — they now apply to every room of it — and which to
     this listing only. `property` is `[]` for a listing that is not grouped into a property.
 
@@ -67,14 +67,14 @@ class UpdateAirbnbHouseRulesResponse200AppliedTo:
         listing = cast(list[str], d.pop("listing"))
 
 
-        update_airbnb_house_rules_response_200_applied_to = cls(
+        update_airbnb_house_rules_response_200_type_1_applied_to = cls(
             property_=property_,
             listing=listing,
         )
 
 
-        update_airbnb_house_rules_response_200_applied_to.additional_properties = d
-        return update_airbnb_house_rules_response_200_applied_to
+        update_airbnb_house_rules_response_200_type_1_applied_to.additional_properties = d
+        return update_airbnb_house_rules_response_200_type_1_applied_to
 
     @property
     def additional_keys(self) -> list[str]:

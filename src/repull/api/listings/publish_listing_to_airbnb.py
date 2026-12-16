@@ -148,10 +148,14 @@ def sync_detailed(
 
     **Which fields this pushes** — title, description sections and house rules (English/primary locale),
     amenities, rooms and beds, photos, nightly price and fees, cancellation policy and guest controls,
-    check-in/out times, quiet hours, property and room type, checkout tasks. **Not pushed by this
-    endpoint:** non-primary locales (`PUT /v1/channels/airbnb/listings/{id}/descriptions`), guest-safety
-    disclosures (`PUT …/safety-disclosures`), check-in method (`PUT …/details`), permits (`PUT
-    …/permits`), and the calendar (`PUT …/availability`).
+    check-in/out times, quiet hours, property and room type, checkout tasks. Checkout tasks reach Airbnb
+    as its before-checkout requests: a `lock_up` task becomes `lockUp`, and the other tasks (towels,
+    trash, turning things off, keys, additional requests) become lines of `requestsBeforeCheckout` —
+    `GET /v1/channels/airbnb/listings/{id}/checkout-guide` shows the result, `PUT …/checkout-guide` sets
+    them directly. **Not pushed by this endpoint:** non-primary locales (`PUT
+    /v1/channels/airbnb/listings/{id}/descriptions`), guest-safety disclosures (`PUT …/safety-
+    disclosures`), check-in method (`PUT …/details`), permits (`PUT …/permits`), and the calendar (`PUT
+    …/availability`).
 
     `force: true` re-pushes every section, ignoring dirty-field tracking. Without it only the sections
     changed since the last successful publish are sent.
@@ -231,10 +235,14 @@ def sync(
 
     **Which fields this pushes** — title, description sections and house rules (English/primary locale),
     amenities, rooms and beds, photos, nightly price and fees, cancellation policy and guest controls,
-    check-in/out times, quiet hours, property and room type, checkout tasks. **Not pushed by this
-    endpoint:** non-primary locales (`PUT /v1/channels/airbnb/listings/{id}/descriptions`), guest-safety
-    disclosures (`PUT …/safety-disclosures`), check-in method (`PUT …/details`), permits (`PUT
-    …/permits`), and the calendar (`PUT …/availability`).
+    check-in/out times, quiet hours, property and room type, checkout tasks. Checkout tasks reach Airbnb
+    as its before-checkout requests: a `lock_up` task becomes `lockUp`, and the other tasks (towels,
+    trash, turning things off, keys, additional requests) become lines of `requestsBeforeCheckout` —
+    `GET /v1/channels/airbnb/listings/{id}/checkout-guide` shows the result, `PUT …/checkout-guide` sets
+    them directly. **Not pushed by this endpoint:** non-primary locales (`PUT
+    /v1/channels/airbnb/listings/{id}/descriptions`), guest-safety disclosures (`PUT …/safety-
+    disclosures`), check-in method (`PUT …/details`), permits (`PUT …/permits`), and the calendar (`PUT
+    …/availability`).
 
     `force: true` re-pushes every section, ignoring dirty-field tracking. Without it only the sections
     changed since the last successful publish are sent.
@@ -309,10 +317,14 @@ async def asyncio_detailed(
 
     **Which fields this pushes** — title, description sections and house rules (English/primary locale),
     amenities, rooms and beds, photos, nightly price and fees, cancellation policy and guest controls,
-    check-in/out times, quiet hours, property and room type, checkout tasks. **Not pushed by this
-    endpoint:** non-primary locales (`PUT /v1/channels/airbnb/listings/{id}/descriptions`), guest-safety
-    disclosures (`PUT …/safety-disclosures`), check-in method (`PUT …/details`), permits (`PUT
-    …/permits`), and the calendar (`PUT …/availability`).
+    check-in/out times, quiet hours, property and room type, checkout tasks. Checkout tasks reach Airbnb
+    as its before-checkout requests: a `lock_up` task becomes `lockUp`, and the other tasks (towels,
+    trash, turning things off, keys, additional requests) become lines of `requestsBeforeCheckout` —
+    `GET /v1/channels/airbnb/listings/{id}/checkout-guide` shows the result, `PUT …/checkout-guide` sets
+    them directly. **Not pushed by this endpoint:** non-primary locales (`PUT
+    /v1/channels/airbnb/listings/{id}/descriptions`), guest-safety disclosures (`PUT …/safety-
+    disclosures`), check-in method (`PUT …/details`), permits (`PUT …/permits`), and the calendar (`PUT
+    …/availability`).
 
     `force: true` re-pushes every section, ignoring dirty-field tracking. Without it only the sections
     changed since the last successful publish are sent.
@@ -392,10 +404,14 @@ async def asyncio(
 
     **Which fields this pushes** — title, description sections and house rules (English/primary locale),
     amenities, rooms and beds, photos, nightly price and fees, cancellation policy and guest controls,
-    check-in/out times, quiet hours, property and room type, checkout tasks. **Not pushed by this
-    endpoint:** non-primary locales (`PUT /v1/channels/airbnb/listings/{id}/descriptions`), guest-safety
-    disclosures (`PUT …/safety-disclosures`), check-in method (`PUT …/details`), permits (`PUT
-    …/permits`), and the calendar (`PUT …/availability`).
+    check-in/out times, quiet hours, property and room type, checkout tasks. Checkout tasks reach Airbnb
+    as its before-checkout requests: a `lock_up` task becomes `lockUp`, and the other tasks (towels,
+    trash, turning things off, keys, additional requests) become lines of `requestsBeforeCheckout` —
+    `GET /v1/channels/airbnb/listings/{id}/checkout-guide` shows the result, `PUT …/checkout-guide` sets
+    them directly. **Not pushed by this endpoint:** non-primary locales (`PUT
+    /v1/channels/airbnb/listings/{id}/descriptions`), guest-safety disclosures (`PUT …/safety-
+    disclosures`), check-in method (`PUT …/details`), permits (`PUT …/permits`), and the calendar (`PUT
+    …/availability`).
 
     `force: true` re-pushes every section, ignoring dirty-field tracking. Without it only the sections
     changed since the last successful publish are sent.

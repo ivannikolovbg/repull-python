@@ -8,13 +8,17 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.get_airbnb_checkout_guide_response_200_requests_source import GetAirbnbCheckoutGuideResponse200RequestsSource
 from ..types import UNSET, Unset
+from dateutil.parser import isoparse
 from typing import cast
+import datetime
 
 if TYPE_CHECKING:
   from ..models.airbnb_data_freshness import AirbnbDataFreshness
   from ..models.get_airbnb_checkout_guide_response_200_content_review_type_0 import GetAirbnbCheckoutGuideResponse200ContentReviewType0
   from ..models.get_airbnb_checkout_guide_response_200_data_item import GetAirbnbCheckoutGuideResponse200DataItem
+  from ..models.get_airbnb_checkout_guide_response_200_lock_up import GetAirbnbCheckoutGuideResponse200LockUp
 
 
 
@@ -40,11 +44,24 @@ class GetAirbnbCheckoutGuideResponse200:
             content_review (GetAirbnbCheckoutGuideResponse200ContentReviewType0 | None | Unset): Airbnb's content review of
                 this text (`null` when Airbnb has not reviewed it). Full detail: `GET /v1/channels/airbnb/listings/{id}/content-
                 reviews`. See https://repull.dev/docs/channels/airbnb/content-review.
+            requests_before_checkout (None | str | Unset): What the guest is asked to do before leaving, as one text. `null`
+                when empty. Example: Please close all windows before you leave..
+            lock_up (GetAirbnbCheckoutGuideResponse200LockUp | Unset): The "lock up" checkout step and its note. `detail` is
+                `null` when there is no note or lock-up is off.
+            requests_source (GetAirbnbCheckoutGuideResponse200RequestsSource | Unset): Where the request fields come from:
+                `airbnb` = Repull's copy of Airbnb's current read (see `requestsSyncedAt`); `legacy_sync` = the listing has not
+                been read on Airbnb's newer API yet, so the values come from the older sync (it has no local rules or quiet
+                hours); `none` = no data yet. `?source=live` reads Airbnb now.
+            requests_synced_at (datetime.datetime | None | Unset): When Repull last read these fields from Airbnb.
      """
 
     data: list[GetAirbnbCheckoutGuideResponse200DataItem]
     data_freshness: AirbnbDataFreshness
     content_review: GetAirbnbCheckoutGuideResponse200ContentReviewType0 | None | Unset = UNSET
+    requests_before_checkout: None | str | Unset = UNSET
+    lock_up: GetAirbnbCheckoutGuideResponse200LockUp | Unset = UNSET
+    requests_source: GetAirbnbCheckoutGuideResponse200RequestsSource | Unset = UNSET
+    requests_synced_at: datetime.datetime | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -55,6 +72,7 @@ class GetAirbnbCheckoutGuideResponse200:
         from ..models.airbnb_data_freshness import AirbnbDataFreshness
         from ..models.get_airbnb_checkout_guide_response_200_content_review_type_0 import GetAirbnbCheckoutGuideResponse200ContentReviewType0
         from ..models.get_airbnb_checkout_guide_response_200_data_item import GetAirbnbCheckoutGuideResponse200DataItem
+        from ..models.get_airbnb_checkout_guide_response_200_lock_up import GetAirbnbCheckoutGuideResponse200LockUp
         data = []
         for data_item_data in self.data:
             data_item = data_item_data.to_dict()
@@ -72,6 +90,29 @@ class GetAirbnbCheckoutGuideResponse200:
         else:
             content_review = self.content_review
 
+        requests_before_checkout: None | str | Unset
+        if isinstance(self.requests_before_checkout, Unset):
+            requests_before_checkout = UNSET
+        else:
+            requests_before_checkout = self.requests_before_checkout
+
+        lock_up: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.lock_up, Unset):
+            lock_up = self.lock_up.to_dict()
+
+        requests_source: str | Unset = UNSET
+        if not isinstance(self.requests_source, Unset):
+            requests_source = self.requests_source.value
+
+
+        requests_synced_at: None | str | Unset
+        if isinstance(self.requests_synced_at, Unset):
+            requests_synced_at = UNSET
+        elif isinstance(self.requests_synced_at, datetime.datetime):
+            requests_synced_at = self.requests_synced_at.isoformat()
+        else:
+            requests_synced_at = self.requests_synced_at
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -81,6 +122,14 @@ class GetAirbnbCheckoutGuideResponse200:
         })
         if content_review is not UNSET:
             field_dict["contentReview"] = content_review
+        if requests_before_checkout is not UNSET:
+            field_dict["requestsBeforeCheckout"] = requests_before_checkout
+        if lock_up is not UNSET:
+            field_dict["lockUp"] = lock_up
+        if requests_source is not UNSET:
+            field_dict["requestsSource"] = requests_source
+        if requests_synced_at is not UNSET:
+            field_dict["requestsSyncedAt"] = requests_synced_at
 
         return field_dict
 
@@ -91,6 +140,7 @@ class GetAirbnbCheckoutGuideResponse200:
         from ..models.airbnb_data_freshness import AirbnbDataFreshness
         from ..models.get_airbnb_checkout_guide_response_200_content_review_type_0 import GetAirbnbCheckoutGuideResponse200ContentReviewType0
         from ..models.get_airbnb_checkout_guide_response_200_data_item import GetAirbnbCheckoutGuideResponse200DataItem
+        from ..models.get_airbnb_checkout_guide_response_200_lock_up import GetAirbnbCheckoutGuideResponse200LockUp
         d = dict(src_dict)
         data = []
         _data = d.pop("data")
@@ -127,10 +177,64 @@ class GetAirbnbCheckoutGuideResponse200:
         content_review = _parse_content_review(d.pop("contentReview", UNSET))
 
 
+        def _parse_requests_before_checkout(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        requests_before_checkout = _parse_requests_before_checkout(d.pop("requestsBeforeCheckout", UNSET))
+
+
+        _lock_up = d.pop("lockUp", UNSET)
+        lock_up: GetAirbnbCheckoutGuideResponse200LockUp | Unset
+        if isinstance(_lock_up,  Unset):
+            lock_up = UNSET
+        else:
+            lock_up = GetAirbnbCheckoutGuideResponse200LockUp.from_dict(_lock_up)
+
+
+
+
+        _requests_source = d.pop("requestsSource", UNSET)
+        requests_source: GetAirbnbCheckoutGuideResponse200RequestsSource | Unset
+        if isinstance(_requests_source,  Unset):
+            requests_source = UNSET
+        else:
+            requests_source = GetAirbnbCheckoutGuideResponse200RequestsSource(_requests_source)
+
+
+
+
+        def _parse_requests_synced_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                requests_synced_at_type_0 = isoparse(data)
+
+
+
+                return requests_synced_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        requests_synced_at = _parse_requests_synced_at(d.pop("requestsSyncedAt", UNSET))
+
+
         get_airbnb_checkout_guide_response_200 = cls(
             data=data,
             data_freshness=data_freshness,
             content_review=content_review,
+            requests_before_checkout=requests_before_checkout,
+            lock_up=lock_up,
+            requests_source=requests_source,
+            requests_synced_at=requests_synced_at,
         )
 
 
