@@ -341,6 +341,12 @@ from .booking_restriction_write_response_applied import BookingRestrictionWriteR
 from .booking_restriction_write_response_booking import BookingRestrictionWriteResponseBooking
 from .booking_restriction_write_response_errors_item import BookingRestrictionWriteResponseErrorsItem
 from .booking_room_mapping import BookingRoomMapping
+from .booking_room_names_response import BookingRoomNamesResponse
+from .booking_room_names_response_names_item import BookingRoomNamesResponseNamesItem
+from .booking_room_names_response_unit_types_item import BookingRoomNamesResponseUnitTypesItem
+from .booking_room_rename_request import BookingRoomRenameRequest
+from .booking_room_rename_response import BookingRoomRenameResponse
+from .booking_room_rename_response_previous import BookingRoomRenameResponsePrevious
 from .booking_rooms_rates_response import BookingRoomsRatesResponse
 from .booking_rooms_rates_response_rooms_item import BookingRoomsRatesResponseRoomsItem
 from .booking_rooms_rates_response_rooms_item_rates_item import BookingRoomsRatesResponseRoomsItemRatesItem
@@ -3499,6 +3505,12 @@ __all__ = (
     "BookingRestrictionWriteResponseBooking",
     "BookingRestrictionWriteResponseErrorsItem",
     "BookingRoomMapping",
+    "BookingRoomNamesResponse",
+    "BookingRoomNamesResponseNamesItem",
+    "BookingRoomNamesResponseUnitTypesItem",
+    "BookingRoomRenameRequest",
+    "BookingRoomRenameResponse",
+    "BookingRoomRenameResponsePrevious",
     "BookingRoomsRatesResponse",
     "BookingRoomsRatesResponseRoomsItem",
     "BookingRoomsRatesResponseRoomsItemRatesItem",
