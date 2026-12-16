@@ -70,7 +70,7 @@ def sync_detailed(
     body: CreateWebhookBody,
 
 ) -> Response[WebhookSubscription]:
-    """ Create webhook subscription
+    r""" Create webhook subscription
 
      Register a new endpoint. Returns the plaintext signing secret ONCE — capture it from the response
     and store it securely. After this call the secret is masked everywhere; mint a new one with `POST
@@ -79,10 +79,11 @@ def sync_detailed(
     reviews, payments, calendar and listing events) are not delivered. The data keeps syncing while the
     listing is inactive, but its events are never sent — including after you reactivate it; webhooks
     resume for events that happen from reactivation on. Account-level events are always delivered. With
-    sub-workspaces, `workspaceIds` limits the endpoint to chosen workspaces — e.g. one endpoint for a
-    staging sub-workspace and another for production. Endpoints belong to your main workspace: every
-    sub-workspace's events are delivered to them, so create them with your own workspace's key and no
-    `X-Workspace-Id`. A call with `X-Workspace-Id` is answered `422 invalid_params` (`field:
+    sub-workspaces, `workspaceScope: \"attached\"` plus `workspaceIds` limits the endpoint to chosen
+    workspaces — e.g. one endpoint for a staging sub-workspace and another for production — and an
+    `attached` endpoint with no workspaces receives nothing. Endpoints belong to your main workspace:
+    every sub-workspace's events are delivered to them, so create them with your own workspace's key and
+    no `X-Workspace-Id`. A call with `X-Workspace-Id` is answered `422 invalid_params` (`field:
     X-Workspace-Id`) whose `fix` names the `workspaceIds` value to send instead.
 
     Args:
@@ -114,7 +115,7 @@ def sync(
     body: CreateWebhookBody,
 
 ) -> WebhookSubscription | None:
-    """ Create webhook subscription
+    r""" Create webhook subscription
 
      Register a new endpoint. Returns the plaintext signing secret ONCE — capture it from the response
     and store it securely. After this call the secret is masked everywhere; mint a new one with `POST
@@ -123,10 +124,11 @@ def sync(
     reviews, payments, calendar and listing events) are not delivered. The data keeps syncing while the
     listing is inactive, but its events are never sent — including after you reactivate it; webhooks
     resume for events that happen from reactivation on. Account-level events are always delivered. With
-    sub-workspaces, `workspaceIds` limits the endpoint to chosen workspaces — e.g. one endpoint for a
-    staging sub-workspace and another for production. Endpoints belong to your main workspace: every
-    sub-workspace's events are delivered to them, so create them with your own workspace's key and no
-    `X-Workspace-Id`. A call with `X-Workspace-Id` is answered `422 invalid_params` (`field:
+    sub-workspaces, `workspaceScope: \"attached\"` plus `workspaceIds` limits the endpoint to chosen
+    workspaces — e.g. one endpoint for a staging sub-workspace and another for production — and an
+    `attached` endpoint with no workspaces receives nothing. Endpoints belong to your main workspace:
+    every sub-workspace's events are delivered to them, so create them with your own workspace's key and
+    no `X-Workspace-Id`. A call with `X-Workspace-Id` is answered `422 invalid_params` (`field:
     X-Workspace-Id`) whose `fix` names the `workspaceIds` value to send instead.
 
     Args:
@@ -153,7 +155,7 @@ async def asyncio_detailed(
     body: CreateWebhookBody,
 
 ) -> Response[WebhookSubscription]:
-    """ Create webhook subscription
+    r""" Create webhook subscription
 
      Register a new endpoint. Returns the plaintext signing secret ONCE — capture it from the response
     and store it securely. After this call the secret is masked everywhere; mint a new one with `POST
@@ -162,10 +164,11 @@ async def asyncio_detailed(
     reviews, payments, calendar and listing events) are not delivered. The data keeps syncing while the
     listing is inactive, but its events are never sent — including after you reactivate it; webhooks
     resume for events that happen from reactivation on. Account-level events are always delivered. With
-    sub-workspaces, `workspaceIds` limits the endpoint to chosen workspaces — e.g. one endpoint for a
-    staging sub-workspace and another for production. Endpoints belong to your main workspace: every
-    sub-workspace's events are delivered to them, so create them with your own workspace's key and no
-    `X-Workspace-Id`. A call with `X-Workspace-Id` is answered `422 invalid_params` (`field:
+    sub-workspaces, `workspaceScope: \"attached\"` plus `workspaceIds` limits the endpoint to chosen
+    workspaces — e.g. one endpoint for a staging sub-workspace and another for production — and an
+    `attached` endpoint with no workspaces receives nothing. Endpoints belong to your main workspace:
+    every sub-workspace's events are delivered to them, so create them with your own workspace's key and
+    no `X-Workspace-Id`. A call with `X-Workspace-Id` is answered `422 invalid_params` (`field:
     X-Workspace-Id`) whose `fix` names the `workspaceIds` value to send instead.
 
     Args:
@@ -197,7 +200,7 @@ async def asyncio(
     body: CreateWebhookBody,
 
 ) -> WebhookSubscription | None:
-    """ Create webhook subscription
+    r""" Create webhook subscription
 
      Register a new endpoint. Returns the plaintext signing secret ONCE — capture it from the response
     and store it securely. After this call the secret is masked everywhere; mint a new one with `POST
@@ -206,10 +209,11 @@ async def asyncio(
     reviews, payments, calendar and listing events) are not delivered. The data keeps syncing while the
     listing is inactive, but its events are never sent — including after you reactivate it; webhooks
     resume for events that happen from reactivation on. Account-level events are always delivered. With
-    sub-workspaces, `workspaceIds` limits the endpoint to chosen workspaces — e.g. one endpoint for a
-    staging sub-workspace and another for production. Endpoints belong to your main workspace: every
-    sub-workspace's events are delivered to them, so create them with your own workspace's key and no
-    `X-Workspace-Id`. A call with `X-Workspace-Id` is answered `422 invalid_params` (`field:
+    sub-workspaces, `workspaceScope: \"attached\"` plus `workspaceIds` limits the endpoint to chosen
+    workspaces — e.g. one endpoint for a staging sub-workspace and another for production — and an
+    `attached` endpoint with no workspaces receives nothing. Endpoints belong to your main workspace:
+    every sub-workspace's events are delivered to them, so create them with your own workspace's key and
+    no `X-Workspace-Id`. A call with `X-Workspace-Id` is answered `422 invalid_params` (`field:
     X-Workspace-Id`) whose `fix` names the `workspaceIds` value to send instead.
 
     Args:

@@ -558,6 +558,7 @@ from .create_vrbo_offer_response_201_type_1_fees_item import CreateVrboOfferResp
 from .create_vrbo_offer_response_201_type_1_guests_type_0 import CreateVrboOfferResponse201Type1GuestsType0
 from .create_vrbo_offer_response_201_type_1_lines_item import CreateVrboOfferResponse201Type1LinesItem
 from .create_webhook_body import CreateWebhookBody
+from .create_webhook_body_workspace_scope import CreateWebhookBodyWorkspaceScope
 from .cursor_pagination import CursorPagination
 from .custom_schema import CustomSchema
 from .custom_schema_create import CustomSchemaCreate
@@ -3124,6 +3125,7 @@ from .update_vrbo_listing_taxes_response_200_data_freshness_source import Update
 from .update_vrbo_listing_taxes_response_200_data_rules_item import UpdateVrboListingTaxesResponse200DataRulesItem
 from .update_webhook_body import UpdateWebhookBody
 from .update_webhook_body_status import UpdateWebhookBodyStatus
+from .update_webhook_body_workspace_scope import UpdateWebhookBodyWorkspaceScope
 from .upload_airbnb_listing_contract_body import UploadAirbnbListingContractBody
 from .upload_airbnb_listing_contract_body_reasons_item import UploadAirbnbListingContractBodyReasonsItem
 from .upload_airbnb_listing_contract_body_reasons_item_type import UploadAirbnbListingContractBodyReasonsItemType
@@ -3184,6 +3186,7 @@ from .webhook_event_type import WebhookEventType
 from .webhook_list_response import WebhookListResponse
 from .webhook_subscription import WebhookSubscription
 from .webhook_subscription_status import WebhookSubscriptionStatus
+from .webhook_subscription_workspace_scope import WebhookSubscriptionWorkspaceScope
 from .withdraw_airbnb_offer_response_200 import WithdrawAirbnbOfferResponse200
 from .withdraw_airbnb_offer_response_200_guest_details import WithdrawAirbnbOfferResponse200GuestDetails
 from .withdraw_airbnb_offer_response_200_offer_type import WithdrawAirbnbOfferResponse200OfferType
@@ -3756,6 +3759,7 @@ __all__ = (
     "CreateVrboOfferResponse201Type1GuestsType0",
     "CreateVrboOfferResponse201Type1LinesItem",
     "CreateWebhookBody",
+    "CreateWebhookBodyWorkspaceScope",
     "CursorPagination",
     "CustomSchema",
     "CustomSchemaCreate",
@@ -6322,6 +6326,7 @@ __all__ = (
     "UpdateVrboListingTaxesResponse200DataRulesItem",
     "UpdateWebhookBody",
     "UpdateWebhookBodyStatus",
+    "UpdateWebhookBodyWorkspaceScope",
     "UploadAirbnbListingContractBody",
     "UploadAirbnbListingContractBodyReasonsItem",
     "UploadAirbnbListingContractBodyReasonsItemType",
@@ -6382,6 +6387,7 @@ __all__ = (
     "WebhookListResponse",
     "WebhookSubscription",
     "WebhookSubscriptionStatus",
+    "WebhookSubscriptionWorkspaceScope",
     "WithdrawAirbnbOfferResponse200",
     "WithdrawAirbnbOfferResponse200GuestDetails",
     "WithdrawAirbnbOfferResponse200OfferType",

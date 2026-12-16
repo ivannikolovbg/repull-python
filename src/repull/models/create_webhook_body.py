@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.create_webhook_body_workspace_scope import CreateWebhookBodyWorkspaceScope
 from ..models.webhook_event_type import WebhookEventType
 from ..types import UNSET, Unset
 from typing import cast
@@ -28,19 +29,28 @@ class CreateWebhookBody:
             url (str):
             events (list[WebhookEventType]):
             description (None | str | Unset):
-            workspace_ids (list[str] | None | Unset): Only receive events from these workspaces. Ids are the strings `GET
-                /v1/workspaces` returns; your own workspace is your own workspace id (the dashboard shows it; an unknown id is
-                answered with every valid one in `valid_values`). Omit it or send `null` to receive every workspace's events
-                (your own and every sub-workspace's). Each id must be your own workspace or one of its sub-workspaces, otherwise
-                `422 invalid_params` with `field: workspaceIds`; a deactivated sub-workspace is accepted and sends nothing until
-                it is reactivated. Applies to account-level events too. Test events and pings are always sent. Set it with your
-                own workspace's key, not with `X-Workspace-Id`. Example: ['2042'].
+            workspace_scope (CreateWebhookBodyWorkspaceScope | Unset): Which workspaces' events this endpoint receives.
+                `all` (the default): every workspace — your own and every sub-workspace's. `attached`: only the workspaces in
+                `workspaceIds`; an empty list (or no list) is allowed and the endpoint then receives nothing until you attach
+                one — e.g. a production endpoint that must never get staging's events. Omit it and it is implied: a
+                `workspaceIds` list means `attached`, `null` or no list means `all`. `all` together with a `workspaceIds` list
+                (or `attached` with `null`) is refused with `422 workspace_scope_conflict`. Example: attached.
+            workspace_ids (list[str] | None | Unset): The workspaces this endpoint receives events from when
+                `workspaceScope` is `attached`. Ids are the strings `GET /v1/workspaces` returns; your own workspace is your own
+                workspace id (the dashboard shows it; an unknown id is answered with every valid one in `valid_values`). A list
+                without `workspaceScope` means `attached`; omit it or send `null` to receive every workspace's events. An empty
+                list is accepted only with `"workspaceScope": "attached"` (the endpoint receives nothing until you attach a
+                workspace). Each id must be your own workspace or one of its sub-workspaces, otherwise `422 invalid_params` with
+                `field: workspaceIds`; a deactivated sub-workspace is accepted and sends nothing until it is reactivated.
+                Applies to account-level events, test events and replays too; pings are always sent. Set it with your own
+                workspace's key, not with `X-Workspace-Id`. Example: ['2042'].
             api_version (str | Unset):  Example: 2026-04.
      """
 
     url: str
     events: list[WebhookEventType]
     description: None | str | Unset = UNSET
+    workspace_scope: CreateWebhookBodyWorkspaceScope | Unset = UNSET
     workspace_ids: list[str] | None | Unset = UNSET
     api_version: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -65,6 +75,11 @@ class CreateWebhookBody:
         else:
             description = self.description
 
+        workspace_scope: str | Unset = UNSET
+        if not isinstance(self.workspace_scope, Unset):
+            workspace_scope = self.workspace_scope.value
+
+
         workspace_ids: list[str] | None | Unset
         if isinstance(self.workspace_ids, Unset):
             workspace_ids = UNSET
@@ -86,6 +101,8 @@ class CreateWebhookBody:
         })
         if description is not UNSET:
             field_dict["description"] = description
+        if workspace_scope is not UNSET:
+            field_dict["workspaceScope"] = workspace_scope
         if workspace_ids is not UNSET:
             field_dict["workspaceIds"] = workspace_ids
         if api_version is not UNSET:
@@ -120,6 +137,16 @@ class CreateWebhookBody:
         description = _parse_description(d.pop("description", UNSET))
 
 
+        _workspace_scope = d.pop("workspaceScope", UNSET)
+        workspace_scope: CreateWebhookBodyWorkspaceScope | Unset
+        if isinstance(_workspace_scope,  Unset):
+            workspace_scope = UNSET
+        else:
+            workspace_scope = CreateWebhookBodyWorkspaceScope(_workspace_scope)
+
+
+
+
         def _parse_workspace_ids(data: object) -> list[str] | None | Unset:
             if data is None:
                 return data
@@ -144,6 +171,7 @@ class CreateWebhookBody:
             url=url,
             events=events,
             description=description,
+            workspace_scope=workspace_scope,
             workspace_ids=workspace_ids,
             api_version=api_version,
         )
