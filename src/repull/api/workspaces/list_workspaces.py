@@ -21,7 +21,7 @@ def _get_kwargs(
     limit: int | Unset = 25,
     cursor: str | Unset = UNSET,
     external_ref: str | Unset = UNSET,
-    active: ListWorkspacesActive | Unset = ListWorkspacesActive.TRUE,
+    active: ListWorkspacesActive | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -107,7 +107,7 @@ def sync_detailed(
     limit: int | Unset = 25,
     cursor: str | Unset = UNSET,
     external_ref: str | Unset = UNSET,
-    active: ListWorkspacesActive | Unset = ListWorkspacesActive.TRUE,
+    active: ListWorkspacesActive | Unset = UNSET,
 
 ) -> Response[Error | ListWorkspacesResponse200]:
     """ List workspaces
@@ -126,7 +126,7 @@ def sync_detailed(
         limit (int | Unset):  Default: 25.
         cursor (str | Unset):
         external_ref (str | Unset):
-        active (ListWorkspacesActive | Unset):  Default: ListWorkspacesActive.TRUE.
+        active (ListWorkspacesActive | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -157,7 +157,7 @@ def sync(
     limit: int | Unset = 25,
     cursor: str | Unset = UNSET,
     external_ref: str | Unset = UNSET,
-    active: ListWorkspacesActive | Unset = ListWorkspacesActive.TRUE,
+    active: ListWorkspacesActive | Unset = UNSET,
 
 ) -> Error | ListWorkspacesResponse200 | None:
     """ List workspaces
@@ -176,7 +176,7 @@ def sync(
         limit (int | Unset):  Default: 25.
         cursor (str | Unset):
         external_ref (str | Unset):
-        active (ListWorkspacesActive | Unset):  Default: ListWorkspacesActive.TRUE.
+        active (ListWorkspacesActive | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -202,7 +202,7 @@ async def asyncio_detailed(
     limit: int | Unset = 25,
     cursor: str | Unset = UNSET,
     external_ref: str | Unset = UNSET,
-    active: ListWorkspacesActive | Unset = ListWorkspacesActive.TRUE,
+    active: ListWorkspacesActive | Unset = UNSET,
 
 ) -> Response[Error | ListWorkspacesResponse200]:
     """ List workspaces
@@ -221,7 +221,7 @@ async def asyncio_detailed(
         limit (int | Unset):  Default: 25.
         cursor (str | Unset):
         external_ref (str | Unset):
-        active (ListWorkspacesActive | Unset):  Default: ListWorkspacesActive.TRUE.
+        active (ListWorkspacesActive | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -252,7 +252,7 @@ async def asyncio(
     limit: int | Unset = 25,
     cursor: str | Unset = UNSET,
     external_ref: str | Unset = UNSET,
-    active: ListWorkspacesActive | Unset = ListWorkspacesActive.TRUE,
+    active: ListWorkspacesActive | Unset = UNSET,
 
 ) -> Error | ListWorkspacesResponse200 | None:
     """ List workspaces
@@ -271,7 +271,7 @@ async def asyncio(
         limit (int | Unset):  Default: 25.
         cursor (str | Unset):
         external_ref (str | Unset):
-        active (ListWorkspacesActive | Unset):  Default: ListWorkspacesActive.TRUE.
+        active (ListWorkspacesActive | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
