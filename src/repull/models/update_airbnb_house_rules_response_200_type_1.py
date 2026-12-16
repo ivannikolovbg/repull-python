@@ -12,18 +12,18 @@ from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
-  from ..models.update_airbnb_house_rules_response_200_applied_to import UpdateAirbnbHouseRulesResponse200AppliedTo
+  from ..models.update_airbnb_house_rules_response_200_type_1_applied_to import UpdateAirbnbHouseRulesResponse200Type1AppliedTo
 
 
 
 
 
-T = TypeVar("T", bound="UpdateAirbnbHouseRulesResponse200")
+T = TypeVar("T", bound="UpdateAirbnbHouseRulesResponse200Type1")
 
 
 
 @_attrs_define
-class UpdateAirbnbHouseRulesResponse200:
+class UpdateAirbnbHouseRulesResponse200Type1:
     """ 
         Attributes:
             listing_id (str | Unset):
@@ -31,8 +31,8 @@ class UpdateAirbnbHouseRulesResponse200:
             locale (str | Unset):
             written (list[str] | Unset):
             blocked_fields (list[str] | Unset):
-            applied_to (UpdateAirbnbHouseRulesResponse200AppliedTo | Unset): Which of the fields you sent were written to
-                the Airbnb property — they now apply to every room of it — and which to this listing only. `property` is `[]`
+            applied_to (UpdateAirbnbHouseRulesResponse200Type1AppliedTo | Unset): Which of the fields you sent were written
+                to the Airbnb property — they now apply to every room of it — and which to this listing only. `property` is `[]`
                 for a listing that is not grouped into a property.
             airbnb_property_id (None | str | Unset): The Airbnb property this listing is grouped into (B&B and serviced-
                 apartment listings sharing a host and an address), else `null`. Example: 900001.
@@ -43,7 +43,7 @@ class UpdateAirbnbHouseRulesResponse200:
     locale: str | Unset = UNSET
     written: list[str] | Unset = UNSET
     blocked_fields: list[str] | Unset = UNSET
-    applied_to: UpdateAirbnbHouseRulesResponse200AppliedTo | Unset = UNSET
+    applied_to: UpdateAirbnbHouseRulesResponse200Type1AppliedTo | Unset = UNSET
     airbnb_property_id: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -52,7 +52,7 @@ class UpdateAirbnbHouseRulesResponse200:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.update_airbnb_house_rules_response_200_applied_to import UpdateAirbnbHouseRulesResponse200AppliedTo
+        from ..models.update_airbnb_house_rules_response_200_type_1_applied_to import UpdateAirbnbHouseRulesResponse200Type1AppliedTo
         listing_id = self.listing_id
 
         airbnb_listing_id = self.airbnb_listing_id
@@ -107,7 +107,7 @@ class UpdateAirbnbHouseRulesResponse200:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.update_airbnb_house_rules_response_200_applied_to import UpdateAirbnbHouseRulesResponse200AppliedTo
+        from ..models.update_airbnb_house_rules_response_200_type_1_applied_to import UpdateAirbnbHouseRulesResponse200Type1AppliedTo
         d = dict(src_dict)
         listing_id = d.pop("listingId", UNSET)
 
@@ -122,11 +122,11 @@ class UpdateAirbnbHouseRulesResponse200:
 
 
         _applied_to = d.pop("appliedTo", UNSET)
-        applied_to: UpdateAirbnbHouseRulesResponse200AppliedTo | Unset
+        applied_to: UpdateAirbnbHouseRulesResponse200Type1AppliedTo | Unset
         if isinstance(_applied_to,  Unset):
             applied_to = UNSET
         else:
-            applied_to = UpdateAirbnbHouseRulesResponse200AppliedTo.from_dict(_applied_to)
+            applied_to = UpdateAirbnbHouseRulesResponse200Type1AppliedTo.from_dict(_applied_to)
 
 
 
@@ -141,7 +141,7 @@ class UpdateAirbnbHouseRulesResponse200:
         airbnb_property_id = _parse_airbnb_property_id(d.pop("airbnbPropertyId", UNSET))
 
 
-        update_airbnb_house_rules_response_200 = cls(
+        update_airbnb_house_rules_response_200_type_1 = cls(
             listing_id=listing_id,
             airbnb_listing_id=airbnb_listing_id,
             locale=locale,
@@ -152,8 +152,8 @@ class UpdateAirbnbHouseRulesResponse200:
         )
 
 
-        update_airbnb_house_rules_response_200.additional_properties = d
-        return update_airbnb_house_rules_response_200
+        update_airbnb_house_rules_response_200_type_1.additional_properties = d
+        return update_airbnb_house_rules_response_200_type_1
 
     @property
     def additional_keys(self) -> list[str]:

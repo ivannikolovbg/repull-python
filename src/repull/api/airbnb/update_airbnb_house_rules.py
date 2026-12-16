@@ -9,8 +9,10 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.error import Error
-from ...models.update_airbnb_house_rules_body import UpdateAirbnbHouseRulesBody
-from ...models.update_airbnb_house_rules_response_200 import UpdateAirbnbHouseRulesResponse200
+from ...models.update_airbnb_house_rules_listing_wide_rules import UpdateAirbnbHouseRulesListingWideRules
+from ...models.update_airbnb_house_rules_response_200_type_0 import UpdateAirbnbHouseRulesResponse200Type0
+from ...models.update_airbnb_house_rules_response_200_type_1 import UpdateAirbnbHouseRulesResponse200Type1
+from ...models.update_airbnb_house_rules_written_rules_for_one_language import UpdateAirbnbHouseRulesWrittenRulesForOneLanguage
 from typing import cast
 
 
@@ -18,7 +20,7 @@ from typing import cast
 def _get_kwargs(
     id: str,
     *,
-    body: UpdateAirbnbHouseRulesBody,
+    body: UpdateAirbnbHouseRulesListingWideRules | UpdateAirbnbHouseRulesWrittenRulesForOneLanguage,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
@@ -33,7 +35,12 @@ def _get_kwargs(
         "url": "/v1/channels/airbnb/listings/{id}/house-rules".format(id=quote(str(id), safe=""),),
     }
 
-    _kwargs["json"] = body.to_dict()
+    
+    if isinstance(body, UpdateAirbnbHouseRulesListingWideRules):
+        _kwargs["json"] = body.to_dict()
+    else:
+        _kwargs["json"] = body.to_dict()
+
 
 
     headers["Content-Type"] = "application/json"
@@ -43,11 +50,28 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | UpdateAirbnbHouseRulesResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | UpdateAirbnbHouseRulesResponse200Type0 | UpdateAirbnbHouseRulesResponse200Type1 | None:
     if response.status_code == 200:
-        response_200 = UpdateAirbnbHouseRulesResponse200.from_dict(response.json())
+        def _parse_response_200(data: object) -> UpdateAirbnbHouseRulesResponse200Type0 | UpdateAirbnbHouseRulesResponse200Type1:
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                response_200_type_0 = UpdateAirbnbHouseRulesResponse200Type0.from_dict(data)
 
 
+
+                return response_200_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            if not isinstance(data, dict):
+                raise TypeError()
+            response_200_type_1 = UpdateAirbnbHouseRulesResponse200Type1.from_dict(data)
+
+
+
+            return response_200_type_1
+
+        response_200 = _parse_response_200(response.json())
 
         return response_200
 
@@ -99,7 +123,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | UpdateAirbnbHouseRulesResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | UpdateAirbnbHouseRulesResponse200Type0 | UpdateAirbnbHouseRulesResponse200Type1]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -112,33 +136,49 @@ def sync_detailed(
     id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: UpdateAirbnbHouseRulesBody,
+    body: UpdateAirbnbHouseRulesListingWideRules | UpdateAirbnbHouseRulesWrittenRulesForOneLanguage,
 
-) -> Response[Error | UpdateAirbnbHouseRulesResponse200]:
-    """ Update Airbnb house rules
+) -> Response[Error | UpdateAirbnbHouseRulesResponse200Type0 | UpdateAirbnbHouseRulesResponse200Type1]:
+    r""" Update Airbnb house rules
 
-     Write the house rules text for one language — the same write as `PUT …/descriptions` `{ locale,
-    description: { house_rules } }`, with the same answer (`written`, `blockedFields`). On Airbnb the
-    check-in and check-out times are booking settings: set them with `PUT …/booking-settings`. Whether
-    pets, smoking, events or children are allowed is set in the Airbnb app.
+     Two kinds of write, one per request:
+
+    **Listing-wide rules** — any of `requestsDuringStay` (the house rules as one text), `localRules` (`{
+    types, description }`, types `HOMEOWNERS_ASSOCIATION` / `LOCAL_GOVERNMENT`; rules that carry fines
+    go here) and `quietHours` (`{ start, end }`, whole hours, one window that may not overlap
+    9:00–17:00). Written to the listing on Airbnb; the answer is what Airbnb holds after the write, read
+    back. Send only the fields to change; a field you leave out keeps its value. `null` (or `\"\"` for
+    text) removes a field — Repull sends Airbnb the value that clears it.
+
+    Airbnb allows 300 writes per minute that change the requests during the stay or before checkout,
+    shared by every app user. Over it Airbnb rejects the **whole** update — no field in it is saved.
+    Repull retries with backoff first; if it still fails you get `429 airbnb_rate_limited` saying so,
+    and the same request can be sent again.
+
+    Airbnb reviews the requests text after saving it and never blocks the save: `contentReview` shows
+    the result (webhook `listing.content_review.status_changed`).
+
+    **Written rules for one language** — `{ locale, houseRules }`, the same write as `PUT
+    …/descriptions` `{ locale, description: { house_rules } }`, with the same answer (`written`,
+    `blockedFields`).
+
+    On Airbnb the check-in and check-out times are booking settings: set them with `PUT …/booking-
+    settings`. Whether pets, smoking, events or children are allowed is set in the Airbnb app.
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.
 
-    On a listing Airbnb has grouped into a property (`airbnbPropertyId`), the written house rules still
-    belong to the listing (the property keeps no written house rules), so `appliedTo.property` is `[]`;
-    pets, events and check-in/out are the property's.
-
     Args:
         id (str):
-        body (UpdateAirbnbHouseRulesBody):
+        body (UpdateAirbnbHouseRulesListingWideRules |
+            UpdateAirbnbHouseRulesWrittenRulesForOneLanguage):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | UpdateAirbnbHouseRulesResponse200]
+        Response[Error | UpdateAirbnbHouseRulesResponse200Type0 | UpdateAirbnbHouseRulesResponse200Type1]
      """
 
 
@@ -158,33 +198,49 @@ def sync(
     id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: UpdateAirbnbHouseRulesBody,
+    body: UpdateAirbnbHouseRulesListingWideRules | UpdateAirbnbHouseRulesWrittenRulesForOneLanguage,
 
-) -> Error | UpdateAirbnbHouseRulesResponse200 | None:
-    """ Update Airbnb house rules
+) -> Error | UpdateAirbnbHouseRulesResponse200Type0 | UpdateAirbnbHouseRulesResponse200Type1 | None:
+    r""" Update Airbnb house rules
 
-     Write the house rules text for one language — the same write as `PUT …/descriptions` `{ locale,
-    description: { house_rules } }`, with the same answer (`written`, `blockedFields`). On Airbnb the
-    check-in and check-out times are booking settings: set them with `PUT …/booking-settings`. Whether
-    pets, smoking, events or children are allowed is set in the Airbnb app.
+     Two kinds of write, one per request:
+
+    **Listing-wide rules** — any of `requestsDuringStay` (the house rules as one text), `localRules` (`{
+    types, description }`, types `HOMEOWNERS_ASSOCIATION` / `LOCAL_GOVERNMENT`; rules that carry fines
+    go here) and `quietHours` (`{ start, end }`, whole hours, one window that may not overlap
+    9:00–17:00). Written to the listing on Airbnb; the answer is what Airbnb holds after the write, read
+    back. Send only the fields to change; a field you leave out keeps its value. `null` (or `\"\"` for
+    text) removes a field — Repull sends Airbnb the value that clears it.
+
+    Airbnb allows 300 writes per minute that change the requests during the stay or before checkout,
+    shared by every app user. Over it Airbnb rejects the **whole** update — no field in it is saved.
+    Repull retries with backoff first; if it still fails you get `429 airbnb_rate_limited` saying so,
+    and the same request can be sent again.
+
+    Airbnb reviews the requests text after saving it and never blocks the save: `contentReview` shows
+    the result (webhook `listing.content_review.status_changed`).
+
+    **Written rules for one language** — `{ locale, houseRules }`, the same write as `PUT
+    …/descriptions` `{ locale, description: { house_rules } }`, with the same answer (`written`,
+    `blockedFields`).
+
+    On Airbnb the check-in and check-out times are booking settings: set them with `PUT …/booking-
+    settings`. Whether pets, smoking, events or children are allowed is set in the Airbnb app.
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.
 
-    On a listing Airbnb has grouped into a property (`airbnbPropertyId`), the written house rules still
-    belong to the listing (the property keeps no written house rules), so `appliedTo.property` is `[]`;
-    pets, events and check-in/out are the property's.
-
     Args:
         id (str):
-        body (UpdateAirbnbHouseRulesBody):
+        body (UpdateAirbnbHouseRulesListingWideRules |
+            UpdateAirbnbHouseRulesWrittenRulesForOneLanguage):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | UpdateAirbnbHouseRulesResponse200
+        Error | UpdateAirbnbHouseRulesResponse200Type0 | UpdateAirbnbHouseRulesResponse200Type1
      """
 
 
@@ -199,33 +255,49 @@ async def asyncio_detailed(
     id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: UpdateAirbnbHouseRulesBody,
+    body: UpdateAirbnbHouseRulesListingWideRules | UpdateAirbnbHouseRulesWrittenRulesForOneLanguage,
 
-) -> Response[Error | UpdateAirbnbHouseRulesResponse200]:
-    """ Update Airbnb house rules
+) -> Response[Error | UpdateAirbnbHouseRulesResponse200Type0 | UpdateAirbnbHouseRulesResponse200Type1]:
+    r""" Update Airbnb house rules
 
-     Write the house rules text for one language — the same write as `PUT …/descriptions` `{ locale,
-    description: { house_rules } }`, with the same answer (`written`, `blockedFields`). On Airbnb the
-    check-in and check-out times are booking settings: set them with `PUT …/booking-settings`. Whether
-    pets, smoking, events or children are allowed is set in the Airbnb app.
+     Two kinds of write, one per request:
+
+    **Listing-wide rules** — any of `requestsDuringStay` (the house rules as one text), `localRules` (`{
+    types, description }`, types `HOMEOWNERS_ASSOCIATION` / `LOCAL_GOVERNMENT`; rules that carry fines
+    go here) and `quietHours` (`{ start, end }`, whole hours, one window that may not overlap
+    9:00–17:00). Written to the listing on Airbnb; the answer is what Airbnb holds after the write, read
+    back. Send only the fields to change; a field you leave out keeps its value. `null` (or `\"\"` for
+    text) removes a field — Repull sends Airbnb the value that clears it.
+
+    Airbnb allows 300 writes per minute that change the requests during the stay or before checkout,
+    shared by every app user. Over it Airbnb rejects the **whole** update — no field in it is saved.
+    Repull retries with backoff first; if it still fails you get `429 airbnb_rate_limited` saying so,
+    and the same request can be sent again.
+
+    Airbnb reviews the requests text after saving it and never blocks the save: `contentReview` shows
+    the result (webhook `listing.content_review.status_changed`).
+
+    **Written rules for one language** — `{ locale, houseRules }`, the same write as `PUT
+    …/descriptions` `{ locale, description: { house_rules } }`, with the same answer (`written`,
+    `blockedFields`).
+
+    On Airbnb the check-in and check-out times are booking settings: set them with `PUT …/booking-
+    settings`. Whether pets, smoking, events or children are allowed is set in the Airbnb app.
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.
 
-    On a listing Airbnb has grouped into a property (`airbnbPropertyId`), the written house rules still
-    belong to the listing (the property keeps no written house rules), so `appliedTo.property` is `[]`;
-    pets, events and check-in/out are the property's.
-
     Args:
         id (str):
-        body (UpdateAirbnbHouseRulesBody):
+        body (UpdateAirbnbHouseRulesListingWideRules |
+            UpdateAirbnbHouseRulesWrittenRulesForOneLanguage):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | UpdateAirbnbHouseRulesResponse200]
+        Response[Error | UpdateAirbnbHouseRulesResponse200Type0 | UpdateAirbnbHouseRulesResponse200Type1]
      """
 
 
@@ -245,33 +317,49 @@ async def asyncio(
     id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: UpdateAirbnbHouseRulesBody,
+    body: UpdateAirbnbHouseRulesListingWideRules | UpdateAirbnbHouseRulesWrittenRulesForOneLanguage,
 
-) -> Error | UpdateAirbnbHouseRulesResponse200 | None:
-    """ Update Airbnb house rules
+) -> Error | UpdateAirbnbHouseRulesResponse200Type0 | UpdateAirbnbHouseRulesResponse200Type1 | None:
+    r""" Update Airbnb house rules
 
-     Write the house rules text for one language — the same write as `PUT …/descriptions` `{ locale,
-    description: { house_rules } }`, with the same answer (`written`, `blockedFields`). On Airbnb the
-    check-in and check-out times are booking settings: set them with `PUT …/booking-settings`. Whether
-    pets, smoking, events or children are allowed is set in the Airbnb app.
+     Two kinds of write, one per request:
+
+    **Listing-wide rules** — any of `requestsDuringStay` (the house rules as one text), `localRules` (`{
+    types, description }`, types `HOMEOWNERS_ASSOCIATION` / `LOCAL_GOVERNMENT`; rules that carry fines
+    go here) and `quietHours` (`{ start, end }`, whole hours, one window that may not overlap
+    9:00–17:00). Written to the listing on Airbnb; the answer is what Airbnb holds after the write, read
+    back. Send only the fields to change; a field you leave out keeps its value. `null` (or `\"\"` for
+    text) removes a field — Repull sends Airbnb the value that clears it.
+
+    Airbnb allows 300 writes per minute that change the requests during the stay or before checkout,
+    shared by every app user. Over it Airbnb rejects the **whole** update — no field in it is saved.
+    Repull retries with backoff first; if it still fails you get `429 airbnb_rate_limited` saying so,
+    and the same request can be sent again.
+
+    Airbnb reviews the requests text after saving it and never blocks the save: `contentReview` shows
+    the result (webhook `listing.content_review.status_changed`).
+
+    **Written rules for one language** — `{ locale, houseRules }`, the same write as `PUT
+    …/descriptions` `{ locale, description: { house_rules } }`, with the same answer (`written`,
+    `blockedFields`).
+
+    On Airbnb the check-in and check-out times are booking settings: set them with `PUT …/booking-
+    settings`. Whether pets, smoking, events or children are allowed is set in the Airbnb app.
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.
 
-    On a listing Airbnb has grouped into a property (`airbnbPropertyId`), the written house rules still
-    belong to the listing (the property keeps no written house rules), so `appliedTo.property` is `[]`;
-    pets, events and check-in/out are the property's.
-
     Args:
         id (str):
-        body (UpdateAirbnbHouseRulesBody):
+        body (UpdateAirbnbHouseRulesListingWideRules |
+            UpdateAirbnbHouseRulesWrittenRulesForOneLanguage):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | UpdateAirbnbHouseRulesResponse200
+        Error | UpdateAirbnbHouseRulesResponse200Type0 | UpdateAirbnbHouseRulesResponse200Type1
      """
 
 

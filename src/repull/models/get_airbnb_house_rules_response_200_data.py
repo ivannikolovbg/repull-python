@@ -8,8 +8,11 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.get_airbnb_house_rules_response_200_data_requests_source import GetAirbnbHouseRulesResponse200DataRequestsSource
 from ..types import UNSET, Unset
+from dateutil.parser import isoparse
 from typing import cast
+import datetime
 
 if TYPE_CHECKING:
   from ..models.get_airbnb_house_rules_response_200_data_children import GetAirbnbHouseRulesResponse200DataChildren
@@ -18,7 +21,9 @@ if TYPE_CHECKING:
   from ..models.get_airbnb_house_rules_response_200_data_expectations_item import GetAirbnbHouseRulesResponse200DataExpectationsItem
   from ..models.get_airbnb_house_rules_response_200_data_house_rules_item import GetAirbnbHouseRulesResponse200DataHouseRulesItem
   from ..models.get_airbnb_house_rules_response_200_data_infants import GetAirbnbHouseRulesResponse200DataInfants
+  from ..models.get_airbnb_house_rules_response_200_data_local_rules_type_0 import GetAirbnbHouseRulesResponse200DataLocalRulesType0
   from ..models.get_airbnb_house_rules_response_200_data_pets import GetAirbnbHouseRulesResponse200DataPets
+  from ..models.get_airbnb_house_rules_response_200_data_quiet_hours_type_0 import GetAirbnbHouseRulesResponse200DataQuietHoursType0
   from ..models.get_airbnb_house_rules_response_200_data_smoking import GetAirbnbHouseRulesResponse200DataSmoking
 
 
@@ -44,6 +49,17 @@ class GetAirbnbHouseRulesResponse200Data:
             events (GetAirbnbHouseRulesResponse200DataEvents | Unset):
             expectations (list[GetAirbnbHouseRulesResponse200DataExpectationsItem] | Unset):
             house_rules (list[GetAirbnbHouseRulesResponse200DataHouseRulesItem] | Unset):
+            requests_during_stay (None | str | Unset): The requests during the stay: the house rules as one text, as Airbnb
+                shows them on the listing. `null` when empty. Example: Please remove your shoes inside..
+            local_rules (GetAirbnbHouseRulesResponse200DataLocalRulesType0 | None | Unset): Rules set by a homeowners
+                association or the local government, including any fines. `null` when the listing has none.
+            quiet_hours (GetAirbnbHouseRulesResponse200DataQuietHoursType0 | None | Unset): One quiet-hours window, whole
+                hours on a 24 h clock. `null` when the listing has none.
+            requests_source (GetAirbnbHouseRulesResponse200DataRequestsSource | Unset): Where the request fields come from:
+                `airbnb` = Repull's copy of Airbnb's current read (see `requestsSyncedAt`); `legacy_sync` = the listing has not
+                been read on Airbnb's newer API yet, so the values come from the older sync (it has no local rules or quiet
+                hours); `none` = no data yet. `?source=live` reads Airbnb now.
+            requests_synced_at (datetime.datetime | None | Unset): When Repull last read these fields from Airbnb.
             airbnb_property_id (None | str | Unset): The Airbnb property this listing is grouped into (B&B and serviced-
                 apartment listings sharing a host and an address), else `null`. Example: 900001.
             property_fields (list[str] | Unset): The fields read live from the Airbnb property (grouped listings only).
@@ -64,6 +80,11 @@ class GetAirbnbHouseRulesResponse200Data:
     events: GetAirbnbHouseRulesResponse200DataEvents | Unset = UNSET
     expectations: list[GetAirbnbHouseRulesResponse200DataExpectationsItem] | Unset = UNSET
     house_rules: list[GetAirbnbHouseRulesResponse200DataHouseRulesItem] | Unset = UNSET
+    requests_during_stay: None | str | Unset = UNSET
+    local_rules: GetAirbnbHouseRulesResponse200DataLocalRulesType0 | None | Unset = UNSET
+    quiet_hours: GetAirbnbHouseRulesResponse200DataQuietHoursType0 | None | Unset = UNSET
+    requests_source: GetAirbnbHouseRulesResponse200DataRequestsSource | Unset = UNSET
+    requests_synced_at: datetime.datetime | None | Unset = UNSET
     airbnb_property_id: None | str | Unset = UNSET
     property_fields: list[str] | Unset = UNSET
     content_review: GetAirbnbHouseRulesResponse200DataContentReviewType0 | None | Unset = UNSET
@@ -80,7 +101,9 @@ class GetAirbnbHouseRulesResponse200Data:
         from ..models.get_airbnb_house_rules_response_200_data_expectations_item import GetAirbnbHouseRulesResponse200DataExpectationsItem
         from ..models.get_airbnb_house_rules_response_200_data_house_rules_item import GetAirbnbHouseRulesResponse200DataHouseRulesItem
         from ..models.get_airbnb_house_rules_response_200_data_infants import GetAirbnbHouseRulesResponse200DataInfants
+        from ..models.get_airbnb_house_rules_response_200_data_local_rules_type_0 import GetAirbnbHouseRulesResponse200DataLocalRulesType0
         from ..models.get_airbnb_house_rules_response_200_data_pets import GetAirbnbHouseRulesResponse200DataPets
+        from ..models.get_airbnb_house_rules_response_200_data_quiet_hours_type_0 import GetAirbnbHouseRulesResponse200DataQuietHoursType0
         from ..models.get_airbnb_house_rules_response_200_data_smoking import GetAirbnbHouseRulesResponse200DataSmoking
         check_in_time: None | str | Unset
         if isinstance(self.check_in_time, Unset):
@@ -144,6 +167,41 @@ class GetAirbnbHouseRulesResponse200Data:
 
 
 
+        requests_during_stay: None | str | Unset
+        if isinstance(self.requests_during_stay, Unset):
+            requests_during_stay = UNSET
+        else:
+            requests_during_stay = self.requests_during_stay
+
+        local_rules: dict[str, Any] | None | Unset
+        if isinstance(self.local_rules, Unset):
+            local_rules = UNSET
+        elif isinstance(self.local_rules, GetAirbnbHouseRulesResponse200DataLocalRulesType0):
+            local_rules = self.local_rules.to_dict()
+        else:
+            local_rules = self.local_rules
+
+        quiet_hours: dict[str, Any] | None | Unset
+        if isinstance(self.quiet_hours, Unset):
+            quiet_hours = UNSET
+        elif isinstance(self.quiet_hours, GetAirbnbHouseRulesResponse200DataQuietHoursType0):
+            quiet_hours = self.quiet_hours.to_dict()
+        else:
+            quiet_hours = self.quiet_hours
+
+        requests_source: str | Unset = UNSET
+        if not isinstance(self.requests_source, Unset):
+            requests_source = self.requests_source.value
+
+
+        requests_synced_at: None | str | Unset
+        if isinstance(self.requests_synced_at, Unset):
+            requests_synced_at = UNSET
+        elif isinstance(self.requests_synced_at, datetime.datetime):
+            requests_synced_at = self.requests_synced_at.isoformat()
+        else:
+            requests_synced_at = self.requests_synced_at
+
         airbnb_property_id: None | str | Unset
         if isinstance(self.airbnb_property_id, Unset):
             airbnb_property_id = UNSET
@@ -191,6 +249,16 @@ class GetAirbnbHouseRulesResponse200Data:
             field_dict["expectations"] = expectations
         if house_rules is not UNSET:
             field_dict["houseRules"] = house_rules
+        if requests_during_stay is not UNSET:
+            field_dict["requestsDuringStay"] = requests_during_stay
+        if local_rules is not UNSET:
+            field_dict["localRules"] = local_rules
+        if quiet_hours is not UNSET:
+            field_dict["quietHours"] = quiet_hours
+        if requests_source is not UNSET:
+            field_dict["requestsSource"] = requests_source
+        if requests_synced_at is not UNSET:
+            field_dict["requestsSyncedAt"] = requests_synced_at
         if airbnb_property_id is not UNSET:
             field_dict["airbnbPropertyId"] = airbnb_property_id
         if property_fields is not UNSET:
@@ -210,7 +278,9 @@ class GetAirbnbHouseRulesResponse200Data:
         from ..models.get_airbnb_house_rules_response_200_data_expectations_item import GetAirbnbHouseRulesResponse200DataExpectationsItem
         from ..models.get_airbnb_house_rules_response_200_data_house_rules_item import GetAirbnbHouseRulesResponse200DataHouseRulesItem
         from ..models.get_airbnb_house_rules_response_200_data_infants import GetAirbnbHouseRulesResponse200DataInfants
+        from ..models.get_airbnb_house_rules_response_200_data_local_rules_type_0 import GetAirbnbHouseRulesResponse200DataLocalRulesType0
         from ..models.get_airbnb_house_rules_response_200_data_pets import GetAirbnbHouseRulesResponse200DataPets
+        from ..models.get_airbnb_house_rules_response_200_data_quiet_hours_type_0 import GetAirbnbHouseRulesResponse200DataQuietHoursType0
         from ..models.get_airbnb_house_rules_response_200_data_smoking import GetAirbnbHouseRulesResponse200DataSmoking
         d = dict(src_dict)
         def _parse_check_in_time(data: object) -> None | str | Unset:
@@ -327,6 +397,86 @@ class GetAirbnbHouseRulesResponse200Data:
                 house_rules.append(house_rules_item)
 
 
+        def _parse_requests_during_stay(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        requests_during_stay = _parse_requests_during_stay(d.pop("requestsDuringStay", UNSET))
+
+
+        def _parse_local_rules(data: object) -> GetAirbnbHouseRulesResponse200DataLocalRulesType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                local_rules_type_0 = GetAirbnbHouseRulesResponse200DataLocalRulesType0.from_dict(data)
+
+
+
+                return local_rules_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(GetAirbnbHouseRulesResponse200DataLocalRulesType0 | None | Unset, data)
+
+        local_rules = _parse_local_rules(d.pop("localRules", UNSET))
+
+
+        def _parse_quiet_hours(data: object) -> GetAirbnbHouseRulesResponse200DataQuietHoursType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                quiet_hours_type_0 = GetAirbnbHouseRulesResponse200DataQuietHoursType0.from_dict(data)
+
+
+
+                return quiet_hours_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(GetAirbnbHouseRulesResponse200DataQuietHoursType0 | None | Unset, data)
+
+        quiet_hours = _parse_quiet_hours(d.pop("quietHours", UNSET))
+
+
+        _requests_source = d.pop("requestsSource", UNSET)
+        requests_source: GetAirbnbHouseRulesResponse200DataRequestsSource | Unset
+        if isinstance(_requests_source,  Unset):
+            requests_source = UNSET
+        else:
+            requests_source = GetAirbnbHouseRulesResponse200DataRequestsSource(_requests_source)
+
+
+
+
+        def _parse_requests_synced_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                requests_synced_at_type_0 = isoparse(data)
+
+
+
+                return requests_synced_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        requests_synced_at = _parse_requests_synced_at(d.pop("requestsSyncedAt", UNSET))
+
+
         def _parse_airbnb_property_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -372,6 +522,11 @@ class GetAirbnbHouseRulesResponse200Data:
             events=events,
             expectations=expectations,
             house_rules=house_rules,
+            requests_during_stay=requests_during_stay,
+            local_rules=local_rules,
+            quiet_hours=quiet_hours,
+            requests_source=requests_source,
+            requests_synced_at=requests_synced_at,
             airbnb_property_id=airbnb_property_id,
             property_fields=property_fields,
             content_review=content_review,

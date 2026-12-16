@@ -15,12 +15,12 @@ from typing import cast
 
 
 
-T = TypeVar("T", bound="UpdateAirbnbHouseRulesBody")
+T = TypeVar("T", bound="UpdateAirbnbHouseRulesWrittenRulesForOneLanguage")
 
 
 
 @_attrs_define
-class UpdateAirbnbHouseRulesBody:
+class UpdateAirbnbHouseRulesWrittenRulesForOneLanguage:
     """ 
         Attributes:
             locale (str):  Example: en.
@@ -65,10 +65,10 @@ class UpdateAirbnbHouseRulesBody:
         house_rules = _parse_house_rules(d.pop("houseRules"))
 
 
-        update_airbnb_house_rules_body = cls(
+        update_airbnb_house_rules_written_rules_for_one_language = cls(
             locale=locale,
             house_rules=house_rules,
         )
 
-        return update_airbnb_house_rules_body
+        return update_airbnb_house_rules_written_rules_for_one_language
 
