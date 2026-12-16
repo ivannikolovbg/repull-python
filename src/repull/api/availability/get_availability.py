@@ -10,6 +10,7 @@ from ... import errors
 
 from ...models.error import Error
 from ...models.property_availability import PropertyAvailability
+from ...types import UNSET, Unset
 from dateutil.parser import isoparse
 from typing import cast
 import datetime
@@ -21,6 +22,7 @@ def _get_kwargs(
     *,
     from_: datetime.date,
     to: datetime.date,
+    number_of_days: int | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -34,6 +36,8 @@ def _get_kwargs(
 
     json_to = to.isoformat()
     params["to"] = json_to
+
+    params["number_of_days"] = number_of_days
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -100,6 +104,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     from_: datetime.date,
     to: datetime.date,
+    number_of_days: int | Unset = UNSET,
 
 ) -> Response[Error | PropertyAvailability]:
     """ Get property availability
@@ -122,12 +127,13 @@ def sync_detailed(
     (`days: []`, every date in `coverage.missingDates`), never a 404 — 404 means the property id does
     not exist or belongs to a different workspace.
 
-    This endpoint is read-only, and the projected per-date shape carries **availability, units left,
-    price, and min-nights only** — it does NOT expose max-stay, closed-to-arrival (CTA), closed-to-
-    departure (CTD), or the dedicated stop-sell flag. To read or write that full restriction set on
-    Booking.com use the channel routes: `GET`/`PUT /v1/channels/booking/availability` (with the room +
-    rate ids from `GET /v1/channels/booking/properties/{id}/rooms`). To **write** calendar values —
-    price, availability, minimum and maximum stay, closed to arrival and closed to departure — use `PUT
+    Each day carries availability, units left, price, min-nights, `maxNights`, `closedToArrival` and
+    `closedToDeparture` — the stored calendar the Airbnb channel read (`GET
+    /v1/channels/airbnb/listings/{id}/availability`) returned, from the same rows. It does not expose
+    Booking.com's per-rate-plan restrictions or the dedicated stop-sell flag; for those per rate plan
+    use the channel routes: `GET`/`PUT /v1/channels/booking/availability` (with the room + rate ids from
+    `GET /v1/channels/booking/properties/{id}/rooms`). To **write** calendar values — price,
+    availability, minimum and maximum stay, closed to arrival and closed to departure — use `PUT
     /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`), which updates the property
     calendar and pushes to its connected channels; channel-only settings stay on the channel routes.
 
@@ -138,6 +144,7 @@ def sync_detailed(
         property_id (int):
         from_ (datetime.date):
         to (datetime.date):
+        number_of_days (int | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -152,6 +159,7 @@ def sync_detailed(
         property_id=property_id,
 from_=from_,
 to=to,
+number_of_days=number_of_days,
 
     )
 
@@ -167,6 +175,7 @@ def sync(
     client: AuthenticatedClient | Client,
     from_: datetime.date,
     to: datetime.date,
+    number_of_days: int | Unset = UNSET,
 
 ) -> Error | PropertyAvailability | None:
     """ Get property availability
@@ -189,12 +198,13 @@ def sync(
     (`days: []`, every date in `coverage.missingDates`), never a 404 — 404 means the property id does
     not exist or belongs to a different workspace.
 
-    This endpoint is read-only, and the projected per-date shape carries **availability, units left,
-    price, and min-nights only** — it does NOT expose max-stay, closed-to-arrival (CTA), closed-to-
-    departure (CTD), or the dedicated stop-sell flag. To read or write that full restriction set on
-    Booking.com use the channel routes: `GET`/`PUT /v1/channels/booking/availability` (with the room +
-    rate ids from `GET /v1/channels/booking/properties/{id}/rooms`). To **write** calendar values —
-    price, availability, minimum and maximum stay, closed to arrival and closed to departure — use `PUT
+    Each day carries availability, units left, price, min-nights, `maxNights`, `closedToArrival` and
+    `closedToDeparture` — the stored calendar the Airbnb channel read (`GET
+    /v1/channels/airbnb/listings/{id}/availability`) returned, from the same rows. It does not expose
+    Booking.com's per-rate-plan restrictions or the dedicated stop-sell flag; for those per rate plan
+    use the channel routes: `GET`/`PUT /v1/channels/booking/availability` (with the room + rate ids from
+    `GET /v1/channels/booking/properties/{id}/rooms`). To **write** calendar values — price,
+    availability, minimum and maximum stay, closed to arrival and closed to departure — use `PUT
     /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`), which updates the property
     calendar and pushes to its connected channels; channel-only settings stay on the channel routes.
 
@@ -205,6 +215,7 @@ def sync(
         property_id (int):
         from_ (datetime.date):
         to (datetime.date):
+        number_of_days (int | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -220,6 +231,7 @@ def sync(
 client=client,
 from_=from_,
 to=to,
+number_of_days=number_of_days,
 
     ).parsed
 
@@ -229,6 +241,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     from_: datetime.date,
     to: datetime.date,
+    number_of_days: int | Unset = UNSET,
 
 ) -> Response[Error | PropertyAvailability]:
     """ Get property availability
@@ -251,12 +264,13 @@ async def asyncio_detailed(
     (`days: []`, every date in `coverage.missingDates`), never a 404 — 404 means the property id does
     not exist or belongs to a different workspace.
 
-    This endpoint is read-only, and the projected per-date shape carries **availability, units left,
-    price, and min-nights only** — it does NOT expose max-stay, closed-to-arrival (CTA), closed-to-
-    departure (CTD), or the dedicated stop-sell flag. To read or write that full restriction set on
-    Booking.com use the channel routes: `GET`/`PUT /v1/channels/booking/availability` (with the room +
-    rate ids from `GET /v1/channels/booking/properties/{id}/rooms`). To **write** calendar values —
-    price, availability, minimum and maximum stay, closed to arrival and closed to departure — use `PUT
+    Each day carries availability, units left, price, min-nights, `maxNights`, `closedToArrival` and
+    `closedToDeparture` — the stored calendar the Airbnb channel read (`GET
+    /v1/channels/airbnb/listings/{id}/availability`) returned, from the same rows. It does not expose
+    Booking.com's per-rate-plan restrictions or the dedicated stop-sell flag; for those per rate plan
+    use the channel routes: `GET`/`PUT /v1/channels/booking/availability` (with the room + rate ids from
+    `GET /v1/channels/booking/properties/{id}/rooms`). To **write** calendar values — price,
+    availability, minimum and maximum stay, closed to arrival and closed to departure — use `PUT
     /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`), which updates the property
     calendar and pushes to its connected channels; channel-only settings stay on the channel routes.
 
@@ -267,6 +281,7 @@ async def asyncio_detailed(
         property_id (int):
         from_ (datetime.date):
         to (datetime.date):
+        number_of_days (int | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -281,6 +296,7 @@ async def asyncio_detailed(
         property_id=property_id,
 from_=from_,
 to=to,
+number_of_days=number_of_days,
 
     )
 
@@ -296,6 +312,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     from_: datetime.date,
     to: datetime.date,
+    number_of_days: int | Unset = UNSET,
 
 ) -> Error | PropertyAvailability | None:
     """ Get property availability
@@ -318,12 +335,13 @@ async def asyncio(
     (`days: []`, every date in `coverage.missingDates`), never a 404 — 404 means the property id does
     not exist or belongs to a different workspace.
 
-    This endpoint is read-only, and the projected per-date shape carries **availability, units left,
-    price, and min-nights only** — it does NOT expose max-stay, closed-to-arrival (CTA), closed-to-
-    departure (CTD), or the dedicated stop-sell flag. To read or write that full restriction set on
-    Booking.com use the channel routes: `GET`/`PUT /v1/channels/booking/availability` (with the room +
-    rate ids from `GET /v1/channels/booking/properties/{id}/rooms`). To **write** calendar values —
-    price, availability, minimum and maximum stay, closed to arrival and closed to departure — use `PUT
+    Each day carries availability, units left, price, min-nights, `maxNights`, `closedToArrival` and
+    `closedToDeparture` — the stored calendar the Airbnb channel read (`GET
+    /v1/channels/airbnb/listings/{id}/availability`) returned, from the same rows. It does not expose
+    Booking.com's per-rate-plan restrictions or the dedicated stop-sell flag; for those per rate plan
+    use the channel routes: `GET`/`PUT /v1/channels/booking/availability` (with the room + rate ids from
+    `GET /v1/channels/booking/properties/{id}/rooms`). To **write** calendar values — price,
+    availability, minimum and maximum stay, closed to arrival and closed to departure — use `PUT
     /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`), which updates the property
     calendar and pushes to its connected channels; channel-only settings stay on the channel routes.
 
@@ -334,6 +352,7 @@ async def asyncio(
         property_id (int):
         from_ (datetime.date):
         to (datetime.date):
+        number_of_days (int | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -349,5 +368,6 @@ async def asyncio(
 client=client,
 from_=from_,
 to=to,
+number_of_days=number_of_days,
 
     )).parsed

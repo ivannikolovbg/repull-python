@@ -123,7 +123,12 @@ def sync_detailed(
 ) -> Response[Error | ListExpediaListingRatePlansResponse200 | ListExpediaListingRatePlansResponse202]:
     """ List the rate plans
 
-     The rate plans of this listing's room type (`?withForms=true`: each plan's settings).
+     **Deprecated** — use `GET /v1/listings/{id}/rate-plans?channel=expedia`, which does the same for
+    every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link`
+    to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates). It is
+    removed only once no one calls it.
+
+    The rate plans of this listing's room type (`?withForms=true`: each plan's settings).
 
     Args:
         id (int):
@@ -162,7 +167,12 @@ def sync(
 ) -> Error | ListExpediaListingRatePlansResponse200 | ListExpediaListingRatePlansResponse202 | None:
     """ List the rate plans
 
-     The rate plans of this listing's room type (`?withForms=true`: each plan's settings).
+     **Deprecated** — use `GET /v1/listings/{id}/rate-plans?channel=expedia`, which does the same for
+    every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link`
+    to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates). It is
+    removed only once no one calls it.
+
+    The rate plans of this listing's room type (`?withForms=true`: each plan's settings).
 
     Args:
         id (int):
@@ -196,7 +206,12 @@ async def asyncio_detailed(
 ) -> Response[Error | ListExpediaListingRatePlansResponse200 | ListExpediaListingRatePlansResponse202]:
     """ List the rate plans
 
-     The rate plans of this listing's room type (`?withForms=true`: each plan's settings).
+     **Deprecated** — use `GET /v1/listings/{id}/rate-plans?channel=expedia`, which does the same for
+    every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link`
+    to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates). It is
+    removed only once no one calls it.
+
+    The rate plans of this listing's room type (`?withForms=true`: each plan's settings).
 
     Args:
         id (int):
@@ -235,7 +250,12 @@ async def asyncio(
 ) -> Error | ListExpediaListingRatePlansResponse200 | ListExpediaListingRatePlansResponse202 | None:
     """ List the rate plans
 
-     The rate plans of this listing's room type (`?withForms=true`: each plan's settings).
+     **Deprecated** — use `GET /v1/listings/{id}/rate-plans?channel=expedia`, which does the same for
+    every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link`
+    to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates). It is
+    removed only once no one calls it.
+
+    The rate plans of this listing's room type (`?withForms=true`: each plan's settings).
 
     Args:
         id (int):

@@ -121,7 +121,12 @@ def sync_detailed(
 ) -> Response[Error | GetExpediaListingRatePlanResponse200 | GetExpediaListingRatePlanResponse202]:
     """ Read a rate plan
 
-     The plan's settings: cancellation policy, occupancy, restrictions, value-adds.
+     **Deprecated** — use `GET /v1/listings/{id}/rate-plans/expedia:{ratePlanId}`, which does the same
+    for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a
+    `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates).
+    It is removed only once no one calls it.
+
+    The plan's settings: cancellation policy, occupancy, restrictions, value-adds.
 
     Args:
         id (int):
@@ -160,7 +165,12 @@ def sync(
 ) -> Error | GetExpediaListingRatePlanResponse200 | GetExpediaListingRatePlanResponse202 | None:
     """ Read a rate plan
 
-     The plan's settings: cancellation policy, occupancy, restrictions, value-adds.
+     **Deprecated** — use `GET /v1/listings/{id}/rate-plans/expedia:{ratePlanId}`, which does the same
+    for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a
+    `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates).
+    It is removed only once no one calls it.
+
+    The plan's settings: cancellation policy, occupancy, restrictions, value-adds.
 
     Args:
         id (int):
@@ -194,7 +204,12 @@ async def asyncio_detailed(
 ) -> Response[Error | GetExpediaListingRatePlanResponse200 | GetExpediaListingRatePlanResponse202]:
     """ Read a rate plan
 
-     The plan's settings: cancellation policy, occupancy, restrictions, value-adds.
+     **Deprecated** — use `GET /v1/listings/{id}/rate-plans/expedia:{ratePlanId}`, which does the same
+    for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a
+    `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates).
+    It is removed only once no one calls it.
+
+    The plan's settings: cancellation policy, occupancy, restrictions, value-adds.
 
     Args:
         id (int):
@@ -233,7 +248,12 @@ async def asyncio(
 ) -> Error | GetExpediaListingRatePlanResponse200 | GetExpediaListingRatePlanResponse202 | None:
     """ Read a rate plan
 
-     The plan's settings: cancellation policy, occupancy, restrictions, value-adds.
+     **Deprecated** — use `GET /v1/listings/{id}/rate-plans/expedia:{ratePlanId}`, which does the same
+    for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a
+    `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates).
+    It is removed only once no one calls it.
+
+    The plan's settings: cancellation policy, occupancy, restrictions, value-adds.
 
     Args:
         id (int):

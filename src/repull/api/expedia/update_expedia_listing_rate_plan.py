@@ -130,7 +130,12 @@ def sync_detailed(
 ) -> Response[Error | UpdateExpediaListingRatePlanResponse200 | UpdateExpediaListingRatePlanResponse202]:
     """ Update a rate plan
 
-     Keys left out keep their value; null clears a restriction. The read-back and any field Partner
+     **Deprecated** — use `PATCH /v1/listings/{id}/rate-plans/expedia:{ratePlanId}`, which does the same
+    for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a
+    `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates).
+    It is removed only once no one calls it.
+
+    Keys left out keep their value; null clears a restriction. The read-back and any field Partner
     Central did not take (`mismatches`) are returned.
 
     Args:
@@ -173,7 +178,12 @@ def sync(
 ) -> Error | UpdateExpediaListingRatePlanResponse200 | UpdateExpediaListingRatePlanResponse202 | None:
     """ Update a rate plan
 
-     Keys left out keep their value; null clears a restriction. The read-back and any field Partner
+     **Deprecated** — use `PATCH /v1/listings/{id}/rate-plans/expedia:{ratePlanId}`, which does the same
+    for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a
+    `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates).
+    It is removed only once no one calls it.
+
+    Keys left out keep their value; null clears a restriction. The read-back and any field Partner
     Central did not take (`mismatches`) are returned.
 
     Args:
@@ -211,7 +221,12 @@ async def asyncio_detailed(
 ) -> Response[Error | UpdateExpediaListingRatePlanResponse200 | UpdateExpediaListingRatePlanResponse202]:
     """ Update a rate plan
 
-     Keys left out keep their value; null clears a restriction. The read-back and any field Partner
+     **Deprecated** — use `PATCH /v1/listings/{id}/rate-plans/expedia:{ratePlanId}`, which does the same
+    for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a
+    `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates).
+    It is removed only once no one calls it.
+
+    Keys left out keep their value; null clears a restriction. The read-back and any field Partner
     Central did not take (`mismatches`) are returned.
 
     Args:
@@ -254,7 +269,12 @@ async def asyncio(
 ) -> Error | UpdateExpediaListingRatePlanResponse200 | UpdateExpediaListingRatePlanResponse202 | None:
     """ Update a rate plan
 
-     Keys left out keep their value; null clears a restriction. The read-back and any field Partner
+     **Deprecated** — use `PATCH /v1/listings/{id}/rate-plans/expedia:{ratePlanId}`, which does the same
+    for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a
+    `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates).
+    It is removed only once no one calls it.
+
+    Keys left out keep their value; null clears a restriction. The read-back and any field Partner
     Central did not take (`mismatches`) are returned.
 
     Args:
