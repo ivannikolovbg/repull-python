@@ -110,7 +110,13 @@ def sync_detailed(
 ) -> Response[AirbnbCalendarWriteResult | Error]:
     r""" Update Airbnb availability
 
-     Push availability + restrictions to Airbnb. `type: \"calendar\"` writes per-date restrictions —
+     **Deprecated** — use `PUT /v1/availability/{id} with channels [\"airbnb\"] (type calendar), or PATCH
+    /v1/listings/{id}/calendar-settings (type rules)`, which does the same for every channel. This
+    endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#airbnb-availability). It is removed only
+    once no one calls it.
+
+    Push availability + restrictions to Airbnb. `type: \"calendar\"` writes per-date restrictions —
     min/max nights, closed-to-arrival, closed-to-departure, and stop-sell (`availability:
     \"unavailable\"`) — via a batch of operations that each target either a date range or an explicit
     date list. `type: \"rules\"` writes listing-level availability rules (default min/max nights,
@@ -181,7 +187,13 @@ def sync(
 ) -> AirbnbCalendarWriteResult | Error | None:
     r""" Update Airbnb availability
 
-     Push availability + restrictions to Airbnb. `type: \"calendar\"` writes per-date restrictions —
+     **Deprecated** — use `PUT /v1/availability/{id} with channels [\"airbnb\"] (type calendar), or PATCH
+    /v1/listings/{id}/calendar-settings (type rules)`, which does the same for every channel. This
+    endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#airbnb-availability). It is removed only
+    once no one calls it.
+
+    Push availability + restrictions to Airbnb. `type: \"calendar\"` writes per-date restrictions —
     min/max nights, closed-to-arrival, closed-to-departure, and stop-sell (`availability:
     \"unavailable\"`) — via a batch of operations that each target either a date range or an explicit
     date list. `type: \"rules\"` writes listing-level availability rules (default min/max nights,
@@ -247,7 +259,13 @@ async def asyncio_detailed(
 ) -> Response[AirbnbCalendarWriteResult | Error]:
     r""" Update Airbnb availability
 
-     Push availability + restrictions to Airbnb. `type: \"calendar\"` writes per-date restrictions —
+     **Deprecated** — use `PUT /v1/availability/{id} with channels [\"airbnb\"] (type calendar), or PATCH
+    /v1/listings/{id}/calendar-settings (type rules)`, which does the same for every channel. This
+    endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#airbnb-availability). It is removed only
+    once no one calls it.
+
+    Push availability + restrictions to Airbnb. `type: \"calendar\"` writes per-date restrictions —
     min/max nights, closed-to-arrival, closed-to-departure, and stop-sell (`availability:
     \"unavailable\"`) — via a batch of operations that each target either a date range or an explicit
     date list. `type: \"rules\"` writes listing-level availability rules (default min/max nights,
@@ -318,7 +336,13 @@ async def asyncio(
 ) -> AirbnbCalendarWriteResult | Error | None:
     r""" Update Airbnb availability
 
-     Push availability + restrictions to Airbnb. `type: \"calendar\"` writes per-date restrictions —
+     **Deprecated** — use `PUT /v1/availability/{id} with channels [\"airbnb\"] (type calendar), or PATCH
+    /v1/listings/{id}/calendar-settings (type rules)`, which does the same for every channel. This
+    endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#airbnb-availability). It is removed only
+    once no one calls it.
+
+    Push availability + restrictions to Airbnb. `type: \"calendar\"` writes per-date restrictions —
     min/max nights, closed-to-arrival, closed-to-departure, and stop-sell (`availability:
     \"unavailable\"`) — via a batch of operations that each target either a date range or an explicit
     date list. `type: \"rules\"` writes listing-level availability rules (default min/max nights,

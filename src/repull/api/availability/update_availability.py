@@ -11,6 +11,8 @@ from ... import errors
 from ...models.availability_write_request import AvailabilityWriteRequest
 from ...models.availability_write_result import AvailabilityWriteResult
 from ...models.error import Error
+from ...models.update_availability_airbnb_only_availability_write import UpdateAvailabilityAirbnbOnlyAvailabilityWrite
+from ...models.update_availability_airbnb_only_availability_write_result import UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult
 from typing import cast
 
 
@@ -18,7 +20,7 @@ from typing import cast
 def _get_kwargs(
     property_id: int,
     *,
-    body: AvailabilityWriteRequest,
+    body: AvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
@@ -33,7 +35,12 @@ def _get_kwargs(
         "url": "/v1/availability/{property_id}".format(property_id=quote(str(property_id), safe=""),),
     }
 
-    _kwargs["json"] = body.to_dict()
+    
+    if isinstance(body, AvailabilityWriteRequest):
+        _kwargs["json"] = body.to_dict()
+    else:
+        _kwargs["json"] = body.to_dict()
+
 
 
     headers["Content-Type"] = "application/json"
@@ -43,11 +50,28 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> AvailabilityWriteResult | Error | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> AvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error | None:
     if response.status_code == 200:
-        response_200 = AvailabilityWriteResult.from_dict(response.json())
+        def _parse_response_200(data: object) -> AvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult:
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                response_200_type_0 = AvailabilityWriteResult.from_dict(data)
 
 
+
+                return response_200_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            if not isinstance(data, dict):
+                raise TypeError()
+            response_200_airbnb_only_availability_write_result = UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult.from_dict(data)
+
+
+
+            return response_200_airbnb_only_availability_write_result
+
+        response_200 = _parse_response_200(response.json())
 
         return response_200
 
@@ -92,7 +116,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[AvailabilityWriteResult | Error]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[AvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -105,9 +129,9 @@ def sync_detailed(
     property_id: int,
     *,
     client: AuthenticatedClient | Client,
-    body: AvailabilityWriteRequest,
+    body: AvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite,
 
-) -> Response[AvailabilityWriteResult | Error]:
+) -> Response[AvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error]:
     r""" Set prices, block or unblock dates
 
      Writes the calendar for one property AND pushes to every connected channel in the same step. A write
@@ -126,16 +150,27 @@ def sync_detailed(
     is applied as asked. To release a booked night, cancel the reservation: `POST
     /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
 
+    **Airbnb only (`channels: [\"airbnb\"]`).** Writes Airbnb's calendar without touching other
+    channels, with everything Airbnb's calendar takes: date ranges (`startDate` + `endDate`, inclusive,
+    or ranges inside `dates` as `2026-09-15:2026-09-20`), `busySubtype` on a blocked night
+    (`BLOCKED_BY_HOST`, the default, or `OUTSIDE_RESERVATION`), `notes`, and several changes in one call
+    (`operations[]`, each with its own dates). Fields per change: `available`, `price`, `minNights`,
+    `maxNights` (-1 = back to the listing default), `closedToArrival`, `closedToDeparture`,
+    `availableUnits` (Airbnb multi-unit listings). Repull's calendar is updated once Airbnb accepts; a
+    night a reservation holds stays closed in Repull's calendar and is listed in `keptClosed`. Like any
+    channel-only change, the next calendar push from Repull sends Repull's own values to Airbnb again.
+    This replaces `PUT /v1/channels/airbnb/listings/{id}/availability` with `type: \"calendar\"`.
+
     Args:
         property_id (int):
-        body (AvailabilityWriteRequest):
+        body (AvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AvailabilityWriteResult | Error]
+        Response[AvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error]
      """
 
 
@@ -155,9 +190,9 @@ def sync(
     property_id: int,
     *,
     client: AuthenticatedClient | Client,
-    body: AvailabilityWriteRequest,
+    body: AvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite,
 
-) -> AvailabilityWriteResult | Error | None:
+) -> AvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error | None:
     r""" Set prices, block or unblock dates
 
      Writes the calendar for one property AND pushes to every connected channel in the same step. A write
@@ -176,16 +211,27 @@ def sync(
     is applied as asked. To release a booked night, cancel the reservation: `POST
     /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
 
+    **Airbnb only (`channels: [\"airbnb\"]`).** Writes Airbnb's calendar without touching other
+    channels, with everything Airbnb's calendar takes: date ranges (`startDate` + `endDate`, inclusive,
+    or ranges inside `dates` as `2026-09-15:2026-09-20`), `busySubtype` on a blocked night
+    (`BLOCKED_BY_HOST`, the default, or `OUTSIDE_RESERVATION`), `notes`, and several changes in one call
+    (`operations[]`, each with its own dates). Fields per change: `available`, `price`, `minNights`,
+    `maxNights` (-1 = back to the listing default), `closedToArrival`, `closedToDeparture`,
+    `availableUnits` (Airbnb multi-unit listings). Repull's calendar is updated once Airbnb accepts; a
+    night a reservation holds stays closed in Repull's calendar and is listed in `keptClosed`. Like any
+    channel-only change, the next calendar push from Repull sends Repull's own values to Airbnb again.
+    This replaces `PUT /v1/channels/airbnb/listings/{id}/availability` with `type: \"calendar\"`.
+
     Args:
         property_id (int):
-        body (AvailabilityWriteRequest):
+        body (AvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AvailabilityWriteResult | Error
+        AvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error
      """
 
 
@@ -200,9 +246,9 @@ async def asyncio_detailed(
     property_id: int,
     *,
     client: AuthenticatedClient | Client,
-    body: AvailabilityWriteRequest,
+    body: AvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite,
 
-) -> Response[AvailabilityWriteResult | Error]:
+) -> Response[AvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error]:
     r""" Set prices, block or unblock dates
 
      Writes the calendar for one property AND pushes to every connected channel in the same step. A write
@@ -221,16 +267,27 @@ async def asyncio_detailed(
     is applied as asked. To release a booked night, cancel the reservation: `POST
     /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
 
+    **Airbnb only (`channels: [\"airbnb\"]`).** Writes Airbnb's calendar without touching other
+    channels, with everything Airbnb's calendar takes: date ranges (`startDate` + `endDate`, inclusive,
+    or ranges inside `dates` as `2026-09-15:2026-09-20`), `busySubtype` on a blocked night
+    (`BLOCKED_BY_HOST`, the default, or `OUTSIDE_RESERVATION`), `notes`, and several changes in one call
+    (`operations[]`, each with its own dates). Fields per change: `available`, `price`, `minNights`,
+    `maxNights` (-1 = back to the listing default), `closedToArrival`, `closedToDeparture`,
+    `availableUnits` (Airbnb multi-unit listings). Repull's calendar is updated once Airbnb accepts; a
+    night a reservation holds stays closed in Repull's calendar and is listed in `keptClosed`. Like any
+    channel-only change, the next calendar push from Repull sends Repull's own values to Airbnb again.
+    This replaces `PUT /v1/channels/airbnb/listings/{id}/availability` with `type: \"calendar\"`.
+
     Args:
         property_id (int):
-        body (AvailabilityWriteRequest):
+        body (AvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AvailabilityWriteResult | Error]
+        Response[AvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error]
      """
 
 
@@ -250,9 +307,9 @@ async def asyncio(
     property_id: int,
     *,
     client: AuthenticatedClient | Client,
-    body: AvailabilityWriteRequest,
+    body: AvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite,
 
-) -> AvailabilityWriteResult | Error | None:
+) -> AvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error | None:
     r""" Set prices, block or unblock dates
 
      Writes the calendar for one property AND pushes to every connected channel in the same step. A write
@@ -271,16 +328,27 @@ async def asyncio(
     is applied as asked. To release a booked night, cancel the reservation: `POST
     /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
 
+    **Airbnb only (`channels: [\"airbnb\"]`).** Writes Airbnb's calendar without touching other
+    channels, with everything Airbnb's calendar takes: date ranges (`startDate` + `endDate`, inclusive,
+    or ranges inside `dates` as `2026-09-15:2026-09-20`), `busySubtype` on a blocked night
+    (`BLOCKED_BY_HOST`, the default, or `OUTSIDE_RESERVATION`), `notes`, and several changes in one call
+    (`operations[]`, each with its own dates). Fields per change: `available`, `price`, `minNights`,
+    `maxNights` (-1 = back to the listing default), `closedToArrival`, `closedToDeparture`,
+    `availableUnits` (Airbnb multi-unit listings). Repull's calendar is updated once Airbnb accepts; a
+    night a reservation holds stays closed in Repull's calendar and is listed in `keptClosed`. Like any
+    channel-only change, the next calendar push from Repull sends Repull's own values to Airbnb again.
+    This replaces `PUT /v1/channels/airbnb/listings/{id}/availability` with `type: \"calendar\"`.
+
     Args:
         property_id (int):
-        body (AvailabilityWriteRequest):
+        body (AvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AvailabilityWriteResult | Error
+        AvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error
      """
 
 

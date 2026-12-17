@@ -9,6 +9,7 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.error import Error
+from ...models.list_reservations_include import ListReservationsInclude
 from ...models.list_reservations_status import ListReservationsStatus
 from ...models.reservation_list_response import ReservationListResponse
 from ...types import UNSET, Unset
@@ -39,6 +40,8 @@ def _get_kwargs(
     checkOutBefore: datetime.date | Unset = UNSET,
     confirmation_code: str | Unset = UNSET,
     confirmationCode: str | Unset = UNSET,
+    airbnb_listing_id: str | Unset = UNSET,
+    include: ListReservationsInclude | Unset = UNSET,
     start_date: datetime.date | Unset = UNSET,
     end_date: datetime.date | Unset = UNSET,
     updated_since: datetime.datetime | Unset = UNSET,
@@ -127,6 +130,14 @@ def _get_kwargs(
     params["confirmation_code"] = confirmation_code
 
     params["confirmationCode"] = confirmationCode
+
+    params["airbnb_listing_id"] = airbnb_listing_id
+
+    json_include: str | Unset = UNSET
+    if not isinstance(include, Unset):
+        json_include = include.value
+
+    params["include"] = json_include
 
     json_start_date: str | Unset = UNSET
     if not isinstance(start_date, Unset):
@@ -220,6 +231,8 @@ def sync_detailed(
     checkOutBefore: datetime.date | Unset = UNSET,
     confirmation_code: str | Unset = UNSET,
     confirmationCode: str | Unset = UNSET,
+    airbnb_listing_id: str | Unset = UNSET,
+    include: ListReservationsInclude | Unset = UNSET,
     start_date: datetime.date | Unset = UNSET,
     end_date: datetime.date | Unset = UNSET,
     updated_since: datetime.datetime | Unset = UNSET,
@@ -270,6 +283,8 @@ def sync_detailed(
         checkOutBefore (datetime.date | Unset):
         confirmation_code (str | Unset):  Example: HMABCD1234.
         confirmationCode (str | Unset):
+        airbnb_listing_id (str | Unset):  Example: 1661943679899992789.
+        include (ListReservationsInclude | Unset):
         start_date (datetime.date | Unset):
         end_date (datetime.date | Unset):
         updated_since (datetime.datetime | Unset):  Example: 2026-08-01T00:00:00Z.
@@ -305,6 +320,8 @@ checkOutAfter=checkOutAfter,
 checkOutBefore=checkOutBefore,
 confirmation_code=confirmation_code,
 confirmationCode=confirmationCode,
+airbnb_listing_id=airbnb_listing_id,
+include=include,
 start_date=start_date,
 end_date=end_date,
 updated_since=updated_since,
@@ -341,6 +358,8 @@ def sync(
     checkOutBefore: datetime.date | Unset = UNSET,
     confirmation_code: str | Unset = UNSET,
     confirmationCode: str | Unset = UNSET,
+    airbnb_listing_id: str | Unset = UNSET,
+    include: ListReservationsInclude | Unset = UNSET,
     start_date: datetime.date | Unset = UNSET,
     end_date: datetime.date | Unset = UNSET,
     updated_since: datetime.datetime | Unset = UNSET,
@@ -391,6 +410,8 @@ def sync(
         checkOutBefore (datetime.date | Unset):
         confirmation_code (str | Unset):  Example: HMABCD1234.
         confirmationCode (str | Unset):
+        airbnb_listing_id (str | Unset):  Example: 1661943679899992789.
+        include (ListReservationsInclude | Unset):
         start_date (datetime.date | Unset):
         end_date (datetime.date | Unset):
         updated_since (datetime.datetime | Unset):  Example: 2026-08-01T00:00:00Z.
@@ -427,6 +448,8 @@ checkOutAfter=checkOutAfter,
 checkOutBefore=checkOutBefore,
 confirmation_code=confirmation_code,
 confirmationCode=confirmationCode,
+airbnb_listing_id=airbnb_listing_id,
+include=include,
 start_date=start_date,
 end_date=end_date,
 updated_since=updated_since,
@@ -457,6 +480,8 @@ async def asyncio_detailed(
     checkOutBefore: datetime.date | Unset = UNSET,
     confirmation_code: str | Unset = UNSET,
     confirmationCode: str | Unset = UNSET,
+    airbnb_listing_id: str | Unset = UNSET,
+    include: ListReservationsInclude | Unset = UNSET,
     start_date: datetime.date | Unset = UNSET,
     end_date: datetime.date | Unset = UNSET,
     updated_since: datetime.datetime | Unset = UNSET,
@@ -507,6 +532,8 @@ async def asyncio_detailed(
         checkOutBefore (datetime.date | Unset):
         confirmation_code (str | Unset):  Example: HMABCD1234.
         confirmationCode (str | Unset):
+        airbnb_listing_id (str | Unset):  Example: 1661943679899992789.
+        include (ListReservationsInclude | Unset):
         start_date (datetime.date | Unset):
         end_date (datetime.date | Unset):
         updated_since (datetime.datetime | Unset):  Example: 2026-08-01T00:00:00Z.
@@ -542,6 +569,8 @@ checkOutAfter=checkOutAfter,
 checkOutBefore=checkOutBefore,
 confirmation_code=confirmation_code,
 confirmationCode=confirmationCode,
+airbnb_listing_id=airbnb_listing_id,
+include=include,
 start_date=start_date,
 end_date=end_date,
 updated_since=updated_since,
@@ -578,6 +607,8 @@ async def asyncio(
     checkOutBefore: datetime.date | Unset = UNSET,
     confirmation_code: str | Unset = UNSET,
     confirmationCode: str | Unset = UNSET,
+    airbnb_listing_id: str | Unset = UNSET,
+    include: ListReservationsInclude | Unset = UNSET,
     start_date: datetime.date | Unset = UNSET,
     end_date: datetime.date | Unset = UNSET,
     updated_since: datetime.datetime | Unset = UNSET,
@@ -628,6 +659,8 @@ async def asyncio(
         checkOutBefore (datetime.date | Unset):
         confirmation_code (str | Unset):  Example: HMABCD1234.
         confirmationCode (str | Unset):
+        airbnb_listing_id (str | Unset):  Example: 1661943679899992789.
+        include (ListReservationsInclude | Unset):
         start_date (datetime.date | Unset):
         end_date (datetime.date | Unset):
         updated_since (datetime.datetime | Unset):  Example: 2026-08-01T00:00:00Z.
@@ -664,6 +697,8 @@ checkOutAfter=checkOutAfter,
 checkOutBefore=checkOutBefore,
 confirmation_code=confirmation_code,
 confirmationCode=confirmationCode,
+airbnb_listing_id=airbnb_listing_id,
+include=include,
 start_date=start_date,
 end_date=end_date,
 updated_since=updated_since,

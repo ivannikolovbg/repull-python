@@ -127,13 +127,14 @@ def sync_detailed(
     (`days: []`, every date in `coverage.missingDates`), never a 404 — 404 means the property id does
     not exist or belongs to a different workspace.
 
-    Each day carries availability, units left, price, min-nights, `maxNights`, `closedToArrival` and
-    `closedToDeparture` — the stored calendar the Airbnb channel read (`GET
-    /v1/channels/airbnb/listings/{id}/availability`) returned, from the same rows. It does not expose
-    Booking.com's per-rate-plan restrictions or the dedicated stop-sell flag; for those per rate plan
-    use the channel routes: `GET`/`PUT /v1/channels/booking/availability` (with the room + rate ids from
-    `GET /v1/channels/booking/properties/{id}/rooms`). To **write** calendar values — price,
-    availability, minimum and maximum stay, closed to arrival and closed to departure — use `PUT
+    Each day carries availability, units left, price, min-nights, `maxNights`, `closedToArrival`,
+    `closedToDeparture`, `availabilityType` (`available`, `booked` or `blocked`) and the night's `notes`
+    — the stored calendar the Airbnb channel read (`GET /v1/channels/airbnb/listings/{id}/availability`)
+    returned, from the same rows. It does not expose Booking.com's per-rate-plan restrictions or the
+    dedicated stop-sell flag; for those per rate plan use the channel routes: `GET`/`PUT
+    /v1/channels/booking/availability` (with the room + rate ids from `GET
+    /v1/channels/booking/properties/{id}/rooms`). To **write** calendar values — price, availability,
+    minimum and maximum stay, closed to arrival and closed to departure — use `PUT
     /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`), which updates the property
     calendar and pushes to its connected channels; channel-only settings stay on the channel routes.
 
@@ -198,13 +199,14 @@ def sync(
     (`days: []`, every date in `coverage.missingDates`), never a 404 — 404 means the property id does
     not exist or belongs to a different workspace.
 
-    Each day carries availability, units left, price, min-nights, `maxNights`, `closedToArrival` and
-    `closedToDeparture` — the stored calendar the Airbnb channel read (`GET
-    /v1/channels/airbnb/listings/{id}/availability`) returned, from the same rows. It does not expose
-    Booking.com's per-rate-plan restrictions or the dedicated stop-sell flag; for those per rate plan
-    use the channel routes: `GET`/`PUT /v1/channels/booking/availability` (with the room + rate ids from
-    `GET /v1/channels/booking/properties/{id}/rooms`). To **write** calendar values — price,
-    availability, minimum and maximum stay, closed to arrival and closed to departure — use `PUT
+    Each day carries availability, units left, price, min-nights, `maxNights`, `closedToArrival`,
+    `closedToDeparture`, `availabilityType` (`available`, `booked` or `blocked`) and the night's `notes`
+    — the stored calendar the Airbnb channel read (`GET /v1/channels/airbnb/listings/{id}/availability`)
+    returned, from the same rows. It does not expose Booking.com's per-rate-plan restrictions or the
+    dedicated stop-sell flag; for those per rate plan use the channel routes: `GET`/`PUT
+    /v1/channels/booking/availability` (with the room + rate ids from `GET
+    /v1/channels/booking/properties/{id}/rooms`). To **write** calendar values — price, availability,
+    minimum and maximum stay, closed to arrival and closed to departure — use `PUT
     /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`), which updates the property
     calendar and pushes to its connected channels; channel-only settings stay on the channel routes.
 
@@ -264,13 +266,14 @@ async def asyncio_detailed(
     (`days: []`, every date in `coverage.missingDates`), never a 404 — 404 means the property id does
     not exist or belongs to a different workspace.
 
-    Each day carries availability, units left, price, min-nights, `maxNights`, `closedToArrival` and
-    `closedToDeparture` — the stored calendar the Airbnb channel read (`GET
-    /v1/channels/airbnb/listings/{id}/availability`) returned, from the same rows. It does not expose
-    Booking.com's per-rate-plan restrictions or the dedicated stop-sell flag; for those per rate plan
-    use the channel routes: `GET`/`PUT /v1/channels/booking/availability` (with the room + rate ids from
-    `GET /v1/channels/booking/properties/{id}/rooms`). To **write** calendar values — price,
-    availability, minimum and maximum stay, closed to arrival and closed to departure — use `PUT
+    Each day carries availability, units left, price, min-nights, `maxNights`, `closedToArrival`,
+    `closedToDeparture`, `availabilityType` (`available`, `booked` or `blocked`) and the night's `notes`
+    — the stored calendar the Airbnb channel read (`GET /v1/channels/airbnb/listings/{id}/availability`)
+    returned, from the same rows. It does not expose Booking.com's per-rate-plan restrictions or the
+    dedicated stop-sell flag; for those per rate plan use the channel routes: `GET`/`PUT
+    /v1/channels/booking/availability` (with the room + rate ids from `GET
+    /v1/channels/booking/properties/{id}/rooms`). To **write** calendar values — price, availability,
+    minimum and maximum stay, closed to arrival and closed to departure — use `PUT
     /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`), which updates the property
     calendar and pushes to its connected channels; channel-only settings stay on the channel routes.
 
@@ -335,13 +338,14 @@ async def asyncio(
     (`days: []`, every date in `coverage.missingDates`), never a 404 — 404 means the property id does
     not exist or belongs to a different workspace.
 
-    Each day carries availability, units left, price, min-nights, `maxNights`, `closedToArrival` and
-    `closedToDeparture` — the stored calendar the Airbnb channel read (`GET
-    /v1/channels/airbnb/listings/{id}/availability`) returned, from the same rows. It does not expose
-    Booking.com's per-rate-plan restrictions or the dedicated stop-sell flag; for those per rate plan
-    use the channel routes: `GET`/`PUT /v1/channels/booking/availability` (with the room + rate ids from
-    `GET /v1/channels/booking/properties/{id}/rooms`). To **write** calendar values — price,
-    availability, minimum and maximum stay, closed to arrival and closed to departure — use `PUT
+    Each day carries availability, units left, price, min-nights, `maxNights`, `closedToArrival`,
+    `closedToDeparture`, `availabilityType` (`available`, `booked` or `blocked`) and the night's `notes`
+    — the stored calendar the Airbnb channel read (`GET /v1/channels/airbnb/listings/{id}/availability`)
+    returned, from the same rows. It does not expose Booking.com's per-rate-plan restrictions or the
+    dedicated stop-sell flag; for those per rate plan use the channel routes: `GET`/`PUT
+    /v1/channels/booking/availability` (with the room + rate ids from `GET
+    /v1/channels/booking/properties/{id}/rooms`). To **write** calendar values — price, availability,
+    minimum and maximum stay, closed to arrival and closed to departure — use `PUT
     /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`), which updates the property
     calendar and pushes to its connected channels; channel-only settings stay on the channel routes.
 

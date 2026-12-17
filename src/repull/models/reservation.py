@@ -27,6 +27,7 @@ if TYPE_CHECKING:
   from ..models.reservation_access_code import ReservationAccessCode
   from ..models.reservation_action_capabilities import ReservationActionCapabilities
   from ..models.reservation_booking_rate_plan import ReservationBookingRatePlan
+  from ..models.reservation_channel_data_error import ReservationChannelDataError
   from ..models.reservation_extra_beds import ReservationExtraBeds
   from ..models.reservation_financials import ReservationFinancials
   from ..models.reservation_guest_details import ReservationGuestDetails
@@ -75,6 +76,14 @@ class Reservation:
                 of fingerprinting individual fields.
             account (None | RecordAccountType0 | Unset): The connected account this reservation belongs to. On the list and
                 on `GET /v1/reservations/{id}`, resolved the same way for every platform. Null when it cannot be resolved.
+            channel_data (Any | Unset): Only with `?include=channel_data`. The booking as its channel describes it, from the
+                same read as the channel's own endpoint: Airbnb — `GET /v1/channels/airbnb/reservations/{code}` (on the list: a
+                row of `GET /v1/channels/airbnb/reservations`); Booking.com — the reservation as Booking.com returns it (detail
+                only, read live); tiket.com — the rows of `GET /v1/channels/tiket/reservations`; Vrbo / Expedia — their live
+                view (detail only). `null` for a direct booking, a stay that came through a PMS, or (on the list) a channel read
+                live.
+            channel_data_error (ReservationChannelDataError | Unset): Only with `?include=channel_data`, when the channel
+                could not be read live: why `channelData` is null. The reservation itself is unaffected.
             listing_name (None | str | Unset): Name of the listing this reservation is on, so a report or message can name
                 it without a second lookup. Example: Lakeside Cabin.
             guest_id (str | Unset): DEPRECATED — use `primaryGuest.id`. Internal Repull guest ID. Kept populated for back-
@@ -213,6 +222,8 @@ class Reservation:
     created_at: datetime.datetime
     updated_at: datetime.datetime
     account: None | RecordAccountType0 | Unset = UNSET
+    channel_data: Any | Unset = UNSET
+    channel_data_error: ReservationChannelDataError | Unset = UNSET
     listing_name: None | str | Unset = UNSET
     guest_id: str | Unset = UNSET
     check_in_time: None | str | Unset = UNSET
@@ -256,6 +267,7 @@ class Reservation:
         from ..models.reservation_access_code import ReservationAccessCode
         from ..models.reservation_action_capabilities import ReservationActionCapabilities
         from ..models.reservation_booking_rate_plan import ReservationBookingRatePlan
+        from ..models.reservation_channel_data_error import ReservationChannelDataError
         from ..models.reservation_extra_beds import ReservationExtraBeds
         from ..models.reservation_financials import ReservationFinancials
         from ..models.reservation_guest_details import ReservationGuestDetails
@@ -288,6 +300,12 @@ class Reservation:
             account = self.account.to_dict()
         else:
             account = self.account
+
+        channel_data = self.channel_data
+
+        channel_data_error: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.channel_data_error, Unset):
+            channel_data_error = self.channel_data_error.to_dict()
 
         listing_name: None | str | Unset
         if isinstance(self.listing_name, Unset):
@@ -500,6 +518,10 @@ class Reservation:
         })
         if account is not UNSET:
             field_dict["account"] = account
+        if channel_data is not UNSET:
+            field_dict["channelData"] = channel_data
+        if channel_data_error is not UNSET:
+            field_dict["channelDataError"] = channel_data_error
         if listing_name is not UNSET:
             field_dict["listingName"] = listing_name
         if guest_id is not UNSET:
@@ -575,6 +597,7 @@ class Reservation:
         from ..models.reservation_access_code import ReservationAccessCode
         from ..models.reservation_action_capabilities import ReservationActionCapabilities
         from ..models.reservation_booking_rate_plan import ReservationBookingRatePlan
+        from ..models.reservation_channel_data_error import ReservationChannelDataError
         from ..models.reservation_extra_beds import ReservationExtraBeds
         from ..models.reservation_financials import ReservationFinancials
         from ..models.reservation_guest_details import ReservationGuestDetails
@@ -634,6 +657,18 @@ class Reservation:
             return cast(None | RecordAccountType0 | Unset, data)
 
         account = _parse_account(d.pop("account", UNSET))
+
+
+        channel_data = d.pop("channelData", UNSET)
+
+        _channel_data_error = d.pop("channelDataError", UNSET)
+        channel_data_error: ReservationChannelDataError | Unset
+        if isinstance(_channel_data_error,  Unset):
+            channel_data_error = UNSET
+        else:
+            channel_data_error = ReservationChannelDataError.from_dict(_channel_data_error)
+
+
 
 
         def _parse_listing_name(data: object) -> None | str | Unset:
@@ -1064,6 +1099,8 @@ class Reservation:
             created_at=created_at,
             updated_at=updated_at,
             account=account,
+            channel_data=channel_data,
+            channel_data_error=channel_data_error,
             listing_name=listing_name,
             guest_id=guest_id,
             check_in_time=check_in_time,

@@ -9,6 +9,7 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.error import Error
+from ...models.get_reservation_include import GetReservationInclude
 from ...models.reservation import Reservation
 from ...types import UNSET, Unset
 from typing import cast
@@ -18,6 +19,7 @@ from typing import cast
 def _get_kwargs(
     id: int,
     *,
+    include: GetReservationInclude | Unset = UNSET,
     x_schema: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -29,11 +31,22 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    json_include: str | Unset = UNSET
+    if not isinstance(include, Unset):
+        json_include = include.value
+
+    params["include"] = json_include
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/v1/reservations/{id}".format(id=quote(str(id), safe=""),),
+        "params": params,
     }
 
 
@@ -104,6 +117,7 @@ def sync_detailed(
     id: int,
     *,
     client: AuthenticatedClient | Client,
+    include: GetReservationInclude | Unset = UNSET,
     x_schema: str | Unset = UNSET,
 
 ) -> Response[Error | Reservation]:
@@ -121,6 +135,7 @@ def sync_detailed(
 
     Args:
         id (int):
+        include (GetReservationInclude | Unset):
         x_schema (str | Unset):  Example: my-app-schema.
 
     Raises:
@@ -134,6 +149,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         id=id,
+include=include,
 x_schema=x_schema,
 
     )
@@ -148,6 +164,7 @@ def sync(
     id: int,
     *,
     client: AuthenticatedClient | Client,
+    include: GetReservationInclude | Unset = UNSET,
     x_schema: str | Unset = UNSET,
 
 ) -> Error | Reservation | None:
@@ -165,6 +182,7 @@ def sync(
 
     Args:
         id (int):
+        include (GetReservationInclude | Unset):
         x_schema (str | Unset):  Example: my-app-schema.
 
     Raises:
@@ -179,6 +197,7 @@ def sync(
     return sync_detailed(
         id=id,
 client=client,
+include=include,
 x_schema=x_schema,
 
     ).parsed
@@ -187,6 +206,7 @@ async def asyncio_detailed(
     id: int,
     *,
     client: AuthenticatedClient | Client,
+    include: GetReservationInclude | Unset = UNSET,
     x_schema: str | Unset = UNSET,
 
 ) -> Response[Error | Reservation]:
@@ -204,6 +224,7 @@ async def asyncio_detailed(
 
     Args:
         id (int):
+        include (GetReservationInclude | Unset):
         x_schema (str | Unset):  Example: my-app-schema.
 
     Raises:
@@ -217,6 +238,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         id=id,
+include=include,
 x_schema=x_schema,
 
     )
@@ -231,6 +253,7 @@ async def asyncio(
     id: int,
     *,
     client: AuthenticatedClient | Client,
+    include: GetReservationInclude | Unset = UNSET,
     x_schema: str | Unset = UNSET,
 
 ) -> Error | Reservation | None:
@@ -248,6 +271,7 @@ async def asyncio(
 
     Args:
         id (int):
+        include (GetReservationInclude | Unset):
         x_schema (str | Unset):  Example: my-app-schema.
 
     Raises:
@@ -262,6 +286,7 @@ async def asyncio(
     return (await asyncio_detailed(
         id=id,
 client=client,
+include=include,
 x_schema=x_schema,
 
     )).parsed

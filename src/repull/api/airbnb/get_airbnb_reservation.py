@@ -72,7 +72,12 @@ def sync_detailed(
 ) -> Response[AirbnbReservationDetailResponse | Error]:
     """ Get Airbnb reservation
 
-     Fetch a single Airbnb reservation by Airbnb confirmation code (e.g. `HMABCDEF12`).
+     **Deprecated** — use `GET /v1/reservations/{code}?include=channel_data`, which does the same for
+    every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link`
+    to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#airbnb-reservations).
+    It is removed only once no one calls it.
+
+    Fetch a single Airbnb reservation by Airbnb confirmation code (e.g. `HMABCDEF12`).
 
     Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing
     keeps syncing, but cannot be read or changed through the API until it is activated.
@@ -108,7 +113,12 @@ def sync(
 ) -> AirbnbReservationDetailResponse | Error | None:
     """ Get Airbnb reservation
 
-     Fetch a single Airbnb reservation by Airbnb confirmation code (e.g. `HMABCDEF12`).
+     **Deprecated** — use `GET /v1/reservations/{code}?include=channel_data`, which does the same for
+    every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link`
+    to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#airbnb-reservations).
+    It is removed only once no one calls it.
+
+    Fetch a single Airbnb reservation by Airbnb confirmation code (e.g. `HMABCDEF12`).
 
     Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing
     keeps syncing, but cannot be read or changed through the API until it is activated.
@@ -139,7 +149,12 @@ async def asyncio_detailed(
 ) -> Response[AirbnbReservationDetailResponse | Error]:
     """ Get Airbnb reservation
 
-     Fetch a single Airbnb reservation by Airbnb confirmation code (e.g. `HMABCDEF12`).
+     **Deprecated** — use `GET /v1/reservations/{code}?include=channel_data`, which does the same for
+    every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link`
+    to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#airbnb-reservations).
+    It is removed only once no one calls it.
+
+    Fetch a single Airbnb reservation by Airbnb confirmation code (e.g. `HMABCDEF12`).
 
     Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing
     keeps syncing, but cannot be read or changed through the API until it is activated.
@@ -175,7 +190,12 @@ async def asyncio(
 ) -> AirbnbReservationDetailResponse | Error | None:
     """ Get Airbnb reservation
 
-     Fetch a single Airbnb reservation by Airbnb confirmation code (e.g. `HMABCDEF12`).
+     **Deprecated** — use `GET /v1/reservations/{code}?include=channel_data`, which does the same for
+    every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link`
+    to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#airbnb-reservations).
+    It is removed only once no one calls it.
+
+    Fetch a single Airbnb reservation by Airbnb confirmation code (e.g. `HMABCDEF12`).
 
     Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing
     keeps syncing, but cannot be read or changed through the API until it is activated.

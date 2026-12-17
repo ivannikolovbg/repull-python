@@ -990,6 +990,9 @@ from .get_length_of_stay_discounts_response_200_data_channels_item import GetLen
 from .get_length_of_stay_discounts_response_200_data_channels_item_channel import GetLengthOfStayDiscountsResponse200DataChannelsItemChannel
 from .get_length_of_stay_discounts_response_200_data_channels_item_supported_min_nights_type_0 import GetLengthOfStayDiscountsResponse200DataChannelsItemSupportedMinNightsType0
 from .get_length_of_stay_discounts_response_200_data_discounts_item import GetLengthOfStayDiscountsResponse200DataDiscountsItem
+from .get_listing_calendar_settings_response_200 import GetListingCalendarSettingsResponse200
+from .get_listing_calendar_settings_response_200_channel import GetListingCalendarSettingsResponse200Channel
+from .get_listing_calendar_settings_response_200_min_nights_by_weekday_type_0_item import GetListingCalendarSettingsResponse200MinNightsByWeekdayType0Item
 from .get_listing_calendar_sync_response_200 import GetListingCalendarSyncResponse200
 from .get_listing_calendar_sync_response_200_channels_item import GetListingCalendarSyncResponse200ChannelsItem
 from .get_listing_calendar_sync_response_200_channels_item_off_reason import GetListingCalendarSyncResponse200ChannelsItemOffReason
@@ -1017,6 +1020,7 @@ from .get_migration_response_200 import GetMigrationResponse200
 from .get_price_labs_session_status_response_200 import GetPriceLabsSessionStatusResponse200
 from .get_price_labs_session_status_response_200_status import GetPriceLabsSessionStatusResponse200Status
 from .get_property_include import GetPropertyInclude
+from .get_reservation_include import GetReservationInclude
 from .get_reservation_summary_basis import GetReservationSummaryBasis
 from .get_reservation_summary_response_200 import GetReservationSummaryResponse200
 from .get_reservation_summary_response_200_basis import GetReservationSummaryResponse200Basis
@@ -1572,6 +1576,7 @@ from .list_migrations_response_200 import ListMigrationsResponse200
 from .list_migrations_response_200_pagination import ListMigrationsResponse200Pagination
 from .list_properties_channel import ListPropertiesChannel
 from .list_properties_status import ListPropertiesStatus
+from .list_reservations_include import ListReservationsInclude
 from .list_reservations_status import ListReservationsStatus
 from .list_reviews_platform import ListReviewsPlatform
 from .list_reviews_reviewer_role import ListReviewsReviewerRole
@@ -2140,6 +2145,7 @@ from .reservation_card_status_changed_event_event import ReservationCardStatusCh
 from .reservation_card_status_changed_payload import ReservationCardStatusChangedPayload
 from .reservation_card_status_changed_payload_card_status import ReservationCardStatusChangedPayloadCardStatus
 from .reservation_card_status_changed_payload_previous_attributes import ReservationCardStatusChangedPayloadPreviousAttributes
+from .reservation_channel_data_error import ReservationChannelDataError
 from .reservation_create_request import ReservationCreateRequest
 from .reservation_create_request_platform import ReservationCreateRequestPlatform
 from .reservation_create_request_status import ReservationCreateRequestStatus
@@ -2710,6 +2716,12 @@ from .update_airbnb_property_response_200_property_type_0_status_type_1 import U
 from .update_airbnb_property_response_200_property_type_0_status_type_2_type_1 import UpdateAirbnbPropertyResponse200PropertyType0StatusType2Type1
 from .update_airbnb_property_response_200_property_type_0_status_type_3_type_1 import UpdateAirbnbPropertyResponse200PropertyType0StatusType3Type1
 from .update_airbnb_property_response_200_warnings_item import UpdateAirbnbPropertyResponse200WarningsItem
+from .update_availability_airbnb_only_availability_write import UpdateAvailabilityAirbnbOnlyAvailabilityWrite
+from .update_availability_airbnb_only_availability_write_busy_subtype import UpdateAvailabilityAirbnbOnlyAvailabilityWriteBusySubtype
+from .update_availability_airbnb_only_availability_write_channels_item import UpdateAvailabilityAirbnbOnlyAvailabilityWriteChannelsItem
+from .update_availability_airbnb_only_availability_write_operations_item import UpdateAvailabilityAirbnbOnlyAvailabilityWriteOperationsItem
+from .update_availability_airbnb_only_availability_write_operations_item_busy_subtype import UpdateAvailabilityAirbnbOnlyAvailabilityWriteOperationsItemBusySubtype
+from .update_availability_airbnb_only_availability_write_result import UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult
 from .update_booking_charges_body import UpdateBookingChargesBody
 from .update_booking_charges_body_charges import UpdateBookingChargesBodyCharges
 from .update_booking_charges_body_charges_property_charges_item import UpdateBookingChargesBodyChargesPropertyChargesItem
@@ -2839,6 +2851,11 @@ from .update_expedia_listing_room_response_200_expedia import UpdateExpediaListi
 from .update_expedia_listing_room_response_202 import UpdateExpediaListingRoomResponse202
 from .update_expedia_listing_room_response_202_expedia import UpdateExpediaListingRoomResponse202Expedia
 from .update_expedia_listing_room_response_202_status import UpdateExpediaListingRoomResponse202Status
+from .update_listing_calendar_settings_body import UpdateListingCalendarSettingsBody
+from .update_listing_calendar_settings_body_min_nights_by_weekday_item import UpdateListingCalendarSettingsBodyMinNightsByWeekdayItem
+from .update_listing_calendar_settings_response_200 import UpdateListingCalendarSettingsResponse200
+from .update_listing_calendar_settings_response_200_channel import UpdateListingCalendarSettingsResponse200Channel
+from .update_listing_calendar_settings_response_200_min_nights_by_weekday_type_0_item import UpdateListingCalendarSettingsResponse200MinNightsByWeekdayType0Item
 from .update_listing_pricing_strategy_response_200 import UpdateListingPricingStrategyResponse200
 from .update_vrbo_listing_additional_info_body import UpdateVrboListingAdditionalInfoBody
 from .update_vrbo_listing_additional_info_response_200 import UpdateVrboListingAdditionalInfoResponse200
@@ -4194,6 +4211,9 @@ __all__ = (
     "GetLengthOfStayDiscountsResponse200DataChannelsItemChannel",
     "GetLengthOfStayDiscountsResponse200DataChannelsItemSupportedMinNightsType0",
     "GetLengthOfStayDiscountsResponse200DataDiscountsItem",
+    "GetListingCalendarSettingsResponse200",
+    "GetListingCalendarSettingsResponse200Channel",
+    "GetListingCalendarSettingsResponse200MinNightsByWeekdayType0Item",
     "GetListingCalendarSyncResponse200",
     "GetListingCalendarSyncResponse200ChannelsItem",
     "GetListingCalendarSyncResponse200ChannelsItemOffReason",
@@ -4221,6 +4241,7 @@ __all__ = (
     "GetPriceLabsSessionStatusResponse200",
     "GetPriceLabsSessionStatusResponse200Status",
     "GetPropertyInclude",
+    "GetReservationInclude",
     "GetReservationSummaryBasis",
     "GetReservationSummaryResponse200",
     "GetReservationSummaryResponse200Basis",
@@ -4956,6 +4977,7 @@ __all__ = (
     "ListMigrationsResponse200Pagination",
     "ListPropertiesChannel",
     "ListPropertiesStatus",
+    "ListReservationsInclude",
     "ListReservationsStatus",
     "ListReviewsPlatform",
     "ListReviewsReviewerRole",
@@ -5344,6 +5366,7 @@ __all__ = (
     "ReservationCardStatusChangedPayload",
     "ReservationCardStatusChangedPayloadCardStatus",
     "ReservationCardStatusChangedPayloadPreviousAttributes",
+    "ReservationChannelDataError",
     "ReservationCreatedEvent",
     "ReservationCreatedEventEvent",
     "ReservationCreatedPayload",
@@ -5914,6 +5937,12 @@ __all__ = (
     "UpdateAirbnbPropertyResponse200PropertyType0StatusType2Type1",
     "UpdateAirbnbPropertyResponse200PropertyType0StatusType3Type1",
     "UpdateAirbnbPropertyResponse200WarningsItem",
+    "UpdateAvailabilityAirbnbOnlyAvailabilityWrite",
+    "UpdateAvailabilityAirbnbOnlyAvailabilityWriteBusySubtype",
+    "UpdateAvailabilityAirbnbOnlyAvailabilityWriteChannelsItem",
+    "UpdateAvailabilityAirbnbOnlyAvailabilityWriteOperationsItem",
+    "UpdateAvailabilityAirbnbOnlyAvailabilityWriteOperationsItemBusySubtype",
+    "UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult",
     "UpdateBookingChargesBody",
     "UpdateBookingChargesBodyCharges",
     "UpdateBookingChargesBodyChargesPropertyChargesItem",
@@ -6043,6 +6072,11 @@ __all__ = (
     "UpdateExpediaListingRoomResponse202",
     "UpdateExpediaListingRoomResponse202Expedia",
     "UpdateExpediaListingRoomResponse202Status",
+    "UpdateListingCalendarSettingsBody",
+    "UpdateListingCalendarSettingsBodyMinNightsByWeekdayItem",
+    "UpdateListingCalendarSettingsResponse200",
+    "UpdateListingCalendarSettingsResponse200Channel",
+    "UpdateListingCalendarSettingsResponse200MinNightsByWeekdayType0Item",
     "UpdateListingPricingStrategyResponse200",
     "UpdateVrboListingAdditionalInfoBody",
     "UpdateVrboListingAdditionalInfoResponse200",
