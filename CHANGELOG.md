@@ -5,6 +5,12 @@ All notable changes to the `repull` Python SDK are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.2.99 — 2026-12-17
+
+- New: `GET /v1/listings/{id}/calendar-settings`
+- New: `PATCH /v1/listings/{id}/calendar-settings`
+- Regenerated from the live spec (automated spec refresh).
+
 ## 0.2.98 — 2026-12-16
 
 - Find reservations by confirmation code: `list_reservations(confirmation_code=...)` (exact match on the channel's code). `confirmationCode`, `start_date` and `end_date` are accepted as deprecated aliases.
