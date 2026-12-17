@@ -135,7 +135,8 @@ def sync_detailed(
     host's own price for the listing: its nightly rates, length-of-stay discount, cleaning, pet and
     other fees, and its taxes. A listing-based quote does not include the guest fees a channel adds on
     its own side, such as Airbnb's or Booking.com's service fees, so it can be lower than the price a
-    guest sees there.
+    guest sees there. `pms`: the listing is managed in a PMS that quotes its own stays (Streamline VRS),
+    so the quote is the PMS's live price, and `provider` names the PMS.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
     cannot be read or changed through the API until it is activated.
@@ -195,7 +196,8 @@ def sync(
     host's own price for the listing: its nightly rates, length-of-stay discount, cleaning, pet and
     other fees, and its taxes. A listing-based quote does not include the guest fees a channel adds on
     its own side, such as Airbnb's or Booking.com's service fees, so it can be lower than the price a
-    guest sees there.
+    guest sees there. `pms`: the listing is managed in a PMS that quotes its own stays (Streamline VRS),
+    so the quote is the PMS's live price, and `provider` names the PMS.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
     cannot be read or changed through the API until it is activated.
@@ -250,7 +252,8 @@ async def asyncio_detailed(
     host's own price for the listing: its nightly rates, length-of-stay discount, cleaning, pet and
     other fees, and its taxes. A listing-based quote does not include the guest fees a channel adds on
     its own side, such as Airbnb's or Booking.com's service fees, so it can be lower than the price a
-    guest sees there.
+    guest sees there. `pms`: the listing is managed in a PMS that quotes its own stays (Streamline VRS),
+    so the quote is the PMS's live price, and `provider` names the PMS.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
     cannot be read or changed through the API until it is activated.
@@ -310,7 +313,8 @@ async def asyncio(
     host's own price for the listing: its nightly rates, length-of-stay discount, cleaning, pet and
     other fees, and its taxes. A listing-based quote does not include the guest fees a channel adds on
     its own side, such as Airbnb's or Booking.com's service fees, so it can be lower than the price a
-    guest sees there.
+    guest sees there. `pms`: the listing is managed in a PMS that quotes its own stays (Streamline VRS),
+    so the quote is the PMS's live price, and `provider` names the PMS.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
     cannot be read or changed through the API until it is activated.

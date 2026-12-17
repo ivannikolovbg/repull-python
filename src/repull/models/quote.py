@@ -34,8 +34,11 @@ class Quote:
                 `listing`.
             pricing_source (QuotePricingSource | Unset): What the price is based on. `website`: the workspace's booking
                 website, with its markup, custom fees and tax overrides. `listing`: the host's own rates, fees and taxes for the
-                listing (the workspace has no booking website). A listing price does not include the guest fees a channel such
-                as Airbnb or Booking.com adds on its side.
+                listing (the workspace has no booking website). `pms`: a live quote from the PMS that manages the listing (named
+                in `provider`), at the PMS's own price. A listing or PMS price does not include the guest fees a channel such as
+                Airbnb or Booking.com adds on its side.
+            provider (None | str | Unset): The PMS that priced the stay, when `pricingSource` is `pms` (e.g. `streamline`).
+                Example: streamline.
             check_in (datetime.date | Unset):
             check_out (datetime.date | Unset):
             guests (int | Unset):
@@ -51,6 +54,7 @@ class Quote:
     listing_id: str | Unset = UNSET
     website_id: None | str | Unset = UNSET
     pricing_source: QuotePricingSource | Unset = UNSET
+    provider: None | str | Unset = UNSET
     check_in: datetime.date | Unset = UNSET
     check_out: datetime.date | Unset = UNSET
     guests: int | Unset = UNSET
@@ -80,6 +84,12 @@ class Quote:
         if not isinstance(self.pricing_source, Unset):
             pricing_source = self.pricing_source.value
 
+
+        provider: None | str | Unset
+        if isinstance(self.provider, Unset):
+            provider = UNSET
+        else:
+            provider = self.provider
 
         check_in: str | Unset = UNSET
         if not isinstance(self.check_in, Unset):
@@ -120,6 +130,8 @@ class Quote:
             field_dict["websiteId"] = website_id
         if pricing_source is not UNSET:
             field_dict["pricingSource"] = pricing_source
+        if provider is not UNSET:
+            field_dict["provider"] = provider
         if check_in is not UNSET:
             field_dict["checkIn"] = check_in
         if check_out is not UNSET:
@@ -167,6 +179,16 @@ class Quote:
             pricing_source = QuotePricingSource(_pricing_source)
 
 
+
+
+        def _parse_provider(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        provider = _parse_provider(d.pop("provider", UNSET))
 
 
         _check_in = d.pop("checkIn", UNSET)
@@ -223,6 +245,7 @@ class Quote:
             listing_id=listing_id,
             website_id=website_id,
             pricing_source=pricing_source,
+            provider=provider,
             check_in=check_in,
             check_out=check_out,
             guests=guests,

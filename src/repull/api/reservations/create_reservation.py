@@ -218,6 +218,9 @@ def sync_detailed(
     connection; a date change re-prices at Track's current rates. |
     | CiiRUS | ✓ | ✓ | ✓ | ✓ | ✓ | A set price is the rent, with CiiRUS adding its taxes; no tentative
     holds. |
+    | Streamline | off | – | – | ✓ | ✓ | Quotes use Streamline's own price. Creating bookings through
+    Repull is not switched on yet (`422 pms_write_unsupported`); Streamline's API has no change or
+    cancel — do those in Streamline. |
 
     Every PMS except Cloudbeds refuses group bookings, and every vacation-rental PMS refuses to change
     or cancel a booking that came from a channel (Airbnb, Booking.com, Vrbo…) — that is done on the
@@ -365,6 +368,9 @@ def sync(
     connection; a date change re-prices at Track's current rates. |
     | CiiRUS | ✓ | ✓ | ✓ | ✓ | ✓ | A set price is the rent, with CiiRUS adding its taxes; no tentative
     holds. |
+    | Streamline | off | – | – | ✓ | ✓ | Quotes use Streamline's own price. Creating bookings through
+    Repull is not switched on yet (`422 pms_write_unsupported`); Streamline's API has no change or
+    cancel — do those in Streamline. |
 
     Every PMS except Cloudbeds refuses group bookings, and every vacation-rental PMS refuses to change
     or cancel a booking that came from a channel (Airbnb, Booking.com, Vrbo…) — that is done on the
@@ -507,6 +513,9 @@ async def asyncio_detailed(
     connection; a date change re-prices at Track's current rates. |
     | CiiRUS | ✓ | ✓ | ✓ | ✓ | ✓ | A set price is the rent, with CiiRUS adding its taxes; no tentative
     holds. |
+    | Streamline | off | – | – | ✓ | ✓ | Quotes use Streamline's own price. Creating bookings through
+    Repull is not switched on yet (`422 pms_write_unsupported`); Streamline's API has no change or
+    cancel — do those in Streamline. |
 
     Every PMS except Cloudbeds refuses group bookings, and every vacation-rental PMS refuses to change
     or cancel a booking that came from a channel (Airbnb, Booking.com, Vrbo…) — that is done on the
@@ -654,6 +663,9 @@ async def asyncio(
     connection; a date change re-prices at Track's current rates. |
     | CiiRUS | ✓ | ✓ | ✓ | ✓ | ✓ | A set price is the rent, with CiiRUS adding its taxes; no tentative
     holds. |
+    | Streamline | off | – | – | ✓ | ✓ | Quotes use Streamline's own price. Creating bookings through
+    Repull is not switched on yet (`422 pms_write_unsupported`); Streamline's API has no change or
+    cancel — do those in Streamline. |
 
     Every PMS except Cloudbeds refuses group bookings, and every vacation-rental PMS refuses to change
     or cancel a booking that came from a channel (Airbnb, Booking.com, Vrbo…) — that is done on the

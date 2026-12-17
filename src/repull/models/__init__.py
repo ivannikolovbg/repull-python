@@ -2472,6 +2472,12 @@ from .submit_smoobu_credentials_body import SubmitSmoobuCredentialsBody
 from .submit_smoobu_credentials_body_credentials import SubmitSmoobuCredentialsBodyCredentials
 from .submit_smoobu_credentials_response_200 import SubmitSmoobuCredentialsResponse200
 from .submit_smoobu_credentials_response_200_account_info import SubmitSmoobuCredentialsResponse200AccountInfo
+from .submit_streamline_credentials_body import SubmitStreamlineCredentialsBody
+from .submit_streamline_credentials_body_credentials import SubmitStreamlineCredentialsBodyCredentials
+from .submit_streamline_credentials_body_write_policy import SubmitStreamlineCredentialsBodyWritePolicy
+from .submit_streamline_credentials_response_200 import SubmitStreamlineCredentialsResponse200
+from .submit_streamline_credentials_response_200_account_info import SubmitStreamlineCredentialsResponse200AccountInfo
+from .submit_streamline_credentials_response_200_first_sync import SubmitStreamlineCredentialsResponse200FirstSync
 from .submit_track_credentials_body import SubmitTrackCredentialsBody
 from .submit_track_credentials_body_credentials import SubmitTrackCredentialsBodyCredentials
 from .submit_track_credentials_body_credentials_auth_mode import SubmitTrackCredentialsBodyCredentialsAuthMode
@@ -5701,6 +5707,12 @@ __all__ = (
     "SubmitSmoobuCredentialsBodyCredentials",
     "SubmitSmoobuCredentialsResponse200",
     "SubmitSmoobuCredentialsResponse200AccountInfo",
+    "SubmitStreamlineCredentialsBody",
+    "SubmitStreamlineCredentialsBodyCredentials",
+    "SubmitStreamlineCredentialsBodyWritePolicy",
+    "SubmitStreamlineCredentialsResponse200",
+    "SubmitStreamlineCredentialsResponse200AccountInfo",
+    "SubmitStreamlineCredentialsResponse200FirstSync",
     "SubmitTrackCredentialsBody",
     "SubmitTrackCredentialsBodyCredentials",
     "SubmitTrackCredentialsBodyCredentialsAuthMode",
