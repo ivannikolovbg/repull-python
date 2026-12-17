@@ -815,7 +815,12 @@ from .get_airbnb_property_response_200_status_type_2_type_1 import GetAirbnbProp
 from .get_airbnb_property_response_200_status_type_3_type_1 import GetAirbnbPropertyResponse200StatusType3Type1
 from .get_airbnb_thread_response_200 import GetAirbnbThreadResponse200
 from .get_auth_health_response_200 import GetAuthHealthResponse200
+from .get_billing_include import GetBillingInclude
 from .get_billing_response_200 import GetBillingResponse200
+from .get_billing_response_200_billable_type_0 import GetBillingResponse200BillableType0
+from .get_billing_response_200_billable_type_0_by_listing_item import GetBillingResponse200BillableType0ByListingItem
+from .get_billing_response_200_billable_type_0_unit import GetBillingResponse200BillableType0Unit
+from .get_billing_response_200_billing_unit import GetBillingResponse200BillingUnit
 from .get_billing_response_200_limits import GetBillingResponse200Limits
 from .get_billing_response_200_used import GetBillingResponse200Used
 from .get_booking_content_type import GetBookingContentType
@@ -1048,6 +1053,9 @@ from .get_usage_summary_response_200_timeline_item import GetUsageSummaryRespons
 from .get_usage_summary_response_200_totals import GetUsageSummaryResponse200Totals
 from .get_usage_summary_response_200_used import GetUsageSummaryResponse200Used
 from .get_usage_tier_response_200 import GetUsageTierResponse200
+from .get_usage_tier_response_200_billable_type_0 import GetUsageTierResponse200BillableType0
+from .get_usage_tier_response_200_billable_type_0_unit import GetUsageTierResponse200BillableType0Unit
+from .get_usage_tier_response_200_billing_unit import GetUsageTierResponse200BillingUnit
 from .get_usage_tier_response_200_limits import GetUsageTierResponse200Limits
 from .get_usage_tier_response_200_remaining import GetUsageTierResponse200Remaining
 from .get_usage_tier_response_200_used import GetUsageTierResponse200Used
@@ -4036,7 +4044,12 @@ __all__ = (
     "GetAirbnbPropertyResponse200StatusType3Type1",
     "GetAirbnbThreadResponse200",
     "GetAuthHealthResponse200",
+    "GetBillingInclude",
     "GetBillingResponse200",
+    "GetBillingResponse200BillableType0",
+    "GetBillingResponse200BillableType0ByListingItem",
+    "GetBillingResponse200BillableType0Unit",
+    "GetBillingResponse200BillingUnit",
     "GetBillingResponse200Limits",
     "GetBillingResponse200Used",
     "GetBookingContentType",
@@ -4269,6 +4282,9 @@ __all__ = (
     "GetUsageSummaryResponse200Totals",
     "GetUsageSummaryResponse200Used",
     "GetUsageTierResponse200",
+    "GetUsageTierResponse200BillableType0",
+    "GetUsageTierResponse200BillableType0Unit",
+    "GetUsageTierResponse200BillingUnit",
     "GetUsageTierResponse200Limits",
     "GetUsageTierResponse200Remaining",
     "GetUsageTierResponse200Used",

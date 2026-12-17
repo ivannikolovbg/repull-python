@@ -8,12 +8,14 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.get_usage_tier_response_200_billing_unit import GetUsageTierResponse200BillingUnit
 from ..types import UNSET, Unset
 from dateutil.parser import isoparse
 from typing import cast
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.get_usage_tier_response_200_billable_type_0 import GetUsageTierResponse200BillableType0
   from ..models.get_usage_tier_response_200_limits import GetUsageTierResponse200Limits
   from ..models.get_usage_tier_response_200_remaining import GetUsageTierResponse200Remaining
   from ..models.get_usage_tier_response_200_used import GetUsageTierResponse200Used
@@ -36,6 +38,13 @@ class GetUsageTierResponse200:
             remaining (GetUsageTierResponse200Remaining | Unset):
             daily_resets_at (datetime.datetime | Unset):
             resets_at (datetime.datetime | Unset):
+            billing_unit (GetUsageTierResponse200BillingUnit | Unset): What the plan counts: `listing` (each billable
+                listing counts 1, the default) or `room` (for hotels that list room types as listings: each billable listing
+                counts its rooms, at least 1). A sub-workspace follows the plan of the workspace that opened it. `null` if it
+                could not be read.
+            billable (GetUsageTierResponse200BillableType0 | None | Unset): What the plan counts today. Billable listings
+                are the active ones (not merged, not hotel shells) across the workspace and its sub-workspaces. `null` if it
+                could not be read.
      """
 
     tier: str | Unset = UNSET
@@ -44,6 +53,8 @@ class GetUsageTierResponse200:
     remaining: GetUsageTierResponse200Remaining | Unset = UNSET
     daily_resets_at: datetime.datetime | Unset = UNSET
     resets_at: datetime.datetime | Unset = UNSET
+    billing_unit: GetUsageTierResponse200BillingUnit | Unset = UNSET
+    billable: GetUsageTierResponse200BillableType0 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -51,6 +62,7 @@ class GetUsageTierResponse200:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.get_usage_tier_response_200_billable_type_0 import GetUsageTierResponse200BillableType0
         from ..models.get_usage_tier_response_200_limits import GetUsageTierResponse200Limits
         from ..models.get_usage_tier_response_200_remaining import GetUsageTierResponse200Remaining
         from ..models.get_usage_tier_response_200_used import GetUsageTierResponse200Used
@@ -76,6 +88,19 @@ class GetUsageTierResponse200:
         if not isinstance(self.resets_at, Unset):
             resets_at = self.resets_at.isoformat()
 
+        billing_unit: str | Unset = UNSET
+        if not isinstance(self.billing_unit, Unset):
+            billing_unit = self.billing_unit.value
+
+
+        billable: dict[str, Any] | None | Unset
+        if isinstance(self.billable, Unset):
+            billable = UNSET
+        elif isinstance(self.billable, GetUsageTierResponse200BillableType0):
+            billable = self.billable.to_dict()
+        else:
+            billable = self.billable
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -93,6 +118,10 @@ class GetUsageTierResponse200:
             field_dict["dailyResetsAt"] = daily_resets_at
         if resets_at is not UNSET:
             field_dict["resetsAt"] = resets_at
+        if billing_unit is not UNSET:
+            field_dict["billingUnit"] = billing_unit
+        if billable is not UNSET:
+            field_dict["billable"] = billable
 
         return field_dict
 
@@ -100,6 +129,7 @@ class GetUsageTierResponse200:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.get_usage_tier_response_200_billable_type_0 import GetUsageTierResponse200BillableType0
         from ..models.get_usage_tier_response_200_limits import GetUsageTierResponse200Limits
         from ..models.get_usage_tier_response_200_remaining import GetUsageTierResponse200Remaining
         from ..models.get_usage_tier_response_200_used import GetUsageTierResponse200Used
@@ -156,6 +186,36 @@ class GetUsageTierResponse200:
 
 
 
+        _billing_unit = d.pop("billingUnit", UNSET)
+        billing_unit: GetUsageTierResponse200BillingUnit | Unset
+        if isinstance(_billing_unit,  Unset):
+            billing_unit = UNSET
+        else:
+            billing_unit = GetUsageTierResponse200BillingUnit(_billing_unit)
+
+
+
+
+        def _parse_billable(data: object) -> GetUsageTierResponse200BillableType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                billable_type_0 = GetUsageTierResponse200BillableType0.from_dict(data)
+
+
+
+                return billable_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(GetUsageTierResponse200BillableType0 | None | Unset, data)
+
+        billable = _parse_billable(d.pop("billable", UNSET))
+
+
         get_usage_tier_response_200 = cls(
             tier=tier,
             limits=limits,
@@ -163,6 +223,8 @@ class GetUsageTierResponse200:
             remaining=remaining,
             daily_resets_at=daily_resets_at,
             resets_at=resets_at,
+            billing_unit=billing_unit,
+            billable=billable,
         )
 
 

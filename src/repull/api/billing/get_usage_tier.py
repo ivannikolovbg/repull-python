@@ -83,7 +83,9 @@ def sync_detailed(
     `dailyRequests` is the daily circuit breaker that stops runaway client loops (resets at
     `dailyResetsAt`, the next UTC midnight) and `monthlyRequests` is the billing quota (resets at
     `resetsAt`). Exceeding the daily cap returns 429 `daily_limit_exceeded`; exceeding the monthly one
-    returns 429 `rate_limit_exceeded`. `null` limits mean unlimited on that dimension.
+    returns 429 `rate_limit_exceeded`. `null` limits mean unlimited on that dimension. `billingUnit` and
+    `billable` say whether the workspace is billed per listing or per room and the count in that unit
+    (as on `GET /v1/billing`).
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -117,7 +119,9 @@ def sync(
     `dailyRequests` is the daily circuit breaker that stops runaway client loops (resets at
     `dailyResetsAt`, the next UTC midnight) and `monthlyRequests` is the billing quota (resets at
     `resetsAt`). Exceeding the daily cap returns 429 `daily_limit_exceeded`; exceeding the monthly one
-    returns 429 `rate_limit_exceeded`. `null` limits mean unlimited on that dimension.
+    returns 429 `rate_limit_exceeded`. `null` limits mean unlimited on that dimension. `billingUnit` and
+    `billable` say whether the workspace is billed per listing or per room and the count in that unit
+    (as on `GET /v1/billing`).
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -146,7 +150,9 @@ async def asyncio_detailed(
     `dailyRequests` is the daily circuit breaker that stops runaway client loops (resets at
     `dailyResetsAt`, the next UTC midnight) and `monthlyRequests` is the billing quota (resets at
     `resetsAt`). Exceeding the daily cap returns 429 `daily_limit_exceeded`; exceeding the monthly one
-    returns 429 `rate_limit_exceeded`. `null` limits mean unlimited on that dimension.
+    returns 429 `rate_limit_exceeded`. `null` limits mean unlimited on that dimension. `billingUnit` and
+    `billable` say whether the workspace is billed per listing or per room and the count in that unit
+    (as on `GET /v1/billing`).
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -180,7 +186,9 @@ async def asyncio(
     `dailyRequests` is the daily circuit breaker that stops runaway client loops (resets at
     `dailyResetsAt`, the next UTC midnight) and `monthlyRequests` is the billing quota (resets at
     `resetsAt`). Exceeding the daily cap returns 429 `daily_limit_exceeded`; exceeding the monthly one
-    returns 429 `rate_limit_exceeded`. `null` limits mean unlimited on that dimension.
+    returns 429 `rate_limit_exceeded`. `null` limits mean unlimited on that dimension. `billingUnit` and
+    `billable` say whether the workspace is billed per listing or per room and the count in that unit
+    (as on `GET /v1/billing`).
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
