@@ -38,8 +38,9 @@ class ConversationMessageStatusChangedEvent:
             api_version (str):  Example: 2026-04.
             timestamp (datetime.datetime): When this delivery was built.
             data (ConversationMessageStatusChangedPayload): Payload for `conversation.message.status_changed`: a message you
-                sent changed delivery status after the send call returned — a Vrbo reply accepted as `queued` (`202`) was
-                delivered (`sent`) or gave up (`failed`).
+                sent changed delivery status after the send call returned — a Vrbo reply accepted as `queued` (`202`), or a
+                Booking.com reply sent through an Extranet connection (`sending`), was delivered (`sent`) or not (`failed`, with
+                `statusReason`).
             account (None | Unset | WebhookEventAccountType0): Which connected account produced this event. Null when it
                 cannot be resolved — present-but-null rather than omitted, so a receiver can tell "unresolvable" from "an old
                 event".
