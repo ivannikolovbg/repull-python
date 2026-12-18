@@ -142,9 +142,12 @@ def sync_detailed(
     somehow not quite right afterwards. A publish can be `published: true` and still carry warnings;
     read them before concluding nothing needs doing.
 
-    `result.lockedFields` names the fields Airbnb will not let this listing change at all. They are not
-    retryable by anyone: Airbnb answers 200 and applies nothing. `GET /v1/channels/airbnb/listings/{id}`
-    reports the same list up front.
+    `result.lockedFields` names the fields Airbnb has locked on this listing because the host edited
+    them on Airbnb. Retrying unchanged does not help: Airbnb answers 200 and applies nothing. The host
+    can unlock a field on Airbnb (desktop): Listings → the listing → Listing editor → Settings → Edit
+    preferences → Property management software → “Manage from … app instead”; after that, API writes to
+    it apply again. Airbnb help article: https://www.airbnb.com/help/article/2973. `GET
+    /v1/channels/airbnb/listings/{id}` reports the same list up front.
 
     **Which fields this pushes** — title, description sections and house rules (English/primary locale),
     amenities, rooms and beds, photos, nightly price and fees, cancellation policy and guest controls,
@@ -229,9 +232,12 @@ def sync(
     somehow not quite right afterwards. A publish can be `published: true` and still carry warnings;
     read them before concluding nothing needs doing.
 
-    `result.lockedFields` names the fields Airbnb will not let this listing change at all. They are not
-    retryable by anyone: Airbnb answers 200 and applies nothing. `GET /v1/channels/airbnb/listings/{id}`
-    reports the same list up front.
+    `result.lockedFields` names the fields Airbnb has locked on this listing because the host edited
+    them on Airbnb. Retrying unchanged does not help: Airbnb answers 200 and applies nothing. The host
+    can unlock a field on Airbnb (desktop): Listings → the listing → Listing editor → Settings → Edit
+    preferences → Property management software → “Manage from … app instead”; after that, API writes to
+    it apply again. Airbnb help article: https://www.airbnb.com/help/article/2973. `GET
+    /v1/channels/airbnb/listings/{id}` reports the same list up front.
 
     **Which fields this pushes** — title, description sections and house rules (English/primary locale),
     amenities, rooms and beds, photos, nightly price and fees, cancellation policy and guest controls,
@@ -311,9 +317,12 @@ async def asyncio_detailed(
     somehow not quite right afterwards. A publish can be `published: true` and still carry warnings;
     read them before concluding nothing needs doing.
 
-    `result.lockedFields` names the fields Airbnb will not let this listing change at all. They are not
-    retryable by anyone: Airbnb answers 200 and applies nothing. `GET /v1/channels/airbnb/listings/{id}`
-    reports the same list up front.
+    `result.lockedFields` names the fields Airbnb has locked on this listing because the host edited
+    them on Airbnb. Retrying unchanged does not help: Airbnb answers 200 and applies nothing. The host
+    can unlock a field on Airbnb (desktop): Listings → the listing → Listing editor → Settings → Edit
+    preferences → Property management software → “Manage from … app instead”; after that, API writes to
+    it apply again. Airbnb help article: https://www.airbnb.com/help/article/2973. `GET
+    /v1/channels/airbnb/listings/{id}` reports the same list up front.
 
     **Which fields this pushes** — title, description sections and house rules (English/primary locale),
     amenities, rooms and beds, photos, nightly price and fees, cancellation policy and guest controls,
@@ -398,9 +407,12 @@ async def asyncio(
     somehow not quite right afterwards. A publish can be `published: true` and still carry warnings;
     read them before concluding nothing needs doing.
 
-    `result.lockedFields` names the fields Airbnb will not let this listing change at all. They are not
-    retryable by anyone: Airbnb answers 200 and applies nothing. `GET /v1/channels/airbnb/listings/{id}`
-    reports the same list up front.
+    `result.lockedFields` names the fields Airbnb has locked on this listing because the host edited
+    them on Airbnb. Retrying unchanged does not help: Airbnb answers 200 and applies nothing. The host
+    can unlock a field on Airbnb (desktop): Listings → the listing → Listing editor → Settings → Edit
+    preferences → Property management software → “Manage from … app instead”; after that, API writes to
+    it apply again. Airbnb help article: https://www.airbnb.com/help/article/2973. `GET
+    /v1/channels/airbnb/listings/{id}` reports the same list up front.
 
     **Which fields this pushes** — title, description sections and house rules (English/primary locale),
     amenities, rooms and beds, photos, nightly price and fees, cancellation policy and guest controls,

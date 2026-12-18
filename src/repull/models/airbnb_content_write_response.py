@@ -25,16 +25,17 @@ T = TypeVar("T", bound="AirbnbContentWriteResponse")
 
 @_attrs_define
 class AirbnbContentWriteResponse:
-    """ Result of a content write. **A 200 does not by itself mean the change was applied**: Airbnb locks host-managed
-    fields on established listings and answers 200 while applying nothing for them. `blockedFields` is the list of
-    fields YOU sent that Airbnb dropped; `blockedFields: []` is what a landed write looks like.
+    """ Result of a content write. **A 200 does not by itself mean the change was applied**: Airbnb locks a field from API
+    updates once the host edits it on Airbnb, and answers 200 while applying nothing for it. `blockedFields` is the list
+    of fields YOU sent that Airbnb dropped; `blockedFields: []` is what a landed write looks like.
 
         Attributes:
             listing_id (str):
             written (list[str]): Fields that were applied — on the listing or, for a grouped listing, on its property (see
                 `appliedTo`).
-            blocked_fields (list[str]): Fields you sent that Airbnb refused to change. Not retryable — the content is
-                managed on Airbnb.
+            blocked_fields (list[str]): Fields you sent that Airbnb ignored because they are locked on this listing.
+                Retrying unchanged does not help; the host can unlock them on Airbnb, after which the write applies — `fix`
+                gives the steps.
             airbnb_listing_id (str | Unset): The Airbnb-side listing id the write went to.
             locale (str | Unset): Descriptions only — the locale written.
             applied_to (AirbnbContentWriteResponseAppliedTo | Unset): Which written fields went to the Airbnb **property** —
@@ -45,7 +46,9 @@ class AirbnbContentWriteResponse:
             airbnb_property_id (None | str | Unset): The Airbnb property the listing is grouped into, else `null`. Example:
                 900001.
             message (str | Unset): Present only when `blockedFields` is non-empty: what was not applied.
-            fix (str | Unset): Present only when `blockedFields` is non-empty: what to do about it.
+            fix (str | Unset): Present only when `blockedFields` is non-empty: how the host unlocks the fields on Airbnb
+                (with Airbnb's guide, https://www.airbnb.com/help/article/2973) and, for a listing grouped into an Airbnb
+                property, where its texts live.
             result (AirbnbContentWriteResponseResult | Unset): Airbnb's raw response.
      """
 

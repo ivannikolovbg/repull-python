@@ -45,8 +45,9 @@ class ListingPublishStatusConnection:
                 reported. Example: online.
             channel_status_detail (None | str | Unset): The channel's own status word behind `channelStatus` (VRBO: `LIVE`,
                 `InactiveByOwnerRequest`, `Expired`, `New`, …). Example: LIVE.
-            locked_fields (list[str] | Unset): Fields the channel will not let this listing change. **Airbnb only** —
-                present on the `airbnb` entry and absent on every other channel, because no other channel has the concept.
+            locked_fields (list[str] | Unset): Fields the channel has locked from API updates on this listing. **Airbnb
+                only** — present on the `airbnb` entry and absent on every other channel, because no other channel has the
+                concept. Airbnb locks a field when the host edits it on Airbnb; pricing and availability are never locked.
 
                 Airbnb does not refuse a write to a locked field: the request returns 200, reports the field as locked, and
                 applies nothing. So a write to one of these looks exactly like a write that worked. Read this before you let a
@@ -55,8 +56,12 @@ class ListingPublishStatusConnection:
 
                 Empty for a listing with nothing locked, and for one that has not synced since we began recording them — the two
                 are not distinguished, because a caller acts the same way on both. This is what Airbnb last told us, not a
-                promise: a lock can appear between syncs, which is why a publish result also reports `lockedFields`. Example:
-                ['name', 'property_type_category'].
+                promise: a lock can appear between syncs, which is why a publish result also reports `lockedFields`.
+
+                The host can unlock a field on Airbnb (desktop): Listings → the listing → Listing editor → Settings → Edit
+                preferences → Property management software → “Manage from … app instead”; after that, API writes to it apply
+                again. Airbnb help article: https://www.airbnb.com/help/article/2973. Example: ['name',
+                'property_type_category'].
      """
 
     channel: str | Unset = UNSET

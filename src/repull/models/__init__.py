@@ -288,6 +288,29 @@ from .booking_derived_pricing_write_response_booking import BookingDerivedPricin
 from .booking_derived_pricing_write_response_rates_item import BookingDerivedPricingWriteResponseRatesItem
 from .booking_derived_pricing_write_response_verification import BookingDerivedPricingWriteResponseVerification
 from .booking_derived_pricing_write_response_verification_rows_item import BookingDerivedPricingWriteResponseVerificationRowsItem
+from .booking_host_messages import BookingHostMessages
+from .booking_host_messages_about_host import BookingHostMessagesAboutHost
+from .booking_host_messages_family_tips import BookingHostMessagesFamilyTips
+from .booking_host_messages_neighbourhood import BookingHostMessagesNeighbourhood
+from .booking_host_messages_welcome import BookingHostMessagesWelcome
+from .booking_host_photo_response import BookingHostPhotoResponse
+from .booking_host_profile import BookingHostProfile
+from .booking_host_profile_bulk_response import BookingHostProfileBulkResponse
+from .booking_host_profile_bulk_response_results_item import BookingHostProfileBulkResponseResultsItem
+from .booking_host_profile_bulk_response_results_item_errors_item import BookingHostProfileBulkResponseResultsItemErrorsItem
+from .booking_host_profile_bulk_response_results_item_reason import BookingHostProfileBulkResponseResultsItemReason
+from .booking_host_profile_bulk_response_results_item_reason_code import BookingHostProfileBulkResponseResultsItemReasonCode
+from .booking_host_profile_bulk_response_results_item_status import BookingHostProfileBulkResponseResultsItemStatus
+from .booking_host_profile_bulk_update import BookingHostProfileBulkUpdate
+from .booking_host_profile_host_location import BookingHostProfileHostLocation
+from .booking_host_profile_update import BookingHostProfileUpdate
+from .booking_host_profile_update_host_location import BookingHostProfileUpdateHostLocation
+from .booking_host_profile_update_messages import BookingHostProfileUpdateMessages
+from .booking_host_profile_update_messages_about_host_type_0 import BookingHostProfileUpdateMessagesAboutHostType0
+from .booking_host_profile_update_messages_family_tips_type_0 import BookingHostProfileUpdateMessagesFamilyTipsType0
+from .booking_host_profile_update_messages_neighbourhood_type_0 import BookingHostProfileUpdateMessagesNeighbourhoodType0
+from .booking_host_profile_update_messages_welcome_type_0 import BookingHostProfileUpdateMessagesWelcomeType0
+from .booking_host_profile_write_response import BookingHostProfileWriteResponse
 from .booking_occupancy_rule import BookingOccupancyRule
 from .booking_pricing_rate_update import BookingPricingRateUpdate
 from .booking_pricing_rate_update_date_range import BookingPricingRateUpdateDateRange
@@ -3170,6 +3193,7 @@ from .upload_airbnb_listing_photos_body import UploadAirbnbListingPhotosBody
 from .upload_airbnb_listing_photos_body_photos_item import UploadAirbnbListingPhotosBodyPhotosItem
 from .upload_airbnb_listing_photos_body_photos_item_category import UploadAirbnbListingPhotosBodyPhotosItemCategory
 from .upload_airbnb_listing_photos_body_photos_item_metadata import UploadAirbnbListingPhotosBodyPhotosItemMetadata
+from .upload_booking_host_photo_body import UploadBookingHostPhotoBody
 from .usage_quota_warning_event import UsageQuotaWarningEvent
 from .usage_quota_warning_event_event import UsageQuotaWarningEventEvent
 from .usage_quota_warning_payload import UsageQuotaWarningPayload
@@ -3523,6 +3547,29 @@ __all__ = (
     "BookingDerivedPricingWriteResponseRatesItem",
     "BookingDerivedPricingWriteResponseVerification",
     "BookingDerivedPricingWriteResponseVerificationRowsItem",
+    "BookingHostMessages",
+    "BookingHostMessagesAboutHost",
+    "BookingHostMessagesFamilyTips",
+    "BookingHostMessagesNeighbourhood",
+    "BookingHostMessagesWelcome",
+    "BookingHostPhotoResponse",
+    "BookingHostProfile",
+    "BookingHostProfileBulkResponse",
+    "BookingHostProfileBulkResponseResultsItem",
+    "BookingHostProfileBulkResponseResultsItemErrorsItem",
+    "BookingHostProfileBulkResponseResultsItemReason",
+    "BookingHostProfileBulkResponseResultsItemReasonCode",
+    "BookingHostProfileBulkResponseResultsItemStatus",
+    "BookingHostProfileBulkUpdate",
+    "BookingHostProfileHostLocation",
+    "BookingHostProfileUpdate",
+    "BookingHostProfileUpdateHostLocation",
+    "BookingHostProfileUpdateMessages",
+    "BookingHostProfileUpdateMessagesAboutHostType0",
+    "BookingHostProfileUpdateMessagesFamilyTipsType0",
+    "BookingHostProfileUpdateMessagesNeighbourhoodType0",
+    "BookingHostProfileUpdateMessagesWelcomeType0",
+    "BookingHostProfileWriteResponse",
     "BookingOccupancyRule",
     "BookingPricingRateUpdate",
     "BookingPricingRateUpdateDateRange",
@@ -6405,6 +6452,7 @@ __all__ = (
     "UploadAirbnbListingPhotosBodyPhotosItem",
     "UploadAirbnbListingPhotosBodyPhotosItemCategory",
     "UploadAirbnbListingPhotosBodyPhotosItemMetadata",
+    "UploadBookingHostPhotoBody",
     "UsageQuotaWarningEvent",
     "UsageQuotaWarningEventEvent",
     "UsageQuotaWarningPayload",

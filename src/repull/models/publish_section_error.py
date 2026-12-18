@@ -29,9 +29,10 @@ class PublishSectionError:
         Attributes:
             section (PublishSectionErrorSection): Which part of the listing this failure is about.
             message (str): Airbnb's own reason, verbatim, or ours when we refused to send an empty section.
-            code (PublishSectionErrorCode): `locked` — Airbnb refuses to change these fields on this listing; retrying
-                cannot succeed and `lockedFields` names them. `no_content` — there was nothing canonical to send; write the
-                content, then publish again. `rejected` — Airbnb refused the section as sent; fix the content and publish again.
+            code (PublishSectionErrorCode): `locked` — Airbnb has locked these fields on this listing because the host
+                edited them on Airbnb; `lockedFields` names them. Retrying unchanged cannot succeed — the host unlocks them on
+                Airbnb first (see `lockedFields`). `no_content` — there was nothing canonical to send; write the content, then
+                publish again. `rejected` — Airbnb refused the section as sent; fix the content and publish again.
             locked_fields (list[str] | Unset): For `code: locked` — the fields Airbnb dropped.
      """
 

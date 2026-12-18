@@ -102,13 +102,16 @@ def sync_detailed(
 
      What kind of property Airbnb thinks this is — property type group and category, room type, capacity
     — plus the check-in method (`checkInOption`), whether the listing is live (`hasAvailability`), and
-    **`lockedFields`: the attributes Airbnb refuses to change on this listing**.
+    **`lockedFields`: the attributes Airbnb has locked from API updates on this listing**.
 
     **Pure DB read** from the local mirror, one entry per Airbnb connection.
 
     Read `lockedFields` before a content write. Airbnb does not refuse a write to a locked attribute: it
     returns 200, reports the attribute as locked, and applies nothing — which is why a write can look
-    successful and change nothing. 1,180 of 5,917 synced listings carry at least one locked attribute.
+    successful and change nothing. Airbnb locks an attribute when the host edits it on Airbnb. The host
+    can unlock a field on Airbnb (desktop): Listings → the listing → Listing editor → Settings → Edit
+    preferences → Property management software → “Manage from … app instead”; after that, API writes to
+    it apply again. Airbnb help article: https://www.airbnb.com/help/article/2973.
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.
@@ -146,13 +149,16 @@ def sync(
 
      What kind of property Airbnb thinks this is — property type group and category, room type, capacity
     — plus the check-in method (`checkInOption`), whether the listing is live (`hasAvailability`), and
-    **`lockedFields`: the attributes Airbnb refuses to change on this listing**.
+    **`lockedFields`: the attributes Airbnb has locked from API updates on this listing**.
 
     **Pure DB read** from the local mirror, one entry per Airbnb connection.
 
     Read `lockedFields` before a content write. Airbnb does not refuse a write to a locked attribute: it
     returns 200, reports the attribute as locked, and applies nothing — which is why a write can look
-    successful and change nothing. 1,180 of 5,917 synced listings carry at least one locked attribute.
+    successful and change nothing. Airbnb locks an attribute when the host edits it on Airbnb. The host
+    can unlock a field on Airbnb (desktop): Listings → the listing → Listing editor → Settings → Edit
+    preferences → Property management software → “Manage from … app instead”; after that, API writes to
+    it apply again. Airbnb help article: https://www.airbnb.com/help/article/2973.
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.
@@ -185,13 +191,16 @@ async def asyncio_detailed(
 
      What kind of property Airbnb thinks this is — property type group and category, room type, capacity
     — plus the check-in method (`checkInOption`), whether the listing is live (`hasAvailability`), and
-    **`lockedFields`: the attributes Airbnb refuses to change on this listing**.
+    **`lockedFields`: the attributes Airbnb has locked from API updates on this listing**.
 
     **Pure DB read** from the local mirror, one entry per Airbnb connection.
 
     Read `lockedFields` before a content write. Airbnb does not refuse a write to a locked attribute: it
     returns 200, reports the attribute as locked, and applies nothing — which is why a write can look
-    successful and change nothing. 1,180 of 5,917 synced listings carry at least one locked attribute.
+    successful and change nothing. Airbnb locks an attribute when the host edits it on Airbnb. The host
+    can unlock a field on Airbnb (desktop): Listings → the listing → Listing editor → Settings → Edit
+    preferences → Property management software → “Manage from … app instead”; after that, API writes to
+    it apply again. Airbnb help article: https://www.airbnb.com/help/article/2973.
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.
@@ -229,13 +238,16 @@ async def asyncio(
 
      What kind of property Airbnb thinks this is — property type group and category, room type, capacity
     — plus the check-in method (`checkInOption`), whether the listing is live (`hasAvailability`), and
-    **`lockedFields`: the attributes Airbnb refuses to change on this listing**.
+    **`lockedFields`: the attributes Airbnb has locked from API updates on this listing**.
 
     **Pure DB read** from the local mirror, one entry per Airbnb connection.
 
     Read `lockedFields` before a content write. Airbnb does not refuse a write to a locked attribute: it
     returns 200, reports the attribute as locked, and applies nothing — which is why a write can look
-    successful and change nothing. 1,180 of 5,917 synced listings carry at least one locked attribute.
+    successful and change nothing. Airbnb locks an attribute when the host edits it on Airbnb. The host
+    can unlock a field on Airbnb (desktop): Listings → the listing → Listing editor → Settings → Edit
+    preferences → Property management software → “Manage from … app instead”; after that, API writes to
+    it apply again. Airbnb help article: https://www.airbnb.com/help/article/2973.
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.

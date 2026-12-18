@@ -40,9 +40,11 @@ class AirbnbPublishResult:
                 was somehow not quite right afterwards. A publish can be `published: true` and still carry warnings; read them
                 before concluding nothing needs doing. Example: ['instant booking could not be confirmed off — listing left
                 inactive'].
-            locked_fields (list[str]): Fields Airbnb will not let this listing change — collected from the failures above
-                and from the `locked_attributes` Airbnb recorded for the listing. Sending them again returns success and changes
-                nothing.
+            locked_fields (list[str]): Fields Airbnb has locked on this listing — collected from the failures above and from
+                the locks Airbnb recorded for the listing. Sending them again unchanged returns success and changes nothing. The
+                host can unlock a field on Airbnb (desktop): Listings → the listing → Listing editor → Settings → Edit
+                preferences → Property management software → “Manage from … app instead”; after that, API writes to it apply
+                again. Airbnb help article: https://www.airbnb.com/help/article/2973.
             live (bool | Unset): Whether the listing is active and bookable on Airbnb — that is, whether activation was
                 actually performed and succeeded.
 

@@ -142,12 +142,15 @@ def sync_detailed(
     `description` is not an accepted field: Airbnb composes the public description from the sections
     (`summary`, `space`, `access`, …) and ignores a directly-supplied one.
 
-    **A 200 does not by itself mean the change was applied.** On an established listing Airbnb LOCKS
-    host-managed description fields — the write returns 200, reports them as locked, and applies nothing
-    for them. The response reports `blockedFields`: the fields YOU sent that Airbnb dropped.
+    **A 200 does not by itself mean the change was applied.** Airbnb LOCKS a description field from API
+    updates once the host edits it on Airbnb — the write returns 200, reports it as locked, and applies
+    nothing for it. The response reports `blockedFields`: the fields YOU sent that Airbnb dropped.
     `blockedFields: []` is what a landed write looks like; a non-empty list is still a 200 (the other
-    fields really were written) with a `message` naming what was not. Reporting that as a clean success
-    is the bug behind \"the description does not push to Airbnb\".
+    fields really were written) with a `message` naming what was not and a `fix`. The host can unlock a
+    field on Airbnb (desktop): Listings → the listing → Listing editor → Settings → Edit preferences →
+    Property management software → “Manage from … app instead”; after that, API writes to it apply
+    again. Airbnb help article: https://www.airbnb.com/help/article/2973. Reporting that as a clean
+    success is the bug behind \"the description does not push to Airbnb\".
 
     This writes to AIRBNB. To write Repull's own canonical copy — the content a later publish
     distributes — use `PUT /v1/listings/{id}/content` with `locale`.
@@ -214,12 +217,15 @@ def sync(
     `description` is not an accepted field: Airbnb composes the public description from the sections
     (`summary`, `space`, `access`, …) and ignores a directly-supplied one.
 
-    **A 200 does not by itself mean the change was applied.** On an established listing Airbnb LOCKS
-    host-managed description fields — the write returns 200, reports them as locked, and applies nothing
-    for them. The response reports `blockedFields`: the fields YOU sent that Airbnb dropped.
+    **A 200 does not by itself mean the change was applied.** Airbnb LOCKS a description field from API
+    updates once the host edits it on Airbnb — the write returns 200, reports it as locked, and applies
+    nothing for it. The response reports `blockedFields`: the fields YOU sent that Airbnb dropped.
     `blockedFields: []` is what a landed write looks like; a non-empty list is still a 200 (the other
-    fields really were written) with a `message` naming what was not. Reporting that as a clean success
-    is the bug behind \"the description does not push to Airbnb\".
+    fields really were written) with a `message` naming what was not and a `fix`. The host can unlock a
+    field on Airbnb (desktop): Listings → the listing → Listing editor → Settings → Edit preferences →
+    Property management software → “Manage from … app instead”; after that, API writes to it apply
+    again. Airbnb help article: https://www.airbnb.com/help/article/2973. Reporting that as a clean
+    success is the bug behind \"the description does not push to Airbnb\".
 
     This writes to AIRBNB. To write Repull's own canonical copy — the content a later publish
     distributes — use `PUT /v1/listings/{id}/content` with `locale`.
@@ -281,12 +287,15 @@ async def asyncio_detailed(
     `description` is not an accepted field: Airbnb composes the public description from the sections
     (`summary`, `space`, `access`, …) and ignores a directly-supplied one.
 
-    **A 200 does not by itself mean the change was applied.** On an established listing Airbnb LOCKS
-    host-managed description fields — the write returns 200, reports them as locked, and applies nothing
-    for them. The response reports `blockedFields`: the fields YOU sent that Airbnb dropped.
+    **A 200 does not by itself mean the change was applied.** Airbnb LOCKS a description field from API
+    updates once the host edits it on Airbnb — the write returns 200, reports it as locked, and applies
+    nothing for it. The response reports `blockedFields`: the fields YOU sent that Airbnb dropped.
     `blockedFields: []` is what a landed write looks like; a non-empty list is still a 200 (the other
-    fields really were written) with a `message` naming what was not. Reporting that as a clean success
-    is the bug behind \"the description does not push to Airbnb\".
+    fields really were written) with a `message` naming what was not and a `fix`. The host can unlock a
+    field on Airbnb (desktop): Listings → the listing → Listing editor → Settings → Edit preferences →
+    Property management software → “Manage from … app instead”; after that, API writes to it apply
+    again. Airbnb help article: https://www.airbnb.com/help/article/2973. Reporting that as a clean
+    success is the bug behind \"the description does not push to Airbnb\".
 
     This writes to AIRBNB. To write Repull's own canonical copy — the content a later publish
     distributes — use `PUT /v1/listings/{id}/content` with `locale`.
@@ -353,12 +362,15 @@ async def asyncio(
     `description` is not an accepted field: Airbnb composes the public description from the sections
     (`summary`, `space`, `access`, …) and ignores a directly-supplied one.
 
-    **A 200 does not by itself mean the change was applied.** On an established listing Airbnb LOCKS
-    host-managed description fields — the write returns 200, reports them as locked, and applies nothing
-    for them. The response reports `blockedFields`: the fields YOU sent that Airbnb dropped.
+    **A 200 does not by itself mean the change was applied.** Airbnb LOCKS a description field from API
+    updates once the host edits it on Airbnb — the write returns 200, reports it as locked, and applies
+    nothing for it. The response reports `blockedFields`: the fields YOU sent that Airbnb dropped.
     `blockedFields: []` is what a landed write looks like; a non-empty list is still a 200 (the other
-    fields really were written) with a `message` naming what was not. Reporting that as a clean success
-    is the bug behind \"the description does not push to Airbnb\".
+    fields really were written) with a `message` naming what was not and a `fix`. The host can unlock a
+    field on Airbnb (desktop): Listings → the listing → Listing editor → Settings → Edit preferences →
+    Property management software → “Manage from … app instead”; after that, API writes to it apply
+    again. Airbnb help article: https://www.airbnb.com/help/article/2973. Reporting that as a clean
+    success is the bug behind \"the description does not push to Airbnb\".
 
     This writes to AIRBNB. To write Repull's own canonical copy — the content a later publish
     distributes — use `PUT /v1/listings/{id}/content` with `locale`.

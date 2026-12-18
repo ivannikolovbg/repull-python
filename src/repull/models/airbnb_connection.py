@@ -69,12 +69,16 @@ class AirbnbConnection:
                 reaches every room. Repull routes such writes to the property and reports it in `appliedTo`. Also the hotel id
                 `airbnb:<propertyId>` in `GET /v1/hotels`. Refreshed daily. Example: 900001.
             created_at (datetime.datetime | Unset):
-            locked_fields (list[str] | Unset): Fields Airbnb will NOT let you change on this listing —
-                `property_type_category`, `name`, `check_in_option`, `summary`, `space`, individual amenities, … Airbnb does not
-                refuse a write to a locked field: it returns 200, reports the field as locked, and applies nothing. Check this
-                before a content write; `[]` means nothing is known to be locked. Recorded at sync time, so a lock added on
-                Airbnb since the last sync will show up on the write instead (as `blockedFields` in the response). Example:
-                ['name', 'summary', 'property_type_category'].
+            locked_fields (list[str] | Unset): Fields Airbnb has locked from API updates on this listing —
+                `property_type_category`, `name`, `check_in_option`, `summary`, `space`, individual amenities, … Airbnb locks a
+                field when the host edits it on Airbnb (pricing and availability are never locked). It does not refuse a write
+                to a locked field: it returns 200, reports the field as locked, and applies nothing. Check this before a content
+                write; `[]` means nothing is known to be locked. The host can unlock a field on Airbnb (desktop): Listings → the
+                listing → Listing editor → Settings → Edit preferences → Property management software → “Manage from … app
+                instead”; after that, API writes to it apply again. Airbnb help article:
+                https://www.airbnb.com/help/article/2973. Recorded at sync time, so a lock added or removed on Airbnb since the
+                last sync shows up on the write instead (as `blockedFields` in the response). Example: ['name', 'summary',
+                'property_type_category'].
             amenities (list[AirbnbConnectionAmenitiesType0Item] | None | Unset): Present only when `?include=amenities` is
                 passed. Sourced from the local `listings_airbnb_amenities` cache (populated by the Airbnb sync worker). Returns
                 `null` when the cache is empty for this connection — see the top-level `dataFreshness` envelope to disambiguate
