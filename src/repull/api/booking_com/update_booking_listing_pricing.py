@@ -165,10 +165,14 @@ def sync_detailed(
     **Restrictions ride along, on their own wire.** Send `restrictions` with the price and Booking.com
     receives two writes; the response reports each separately in `price` and `restrictions`, each with
     its own state, read-back and — when refused — Booking.com's own reason. `minStay`, `maxStay`,
-    `minStayArrival`, `maxStayArrival`, `closedToArrival` and `closedToDeparture` are written;
-    `exactStayArrival`, `minAdvanceRes` and `maxAdvanceRes` are refused with `422
-    restriction_not_supported` (Booking.com's notification has no element for them — set those on the
-    rate plan in the Extranet). Nothing you send is silently ignored.
+    `minStayArrival`, `maxStayArrival`, `closedToArrival`, `closedToDeparture` and the advance booking
+    window `minAdvanceRes` / `maxAdvanceRes` are written and read back. The advance window is a string
+    in Booking.com's format — days and/or hours as `nD`, `nH` or `nDnH` (`\"2D\"`, `\"12H\"`,
+    `\"1D6H\"`), at most `\"360D\"`; `\"0D\"` removes it; any other value is `422
+    restriction_out_of_range`. Booking.com keeps the window per night beside the night's own open/closed
+    status, so Repull reads each night first and writes it back with its own status — a closed night
+    stays closed. `exactStayArrival` is refused with `422 restriction_not_supported`; set it on the rate
+    plan in the Extranet. Nothing you send is silently ignored.
 
     **The response says what is known.** Booking.com acknowledges a write without per-date status, so
     the affected nights are read back — prices and restrictions out of the same read — and `applied`
@@ -239,10 +243,14 @@ def sync(
     **Restrictions ride along, on their own wire.** Send `restrictions` with the price and Booking.com
     receives two writes; the response reports each separately in `price` and `restrictions`, each with
     its own state, read-back and — when refused — Booking.com's own reason. `minStay`, `maxStay`,
-    `minStayArrival`, `maxStayArrival`, `closedToArrival` and `closedToDeparture` are written;
-    `exactStayArrival`, `minAdvanceRes` and `maxAdvanceRes` are refused with `422
-    restriction_not_supported` (Booking.com's notification has no element for them — set those on the
-    rate plan in the Extranet). Nothing you send is silently ignored.
+    `minStayArrival`, `maxStayArrival`, `closedToArrival`, `closedToDeparture` and the advance booking
+    window `minAdvanceRes` / `maxAdvanceRes` are written and read back. The advance window is a string
+    in Booking.com's format — days and/or hours as `nD`, `nH` or `nDnH` (`\"2D\"`, `\"12H\"`,
+    `\"1D6H\"`), at most `\"360D\"`; `\"0D\"` removes it; any other value is `422
+    restriction_out_of_range`. Booking.com keeps the window per night beside the night's own open/closed
+    status, so Repull reads each night first and writes it back with its own status — a closed night
+    stays closed. `exactStayArrival` is refused with `422 restriction_not_supported`; set it on the rate
+    plan in the Extranet. Nothing you send is silently ignored.
 
     **The response says what is known.** Booking.com acknowledges a write without per-date status, so
     the affected nights are read back — prices and restrictions out of the same read — and `applied`
@@ -308,10 +316,14 @@ async def asyncio_detailed(
     **Restrictions ride along, on their own wire.** Send `restrictions` with the price and Booking.com
     receives two writes; the response reports each separately in `price` and `restrictions`, each with
     its own state, read-back and — when refused — Booking.com's own reason. `minStay`, `maxStay`,
-    `minStayArrival`, `maxStayArrival`, `closedToArrival` and `closedToDeparture` are written;
-    `exactStayArrival`, `minAdvanceRes` and `maxAdvanceRes` are refused with `422
-    restriction_not_supported` (Booking.com's notification has no element for them — set those on the
-    rate plan in the Extranet). Nothing you send is silently ignored.
+    `minStayArrival`, `maxStayArrival`, `closedToArrival`, `closedToDeparture` and the advance booking
+    window `minAdvanceRes` / `maxAdvanceRes` are written and read back. The advance window is a string
+    in Booking.com's format — days and/or hours as `nD`, `nH` or `nDnH` (`\"2D\"`, `\"12H\"`,
+    `\"1D6H\"`), at most `\"360D\"`; `\"0D\"` removes it; any other value is `422
+    restriction_out_of_range`. Booking.com keeps the window per night beside the night's own open/closed
+    status, so Repull reads each night first and writes it back with its own status — a closed night
+    stays closed. `exactStayArrival` is refused with `422 restriction_not_supported`; set it on the rate
+    plan in the Extranet. Nothing you send is silently ignored.
 
     **The response says what is known.** Booking.com acknowledges a write without per-date status, so
     the affected nights are read back — prices and restrictions out of the same read — and `applied`
@@ -382,10 +394,14 @@ async def asyncio(
     **Restrictions ride along, on their own wire.** Send `restrictions` with the price and Booking.com
     receives two writes; the response reports each separately in `price` and `restrictions`, each with
     its own state, read-back and — when refused — Booking.com's own reason. `minStay`, `maxStay`,
-    `minStayArrival`, `maxStayArrival`, `closedToArrival` and `closedToDeparture` are written;
-    `exactStayArrival`, `minAdvanceRes` and `maxAdvanceRes` are refused with `422
-    restriction_not_supported` (Booking.com's notification has no element for them — set those on the
-    rate plan in the Extranet). Nothing you send is silently ignored.
+    `minStayArrival`, `maxStayArrival`, `closedToArrival`, `closedToDeparture` and the advance booking
+    window `minAdvanceRes` / `maxAdvanceRes` are written and read back. The advance window is a string
+    in Booking.com's format — days and/or hours as `nD`, `nH` or `nDnH` (`\"2D\"`, `\"12H\"`,
+    `\"1D6H\"`), at most `\"360D\"`; `\"0D\"` removes it; any other value is `422
+    restriction_out_of_range`. Booking.com keeps the window per night beside the night's own open/closed
+    status, so Repull reads each night first and writes it back with its own status — a closed night
+    stays closed. `exactStayArrival` is refused with `422 restriction_not_supported`; set it on the rate
+    plan in the Extranet. Nothing you send is silently ignored.
 
     **The response says what is known.** Booking.com acknowledges a write without per-date status, so
     the affected nights are read back — prices and restrictions out of the same read — and `applied`

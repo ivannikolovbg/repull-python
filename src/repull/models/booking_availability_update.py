@@ -48,9 +48,12 @@ class BookingAvailabilityUpdate:
                 writes, and the response reports each one separately (`price` and `restrictions`), so a half that lands is never
                 reported as a failure and a half that is refused is never reported as applied.
 
-                Three restrictions are refused with `422 restriction_not_supported` naming the field: Booking.com's notification
-                has no element for them, and dropping a restriction you stated would be worse than refusing it. Set those on the
-                rate plan in the Booking.com Extranet.
+                The advance booking window (`minAdvanceRes` / `maxAdvanceRes`) goes on the same notification, beside each
+                night's own open/closed status, which Repull reads first so a closed night stays closed.
+
+                `exactStayArrival` is refused with `422 restriction_not_supported` naming the field: Repull does not write it,
+                and dropping a restriction you stated would be worse than refusing it. Set it on the rate plan in the
+                Booking.com Extranet.
      """
 
     room_id: str
