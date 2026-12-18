@@ -10,6 +10,7 @@ from ... import errors
 
 from ...models.booking_room_rename_request import BookingRoomRenameRequest
 from ...models.booking_room_rename_response import BookingRoomRenameResponse
+from ...models.booking_room_settings_response import BookingRoomSettingsResponse
 from ...models.error import Error
 from ...types import UNSET, Unset
 from typing import cast
@@ -53,11 +54,28 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | BookingRoomRenameResponse | Error | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | BookingRoomRenameResponse | BookingRoomSettingsResponse | Error | None:
     if response.status_code == 200:
-        response_200 = BookingRoomRenameResponse.from_dict(response.json())
+        def _parse_response_200(data: object) -> BookingRoomRenameResponse | BookingRoomSettingsResponse:
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                response_200_type_0 = BookingRoomRenameResponse.from_dict(data)
 
 
+
+                return response_200_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            if not isinstance(data, dict):
+                raise TypeError()
+            response_200_type_1 = BookingRoomSettingsResponse.from_dict(data)
+
+
+
+            return response_200_type_1
+
+        response_200 = _parse_response_200(response.json())
 
         return response_200
 
@@ -113,7 +131,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | BookingRoomRenameResponse | Error]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | BookingRoomRenameResponse | BookingRoomSettingsResponse | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -130,10 +148,31 @@ def sync_detailed(
     body: BookingRoomRenameRequest,
     hotel_id: str | Unset = UNSET,
 
-) -> Response[Any | BookingRoomRenameResponse | Error]:
-    r""" Rename a Booking.com room
+) -> Response[Any | BookingRoomRenameResponse | BookingRoomSettingsResponse | Error]:
+    r""" Change a Booking.com room: name, occupancy, bathrooms
 
-     Give a Booking.com room a new name, and optionally a new unit type, without touching anything else.
+     Change a Booking.com room's name (and unit type), its occupancy (max guests, adults, children) and
+    its bathrooms, without touching anything else. Send any combination.
+
+    ## Occupancy and bathrooms
+
+    `maxGuests`, `maxAdults` and `maxChildren` go to the room's occupancy on Booking.com; adults and
+    children can't be more than guests, and infants stay as they are. `bathrooms` sets how many
+    bathrooms the room has, keeping the ones Booking.com already has and where they are;
+    `bathroomDetails` sets the exact list (`[{\"type\": \"private\", \"location\": \"ensuite\"}]`, `[]`
+    for none). The room is read back and the answer is what Booking.com holds
+    (`BookingRoomSettingsResponse`). The same values are stored on the listing that owns the room
+    (`storedOnListingId`), so a later `POST /v1/listings/{id}/publish/booking` sends them again instead
+    of reverting them. To set them on the listing first and publish later, use `PUT
+    /v1/listings/{id}/content` with `occupancy.maxAdults`, `occupancy.maxChildren`,
+    `occupancy.bathroomDetails`.
+
+    When one part lands and Booking.com refuses another, the answer is 200 with `errors` naming the
+    refused part and Booking.com's reason; when nothing lands it is `422 booking_rejected`.
+
+    ## Name
+
+    Give a Booking.com room a new name, and optionally a new unit type, without touching anything else.
     Only the name (and, for a type change, the type) is sent to Booking.com: never prices, availability
     or restrictions.
 
@@ -164,16 +203,18 @@ def sync_detailed(
         room_id (str):
         hotel_id (str | Unset):
         body (BookingRoomRenameRequest): Body of `PATCH
-            /v1/channels/booking/properties/{id}/rooms/{roomId}`. Send `unitNameId` or `name` (or
-            both, naming the same name). Any other field is refused: prices, availability and
-            restrictions are never sent from here.
+            /v1/channels/booking/properties/{id}/rooms/{roomId}`. Send any of: a new name
+            (`unitNameId` or `name`, optionally with `unitTypeId`); the room's occupancy (`maxGuests`,
+            `maxAdults`, `maxChildren`); its bathrooms (`bathrooms` as a count, or `bathroomDetails`
+            as the layout). Any other field is refused: prices, availability and restrictions are
+            never sent from here.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | BookingRoomRenameResponse | Error]
+        Response[Any | BookingRoomRenameResponse | BookingRoomSettingsResponse | Error]
      """
 
 
@@ -199,10 +240,31 @@ def sync(
     body: BookingRoomRenameRequest,
     hotel_id: str | Unset = UNSET,
 
-) -> Any | BookingRoomRenameResponse | Error | None:
-    r""" Rename a Booking.com room
+) -> Any | BookingRoomRenameResponse | BookingRoomSettingsResponse | Error | None:
+    r""" Change a Booking.com room: name, occupancy, bathrooms
 
-     Give a Booking.com room a new name, and optionally a new unit type, without touching anything else.
+     Change a Booking.com room's name (and unit type), its occupancy (max guests, adults, children) and
+    its bathrooms, without touching anything else. Send any combination.
+
+    ## Occupancy and bathrooms
+
+    `maxGuests`, `maxAdults` and `maxChildren` go to the room's occupancy on Booking.com; adults and
+    children can't be more than guests, and infants stay as they are. `bathrooms` sets how many
+    bathrooms the room has, keeping the ones Booking.com already has and where they are;
+    `bathroomDetails` sets the exact list (`[{\"type\": \"private\", \"location\": \"ensuite\"}]`, `[]`
+    for none). The room is read back and the answer is what Booking.com holds
+    (`BookingRoomSettingsResponse`). The same values are stored on the listing that owns the room
+    (`storedOnListingId`), so a later `POST /v1/listings/{id}/publish/booking` sends them again instead
+    of reverting them. To set them on the listing first and publish later, use `PUT
+    /v1/listings/{id}/content` with `occupancy.maxAdults`, `occupancy.maxChildren`,
+    `occupancy.bathroomDetails`.
+
+    When one part lands and Booking.com refuses another, the answer is 200 with `errors` naming the
+    refused part and Booking.com's reason; when nothing lands it is `422 booking_rejected`.
+
+    ## Name
+
+    Give a Booking.com room a new name, and optionally a new unit type, without touching anything else.
     Only the name (and, for a type change, the type) is sent to Booking.com: never prices, availability
     or restrictions.
 
@@ -233,16 +295,18 @@ def sync(
         room_id (str):
         hotel_id (str | Unset):
         body (BookingRoomRenameRequest): Body of `PATCH
-            /v1/channels/booking/properties/{id}/rooms/{roomId}`. Send `unitNameId` or `name` (or
-            both, naming the same name). Any other field is refused: prices, availability and
-            restrictions are never sent from here.
+            /v1/channels/booking/properties/{id}/rooms/{roomId}`. Send any of: a new name
+            (`unitNameId` or `name`, optionally with `unitTypeId`); the room's occupancy (`maxGuests`,
+            `maxAdults`, `maxChildren`); its bathrooms (`bathrooms` as a count, or `bathroomDetails`
+            as the layout). Any other field is refused: prices, availability and restrictions are
+            never sent from here.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | BookingRoomRenameResponse | Error
+        Any | BookingRoomRenameResponse | BookingRoomSettingsResponse | Error
      """
 
 
@@ -263,10 +327,31 @@ async def asyncio_detailed(
     body: BookingRoomRenameRequest,
     hotel_id: str | Unset = UNSET,
 
-) -> Response[Any | BookingRoomRenameResponse | Error]:
-    r""" Rename a Booking.com room
+) -> Response[Any | BookingRoomRenameResponse | BookingRoomSettingsResponse | Error]:
+    r""" Change a Booking.com room: name, occupancy, bathrooms
 
-     Give a Booking.com room a new name, and optionally a new unit type, without touching anything else.
+     Change a Booking.com room's name (and unit type), its occupancy (max guests, adults, children) and
+    its bathrooms, without touching anything else. Send any combination.
+
+    ## Occupancy and bathrooms
+
+    `maxGuests`, `maxAdults` and `maxChildren` go to the room's occupancy on Booking.com; adults and
+    children can't be more than guests, and infants stay as they are. `bathrooms` sets how many
+    bathrooms the room has, keeping the ones Booking.com already has and where they are;
+    `bathroomDetails` sets the exact list (`[{\"type\": \"private\", \"location\": \"ensuite\"}]`, `[]`
+    for none). The room is read back and the answer is what Booking.com holds
+    (`BookingRoomSettingsResponse`). The same values are stored on the listing that owns the room
+    (`storedOnListingId`), so a later `POST /v1/listings/{id}/publish/booking` sends them again instead
+    of reverting them. To set them on the listing first and publish later, use `PUT
+    /v1/listings/{id}/content` with `occupancy.maxAdults`, `occupancy.maxChildren`,
+    `occupancy.bathroomDetails`.
+
+    When one part lands and Booking.com refuses another, the answer is 200 with `errors` naming the
+    refused part and Booking.com's reason; when nothing lands it is `422 booking_rejected`.
+
+    ## Name
+
+    Give a Booking.com room a new name, and optionally a new unit type, without touching anything else.
     Only the name (and, for a type change, the type) is sent to Booking.com: never prices, availability
     or restrictions.
 
@@ -297,16 +382,18 @@ async def asyncio_detailed(
         room_id (str):
         hotel_id (str | Unset):
         body (BookingRoomRenameRequest): Body of `PATCH
-            /v1/channels/booking/properties/{id}/rooms/{roomId}`. Send `unitNameId` or `name` (or
-            both, naming the same name). Any other field is refused: prices, availability and
-            restrictions are never sent from here.
+            /v1/channels/booking/properties/{id}/rooms/{roomId}`. Send any of: a new name
+            (`unitNameId` or `name`, optionally with `unitTypeId`); the room's occupancy (`maxGuests`,
+            `maxAdults`, `maxChildren`); its bathrooms (`bathrooms` as a count, or `bathroomDetails`
+            as the layout). Any other field is refused: prices, availability and restrictions are
+            never sent from here.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | BookingRoomRenameResponse | Error]
+        Response[Any | BookingRoomRenameResponse | BookingRoomSettingsResponse | Error]
      """
 
 
@@ -332,10 +419,31 @@ async def asyncio(
     body: BookingRoomRenameRequest,
     hotel_id: str | Unset = UNSET,
 
-) -> Any | BookingRoomRenameResponse | Error | None:
-    r""" Rename a Booking.com room
+) -> Any | BookingRoomRenameResponse | BookingRoomSettingsResponse | Error | None:
+    r""" Change a Booking.com room: name, occupancy, bathrooms
 
-     Give a Booking.com room a new name, and optionally a new unit type, without touching anything else.
+     Change a Booking.com room's name (and unit type), its occupancy (max guests, adults, children) and
+    its bathrooms, without touching anything else. Send any combination.
+
+    ## Occupancy and bathrooms
+
+    `maxGuests`, `maxAdults` and `maxChildren` go to the room's occupancy on Booking.com; adults and
+    children can't be more than guests, and infants stay as they are. `bathrooms` sets how many
+    bathrooms the room has, keeping the ones Booking.com already has and where they are;
+    `bathroomDetails` sets the exact list (`[{\"type\": \"private\", \"location\": \"ensuite\"}]`, `[]`
+    for none). The room is read back and the answer is what Booking.com holds
+    (`BookingRoomSettingsResponse`). The same values are stored on the listing that owns the room
+    (`storedOnListingId`), so a later `POST /v1/listings/{id}/publish/booking` sends them again instead
+    of reverting them. To set them on the listing first and publish later, use `PUT
+    /v1/listings/{id}/content` with `occupancy.maxAdults`, `occupancy.maxChildren`,
+    `occupancy.bathroomDetails`.
+
+    When one part lands and Booking.com refuses another, the answer is 200 with `errors` naming the
+    refused part and Booking.com's reason; when nothing lands it is `422 booking_rejected`.
+
+    ## Name
+
+    Give a Booking.com room a new name, and optionally a new unit type, without touching anything else.
     Only the name (and, for a type change, the type) is sent to Booking.com: never prices, availability
     or restrictions.
 
@@ -366,16 +474,18 @@ async def asyncio(
         room_id (str):
         hotel_id (str | Unset):
         body (BookingRoomRenameRequest): Body of `PATCH
-            /v1/channels/booking/properties/{id}/rooms/{roomId}`. Send `unitNameId` or `name` (or
-            both, naming the same name). Any other field is refused: prices, availability and
-            restrictions are never sent from here.
+            /v1/channels/booking/properties/{id}/rooms/{roomId}`. Send any of: a new name
+            (`unitNameId` or `name`, optionally with `unitTypeId`); the room's occupancy (`maxGuests`,
+            `maxAdults`, `maxChildren`); its bathrooms (`bathrooms` as a count, or `bathroomDetails`
+            as the layout). Any other field is refused: prices, availability and restrictions are
+            never sent from here.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | BookingRoomRenameResponse | Error
+        Any | BookingRoomRenameResponse | BookingRoomSettingsResponse | Error
      """
 
 

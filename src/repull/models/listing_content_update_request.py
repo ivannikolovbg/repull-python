@@ -22,6 +22,7 @@ if TYPE_CHECKING:
   from ..models.listing_content_update_request_policies import ListingContentUpdateRequestPolicies
   from ..models.listing_content_update_request_pricing import ListingContentUpdateRequestPricing
   from ..models.listing_content_update_request_rooms_type_0_item import ListingContentUpdateRequestRoomsType0Item
+  from ..models.listing_content_update_request_vrbo_type_0 import ListingContentUpdateRequestVrboType0
 
 
 
@@ -80,6 +81,12 @@ class ListingContentUpdateRequest:
                 Published to Airbnb, which is the only channel with checkout tasks. Airbnb accepts them only from partner apps
                 it has certified for the feature; until then the publish result reports Airbnb's own refusal for this section
                 and every other section still lands.
+            vrbo (ListingContentUpdateRequestVrboType0 | None | Unset): The fields only Vrbo shows, stored with the listing
+                and sent by `POST /v1/listings/{id}/publish/vrbo` (a creation, or a push onto a listing already on Vrbo).
+                Partial: a key you send replaces that field, `null` removes it, a key you leave out keeps its value; `amenities`
+                and `roomDescriptions` are replaced whole. The whole object is checked before anything is written; a refusal
+                names the field (`vrbo.amenities`, …). Field-by-field map: https://repull.dev/docs/channels/vrbo/listing-
+                content#vrbo-field-map.
             pricing (ListingContentUpdateRequestPricing | Unset): The listing's standing rates. Partial like every other
                 section: only the fields you send are written, and `null` clears one.
 
@@ -110,6 +117,7 @@ class ListingContentUpdateRequest:
     occupancy: ListingContentUpdateRequestOccupancy | Unset = UNSET
     rooms: list[ListingContentUpdateRequestRoomsType0Item] | None | Unset = UNSET
     checkout_tasks: list[ListingContentUpdateRequestCheckoutTasksType0Item] | None | Unset = UNSET
+    vrbo: ListingContentUpdateRequestVrboType0 | None | Unset = UNSET
     pricing: ListingContentUpdateRequestPricing | Unset = UNSET
     policies: ListingContentUpdateRequestPolicies | Unset = UNSET
     photos: list[ListingContentUpdateRequestPhotosItemType1 | str] | Unset = UNSET
@@ -130,6 +138,7 @@ class ListingContentUpdateRequest:
         from ..models.listing_content_update_request_policies import ListingContentUpdateRequestPolicies
         from ..models.listing_content_update_request_pricing import ListingContentUpdateRequestPricing
         from ..models.listing_content_update_request_rooms_type_0_item import ListingContentUpdateRequestRoomsType0Item
+        from ..models.listing_content_update_request_vrbo_type_0 import ListingContentUpdateRequestVrboType0
         locale = self.locale
 
         title: None | str | Unset
@@ -210,6 +219,14 @@ class ListingContentUpdateRequest:
         else:
             checkout_tasks = self.checkout_tasks
 
+        vrbo: dict[str, Any] | None | Unset
+        if isinstance(self.vrbo, Unset):
+            vrbo = UNSET
+        elif isinstance(self.vrbo, ListingContentUpdateRequestVrboType0):
+            vrbo = self.vrbo.to_dict()
+        else:
+            vrbo = self.vrbo
+
         pricing: dict[str, Any] | Unset = UNSET
         if not isinstance(self.pricing, Unset):
             pricing = self.pricing.to_dict()
@@ -263,6 +280,8 @@ class ListingContentUpdateRequest:
             field_dict["rooms"] = rooms
         if checkout_tasks is not UNSET:
             field_dict["checkoutTasks"] = checkout_tasks
+        if vrbo is not UNSET:
+            field_dict["vrbo"] = vrbo
         if pricing is not UNSET:
             field_dict["pricing"] = pricing
         if policies is not UNSET:
@@ -287,6 +306,7 @@ class ListingContentUpdateRequest:
         from ..models.listing_content_update_request_policies import ListingContentUpdateRequestPolicies
         from ..models.listing_content_update_request_pricing import ListingContentUpdateRequestPricing
         from ..models.listing_content_update_request_rooms_type_0_item import ListingContentUpdateRequestRoomsType0Item
+        from ..models.listing_content_update_request_vrbo_type_0 import ListingContentUpdateRequestVrboType0
         d = dict(src_dict)
         locale = d.pop("locale", UNSET)
 
@@ -437,6 +457,26 @@ class ListingContentUpdateRequest:
         checkout_tasks = _parse_checkout_tasks(d.pop("checkoutTasks", UNSET))
 
 
+        def _parse_vrbo(data: object) -> ListingContentUpdateRequestVrboType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                vrbo_type_0 = ListingContentUpdateRequestVrboType0.from_dict(data)
+
+
+
+                return vrbo_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(ListingContentUpdateRequestVrboType0 | None | Unset, data)
+
+        vrbo = _parse_vrbo(d.pop("vrbo", UNSET))
+
+
         _pricing = d.pop("pricing", UNSET)
         pricing: ListingContentUpdateRequestPricing | Unset
         if isinstance(_pricing,  Unset):
@@ -502,6 +542,7 @@ class ListingContentUpdateRequest:
             occupancy=occupancy,
             rooms=rooms,
             checkout_tasks=checkout_tasks,
+            vrbo=vrbo,
             pricing=pricing,
             policies=policies,
             photos=photos,

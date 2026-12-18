@@ -131,13 +131,24 @@ def sync_detailed(
     property_id: str | Unset = UNSET,
 
 ) -> Response[Any | Error | RatePlanResponse]:
-    """ Update a rate plan
+    r""" Update a rate plan
 
      Changes what you send. **Booking.com:** `name`; `derived` (merged into the current settings; a
     standalone plan other than the calendar plan becomes derived with `parentRatePlanId` and
     `adjustPercent`); `mealPlan` and `cancellationPolicy` (applied on every room the plan is sold on);
     `listingIds` (the full set of linked listings: new ones are linked, missing ones unlinked); `active`
-    (`false` deactivates like DELETE, `true` reactivates and links the plan to its rooms again).
+    (`false` deactivates like DELETE, `true` reactivates and links the plan to its rooms again);
+    `pricingType` (`standard`, `rlo`, `obp`, `los`, with `maxOccupancy` for `rlo`) on every room the
+    plan is sold on.
+
+    **Changing the pricing type removes the plan's prices on Booking.com.** Booking.com deletes the
+    existing prices of each room-rate whose pricing type changes. Send `\"confirm\": true` to go ahead;
+    without it the request is refused with `422 confirmation_required` and nothing is sent. The answer's
+    `pricingTypeChange` says which rooms changed and `pricesRemoved`; send the prices again afterwards
+    (`PUT /v1/availability/{propertyId}`). `rlo` is one price with occupancy offsets (Booking.com sets
+    it with the room-rate's max occupancy — the room's max adults unless you send `maxOccupancy`); `obp`
+    and `los` work only where Booking.com has enabled them for the property (otherwise `422
+    booking_rejected` with Booking.com's reason). Sending the type a room already has changes nothing.
 
     The calendar plan can't be made derived, unlinked from its room or deactivated: `409
     calendar_plan_protected`.
@@ -183,13 +194,24 @@ def sync(
     property_id: str | Unset = UNSET,
 
 ) -> Any | Error | RatePlanResponse | None:
-    """ Update a rate plan
+    r""" Update a rate plan
 
      Changes what you send. **Booking.com:** `name`; `derived` (merged into the current settings; a
     standalone plan other than the calendar plan becomes derived with `parentRatePlanId` and
     `adjustPercent`); `mealPlan` and `cancellationPolicy` (applied on every room the plan is sold on);
     `listingIds` (the full set of linked listings: new ones are linked, missing ones unlinked); `active`
-    (`false` deactivates like DELETE, `true` reactivates and links the plan to its rooms again).
+    (`false` deactivates like DELETE, `true` reactivates and links the plan to its rooms again);
+    `pricingType` (`standard`, `rlo`, `obp`, `los`, with `maxOccupancy` for `rlo`) on every room the
+    plan is sold on.
+
+    **Changing the pricing type removes the plan's prices on Booking.com.** Booking.com deletes the
+    existing prices of each room-rate whose pricing type changes. Send `\"confirm\": true` to go ahead;
+    without it the request is refused with `422 confirmation_required` and nothing is sent. The answer's
+    `pricingTypeChange` says which rooms changed and `pricesRemoved`; send the prices again afterwards
+    (`PUT /v1/availability/{propertyId}`). `rlo` is one price with occupancy offsets (Booking.com sets
+    it with the room-rate's max occupancy — the room's max adults unless you send `maxOccupancy`); `obp`
+    and `los` work only where Booking.com has enabled them for the property (otherwise `422
+    booking_rejected` with Booking.com's reason). Sending the type a room already has changes nothing.
 
     The calendar plan can't be made derived, unlinked from its room or deactivated: `409
     calendar_plan_protected`.
@@ -230,13 +252,24 @@ async def asyncio_detailed(
     property_id: str | Unset = UNSET,
 
 ) -> Response[Any | Error | RatePlanResponse]:
-    """ Update a rate plan
+    r""" Update a rate plan
 
      Changes what you send. **Booking.com:** `name`; `derived` (merged into the current settings; a
     standalone plan other than the calendar plan becomes derived with `parentRatePlanId` and
     `adjustPercent`); `mealPlan` and `cancellationPolicy` (applied on every room the plan is sold on);
     `listingIds` (the full set of linked listings: new ones are linked, missing ones unlinked); `active`
-    (`false` deactivates like DELETE, `true` reactivates and links the plan to its rooms again).
+    (`false` deactivates like DELETE, `true` reactivates and links the plan to its rooms again);
+    `pricingType` (`standard`, `rlo`, `obp`, `los`, with `maxOccupancy` for `rlo`) on every room the
+    plan is sold on.
+
+    **Changing the pricing type removes the plan's prices on Booking.com.** Booking.com deletes the
+    existing prices of each room-rate whose pricing type changes. Send `\"confirm\": true` to go ahead;
+    without it the request is refused with `422 confirmation_required` and nothing is sent. The answer's
+    `pricingTypeChange` says which rooms changed and `pricesRemoved`; send the prices again afterwards
+    (`PUT /v1/availability/{propertyId}`). `rlo` is one price with occupancy offsets (Booking.com sets
+    it with the room-rate's max occupancy — the room's max adults unless you send `maxOccupancy`); `obp`
+    and `los` work only where Booking.com has enabled them for the property (otherwise `422
+    booking_rejected` with Booking.com's reason). Sending the type a room already has changes nothing.
 
     The calendar plan can't be made derived, unlinked from its room or deactivated: `409
     calendar_plan_protected`.
@@ -282,13 +315,24 @@ async def asyncio(
     property_id: str | Unset = UNSET,
 
 ) -> Any | Error | RatePlanResponse | None:
-    """ Update a rate plan
+    r""" Update a rate plan
 
      Changes what you send. **Booking.com:** `name`; `derived` (merged into the current settings; a
     standalone plan other than the calendar plan becomes derived with `parentRatePlanId` and
     `adjustPercent`); `mealPlan` and `cancellationPolicy` (applied on every room the plan is sold on);
     `listingIds` (the full set of linked listings: new ones are linked, missing ones unlinked); `active`
-    (`false` deactivates like DELETE, `true` reactivates and links the plan to its rooms again).
+    (`false` deactivates like DELETE, `true` reactivates and links the plan to its rooms again);
+    `pricingType` (`standard`, `rlo`, `obp`, `los`, with `maxOccupancy` for `rlo`) on every room the
+    plan is sold on.
+
+    **Changing the pricing type removes the plan's prices on Booking.com.** Booking.com deletes the
+    existing prices of each room-rate whose pricing type changes. Send `\"confirm\": true` to go ahead;
+    without it the request is refused with `422 confirmation_required` and nothing is sent. The answer's
+    `pricingTypeChange` says which rooms changed and `pricesRemoved`; send the prices again afterwards
+    (`PUT /v1/availability/{propertyId}`). `rlo` is one price with occupancy offsets (Booking.com sets
+    it with the room-rate's max occupancy — the room's max adults unless you send `maxOccupancy`); `obp`
+    and `los` work only where Booking.com has enabled them for the property (otherwise `422
+    booking_rejected` with Booking.com's reason). Sending the type a room already has changes nothing.
 
     The calendar plan can't be made derived, unlinked from its room or deactivated: `409
     calendar_plan_protected`.

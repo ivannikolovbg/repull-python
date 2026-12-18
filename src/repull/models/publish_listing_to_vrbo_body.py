@@ -31,7 +31,7 @@ class PublishListingToVrboBody:
             property_id (str | Unset): Finish this unpublished Vrbo property (from a failed run's `job.propertyId`) instead
                 of starting a new one.
             sections (list[PublishListingToVrboBodySectionsItem] | Unset): Update only: push just these sections (default:
-                all of them).
+                all of them except `rooms`, which is pushed only when named).
             vrbo_listing_number (str | Unset): Update only: the Vrbo listing to push to, when the listing is linked to
                 several.
      """

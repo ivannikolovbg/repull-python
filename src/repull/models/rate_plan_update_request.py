@@ -10,6 +10,7 @@ from ..types import UNSET, Unset
 
 from ..models.rate_plan_update_request_cancellation_policy import RatePlanUpdateRequestCancellationPolicy
 from ..models.rate_plan_update_request_meal_plan import RatePlanUpdateRequestMealPlan
+from ..models.rate_plan_update_request_pricing_type import RatePlanUpdateRequestPricingType
 from ..types import UNSET, Unset
 from typing import cast
 
@@ -35,6 +36,15 @@ class RatePlanUpdateRequest:
             listing_ids (list[int] | Unset): The full set of listings to sell the plan on.
             active (bool | Unset): `false` deactivates, `true` reactivates.
             property_id (str | Unset):
+            pricing_type (RatePlanUpdateRequestPricingType | Unset): Booking.com: switch every room-rate of the plan to this
+                pricing type. **Booking.com removes the existing prices of each room-rate that changes type** — send `confirm:
+                true`, then send the prices again. `obp` and `los` work only where Booking.com has enabled them for the
+                property. Example: standard.
+            max_occupancy (int | Unset): With `pricingType: "rlo"` only: the occupancy the single price is for (at most the
+                room's max adults). Default: the room's max adults. Example: 2.
+            confirm (bool | Unset): Required as `true` with a `pricingType` that changes a room-rate: you accept that
+                Booking.com removes its prices. Without it the request is refused with `422 confirmation_required` and nothing
+                is sent.
      """
 
     name: str | Unset = UNSET
@@ -44,6 +54,9 @@ class RatePlanUpdateRequest:
     listing_ids: list[int] | Unset = UNSET
     active: bool | Unset = UNSET
     property_id: str | Unset = UNSET
+    pricing_type: RatePlanUpdateRequestPricingType | Unset = UNSET
+    max_occupancy: int | Unset = UNSET
+    confirm: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -78,6 +91,15 @@ class RatePlanUpdateRequest:
 
         property_id = self.property_id
 
+        pricing_type: str | Unset = UNSET
+        if not isinstance(self.pricing_type, Unset):
+            pricing_type = self.pricing_type.value
+
+
+        max_occupancy = self.max_occupancy
+
+        confirm = self.confirm
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -97,6 +119,12 @@ class RatePlanUpdateRequest:
             field_dict["active"] = active
         if property_id is not UNSET:
             field_dict["propertyId"] = property_id
+        if pricing_type is not UNSET:
+            field_dict["pricingType"] = pricing_type
+        if max_occupancy is not UNSET:
+            field_dict["maxOccupancy"] = max_occupancy
+        if confirm is not UNSET:
+            field_dict["confirm"] = confirm
 
         return field_dict
 
@@ -145,6 +173,20 @@ class RatePlanUpdateRequest:
 
         property_id = d.pop("propertyId", UNSET)
 
+        _pricing_type = d.pop("pricingType", UNSET)
+        pricing_type: RatePlanUpdateRequestPricingType | Unset
+        if isinstance(_pricing_type,  Unset):
+            pricing_type = UNSET
+        else:
+            pricing_type = RatePlanUpdateRequestPricingType(_pricing_type)
+
+
+
+
+        max_occupancy = d.pop("maxOccupancy", UNSET)
+
+        confirm = d.pop("confirm", UNSET)
+
         rate_plan_update_request = cls(
             name=name,
             derived=derived,
@@ -153,6 +195,9 @@ class RatePlanUpdateRequest:
             listing_ids=listing_ids,
             active=active,
             property_id=property_id,
+            pricing_type=pricing_type,
+            max_occupancy=max_occupancy,
+            confirm=confirm,
         )
 
 

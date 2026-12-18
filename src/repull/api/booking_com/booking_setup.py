@@ -142,6 +142,21 @@ def sync_detailed(
     and pet fee are copied to the property as Booking.com charges (a pet fee only when the listing
     allows pets); send `copy_fees: false` to create it without them and set its charges yourself with
     `PUT /v1/channels/booking/charges` — later publishes then leave its charges alone. Returns 201.
+
+      **Full setup in one call.** `create-property` also takes `name`, `property_category`, `occupancy`
+    (max guests / adults / children, bedrooms, beds, bathrooms and the bathroom layout), `rooms` (rooms
+    and beds), `advance_booking` (`min_hours`, `max_days`), `pricing_type` (+ `max_occupancy` for `rlo`)
+    and `accepted_payment_types`. Everything is checked before anything is created. Occupancy, rooms and
+    the advance booking window are saved on the listing first, so the room is built from them and every
+    later publish keeps them. Booking.com takes these in separate calls, so the answer lists each one in
+    `steps` (`listing_content`, `property`, `contacts`, `invoice_details`, `accepted_payment_types`,
+    `room`, `bathrooms`, `rate_plan`, `room_rate`, `pricing_type`, `calendar`, `advance_booking`,
+    `open`) with `ok` and Booking.com's reason when it refused. A step that fails after the property
+    exists does not undo it: it is listed with `ok: false` and in `warnings`, and can be retried on its
+    own (`PATCH …/rooms/{roomId}`, `PATCH …/rate-plans/{ratePlanId}`, `POST
+    /v1/channels/booking/content`, `PUT /v1/listings/{id}/content` + publish). Payments by Booking.com
+    cannot be switched off through any Booking.com API — only in the Extranet or by your Booking.com
+    account manager.
     - `add-room` — add another room type (and its sellable product) to a property (`listing_id`,
     `property_id`). Returns 201.
     - `add-unit` — raise the number of identical units on an existing room (`listing_id`, `property_id`,
@@ -209,15 +224,16 @@ def sync_detailed(
     be sold through and there is no route back from one, so `target` is not a parameter — sending it
     changes nothing.
 
-    The property category comes from the listing's property type (Apartment when it has none; Holiday
-    home, Villa or Chalet when it says so). The initial room count is 1. Latitude and longitude come
-    from the listing and are adjusted slightly to clear Booking.com's duplicate detection — send the
-    property's true position on the listing and do not pre-adjust it yourself.
+    The property category comes from `property_category`, else the listing's existing Booking.com
+    property, else the listing's property type (Apartment when it has none; Holiday home, Villa or
+    Chalet when it says so). The initial room count is 1. Latitude and longitude come from the listing
+    and are adjusted slightly to clear Booking.com's duplicate detection — send the property's true
+    position on the listing and do not pre-adjust it yourself.
 
-    The listing's name, check-in/check-out times, currency, capacity and price come from the listing.
-    Its postal code is taken from the listing's own `postalCode`; when the listing has none, it falls
-    back to a connected Airbnb listing. A listing with neither is created without a postal code, so set
-    `postalCode` on the listing first.
+    The property name comes from `name`, else the listing's guest title. Check-in/check-out times,
+    currency, capacity and price come from the listing. Its postal code is taken from the listing's own
+    `postalCode`; when the listing has none, it falls back to a connected Airbnb listing. A listing with
+    neither is created without a postal code, so set `postalCode` on the listing first.
 
     ## Guards
 
@@ -291,6 +307,21 @@ def sync(
     and pet fee are copied to the property as Booking.com charges (a pet fee only when the listing
     allows pets); send `copy_fees: false` to create it without them and set its charges yourself with
     `PUT /v1/channels/booking/charges` — later publishes then leave its charges alone. Returns 201.
+
+      **Full setup in one call.** `create-property` also takes `name`, `property_category`, `occupancy`
+    (max guests / adults / children, bedrooms, beds, bathrooms and the bathroom layout), `rooms` (rooms
+    and beds), `advance_booking` (`min_hours`, `max_days`), `pricing_type` (+ `max_occupancy` for `rlo`)
+    and `accepted_payment_types`. Everything is checked before anything is created. Occupancy, rooms and
+    the advance booking window are saved on the listing first, so the room is built from them and every
+    later publish keeps them. Booking.com takes these in separate calls, so the answer lists each one in
+    `steps` (`listing_content`, `property`, `contacts`, `invoice_details`, `accepted_payment_types`,
+    `room`, `bathrooms`, `rate_plan`, `room_rate`, `pricing_type`, `calendar`, `advance_booking`,
+    `open`) with `ok` and Booking.com's reason when it refused. A step that fails after the property
+    exists does not undo it: it is listed with `ok: false` and in `warnings`, and can be retried on its
+    own (`PATCH …/rooms/{roomId}`, `PATCH …/rate-plans/{ratePlanId}`, `POST
+    /v1/channels/booking/content`, `PUT /v1/listings/{id}/content` + publish). Payments by Booking.com
+    cannot be switched off through any Booking.com API — only in the Extranet or by your Booking.com
+    account manager.
     - `add-room` — add another room type (and its sellable product) to a property (`listing_id`,
     `property_id`). Returns 201.
     - `add-unit` — raise the number of identical units on an existing room (`listing_id`, `property_id`,
@@ -358,15 +389,16 @@ def sync(
     be sold through and there is no route back from one, so `target` is not a parameter — sending it
     changes nothing.
 
-    The property category comes from the listing's property type (Apartment when it has none; Holiday
-    home, Villa or Chalet when it says so). The initial room count is 1. Latitude and longitude come
-    from the listing and are adjusted slightly to clear Booking.com's duplicate detection — send the
-    property's true position on the listing and do not pre-adjust it yourself.
+    The property category comes from `property_category`, else the listing's existing Booking.com
+    property, else the listing's property type (Apartment when it has none; Holiday home, Villa or
+    Chalet when it says so). The initial room count is 1. Latitude and longitude come from the listing
+    and are adjusted slightly to clear Booking.com's duplicate detection — send the property's true
+    position on the listing and do not pre-adjust it yourself.
 
-    The listing's name, check-in/check-out times, currency, capacity and price come from the listing.
-    Its postal code is taken from the listing's own `postalCode`; when the listing has none, it falls
-    back to a connected Airbnb listing. A listing with neither is created without a postal code, so set
-    `postalCode` on the listing first.
+    The property name comes from `name`, else the listing's guest title. Check-in/check-out times,
+    currency, capacity and price come from the listing. Its postal code is taken from the listing's own
+    `postalCode`; when the listing has none, it falls back to a connected Airbnb listing. A listing with
+    neither is created without a postal code, so set `postalCode` on the listing first.
 
     ## Guards
 
@@ -435,6 +467,21 @@ async def asyncio_detailed(
     and pet fee are copied to the property as Booking.com charges (a pet fee only when the listing
     allows pets); send `copy_fees: false` to create it without them and set its charges yourself with
     `PUT /v1/channels/booking/charges` — later publishes then leave its charges alone. Returns 201.
+
+      **Full setup in one call.** `create-property` also takes `name`, `property_category`, `occupancy`
+    (max guests / adults / children, bedrooms, beds, bathrooms and the bathroom layout), `rooms` (rooms
+    and beds), `advance_booking` (`min_hours`, `max_days`), `pricing_type` (+ `max_occupancy` for `rlo`)
+    and `accepted_payment_types`. Everything is checked before anything is created. Occupancy, rooms and
+    the advance booking window are saved on the listing first, so the room is built from them and every
+    later publish keeps them. Booking.com takes these in separate calls, so the answer lists each one in
+    `steps` (`listing_content`, `property`, `contacts`, `invoice_details`, `accepted_payment_types`,
+    `room`, `bathrooms`, `rate_plan`, `room_rate`, `pricing_type`, `calendar`, `advance_booking`,
+    `open`) with `ok` and Booking.com's reason when it refused. A step that fails after the property
+    exists does not undo it: it is listed with `ok: false` and in `warnings`, and can be retried on its
+    own (`PATCH …/rooms/{roomId}`, `PATCH …/rate-plans/{ratePlanId}`, `POST
+    /v1/channels/booking/content`, `PUT /v1/listings/{id}/content` + publish). Payments by Booking.com
+    cannot be switched off through any Booking.com API — only in the Extranet or by your Booking.com
+    account manager.
     - `add-room` — add another room type (and its sellable product) to a property (`listing_id`,
     `property_id`). Returns 201.
     - `add-unit` — raise the number of identical units on an existing room (`listing_id`, `property_id`,
@@ -502,15 +549,16 @@ async def asyncio_detailed(
     be sold through and there is no route back from one, so `target` is not a parameter — sending it
     changes nothing.
 
-    The property category comes from the listing's property type (Apartment when it has none; Holiday
-    home, Villa or Chalet when it says so). The initial room count is 1. Latitude and longitude come
-    from the listing and are adjusted slightly to clear Booking.com's duplicate detection — send the
-    property's true position on the listing and do not pre-adjust it yourself.
+    The property category comes from `property_category`, else the listing's existing Booking.com
+    property, else the listing's property type (Apartment when it has none; Holiday home, Villa or
+    Chalet when it says so). The initial room count is 1. Latitude and longitude come from the listing
+    and are adjusted slightly to clear Booking.com's duplicate detection — send the property's true
+    position on the listing and do not pre-adjust it yourself.
 
-    The listing's name, check-in/check-out times, currency, capacity and price come from the listing.
-    Its postal code is taken from the listing's own `postalCode`; when the listing has none, it falls
-    back to a connected Airbnb listing. A listing with neither is created without a postal code, so set
-    `postalCode` on the listing first.
+    The property name comes from `name`, else the listing's guest title. Check-in/check-out times,
+    currency, capacity and price come from the listing. Its postal code is taken from the listing's own
+    `postalCode`; when the listing has none, it falls back to a connected Airbnb listing. A listing with
+    neither is created without a postal code, so set `postalCode` on the listing first.
 
     ## Guards
 
@@ -584,6 +632,21 @@ async def asyncio(
     and pet fee are copied to the property as Booking.com charges (a pet fee only when the listing
     allows pets); send `copy_fees: false` to create it without them and set its charges yourself with
     `PUT /v1/channels/booking/charges` — later publishes then leave its charges alone. Returns 201.
+
+      **Full setup in one call.** `create-property` also takes `name`, `property_category`, `occupancy`
+    (max guests / adults / children, bedrooms, beds, bathrooms and the bathroom layout), `rooms` (rooms
+    and beds), `advance_booking` (`min_hours`, `max_days`), `pricing_type` (+ `max_occupancy` for `rlo`)
+    and `accepted_payment_types`. Everything is checked before anything is created. Occupancy, rooms and
+    the advance booking window are saved on the listing first, so the room is built from them and every
+    later publish keeps them. Booking.com takes these in separate calls, so the answer lists each one in
+    `steps` (`listing_content`, `property`, `contacts`, `invoice_details`, `accepted_payment_types`,
+    `room`, `bathrooms`, `rate_plan`, `room_rate`, `pricing_type`, `calendar`, `advance_booking`,
+    `open`) with `ok` and Booking.com's reason when it refused. A step that fails after the property
+    exists does not undo it: it is listed with `ok: false` and in `warnings`, and can be retried on its
+    own (`PATCH …/rooms/{roomId}`, `PATCH …/rate-plans/{ratePlanId}`, `POST
+    /v1/channels/booking/content`, `PUT /v1/listings/{id}/content` + publish). Payments by Booking.com
+    cannot be switched off through any Booking.com API — only in the Extranet or by your Booking.com
+    account manager.
     - `add-room` — add another room type (and its sellable product) to a property (`listing_id`,
     `property_id`). Returns 201.
     - `add-unit` — raise the number of identical units on an existing room (`listing_id`, `property_id`,
@@ -651,15 +714,16 @@ async def asyncio(
     be sold through and there is no route back from one, so `target` is not a parameter — sending it
     changes nothing.
 
-    The property category comes from the listing's property type (Apartment when it has none; Holiday
-    home, Villa or Chalet when it says so). The initial room count is 1. Latitude and longitude come
-    from the listing and are adjusted slightly to clear Booking.com's duplicate detection — send the
-    property's true position on the listing and do not pre-adjust it yourself.
+    The property category comes from `property_category`, else the listing's existing Booking.com
+    property, else the listing's property type (Apartment when it has none; Holiday home, Villa or
+    Chalet when it says so). The initial room count is 1. Latitude and longitude come from the listing
+    and are adjusted slightly to clear Booking.com's duplicate detection — send the property's true
+    position on the listing and do not pre-adjust it yourself.
 
-    The listing's name, check-in/check-out times, currency, capacity and price come from the listing.
-    Its postal code is taken from the listing's own `postalCode`; when the listing has none, it falls
-    back to a connected Airbnb listing. A listing with neither is created without a postal code, so set
-    `postalCode` on the listing first.
+    The property name comes from `name`, else the listing's guest title. Check-in/check-out times,
+    currency, capacity and price come from the listing. Its postal code is taken from the listing's own
+    `postalCode`; when the listing has none, it falls back to a connected Airbnb listing. A listing with
+    neither is created without a postal code, so set `postalCode` on the listing first.
 
     ## Guards
 

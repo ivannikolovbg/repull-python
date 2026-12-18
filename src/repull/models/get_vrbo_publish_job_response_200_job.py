@@ -16,6 +16,7 @@ from typing import cast
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.get_vrbo_publish_job_response_200_job_follow_up_type_0 import GetVrboPublishJobResponse200JobFollowUpType0
   from ..models.get_vrbo_publish_job_response_200_job_rejected_photos_item import GetVrboPublishJobResponse200JobRejectedPhotosItem
   from ..models.get_vrbo_publish_job_response_200_job_sections_item import GetVrboPublishJobResponse200JobSectionsItem
   from ..models.get_vrbo_publish_job_response_200_job_skipped_item import GetVrboPublishJobResponse200JobSkippedItem
@@ -54,6 +55,11 @@ class GetVrboPublishJobResponse200Job:
                 a Vrbo rule.
             resumed_property_id (None | str | Unset): POST only: set when an unfinished Vrbo property of this listing is
                 completed instead of starting a new one.
+            follow_up (GetVrboPublishJobResponse200JobFollowUpType0 | None | Unset): Creation, once `linked`: the push that
+                writes what the creation itself does not — the listing's `vrbo` fields (Vrbo amenity values, Additional info,
+                story, custom rules, welcome guide), living rooms with beds and room descriptions. Poll it with its `jobId`;
+                `null` `jobId` with no `error` means there was nothing more to write. When it could not start (`error`, e.g.
+                Vrbo paused the account), the next read of the creation starts it.
             sections (list[GetVrboPublishJobResponse200JobSectionsItem] | Unset): Update only: each section pushed, in
                 order, with what was sent, Vrbo's refusals and what Vrbo has stored after the write.
             skipped (list[GetVrboPublishJobResponse200JobSkippedItem] | Unset): Update only: sections the push leaves as
@@ -75,6 +81,7 @@ class GetVrboPublishJobResponse200Job:
     rejected_photos: list[GetVrboPublishJobResponse200JobRejectedPhotosItem] | Unset = UNSET
     adjustments: list[str] | Unset = UNSET
     resumed_property_id: None | str | Unset = UNSET
+    follow_up: GetVrboPublishJobResponse200JobFollowUpType0 | None | Unset = UNSET
     sections: list[GetVrboPublishJobResponse200JobSectionsItem] | Unset = UNSET
     skipped: list[GetVrboPublishJobResponse200JobSkippedItem] | Unset = UNSET
     started_at: datetime.datetime | Unset = UNSET
@@ -86,6 +93,7 @@ class GetVrboPublishJobResponse200Job:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.get_vrbo_publish_job_response_200_job_follow_up_type_0 import GetVrboPublishJobResponse200JobFollowUpType0
         from ..models.get_vrbo_publish_job_response_200_job_rejected_photos_item import GetVrboPublishJobResponse200JobRejectedPhotosItem
         from ..models.get_vrbo_publish_job_response_200_job_sections_item import GetVrboPublishJobResponse200JobSectionsItem
         from ..models.get_vrbo_publish_job_response_200_job_skipped_item import GetVrboPublishJobResponse200JobSkippedItem
@@ -156,6 +164,14 @@ class GetVrboPublishJobResponse200Job:
         else:
             resumed_property_id = self.resumed_property_id
 
+        follow_up: dict[str, Any] | None | Unset
+        if isinstance(self.follow_up, Unset):
+            follow_up = UNSET
+        elif isinstance(self.follow_up, GetVrboPublishJobResponse200JobFollowUpType0):
+            follow_up = self.follow_up.to_dict()
+        else:
+            follow_up = self.follow_up
+
         sections: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.sections, Unset):
             sections = []
@@ -217,6 +233,8 @@ class GetVrboPublishJobResponse200Job:
             field_dict["adjustments"] = adjustments
         if resumed_property_id is not UNSET:
             field_dict["resumedPropertyId"] = resumed_property_id
+        if follow_up is not UNSET:
+            field_dict["followUp"] = follow_up
         if sections is not UNSET:
             field_dict["sections"] = sections
         if skipped is not UNSET:
@@ -232,6 +250,7 @@ class GetVrboPublishJobResponse200Job:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.get_vrbo_publish_job_response_200_job_follow_up_type_0 import GetVrboPublishJobResponse200JobFollowUpType0
         from ..models.get_vrbo_publish_job_response_200_job_rejected_photos_item import GetVrboPublishJobResponse200JobRejectedPhotosItem
         from ..models.get_vrbo_publish_job_response_200_job_sections_item import GetVrboPublishJobResponse200JobSectionsItem
         from ..models.get_vrbo_publish_job_response_200_job_skipped_item import GetVrboPublishJobResponse200JobSkippedItem
@@ -330,6 +349,26 @@ class GetVrboPublishJobResponse200Job:
         resumed_property_id = _parse_resumed_property_id(d.pop("resumedPropertyId", UNSET))
 
 
+        def _parse_follow_up(data: object) -> GetVrboPublishJobResponse200JobFollowUpType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                follow_up_type_0 = GetVrboPublishJobResponse200JobFollowUpType0.from_dict(data)
+
+
+
+                return follow_up_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(GetVrboPublishJobResponse200JobFollowUpType0 | None | Unset, data)
+
+        follow_up = _parse_follow_up(d.pop("followUp", UNSET))
+
+
         _sections = d.pop("sections", UNSET)
         sections: list[GetVrboPublishJobResponse200JobSectionsItem] | Unset = UNSET
         if _sections is not UNSET:
@@ -398,6 +437,7 @@ class GetVrboPublishJobResponse200Job:
             rejected_photos=rejected_photos,
             adjustments=adjustments,
             resumed_property_id=resumed_property_id,
+            follow_up=follow_up,
             sections=sections,
             skipped=skipped,
             started_at=started_at,

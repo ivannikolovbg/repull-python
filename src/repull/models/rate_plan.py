@@ -13,6 +13,9 @@ from ..models.rate_plan_managed_by import RatePlanManagedBy
 from ..models.rate_plan_meal_plan_type_1 import RatePlanMealPlanType1
 from ..models.rate_plan_meal_plan_type_2_type_1 import RatePlanMealPlanType2Type1
 from ..models.rate_plan_meal_plan_type_3_type_1 import RatePlanMealPlanType3Type1
+from ..models.rate_plan_pricing_type_type_1 import RatePlanPricingTypeType1
+from ..models.rate_plan_pricing_type_type_2_type_1 import RatePlanPricingTypeType2Type1
+from ..models.rate_plan_pricing_type_type_3_type_1 import RatePlanPricingTypeType3Type1
 from ..models.rate_plan_scope import RatePlanScope
 from ..models.rate_plan_type import RatePlanType
 from ..types import UNSET, Unset
@@ -22,6 +25,7 @@ if TYPE_CHECKING:
   from ..models.rate_plan_cancellation_policy_type_0 import RatePlanCancellationPolicyType0
   from ..models.rate_plan_derived_type_0 import RatePlanDerivedType0
   from ..models.rate_plan_expedia import RatePlanExpedia
+  from ..models.rate_plan_pricing_type_change import RatePlanPricingTypeChange
   from ..models.rate_plan_rooms_item import RatePlanRoomsItem
 
 
@@ -52,6 +56,12 @@ class RatePlan:
             cancellation_policy (None | RatePlanCancellationPolicyType0 | Unset):
             meal_plan (None | RatePlanMealPlanType1 | RatePlanMealPlanType2Type1 | RatePlanMealPlanType3Type1 | Unset):
             rooms (list[RatePlanRoomsItem] | Unset):
+            pricing_type (None | RatePlanPricingTypeType1 | RatePlanPricingTypeType2Type1 | RatePlanPricingTypeType3Type1 |
+                Unset): Booking.com: the pricing type of the plan's room-rates; `mixed` when its rooms differ, null when it is
+                sold on none. Change it with PATCH `pricingType`.
+            pricing_type_change (RatePlanPricingTypeChange | Unset): Only on the answer to a PATCH that sent `pricingType`:
+                what changed on each room. Booking.com removes a room-rate's prices when its pricing type changes, so
+                `pricesRemoved: true` means the prices must be sent again.
             is_calendar_plan (bool | Unset): The plan the listing calendar prices. It can't be deactivated, unlinked or made
                 derived.
             managed_by (RatePlanManagedBy | Unset): `api`: created through the API. `channel`: made on the channel
@@ -72,6 +82,8 @@ class RatePlan:
     cancellation_policy: None | RatePlanCancellationPolicyType0 | Unset = UNSET
     meal_plan: None | RatePlanMealPlanType1 | RatePlanMealPlanType2Type1 | RatePlanMealPlanType3Type1 | Unset = UNSET
     rooms: list[RatePlanRoomsItem] | Unset = UNSET
+    pricing_type: None | RatePlanPricingTypeType1 | RatePlanPricingTypeType2Type1 | RatePlanPricingTypeType3Type1 | Unset = UNSET
+    pricing_type_change: RatePlanPricingTypeChange | Unset = UNSET
     is_calendar_plan: bool | Unset = UNSET
     managed_by: RatePlanManagedBy | Unset = UNSET
     warnings: list[str] | Unset = UNSET
@@ -86,6 +98,7 @@ class RatePlan:
         from ..models.rate_plan_cancellation_policy_type_0 import RatePlanCancellationPolicyType0
         from ..models.rate_plan_derived_type_0 import RatePlanDerivedType0
         from ..models.rate_plan_expedia import RatePlanExpedia
+        from ..models.rate_plan_pricing_type_change import RatePlanPricingTypeChange
         from ..models.rate_plan_rooms_item import RatePlanRoomsItem
         id = self.id
 
@@ -153,6 +166,22 @@ class RatePlan:
 
 
 
+        pricing_type: None | str | Unset
+        if isinstance(self.pricing_type, Unset):
+            pricing_type = UNSET
+        elif isinstance(self.pricing_type, RatePlanPricingTypeType1):
+            pricing_type = self.pricing_type.value
+        elif isinstance(self.pricing_type, RatePlanPricingTypeType2Type1):
+            pricing_type = self.pricing_type.value
+        elif isinstance(self.pricing_type, RatePlanPricingTypeType3Type1):
+            pricing_type = self.pricing_type.value
+        else:
+            pricing_type = self.pricing_type
+
+        pricing_type_change: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.pricing_type_change, Unset):
+            pricing_type_change = self.pricing_type_change.to_dict()
+
         is_calendar_plan = self.is_calendar_plan
 
         managed_by: str | Unset = UNSET
@@ -199,6 +228,10 @@ class RatePlan:
             field_dict["mealPlan"] = meal_plan
         if rooms is not UNSET:
             field_dict["rooms"] = rooms
+        if pricing_type is not UNSET:
+            field_dict["pricingType"] = pricing_type
+        if pricing_type_change is not UNSET:
+            field_dict["pricingTypeChange"] = pricing_type_change
         if is_calendar_plan is not UNSET:
             field_dict["isCalendarPlan"] = is_calendar_plan
         if managed_by is not UNSET:
@@ -217,6 +250,7 @@ class RatePlan:
         from ..models.rate_plan_cancellation_policy_type_0 import RatePlanCancellationPolicyType0
         from ..models.rate_plan_derived_type_0 import RatePlanDerivedType0
         from ..models.rate_plan_expedia import RatePlanExpedia
+        from ..models.rate_plan_pricing_type_change import RatePlanPricingTypeChange
         from ..models.rate_plan_rooms_item import RatePlanRoomsItem
         d = dict(src_dict)
         id = d.pop("id", UNSET)
@@ -359,6 +393,56 @@ class RatePlan:
                 rooms.append(rooms_item)
 
 
+        def _parse_pricing_type(data: object) -> None | RatePlanPricingTypeType1 | RatePlanPricingTypeType2Type1 | RatePlanPricingTypeType3Type1 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                pricing_type_type_1 = RatePlanPricingTypeType1(data)
+
+
+
+                return pricing_type_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                pricing_type_type_2_type_1 = RatePlanPricingTypeType2Type1(data)
+
+
+
+                return pricing_type_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                pricing_type_type_3_type_1 = RatePlanPricingTypeType3Type1(data)
+
+
+
+                return pricing_type_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | RatePlanPricingTypeType1 | RatePlanPricingTypeType2Type1 | RatePlanPricingTypeType3Type1 | Unset, data)
+
+        pricing_type = _parse_pricing_type(d.pop("pricingType", UNSET))
+
+
+        _pricing_type_change = d.pop("pricingTypeChange", UNSET)
+        pricing_type_change: RatePlanPricingTypeChange | Unset
+        if isinstance(_pricing_type_change,  Unset):
+            pricing_type_change = UNSET
+        else:
+            pricing_type_change = RatePlanPricingTypeChange.from_dict(_pricing_type_change)
+
+
+
+
         is_calendar_plan = d.pop("isCalendarPlan", UNSET)
 
         _managed_by = d.pop("managedBy", UNSET)
@@ -397,6 +481,8 @@ class RatePlan:
             cancellation_policy=cancellation_policy,
             meal_plan=meal_plan,
             rooms=rooms,
+            pricing_type=pricing_type,
+            pricing_type_change=pricing_type_change,
             is_calendar_plan=is_calendar_plan,
             managed_by=managed_by,
             warnings=warnings,

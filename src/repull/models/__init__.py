@@ -336,6 +336,9 @@ from .booking_property_listings_item_status import BookingPropertyListingsItemSt
 from .booking_property_mapping_status import BookingPropertyMappingStatus
 from .booking_property_open_result import BookingPropertyOpenResult
 from .booking_property_open_result_outcome import BookingPropertyOpenResultOutcome
+from .booking_property_rename_request import BookingPropertyRenameRequest
+from .booking_property_rename_response import BookingPropertyRenameResponse
+from .booking_property_rename_response_previous import BookingPropertyRenameResponsePrevious
 from .booking_publish_result import BookingPublishResult
 from .booking_publish_section_error import BookingPublishSectionError
 from .booking_publish_section_error_code import BookingPublishSectionErrorCode
@@ -368,16 +371,33 @@ from .booking_room_names_response import BookingRoomNamesResponse
 from .booking_room_names_response_names_item import BookingRoomNamesResponseNamesItem
 from .booking_room_names_response_unit_types_item import BookingRoomNamesResponseUnitTypesItem
 from .booking_room_rename_request import BookingRoomRenameRequest
+from .booking_room_rename_request_bathroom_details_item import BookingRoomRenameRequestBathroomDetailsItem
+from .booking_room_rename_request_bathroom_details_item_location_type_1 import BookingRoomRenameRequestBathroomDetailsItemLocationType1
+from .booking_room_rename_request_bathroom_details_item_location_type_2_type_1 import BookingRoomRenameRequestBathroomDetailsItemLocationType2Type1
+from .booking_room_rename_request_bathroom_details_item_location_type_3_type_1 import BookingRoomRenameRequestBathroomDetailsItemLocationType3Type1
+from .booking_room_rename_request_bathroom_details_item_type import BookingRoomRenameRequestBathroomDetailsItemType
 from .booking_room_rename_response import BookingRoomRenameResponse
 from .booking_room_rename_response_previous import BookingRoomRenameResponsePrevious
+from .booking_room_settings_response import BookingRoomSettingsResponse
+from .booking_room_settings_response_bathrooms_item import BookingRoomSettingsResponseBathroomsItem
+from .booking_room_settings_response_changed_item import BookingRoomSettingsResponseChangedItem
+from .booking_room_settings_response_errors_type_0 import BookingRoomSettingsResponseErrorsType0
+from .booking_room_settings_response_occupancy import BookingRoomSettingsResponseOccupancy
+from .booking_room_settings_response_previous import BookingRoomSettingsResponsePrevious
 from .booking_rooms_rates_response import BookingRoomsRatesResponse
 from .booking_rooms_rates_response_rooms_item import BookingRoomsRatesResponseRoomsItem
 from .booking_rooms_rates_response_rooms_item_rates_item import BookingRoomsRatesResponseRoomsItemRatesItem
 from .booking_rooms_rates_response_source import BookingRoomsRatesResponseSource
 from .booking_setup_body import BookingSetupBody
 from .booking_setup_body_action import BookingSetupBodyAction
+from .booking_setup_body_advance_booking import BookingSetupBodyAdvanceBooking
 from .booking_setup_body_contacts_item import BookingSetupBodyContactsItem
 from .booking_setup_body_legal_entity import BookingSetupBodyLegalEntity
+from .booking_setup_body_occupancy import BookingSetupBodyOccupancy
+from .booking_setup_body_occupancy_bathroom_details_item import BookingSetupBodyOccupancyBathroomDetailsItem
+from .booking_setup_body_occupancy_bathroom_details_item_type import BookingSetupBodyOccupancyBathroomDetailsItemType
+from .booking_setup_body_pricing_type import BookingSetupBodyPricingType
+from .booking_setup_body_rooms_item import BookingSetupBodyRoomsItem
 from .booking_unacknowledged_event import BookingUnacknowledgedEvent
 from .booking_unacknowledged_event_event import BookingUnacknowledgedEventEvent
 from .booking_unacknowledged_payload import BookingUnacknowledgedPayload
@@ -1429,6 +1449,7 @@ from .get_vrbo_offer_response_200_lines_item import GetVrboOfferResponse200Lines
 from .get_vrbo_publish_job_response_200 import GetVrboPublishJobResponse200
 from .get_vrbo_publish_job_response_200_channel import GetVrboPublishJobResponse200Channel
 from .get_vrbo_publish_job_response_200_job import GetVrboPublishJobResponse200Job
+from .get_vrbo_publish_job_response_200_job_follow_up_type_0 import GetVrboPublishJobResponse200JobFollowUpType0
 from .get_vrbo_publish_job_response_200_job_mode import GetVrboPublishJobResponse200JobMode
 from .get_vrbo_publish_job_response_200_job_rejected_photos_item import GetVrboPublishJobResponse200JobRejectedPhotosItem
 from .get_vrbo_publish_job_response_200_job_sections_item import GetVrboPublishJobResponse200JobSectionsItem
@@ -1677,14 +1698,26 @@ from .listing_content_update_request_checkout_tasks_type_0_item_task_type import
 from .listing_content_update_request_details import ListingContentUpdateRequestDetails
 from .listing_content_update_request_details_room_type_category import ListingContentUpdateRequestDetailsRoomTypeCategory
 from .listing_content_update_request_occupancy import ListingContentUpdateRequestOccupancy
+from .listing_content_update_request_occupancy_bathroom_details_type_0_item import ListingContentUpdateRequestOccupancyBathroomDetailsType0Item
+from .listing_content_update_request_occupancy_bathroom_details_type_0_item_location_type_1 import ListingContentUpdateRequestOccupancyBathroomDetailsType0ItemLocationType1
+from .listing_content_update_request_occupancy_bathroom_details_type_0_item_location_type_2_type_1 import ListingContentUpdateRequestOccupancyBathroomDetailsType0ItemLocationType2Type1
+from .listing_content_update_request_occupancy_bathroom_details_type_0_item_location_type_3_type_1 import ListingContentUpdateRequestOccupancyBathroomDetailsType0ItemLocationType3Type1
+from .listing_content_update_request_occupancy_bathroom_details_type_0_item_type import ListingContentUpdateRequestOccupancyBathroomDetailsType0ItemType
 from .listing_content_update_request_photos_item_type_1 import ListingContentUpdateRequestPhotosItemType1
 from .listing_content_update_request_photos_mode import ListingContentUpdateRequestPhotosMode
 from .listing_content_update_request_policies import ListingContentUpdateRequestPolicies
 from .listing_content_update_request_policies_booking_type_0 import ListingContentUpdateRequestPoliciesBookingType0
+from .listing_content_update_request_policies_booking_type_0_advance_booking_type_0 import ListingContentUpdateRequestPoliciesBookingType0AdvanceBookingType0
 from .listing_content_update_request_policies_check_in_method import ListingContentUpdateRequestPoliciesCheckInMethod
 from .listing_content_update_request_pricing import ListingContentUpdateRequestPricing
 from .listing_content_update_request_rooms_type_0_item import ListingContentUpdateRequestRoomsType0Item
 from .listing_content_update_request_rooms_type_0_item_beds_type_0_item import ListingContentUpdateRequestRoomsType0ItemBedsType0Item
+from .listing_content_update_request_vrbo_type_0 import ListingContentUpdateRequestVrboType0
+from .listing_content_update_request_vrbo_type_0_additional_info_type_0 import ListingContentUpdateRequestVrboType0AdditionalInfoType0
+from .listing_content_update_request_vrbo_type_0_amenities_type_0 import ListingContentUpdateRequestVrboType0AmenitiesType0
+from .listing_content_update_request_vrbo_type_0_amenities_type_0_additional_property import ListingContentUpdateRequestVrboType0AmenitiesType0AdditionalProperty
+from .listing_content_update_request_vrbo_type_0_room_descriptions_type_0 import ListingContentUpdateRequestVrboType0RoomDescriptionsType0
+from .listing_content_update_request_vrbo_type_0_story_type_0 import ListingContentUpdateRequestVrboType0StoryType0
 from .listing_content_update_response import ListingContentUpdateResponse
 from .listing_content_update_response_applied_to import ListingContentUpdateResponseAppliedTo
 from .listing_content_update_response_pms_type_0 import ListingContentUpdateResponsePmsType0
@@ -2003,6 +2036,7 @@ from .publish_listing_to_vrbo_body_sections_item import PublishListingToVrboBody
 from .publish_listing_to_vrbo_response_202 import PublishListingToVrboResponse202
 from .publish_listing_to_vrbo_response_202_channel import PublishListingToVrboResponse202Channel
 from .publish_listing_to_vrbo_response_202_job import PublishListingToVrboResponse202Job
+from .publish_listing_to_vrbo_response_202_job_follow_up_type_0 import PublishListingToVrboResponse202JobFollowUpType0
 from .publish_listing_to_vrbo_response_202_job_mode import PublishListingToVrboResponse202JobMode
 from .publish_listing_to_vrbo_response_202_job_rejected_photos_item import PublishListingToVrboResponse202JobRejectedPhotosItem
 from .publish_listing_to_vrbo_response_202_job_sections_item import PublishListingToVrboResponse202JobSectionsItem
@@ -2048,14 +2082,27 @@ from .rate_plan_managed_by import RatePlanManagedBy
 from .rate_plan_meal_plan_type_1 import RatePlanMealPlanType1
 from .rate_plan_meal_plan_type_2_type_1 import RatePlanMealPlanType2Type1
 from .rate_plan_meal_plan_type_3_type_1 import RatePlanMealPlanType3Type1
+from .rate_plan_pricing_type_change import RatePlanPricingTypeChange
+from .rate_plan_pricing_type_change_from_type_1 import RatePlanPricingTypeChangeFromType1
+from .rate_plan_pricing_type_change_from_type_2_type_1 import RatePlanPricingTypeChangeFromType2Type1
+from .rate_plan_pricing_type_change_from_type_3_type_1 import RatePlanPricingTypeChangeFromType3Type1
+from .rate_plan_pricing_type_change_rooms_item import RatePlanPricingTypeChangeRoomsItem
+from .rate_plan_pricing_type_change_to import RatePlanPricingTypeChangeTo
+from .rate_plan_pricing_type_type_1 import RatePlanPricingTypeType1
+from .rate_plan_pricing_type_type_2_type_1 import RatePlanPricingTypeType2Type1
+from .rate_plan_pricing_type_type_3_type_1 import RatePlanPricingTypeType3Type1
 from .rate_plan_response import RatePlanResponse
 from .rate_plan_rooms_item import RatePlanRoomsItem
+from .rate_plan_rooms_item_pricing_type_type_1 import RatePlanRoomsItemPricingTypeType1
+from .rate_plan_rooms_item_pricing_type_type_2_type_1 import RatePlanRoomsItemPricingTypeType2Type1
+from .rate_plan_rooms_item_pricing_type_type_3_type_1 import RatePlanRoomsItemPricingTypeType3Type1
 from .rate_plan_scope import RatePlanScope
 from .rate_plan_type import RatePlanType
 from .rate_plan_update_request import RatePlanUpdateRequest
 from .rate_plan_update_request_cancellation_policy import RatePlanUpdateRequestCancellationPolicy
 from .rate_plan_update_request_derived import RatePlanUpdateRequestDerived
 from .rate_plan_update_request_meal_plan import RatePlanUpdateRequestMealPlan
+from .rate_plan_update_request_pricing_type import RatePlanUpdateRequestPricingType
 from .reactivate_workspace_response_200 import ReactivateWorkspaceResponse200
 from .reactivate_workspace_response_200_data import ReactivateWorkspaceResponse200Data
 from .recheck_booking_extranet_login_body import RecheckBookingExtranetLoginBody
@@ -3595,6 +3642,9 @@ __all__ = (
     "BookingPropertyMappingStatus",
     "BookingPropertyOpenResult",
     "BookingPropertyOpenResultOutcome",
+    "BookingPropertyRenameRequest",
+    "BookingPropertyRenameResponse",
+    "BookingPropertyRenameResponsePrevious",
     "BookingPublishResult",
     "BookingPublishSectionError",
     "BookingPublishSectionErrorCode",
@@ -3627,16 +3677,33 @@ __all__ = (
     "BookingRoomNamesResponseNamesItem",
     "BookingRoomNamesResponseUnitTypesItem",
     "BookingRoomRenameRequest",
+    "BookingRoomRenameRequestBathroomDetailsItem",
+    "BookingRoomRenameRequestBathroomDetailsItemLocationType1",
+    "BookingRoomRenameRequestBathroomDetailsItemLocationType2Type1",
+    "BookingRoomRenameRequestBathroomDetailsItemLocationType3Type1",
+    "BookingRoomRenameRequestBathroomDetailsItemType",
     "BookingRoomRenameResponse",
     "BookingRoomRenameResponsePrevious",
+    "BookingRoomSettingsResponse",
+    "BookingRoomSettingsResponseBathroomsItem",
+    "BookingRoomSettingsResponseChangedItem",
+    "BookingRoomSettingsResponseErrorsType0",
+    "BookingRoomSettingsResponseOccupancy",
+    "BookingRoomSettingsResponsePrevious",
     "BookingRoomsRatesResponse",
     "BookingRoomsRatesResponseRoomsItem",
     "BookingRoomsRatesResponseRoomsItemRatesItem",
     "BookingRoomsRatesResponseSource",
     "BookingSetupBody",
     "BookingSetupBodyAction",
+    "BookingSetupBodyAdvanceBooking",
     "BookingSetupBodyContactsItem",
     "BookingSetupBodyLegalEntity",
+    "BookingSetupBodyOccupancy",
+    "BookingSetupBodyOccupancyBathroomDetailsItem",
+    "BookingSetupBodyOccupancyBathroomDetailsItemType",
+    "BookingSetupBodyPricingType",
+    "BookingSetupBodyRoomsItem",
     "BookingUnacknowledgedEvent",
     "BookingUnacknowledgedEventEvent",
     "BookingUnacknowledgedPayload",
@@ -4688,6 +4755,7 @@ __all__ = (
     "GetVrboPublishJobResponse200",
     "GetVrboPublishJobResponse200Channel",
     "GetVrboPublishJobResponse200Job",
+    "GetVrboPublishJobResponse200JobFollowUpType0",
     "GetVrboPublishJobResponse200JobMode",
     "GetVrboPublishJobResponse200JobRejectedPhotosItem",
     "GetVrboPublishJobResponse200JobSectionsItem",
@@ -4881,14 +4949,26 @@ __all__ = (
     "ListingContentUpdateRequestDetails",
     "ListingContentUpdateRequestDetailsRoomTypeCategory",
     "ListingContentUpdateRequestOccupancy",
+    "ListingContentUpdateRequestOccupancyBathroomDetailsType0Item",
+    "ListingContentUpdateRequestOccupancyBathroomDetailsType0ItemLocationType1",
+    "ListingContentUpdateRequestOccupancyBathroomDetailsType0ItemLocationType2Type1",
+    "ListingContentUpdateRequestOccupancyBathroomDetailsType0ItemLocationType3Type1",
+    "ListingContentUpdateRequestOccupancyBathroomDetailsType0ItemType",
     "ListingContentUpdateRequestPhotosItemType1",
     "ListingContentUpdateRequestPhotosMode",
     "ListingContentUpdateRequestPolicies",
     "ListingContentUpdateRequestPoliciesBookingType0",
+    "ListingContentUpdateRequestPoliciesBookingType0AdvanceBookingType0",
     "ListingContentUpdateRequestPoliciesCheckInMethod",
     "ListingContentUpdateRequestPricing",
     "ListingContentUpdateRequestRoomsType0Item",
     "ListingContentUpdateRequestRoomsType0ItemBedsType0Item",
+    "ListingContentUpdateRequestVrboType0",
+    "ListingContentUpdateRequestVrboType0AdditionalInfoType0",
+    "ListingContentUpdateRequestVrboType0AmenitiesType0",
+    "ListingContentUpdateRequestVrboType0AmenitiesType0AdditionalProperty",
+    "ListingContentUpdateRequestVrboType0RoomDescriptionsType0",
+    "ListingContentUpdateRequestVrboType0StoryType0",
     "ListingContentUpdateResponse",
     "ListingContentUpdateResponseAppliedTo",
     "ListingContentUpdateResponsePmsType0",
@@ -5262,6 +5342,7 @@ __all__ = (
     "PublishListingToVrboResponse202",
     "PublishListingToVrboResponse202Channel",
     "PublishListingToVrboResponse202Job",
+    "PublishListingToVrboResponse202JobFollowUpType0",
     "PublishListingToVrboResponse202JobMode",
     "PublishListingToVrboResponse202JobRejectedPhotosItem",
     "PublishListingToVrboResponse202JobSectionsItem",
@@ -5307,14 +5388,27 @@ __all__ = (
     "RatePlanMealPlanType1",
     "RatePlanMealPlanType2Type1",
     "RatePlanMealPlanType3Type1",
+    "RatePlanPricingTypeChange",
+    "RatePlanPricingTypeChangeFromType1",
+    "RatePlanPricingTypeChangeFromType2Type1",
+    "RatePlanPricingTypeChangeFromType3Type1",
+    "RatePlanPricingTypeChangeRoomsItem",
+    "RatePlanPricingTypeChangeTo",
+    "RatePlanPricingTypeType1",
+    "RatePlanPricingTypeType2Type1",
+    "RatePlanPricingTypeType3Type1",
     "RatePlanResponse",
     "RatePlanRoomsItem",
+    "RatePlanRoomsItemPricingTypeType1",
+    "RatePlanRoomsItemPricingTypeType2Type1",
+    "RatePlanRoomsItemPricingTypeType3Type1",
     "RatePlanScope",
     "RatePlanType",
     "RatePlanUpdateRequest",
     "RatePlanUpdateRequestCancellationPolicy",
     "RatePlanUpdateRequestDerived",
     "RatePlanUpdateRequestMealPlan",
+    "RatePlanUpdateRequestPricingType",
     "ReactivateWorkspaceResponse200",
     "ReactivateWorkspaceResponse200Data",
     "RecheckBookingExtranetLoginBody",
