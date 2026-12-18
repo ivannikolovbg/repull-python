@@ -39,6 +39,10 @@ class ListingContentUpdateRequestPolicies:
             allows_pets (bool | None | Unset):
             allows_smoking (bool | None | Unset):
             allows_events (bool | None | Unset):
+            pet_fee (float | None | Unset): Pet fee per stay. Sent to Airbnb as its pet fee and to Booking.com where pets
+                are allowed there. `0` removes it. Example: 25.
+            damage_deposit (float | None | Unset): Damage deposit, sent to Booking.com as its damage policy (Booking.com
+                takes at most 300). The Airbnb security deposit is `pricing.securityDeposit`. Example: 200.
             quiet_hours_start (None | str | Unset): Quiet-hours window start, e.g. "22:00". Distributed to Airbnb by the
                 publish path. Example: 22:00.
             quiet_hours_end (None | str | Unset):  Example: 07:00.
@@ -66,6 +70,8 @@ class ListingContentUpdateRequestPolicies:
     allows_pets: bool | None | Unset = UNSET
     allows_smoking: bool | None | Unset = UNSET
     allows_events: bool | None | Unset = UNSET
+    pet_fee: float | None | Unset = UNSET
+    damage_deposit: float | None | Unset = UNSET
     quiet_hours_start: None | str | Unset = UNSET
     quiet_hours_end: None | str | Unset = UNSET
     check_in_method: ListingContentUpdateRequestPoliciesCheckInMethod | Unset = UNSET
@@ -147,6 +153,18 @@ class ListingContentUpdateRequestPolicies:
         else:
             allows_events = self.allows_events
 
+        pet_fee: float | None | Unset
+        if isinstance(self.pet_fee, Unset):
+            pet_fee = UNSET
+        else:
+            pet_fee = self.pet_fee
+
+        damage_deposit: float | None | Unset
+        if isinstance(self.damage_deposit, Unset):
+            damage_deposit = UNSET
+        else:
+            damage_deposit = self.damage_deposit
+
         quiet_hours_start: None | str | Unset
         if isinstance(self.quiet_hours_start, Unset):
             quiet_hours_start = UNSET
@@ -218,6 +236,10 @@ class ListingContentUpdateRequestPolicies:
             field_dict["allowsSmoking"] = allows_smoking
         if allows_events is not UNSET:
             field_dict["allowsEvents"] = allows_events
+        if pet_fee is not UNSET:
+            field_dict["petFee"] = pet_fee
+        if damage_deposit is not UNSET:
+            field_dict["damageDeposit"] = damage_deposit
         if quiet_hours_start is not UNSET:
             field_dict["quietHoursStart"] = quiet_hours_start
         if quiet_hours_end is not UNSET:
@@ -350,6 +372,26 @@ class ListingContentUpdateRequestPolicies:
         allows_events = _parse_allows_events(d.pop("allowsEvents", UNSET))
 
 
+        def _parse_pet_fee(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        pet_fee = _parse_pet_fee(d.pop("petFee", UNSET))
+
+
+        def _parse_damage_deposit(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        damage_deposit = _parse_damage_deposit(d.pop("damageDeposit", UNSET))
+
+
         def _parse_quiet_hours_start(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -447,6 +489,8 @@ class ListingContentUpdateRequestPolicies:
             allows_pets=allows_pets,
             allows_smoking=allows_smoking,
             allows_events=allows_events,
+            pet_fee=pet_fee,
+            damage_deposit=damage_deposit,
             quiet_hours_start=quiet_hours_start,
             quiet_hours_end=quiet_hours_end,
             check_in_method=check_in_method,

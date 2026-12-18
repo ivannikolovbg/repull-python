@@ -128,6 +128,16 @@ def sync_detailed(
     left untouched. `amenities` is a FULL replacement of the amenity set (omit to leave untouched, send
     `[]` to clear).
 
+    **Everything a publish sends is settable here:** besides title, descriptions, amenities, address,
+    occupancy, rooms, rates and policies, that includes the other description sections (`space`,
+    `guestAccess`, `interactionWithGuests`, `neighborhoodOverview`, `transit`, `notes`), WiFi, house
+    manual and directions (`details`), floor area, year built and floors (`details`), max stay, booking
+    window, preparation time and advance notice (`stayRules`), pet fee and damage deposit (`policies`),
+    last-minute and early-bird discounts (`pricing`), the check-in guide (`checkinGuide`), permit
+    numbers (`permits`) and whether the listing's fees are copied to Booking.com
+    (`policies.booking.copyFees`). A wrong value is refused with `422 invalid_params` naming the field,
+    and nothing is written.
+
     **Multilingual:** send `locale` to say which language this copy is in (`it`, `pt-BR`, …). Canonical
     content is stored per locale, so each language keeps its own row instead of overwriting the English
     one. Omit it for English.
@@ -216,6 +226,16 @@ def sync(
     left untouched. `amenities` is a FULL replacement of the amenity set (omit to leave untouched, send
     `[]` to clear).
 
+    **Everything a publish sends is settable here:** besides title, descriptions, amenities, address,
+    occupancy, rooms, rates and policies, that includes the other description sections (`space`,
+    `guestAccess`, `interactionWithGuests`, `neighborhoodOverview`, `transit`, `notes`), WiFi, house
+    manual and directions (`details`), floor area, year built and floors (`details`), max stay, booking
+    window, preparation time and advance notice (`stayRules`), pet fee and damage deposit (`policies`),
+    last-minute and early-bird discounts (`pricing`), the check-in guide (`checkinGuide`), permit
+    numbers (`permits`) and whether the listing's fees are copied to Booking.com
+    (`policies.booking.copyFees`). A wrong value is refused with `422 invalid_params` naming the field,
+    and nothing is written.
+
     **Multilingual:** send `locale` to say which language this copy is in (`it`, `pt-BR`, …). Canonical
     content is stored per locale, so each language keeps its own row instead of overwriting the English
     one. Omit it for English.
@@ -298,6 +318,16 @@ async def asyncio_detailed(
     **Partial update:** every field is optional. Only the fields you send are written; absent fields are
     left untouched. `amenities` is a FULL replacement of the amenity set (omit to leave untouched, send
     `[]` to clear).
+
+    **Everything a publish sends is settable here:** besides title, descriptions, amenities, address,
+    occupancy, rooms, rates and policies, that includes the other description sections (`space`,
+    `guestAccess`, `interactionWithGuests`, `neighborhoodOverview`, `transit`, `notes`), WiFi, house
+    manual and directions (`details`), floor area, year built and floors (`details`), max stay, booking
+    window, preparation time and advance notice (`stayRules`), pet fee and damage deposit (`policies`),
+    last-minute and early-bird discounts (`pricing`), the check-in guide (`checkinGuide`), permit
+    numbers (`permits`) and whether the listing's fees are copied to Booking.com
+    (`policies.booking.copyFees`). A wrong value is refused with `422 invalid_params` naming the field,
+    and nothing is written.
 
     **Multilingual:** send `locale` to say which language this copy is in (`it`, `pt-BR`, …). Canonical
     content is stored per locale, so each language keeps its own row instead of overwriting the English
@@ -386,6 +416,16 @@ async def asyncio(
     **Partial update:** every field is optional. Only the fields you send are written; absent fields are
     left untouched. `amenities` is a FULL replacement of the amenity set (omit to leave untouched, send
     `[]` to clear).
+
+    **Everything a publish sends is settable here:** besides title, descriptions, amenities, address,
+    occupancy, rooms, rates and policies, that includes the other description sections (`space`,
+    `guestAccess`, `interactionWithGuests`, `neighborhoodOverview`, `transit`, `notes`), WiFi, house
+    manual and directions (`details`), floor area, year built and floors (`details`), max stay, booking
+    window, preparation time and advance notice (`stayRules`), pet fee and damage deposit (`policies`),
+    last-minute and early-bird discounts (`pricing`), the check-in guide (`checkinGuide`), permit
+    numbers (`permits`) and whether the listing's fees are copied to Booking.com
+    (`policies.booking.copyFees`). A wrong value is refused with `422 invalid_params` naming the field,
+    and nothing is written.
 
     **Multilingual:** send `locale` to say which language this copy is in (`it`, `pt-BR`, …). Canonical
     content is stored per locale, so each language keeps its own row instead of overwriting the English

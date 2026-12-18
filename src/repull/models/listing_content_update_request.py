@@ -15,13 +15,16 @@ from typing import cast
 if TYPE_CHECKING:
   from ..models.listing_content_update_request_address import ListingContentUpdateRequestAddress
   from ..models.listing_content_update_request_amenities_type_1_item import ListingContentUpdateRequestAmenitiesType1Item
+  from ..models.listing_content_update_request_checkin_guide import ListingContentUpdateRequestCheckinGuide
   from ..models.listing_content_update_request_checkout_tasks_type_0_item import ListingContentUpdateRequestCheckoutTasksType0Item
   from ..models.listing_content_update_request_details import ListingContentUpdateRequestDetails
   from ..models.listing_content_update_request_occupancy import ListingContentUpdateRequestOccupancy
+  from ..models.listing_content_update_request_permits_item import ListingContentUpdateRequestPermitsItem
   from ..models.listing_content_update_request_photos_item_type_1 import ListingContentUpdateRequestPhotosItemType1
   from ..models.listing_content_update_request_policies import ListingContentUpdateRequestPolicies
   from ..models.listing_content_update_request_pricing import ListingContentUpdateRequestPricing
   from ..models.listing_content_update_request_rooms_type_0_item import ListingContentUpdateRequestRoomsType0Item
+  from ..models.listing_content_update_request_stay_rules import ListingContentUpdateRequestStayRules
   from ..models.listing_content_update_request_vrbo_type_0 import ListingContentUpdateRequestVrboType0
 
 
@@ -45,11 +48,21 @@ class ListingContentUpdateRequest:
                 — so sending Italian copy with `locale: "it"` creates or updates the Italian row instead of overwriting the
                 English one. Distribution of a non-primary locale to Airbnb is a separate call: `PUT
                 /v1/channels/airbnb/listings/{id}/descriptions`. Example: it.
-            title (None | str | Unset): Guest-facing title. Written to the listing name and the description row for
-                `locale`.
+            title (None | str | Unset): Guest-facing title. Written to the listing name, its public name (what Airbnb and
+                Booking.com show) and the description row for `locale`.
             name (None | str | Unset): Alias for `title`.
             description (None | str | Unset): Long-form listing description.
             summary (None | str | Unset): Short summary / tagline.
+            space (None | str | Unset): About the property ("Your property" on Airbnb). Stored per `locale`. Example: Two
+                bedrooms upstairs, an open kitchen and a balcony over the square..
+            guest_access (None | str | Unset): What guests can use ("Guest access" on Airbnb). Stored per `locale`. Example:
+                The whole flat is yours; the storage room is locked..
+            interaction_with_guests (None | str | Unset): How you are in touch during the stay ("Interaction with guests" on
+                Airbnb). Stored per `locale`. Example: Self check-in; we answer messages within the hour..
+            neighborhood_overview (None | str | Unset): The neighbourhood. Stored per `locale`. Example: Cafes and the
+                market are a two-minute walk away..
+            transit (None | str | Unset): Getting around. Stored per `locale`. Example: Metro line 2 stops at the corner..
+            notes (None | str | Unset): Other things to note. Stored per `locale`. Example: The building has no lift..
             amenities (list[ListingContentUpdateRequestAmenitiesType1Item] | list[str] | Unset): FULL replacement of the
                 amenity set. Accepts canonical keys as a string[] or structured rows. Omit to leave amenities untouched; send
                 `[]` to clear them.
@@ -64,6 +77,9 @@ class ListingContentUpdateRequest:
                 three on every push, so setting them here is the update path for a listing that already exists — `POST
                 /v1/listings` could only set the type at creation. Airbnb may lock these on an established listing; the publish
                 response reports that in `lockedFields`.
+            stay_rules (ListingContentUpdateRequestStayRules | Unset): Booking rules other than the minimum stay. Only the
+                fields you send are written; `null` clears one. Sent to Airbnb as its availability rules by the next Airbnb
+                publish.
             occupancy (ListingContentUpdateRequestOccupancy | Unset):
             rooms (list[ListingContentUpdateRequestRoomsType0Item] | None | Unset): The listing's rooms and the beds in each
                 — what Airbnb shows as the sleeping arrangements and needs before a listing can go live. FULL replacement: the
@@ -96,6 +112,12 @@ class ListingContentUpdateRequest:
 
                 This is still a local write. Publish to send the new rates to a channel.
             policies (ListingContentUpdateRequestPolicies | Unset):
+            checkin_guide (ListingContentUpdateRequestCheckinGuide | Unset): The check-in guide for `locale`. `steps` is a
+                FULL replacement: omit `checkinGuide` to leave it, send `steps: []` to clear the stored guide (an empty guide
+                never clears Airbnb's). The next Airbnb publish edits Airbnb's steps in place, so a step keeps its photo there.
+            permits (list[ListingContentUpdateRequestPermitsItem] | Unset): Permit, licence or registration numbers. FULL
+                replacement: omit to leave them, send `[]` to clear. Each one is in force: Booking.com gets the numbers as the
+                property licence; Airbnb updates the number on the registration it already has for that `regulatoryBody`.
             photos (list[ListingContentUpdateRequestPhotosItemType1 | str] | Unset): Photo set — full replacement by default
                 (pass `photosMode: "append"` to add after existing photos, or `[]` to clear; omit to leave untouched). Each
                 entry is a hosted image URL (string) or a structured ref. URL-ingest only: the URL is persisted and attached to
@@ -111,15 +133,24 @@ class ListingContentUpdateRequest:
     name: None | str | Unset = UNSET
     description: None | str | Unset = UNSET
     summary: None | str | Unset = UNSET
+    space: None | str | Unset = UNSET
+    guest_access: None | str | Unset = UNSET
+    interaction_with_guests: None | str | Unset = UNSET
+    neighborhood_overview: None | str | Unset = UNSET
+    transit: None | str | Unset = UNSET
+    notes: None | str | Unset = UNSET
     amenities: list[ListingContentUpdateRequestAmenitiesType1Item] | list[str] | Unset = UNSET
     address: ListingContentUpdateRequestAddress | Unset = UNSET
     details: ListingContentUpdateRequestDetails | Unset = UNSET
+    stay_rules: ListingContentUpdateRequestStayRules | Unset = UNSET
     occupancy: ListingContentUpdateRequestOccupancy | Unset = UNSET
     rooms: list[ListingContentUpdateRequestRoomsType0Item] | None | Unset = UNSET
     checkout_tasks: list[ListingContentUpdateRequestCheckoutTasksType0Item] | None | Unset = UNSET
     vrbo: ListingContentUpdateRequestVrboType0 | None | Unset = UNSET
     pricing: ListingContentUpdateRequestPricing | Unset = UNSET
     policies: ListingContentUpdateRequestPolicies | Unset = UNSET
+    checkin_guide: ListingContentUpdateRequestCheckinGuide | Unset = UNSET
+    permits: list[ListingContentUpdateRequestPermitsItem] | Unset = UNSET
     photos: list[ListingContentUpdateRequestPhotosItemType1 | str] | Unset = UNSET
     photos_mode: ListingContentUpdateRequestPhotosMode | Unset = ListingContentUpdateRequestPhotosMode.REPLACE
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -131,13 +162,16 @@ class ListingContentUpdateRequest:
     def to_dict(self) -> dict[str, Any]:
         from ..models.listing_content_update_request_address import ListingContentUpdateRequestAddress
         from ..models.listing_content_update_request_amenities_type_1_item import ListingContentUpdateRequestAmenitiesType1Item
+        from ..models.listing_content_update_request_checkin_guide import ListingContentUpdateRequestCheckinGuide
         from ..models.listing_content_update_request_checkout_tasks_type_0_item import ListingContentUpdateRequestCheckoutTasksType0Item
         from ..models.listing_content_update_request_details import ListingContentUpdateRequestDetails
         from ..models.listing_content_update_request_occupancy import ListingContentUpdateRequestOccupancy
+        from ..models.listing_content_update_request_permits_item import ListingContentUpdateRequestPermitsItem
         from ..models.listing_content_update_request_photos_item_type_1 import ListingContentUpdateRequestPhotosItemType1
         from ..models.listing_content_update_request_policies import ListingContentUpdateRequestPolicies
         from ..models.listing_content_update_request_pricing import ListingContentUpdateRequestPricing
         from ..models.listing_content_update_request_rooms_type_0_item import ListingContentUpdateRequestRoomsType0Item
+        from ..models.listing_content_update_request_stay_rules import ListingContentUpdateRequestStayRules
         from ..models.listing_content_update_request_vrbo_type_0 import ListingContentUpdateRequestVrboType0
         locale = self.locale
 
@@ -165,6 +199,42 @@ class ListingContentUpdateRequest:
         else:
             summary = self.summary
 
+        space: None | str | Unset
+        if isinstance(self.space, Unset):
+            space = UNSET
+        else:
+            space = self.space
+
+        guest_access: None | str | Unset
+        if isinstance(self.guest_access, Unset):
+            guest_access = UNSET
+        else:
+            guest_access = self.guest_access
+
+        interaction_with_guests: None | str | Unset
+        if isinstance(self.interaction_with_guests, Unset):
+            interaction_with_guests = UNSET
+        else:
+            interaction_with_guests = self.interaction_with_guests
+
+        neighborhood_overview: None | str | Unset
+        if isinstance(self.neighborhood_overview, Unset):
+            neighborhood_overview = UNSET
+        else:
+            neighborhood_overview = self.neighborhood_overview
+
+        transit: None | str | Unset
+        if isinstance(self.transit, Unset):
+            transit = UNSET
+        else:
+            transit = self.transit
+
+        notes: None | str | Unset
+        if isinstance(self.notes, Unset):
+            notes = UNSET
+        else:
+            notes = self.notes
+
         amenities: list[dict[str, Any]] | list[str] | Unset
         if isinstance(self.amenities, Unset):
             amenities = UNSET
@@ -188,6 +258,10 @@ class ListingContentUpdateRequest:
         details: dict[str, Any] | Unset = UNSET
         if not isinstance(self.details, Unset):
             details = self.details.to_dict()
+
+        stay_rules: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.stay_rules, Unset):
+            stay_rules = self.stay_rules.to_dict()
 
         occupancy: dict[str, Any] | Unset = UNSET
         if not isinstance(self.occupancy, Unset):
@@ -235,6 +309,19 @@ class ListingContentUpdateRequest:
         if not isinstance(self.policies, Unset):
             policies = self.policies.to_dict()
 
+        checkin_guide: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.checkin_guide, Unset):
+            checkin_guide = self.checkin_guide.to_dict()
+
+        permits: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.permits, Unset):
+            permits = []
+            for permits_item_data in self.permits:
+                permits_item = permits_item_data.to_dict()
+                permits.append(permits_item)
+
+
+
         photos: list[dict[str, Any] | str] | Unset = UNSET
         if not isinstance(self.photos, Unset):
             photos = []
@@ -268,12 +355,26 @@ class ListingContentUpdateRequest:
             field_dict["description"] = description
         if summary is not UNSET:
             field_dict["summary"] = summary
+        if space is not UNSET:
+            field_dict["space"] = space
+        if guest_access is not UNSET:
+            field_dict["guestAccess"] = guest_access
+        if interaction_with_guests is not UNSET:
+            field_dict["interactionWithGuests"] = interaction_with_guests
+        if neighborhood_overview is not UNSET:
+            field_dict["neighborhoodOverview"] = neighborhood_overview
+        if transit is not UNSET:
+            field_dict["transit"] = transit
+        if notes is not UNSET:
+            field_dict["notes"] = notes
         if amenities is not UNSET:
             field_dict["amenities"] = amenities
         if address is not UNSET:
             field_dict["address"] = address
         if details is not UNSET:
             field_dict["details"] = details
+        if stay_rules is not UNSET:
+            field_dict["stayRules"] = stay_rules
         if occupancy is not UNSET:
             field_dict["occupancy"] = occupancy
         if rooms is not UNSET:
@@ -286,6 +387,10 @@ class ListingContentUpdateRequest:
             field_dict["pricing"] = pricing
         if policies is not UNSET:
             field_dict["policies"] = policies
+        if checkin_guide is not UNSET:
+            field_dict["checkinGuide"] = checkin_guide
+        if permits is not UNSET:
+            field_dict["permits"] = permits
         if photos is not UNSET:
             field_dict["photos"] = photos
         if photos_mode is not UNSET:
@@ -299,13 +404,16 @@ class ListingContentUpdateRequest:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.listing_content_update_request_address import ListingContentUpdateRequestAddress
         from ..models.listing_content_update_request_amenities_type_1_item import ListingContentUpdateRequestAmenitiesType1Item
+        from ..models.listing_content_update_request_checkin_guide import ListingContentUpdateRequestCheckinGuide
         from ..models.listing_content_update_request_checkout_tasks_type_0_item import ListingContentUpdateRequestCheckoutTasksType0Item
         from ..models.listing_content_update_request_details import ListingContentUpdateRequestDetails
         from ..models.listing_content_update_request_occupancy import ListingContentUpdateRequestOccupancy
+        from ..models.listing_content_update_request_permits_item import ListingContentUpdateRequestPermitsItem
         from ..models.listing_content_update_request_photos_item_type_1 import ListingContentUpdateRequestPhotosItemType1
         from ..models.listing_content_update_request_policies import ListingContentUpdateRequestPolicies
         from ..models.listing_content_update_request_pricing import ListingContentUpdateRequestPricing
         from ..models.listing_content_update_request_rooms_type_0_item import ListingContentUpdateRequestRoomsType0Item
+        from ..models.listing_content_update_request_stay_rules import ListingContentUpdateRequestStayRules
         from ..models.listing_content_update_request_vrbo_type_0 import ListingContentUpdateRequestVrboType0
         d = dict(src_dict)
         locale = d.pop("locale", UNSET)
@@ -348,6 +456,66 @@ class ListingContentUpdateRequest:
             return cast(None | str | Unset, data)
 
         summary = _parse_summary(d.pop("summary", UNSET))
+
+
+        def _parse_space(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        space = _parse_space(d.pop("space", UNSET))
+
+
+        def _parse_guest_access(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        guest_access = _parse_guest_access(d.pop("guestAccess", UNSET))
+
+
+        def _parse_interaction_with_guests(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        interaction_with_guests = _parse_interaction_with_guests(d.pop("interactionWithGuests", UNSET))
+
+
+        def _parse_neighborhood_overview(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        neighborhood_overview = _parse_neighborhood_overview(d.pop("neighborhoodOverview", UNSET))
+
+
+        def _parse_transit(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        transit = _parse_transit(d.pop("transit", UNSET))
+
+
+        def _parse_notes(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        notes = _parse_notes(d.pop("notes", UNSET))
 
 
         def _parse_amenities(data: object) -> list[ListingContentUpdateRequestAmenitiesType1Item] | list[str] | Unset:
@@ -393,6 +561,16 @@ class ListingContentUpdateRequest:
             details = UNSET
         else:
             details = ListingContentUpdateRequestDetails.from_dict(_details)
+
+
+
+
+        _stay_rules = d.pop("stayRules", UNSET)
+        stay_rules: ListingContentUpdateRequestStayRules | Unset
+        if isinstance(_stay_rules,  Unset):
+            stay_rules = UNSET
+        else:
+            stay_rules = ListingContentUpdateRequestStayRules.from_dict(_stay_rules)
 
 
 
@@ -497,6 +675,28 @@ class ListingContentUpdateRequest:
 
 
 
+        _checkin_guide = d.pop("checkinGuide", UNSET)
+        checkin_guide: ListingContentUpdateRequestCheckinGuide | Unset
+        if isinstance(_checkin_guide,  Unset):
+            checkin_guide = UNSET
+        else:
+            checkin_guide = ListingContentUpdateRequestCheckinGuide.from_dict(_checkin_guide)
+
+
+
+
+        _permits = d.pop("permits", UNSET)
+        permits: list[ListingContentUpdateRequestPermitsItem] | Unset = UNSET
+        if _permits is not UNSET:
+            permits = []
+            for permits_item_data in _permits:
+                permits_item = ListingContentUpdateRequestPermitsItem.from_dict(permits_item_data)
+
+
+
+                permits.append(permits_item)
+
+
         _photos = d.pop("photos", UNSET)
         photos: list[ListingContentUpdateRequestPhotosItemType1 | str] | Unset = UNSET
         if _photos is not UNSET:
@@ -536,15 +736,24 @@ class ListingContentUpdateRequest:
             name=name,
             description=description,
             summary=summary,
+            space=space,
+            guest_access=guest_access,
+            interaction_with_guests=interaction_with_guests,
+            neighborhood_overview=neighborhood_overview,
+            transit=transit,
+            notes=notes,
             amenities=amenities,
             address=address,
             details=details,
+            stay_rules=stay_rules,
             occupancy=occupancy,
             rooms=rooms,
             checkout_tasks=checkout_tasks,
             vrbo=vrbo,
             pricing=pricing,
             policies=policies,
+            checkin_guide=checkin_guide,
+            permits=permits,
             photos=photos,
             photos_mode=photos_mode,
         )

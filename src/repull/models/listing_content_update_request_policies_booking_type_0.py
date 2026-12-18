@@ -38,10 +38,14 @@ class ListingContentUpdateRequestPoliciesBookingType0:
                 `null` in a field clears it; `advanceBooking: null` clears both, so Booking.com follows the listing's Airbnb
                 settings again. Sent by the next `POST /v1/listings/{id}/publish/booking` and kept by every calendar push after
                 it.
+            copy_fees (bool | None | Unset): `false` stops copying the listing's fees (cleaning fee, pet fee) to the
+                Booking.com property, for a property whose charges you manage elsewhere. `true` or `null` copies them again on
+                the next Booking.com publish. Same setting as `copy_fees` when the property was created.
      """
 
     allows_pets: bool | None | Unset = UNSET
     advance_booking: ListingContentUpdateRequestPoliciesBookingType0AdvanceBookingType0 | None | Unset = UNSET
+    copy_fees: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -64,6 +68,12 @@ class ListingContentUpdateRequestPoliciesBookingType0:
         else:
             advance_booking = self.advance_booking
 
+        copy_fees: bool | None | Unset
+        if isinstance(self.copy_fees, Unset):
+            copy_fees = UNSET
+        else:
+            copy_fees = self.copy_fees
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -73,6 +83,8 @@ class ListingContentUpdateRequestPoliciesBookingType0:
             field_dict["allowsPets"] = allows_pets
         if advance_booking is not UNSET:
             field_dict["advanceBooking"] = advance_booking
+        if copy_fees is not UNSET:
+            field_dict["copyFees"] = copy_fees
 
         return field_dict
 
@@ -112,9 +124,20 @@ class ListingContentUpdateRequestPoliciesBookingType0:
         advance_booking = _parse_advance_booking(d.pop("advanceBooking", UNSET))
 
 
+        def _parse_copy_fees(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        copy_fees = _parse_copy_fees(d.pop("copyFees", UNSET))
+
+
         listing_content_update_request_policies_booking_type_0 = cls(
             allows_pets=allows_pets,
             advance_booking=advance_booking,
+            copy_fees=copy_fees,
         )
 
 

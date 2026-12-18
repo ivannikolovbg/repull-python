@@ -42,6 +42,13 @@ class ListingContentUpdateRequestPricing:
                 clears it.
             monthly_discount (float | None | Unset): A percentage, not a fraction: `20` is 20% off a stay of 28 nights or
                 more. Values between 0 and 1 are refused, as for `weeklyDiscount`.
+            last_minute_discount (float | None | Unset): A percentage off a stay booked at most `lastMinuteDays` days before
+                check-in. Sent to Airbnb when both are set. `0` removes it. Example: 15.
+            last_minute_days (int | None | Unset): Days before check-in within which `lastMinuteDiscount` applies. Example:
+                3.
+            early_bird_discount (float | None | Unset): A percentage off a stay booked at least `earlyBirdDays` days before
+                check-in. Sent to Airbnb when both are set. `0` removes it. Example: 10.
+            early_bird_days (int | None | Unset): Days before check-in from which `earlyBirdDiscount` applies. Example: 90.
             guests_included (int | None | Unset): Guests covered by the nightly rate before `pricePerExtraGuest` applies.
             currency (None | str | Unset): ISO 4217, e.g. `USD`.
      """
@@ -53,6 +60,10 @@ class ListingContentUpdateRequestPricing:
     security_deposit: float | None | Unset = UNSET
     weekly_discount: float | None | Unset = UNSET
     monthly_discount: float | None | Unset = UNSET
+    last_minute_discount: float | None | Unset = UNSET
+    last_minute_days: int | None | Unset = UNSET
+    early_bird_discount: float | None | Unset = UNSET
+    early_bird_days: int | None | Unset = UNSET
     guests_included: int | None | Unset = UNSET
     currency: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -104,6 +115,30 @@ class ListingContentUpdateRequestPricing:
         else:
             monthly_discount = self.monthly_discount
 
+        last_minute_discount: float | None | Unset
+        if isinstance(self.last_minute_discount, Unset):
+            last_minute_discount = UNSET
+        else:
+            last_minute_discount = self.last_minute_discount
+
+        last_minute_days: int | None | Unset
+        if isinstance(self.last_minute_days, Unset):
+            last_minute_days = UNSET
+        else:
+            last_minute_days = self.last_minute_days
+
+        early_bird_discount: float | None | Unset
+        if isinstance(self.early_bird_discount, Unset):
+            early_bird_discount = UNSET
+        else:
+            early_bird_discount = self.early_bird_discount
+
+        early_bird_days: int | None | Unset
+        if isinstance(self.early_bird_days, Unset):
+            early_bird_days = UNSET
+        else:
+            early_bird_days = self.early_bird_days
+
         guests_included: int | None | Unset
         if isinstance(self.guests_included, Unset):
             guests_included = UNSET
@@ -135,6 +170,14 @@ class ListingContentUpdateRequestPricing:
             field_dict["weeklyDiscount"] = weekly_discount
         if monthly_discount is not UNSET:
             field_dict["monthlyDiscount"] = monthly_discount
+        if last_minute_discount is not UNSET:
+            field_dict["lastMinuteDiscount"] = last_minute_discount
+        if last_minute_days is not UNSET:
+            field_dict["lastMinuteDays"] = last_minute_days
+        if early_bird_discount is not UNSET:
+            field_dict["earlyBirdDiscount"] = early_bird_discount
+        if early_bird_days is not UNSET:
+            field_dict["earlyBirdDays"] = early_bird_days
         if guests_included is not UNSET:
             field_dict["guestsIncluded"] = guests_included
         if currency is not UNSET:
@@ -217,6 +260,46 @@ class ListingContentUpdateRequestPricing:
         monthly_discount = _parse_monthly_discount(d.pop("monthlyDiscount", UNSET))
 
 
+        def _parse_last_minute_discount(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        last_minute_discount = _parse_last_minute_discount(d.pop("lastMinuteDiscount", UNSET))
+
+
+        def _parse_last_minute_days(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        last_minute_days = _parse_last_minute_days(d.pop("lastMinuteDays", UNSET))
+
+
+        def _parse_early_bird_discount(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        early_bird_discount = _parse_early_bird_discount(d.pop("earlyBirdDiscount", UNSET))
+
+
+        def _parse_early_bird_days(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        early_bird_days = _parse_early_bird_days(d.pop("earlyBirdDays", UNSET))
+
+
         def _parse_guests_included(data: object) -> int | None | Unset:
             if data is None:
                 return data
@@ -245,6 +328,10 @@ class ListingContentUpdateRequestPricing:
             security_deposit=security_deposit,
             weekly_discount=weekly_discount,
             monthly_discount=monthly_discount,
+            last_minute_discount=last_minute_discount,
+            last_minute_days=last_minute_days,
+            early_bird_discount=early_bird_discount,
+            early_bird_days=early_bird_days,
             guests_included=guests_included,
             currency=currency,
         )
