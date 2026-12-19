@@ -155,7 +155,12 @@ def sync_detailed(
 ) -> Response[Error | GetVrboListingRatesResponse200]:
     """ Get the Vrbo rates and stay discounts
 
-     Per night over a date range: the nightly rate, its weekday, the weekly (7–27 nights) and monthly
+     **Deprecated** — use `GET /v1/listings/{id}/base-rates`, which does the same for every channel. This
+    endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#vrbo-rates). It is removed only once no
+    one calls it.
+
+    Per night over a date range: the nightly rate, its weekday, the weekly (7–27 nights) and monthly
     (28+ nights) discounts and the minimum stay. Vrbo offers only these two stay discounts, saved per
     night with the weekday prices.
 
@@ -205,7 +210,12 @@ def sync(
 ) -> Error | GetVrboListingRatesResponse200 | None:
     """ Get the Vrbo rates and stay discounts
 
-     Per night over a date range: the nightly rate, its weekday, the weekly (7–27 nights) and monthly
+     **Deprecated** — use `GET /v1/listings/{id}/base-rates`, which does the same for every channel. This
+    endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#vrbo-rates). It is removed only once no
+    one calls it.
+
+    Per night over a date range: the nightly rate, its weekday, the weekly (7–27 nights) and monthly
     (28+ nights) discounts and the minimum stay. Vrbo offers only these two stay discounts, saved per
     night with the weekday prices.
 
@@ -250,7 +260,12 @@ async def asyncio_detailed(
 ) -> Response[Error | GetVrboListingRatesResponse200]:
     """ Get the Vrbo rates and stay discounts
 
-     Per night over a date range: the nightly rate, its weekday, the weekly (7–27 nights) and monthly
+     **Deprecated** — use `GET /v1/listings/{id}/base-rates`, which does the same for every channel. This
+    endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#vrbo-rates). It is removed only once no
+    one calls it.
+
+    Per night over a date range: the nightly rate, its weekday, the weekly (7–27 nights) and monthly
     (28+ nights) discounts and the minimum stay. Vrbo offers only these two stay discounts, saved per
     night with the weekday prices.
 
@@ -300,7 +315,12 @@ async def asyncio(
 ) -> Error | GetVrboListingRatesResponse200 | None:
     """ Get the Vrbo rates and stay discounts
 
-     Per night over a date range: the nightly rate, its weekday, the weekly (7–27 nights) and monthly
+     **Deprecated** — use `GET /v1/listings/{id}/base-rates`, which does the same for every channel. This
+    endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#vrbo-rates). It is removed only once no
+    one calls it.
+
+    Per night over a date range: the nightly rate, its weekday, the weekly (7–27 nights) and monthly
     (28+ nights) discounts and the minimum stay. Vrbo offers only these two stay discounts, saved per
     night with the weekday prices.
 

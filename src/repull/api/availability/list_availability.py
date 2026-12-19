@@ -10,6 +10,7 @@ from ... import errors
 
 from ...models.availability_list import AvailabilityList
 from ...models.error import Error
+from ...models.list_availability_channel import ListAvailabilityChannel
 from ...models.list_availability_include import ListAvailabilityInclude
 from ...models.list_availability_source import ListAvailabilitySource
 from ...types import UNSET, Unset
@@ -29,6 +30,7 @@ def _get_kwargs(
     room_level: bool | Unset = True,
     include: ListAvailabilityInclude | Unset = UNSET,
     hotel_id: str | Unset = UNSET,
+    channel: ListAvailabilityChannel | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -62,6 +64,12 @@ def _get_kwargs(
     params["include"] = json_include
 
     params["hotel_id"] = hotel_id
+
+    json_channel: str | Unset = UNSET
+    if not isinstance(channel, Unset):
+        json_channel = channel.value
+
+    params["channel"] = json_channel
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -126,6 +134,7 @@ def sync_detailed(
     room_level: bool | Unset = True,
     include: ListAvailabilityInclude | Unset = UNSET,
     hotel_id: str | Unset = UNSET,
+    channel: ListAvailabilityChannel | Unset = UNSET,
 
 ) -> Response[AvailabilityList | Error]:
     """ Get availability for several properties
@@ -146,6 +155,7 @@ def sync_detailed(
         room_level (bool | Unset):  Default: True.
         include (ListAvailabilityInclude | Unset):
         hotel_id (str | Unset):
+        channel (ListAvailabilityChannel | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -165,6 +175,7 @@ source=source,
 room_level=room_level,
 include=include,
 hotel_id=hotel_id,
+channel=channel,
 
     )
 
@@ -185,6 +196,7 @@ def sync(
     room_level: bool | Unset = True,
     include: ListAvailabilityInclude | Unset = UNSET,
     hotel_id: str | Unset = UNSET,
+    channel: ListAvailabilityChannel | Unset = UNSET,
 
 ) -> AvailabilityList | Error | None:
     """ Get availability for several properties
@@ -205,6 +217,7 @@ def sync(
         room_level (bool | Unset):  Default: True.
         include (ListAvailabilityInclude | Unset):
         hotel_id (str | Unset):
+        channel (ListAvailabilityChannel | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -225,6 +238,7 @@ source=source,
 room_level=room_level,
 include=include,
 hotel_id=hotel_id,
+channel=channel,
 
     ).parsed
 
@@ -239,6 +253,7 @@ async def asyncio_detailed(
     room_level: bool | Unset = True,
     include: ListAvailabilityInclude | Unset = UNSET,
     hotel_id: str | Unset = UNSET,
+    channel: ListAvailabilityChannel | Unset = UNSET,
 
 ) -> Response[AvailabilityList | Error]:
     """ Get availability for several properties
@@ -259,6 +274,7 @@ async def asyncio_detailed(
         room_level (bool | Unset):  Default: True.
         include (ListAvailabilityInclude | Unset):
         hotel_id (str | Unset):
+        channel (ListAvailabilityChannel | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -278,6 +294,7 @@ source=source,
 room_level=room_level,
 include=include,
 hotel_id=hotel_id,
+channel=channel,
 
     )
 
@@ -298,6 +315,7 @@ async def asyncio(
     room_level: bool | Unset = True,
     include: ListAvailabilityInclude | Unset = UNSET,
     hotel_id: str | Unset = UNSET,
+    channel: ListAvailabilityChannel | Unset = UNSET,
 
 ) -> AvailabilityList | Error | None:
     """ Get availability for several properties
@@ -318,6 +336,7 @@ async def asyncio(
         room_level (bool | Unset):  Default: True.
         include (ListAvailabilityInclude | Unset):
         hotel_id (str | Unset):
+        channel (ListAvailabilityChannel | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -338,5 +357,6 @@ source=source,
 room_level=room_level,
 include=include,
 hotel_id=hotel_id,
+channel=channel,
 
     )).parsed

@@ -127,7 +127,12 @@ def sync_detailed(
 ) -> Response[Error | UpdateVrboListingAvailabilityResponse202]:
     r""" Update the Vrbo calendar
 
-     Write nights to Vrbo only — the counterpart of `PUT /v1/channels/airbnb/listings/{id}/availability`
+     **Deprecated** — use `PUT /v1/availability/{id} with `channels: [\"vrbo\"]``, which does the same
+    for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a
+    `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#vrbo-
+    availability). It is removed only once no one calls it.
+
+    Write nights to Vrbo only — the counterpart of `PUT /v1/channels/airbnb/listings/{id}/availability`
     with `type: \"calendar\"`, with its operation fields: `daily_price`, `availability`, `min_nights`,
     `closed_to_arrival`, `closed_to_departure`.
 
@@ -178,7 +183,12 @@ def sync(
 ) -> Error | UpdateVrboListingAvailabilityResponse202 | None:
     r""" Update the Vrbo calendar
 
-     Write nights to Vrbo only — the counterpart of `PUT /v1/channels/airbnb/listings/{id}/availability`
+     **Deprecated** — use `PUT /v1/availability/{id} with `channels: [\"vrbo\"]``, which does the same
+    for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a
+    `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#vrbo-
+    availability). It is removed only once no one calls it.
+
+    Write nights to Vrbo only — the counterpart of `PUT /v1/channels/airbnb/listings/{id}/availability`
     with `type: \"calendar\"`, with its operation fields: `daily_price`, `availability`, `min_nights`,
     `closed_to_arrival`, `closed_to_departure`.
 
@@ -224,7 +234,12 @@ async def asyncio_detailed(
 ) -> Response[Error | UpdateVrboListingAvailabilityResponse202]:
     r""" Update the Vrbo calendar
 
-     Write nights to Vrbo only — the counterpart of `PUT /v1/channels/airbnb/listings/{id}/availability`
+     **Deprecated** — use `PUT /v1/availability/{id} with `channels: [\"vrbo\"]``, which does the same
+    for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a
+    `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#vrbo-
+    availability). It is removed only once no one calls it.
+
+    Write nights to Vrbo only — the counterpart of `PUT /v1/channels/airbnb/listings/{id}/availability`
     with `type: \"calendar\"`, with its operation fields: `daily_price`, `availability`, `min_nights`,
     `closed_to_arrival`, `closed_to_departure`.
 
@@ -275,7 +290,12 @@ async def asyncio(
 ) -> Error | UpdateVrboListingAvailabilityResponse202 | None:
     r""" Update the Vrbo calendar
 
-     Write nights to Vrbo only — the counterpart of `PUT /v1/channels/airbnb/listings/{id}/availability`
+     **Deprecated** — use `PUT /v1/availability/{id} with `channels: [\"vrbo\"]``, which does the same
+    for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a
+    `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#vrbo-
+    availability). It is removed only once no one calls it.
+
+    Write nights to Vrbo only — the counterpart of `PUT /v1/channels/airbnb/listings/{id}/availability`
     with `type: \"calendar\"`, with its operation fields: `daily_price`, `availability`, `min_nights`,
     `closed_to_arrival`, `closed_to_departure`.
 

@@ -10,9 +10,11 @@ from ... import errors
 
 from ...models.channel_availability import ChannelAvailability
 from ...models.error import Error
+from ...models.get_availability_channel import GetAvailabilityChannel
 from ...models.get_availability_include import GetAvailabilityInclude
 from ...models.get_availability_source import GetAvailabilitySource
 from ...models.property_availability import PropertyAvailability
+from ...models.vrbo_channel_availability import VrboChannelAvailability
 from ...types import UNSET, Unset
 from dateutil.parser import isoparse
 from typing import cast
@@ -29,6 +31,8 @@ def _get_kwargs(
     source: GetAvailabilitySource | Unset = GetAvailabilitySource.STORED,
     room_level: bool | Unset = True,
     include: GetAvailabilityInclude | Unset = UNSET,
+    channel: GetAvailabilityChannel | Unset = UNSET,
+    vrbo_listing_number: str | Unset = UNSET,
     hotel_id: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -60,6 +64,14 @@ def _get_kwargs(
 
     params["include"] = json_include
 
+    json_channel: str | Unset = UNSET
+    if not isinstance(channel, Unset):
+        json_channel = channel.value
+
+    params["channel"] = json_channel
+
+    params["vrboListingNumber"] = vrbo_listing_number
+
     params["hotel_id"] = hotel_id
 
 
@@ -77,9 +89,9 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> ChannelAvailability | PropertyAvailability | Error | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> ChannelAvailability | PropertyAvailability | VrboChannelAvailability | Error | None:
     if response.status_code == 200:
-        def _parse_response_200(data: object) -> ChannelAvailability | PropertyAvailability:
+        def _parse_response_200(data: object) -> ChannelAvailability | PropertyAvailability | VrboChannelAvailability:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
@@ -90,13 +102,23 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
                 return response_200_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                response_200_type_1 = ChannelAvailability.from_dict(data)
+
+
+
+                return response_200_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
             if not isinstance(data, dict):
                 raise TypeError()
-            response_200_type_1 = ChannelAvailability.from_dict(data)
+            response_200_type_2 = VrboChannelAvailability.from_dict(data)
 
 
 
-            return response_200_type_1
+            return response_200_type_2
 
         response_200 = _parse_response_200(response.json())
 
@@ -129,7 +151,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[ChannelAvailability | PropertyAvailability | Error]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[ChannelAvailability | PropertyAvailability | VrboChannelAvailability | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -148,9 +170,11 @@ def sync_detailed(
     source: GetAvailabilitySource | Unset = GetAvailabilitySource.STORED,
     room_level: bool | Unset = True,
     include: GetAvailabilityInclude | Unset = UNSET,
+    channel: GetAvailabilityChannel | Unset = UNSET,
+    vrbo_listing_number: str | Unset = UNSET,
     hotel_id: str | Unset = UNSET,
 
-) -> Response[ChannelAvailability | PropertyAvailability | Error]:
+) -> Response[ChannelAvailability | PropertyAvailability | VrboChannelAvailability | Error]:
     """ Get property availability
 
      Channel-agnostic day-by-day availability calendar for a property over a date window. Returns a thin
@@ -195,6 +219,13 @@ def sync_detailed(
     channel_source_not_available`, naming `POST /v1/channels/booking/listings/map`. For several listings
     (a whole Booking.com property in one Booking.com call) use `GET /v1/availability?listing_ids=…`.
 
+    On a **Vrbo** listing `source=channel` reads Vrbo's calendar live — the read `GET
+    /v1/channels/vrbo/listings/{id}/availability` makes, one Vrbo read for the window: each day has the
+    fields above (`maxNights` is always `null`, Vrbo has none) plus `availabilityType`, `blockedBy`
+    (`reservation`, `block`, `ical`) and `reservationRef`. When Vrbo does not return the bookings and
+    blocks, `available` is `null` and `warning` says so. `include=channel_data` adds Vrbo's answer. A
+    listing on Booking.com and Vrbo needs `channel=booking` or `channel=vrbo` (`422 ambiguous_channel`).
+
     Args:
         property_id (int):
         from_ (datetime.date):
@@ -203,6 +234,8 @@ def sync_detailed(
         source (GetAvailabilitySource | Unset):  Default: GetAvailabilitySource.STORED.
         room_level (bool | Unset):  Default: True.
         include (GetAvailabilityInclude | Unset):
+        channel (GetAvailabilityChannel | Unset):
+        vrbo_listing_number (str | Unset):
         hotel_id (str | Unset):
 
     Raises:
@@ -210,7 +243,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ChannelAvailability | PropertyAvailability | Error]
+        Response[ChannelAvailability | PropertyAvailability | VrboChannelAvailability | Error]
      """
 
 
@@ -222,6 +255,8 @@ number_of_days=number_of_days,
 source=source,
 room_level=room_level,
 include=include,
+channel=channel,
+vrbo_listing_number=vrbo_listing_number,
 hotel_id=hotel_id,
 
     )
@@ -242,9 +277,11 @@ def sync(
     source: GetAvailabilitySource | Unset = GetAvailabilitySource.STORED,
     room_level: bool | Unset = True,
     include: GetAvailabilityInclude | Unset = UNSET,
+    channel: GetAvailabilityChannel | Unset = UNSET,
+    vrbo_listing_number: str | Unset = UNSET,
     hotel_id: str | Unset = UNSET,
 
-) -> ChannelAvailability | PropertyAvailability | Error | None:
+) -> ChannelAvailability | PropertyAvailability | VrboChannelAvailability | Error | None:
     """ Get property availability
 
      Channel-agnostic day-by-day availability calendar for a property over a date window. Returns a thin
@@ -289,6 +326,13 @@ def sync(
     channel_source_not_available`, naming `POST /v1/channels/booking/listings/map`. For several listings
     (a whole Booking.com property in one Booking.com call) use `GET /v1/availability?listing_ids=…`.
 
+    On a **Vrbo** listing `source=channel` reads Vrbo's calendar live — the read `GET
+    /v1/channels/vrbo/listings/{id}/availability` makes, one Vrbo read for the window: each day has the
+    fields above (`maxNights` is always `null`, Vrbo has none) plus `availabilityType`, `blockedBy`
+    (`reservation`, `block`, `ical`) and `reservationRef`. When Vrbo does not return the bookings and
+    blocks, `available` is `null` and `warning` says so. `include=channel_data` adds Vrbo's answer. A
+    listing on Booking.com and Vrbo needs `channel=booking` or `channel=vrbo` (`422 ambiguous_channel`).
+
     Args:
         property_id (int):
         from_ (datetime.date):
@@ -297,6 +341,8 @@ def sync(
         source (GetAvailabilitySource | Unset):  Default: GetAvailabilitySource.STORED.
         room_level (bool | Unset):  Default: True.
         include (GetAvailabilityInclude | Unset):
+        channel (GetAvailabilityChannel | Unset):
+        vrbo_listing_number (str | Unset):
         hotel_id (str | Unset):
 
     Raises:
@@ -304,7 +350,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ChannelAvailability | PropertyAvailability | Error
+        ChannelAvailability | PropertyAvailability | VrboChannelAvailability | Error
      """
 
 
@@ -317,6 +363,8 @@ number_of_days=number_of_days,
 source=source,
 room_level=room_level,
 include=include,
+channel=channel,
+vrbo_listing_number=vrbo_listing_number,
 hotel_id=hotel_id,
 
     ).parsed
@@ -331,9 +379,11 @@ async def asyncio_detailed(
     source: GetAvailabilitySource | Unset = GetAvailabilitySource.STORED,
     room_level: bool | Unset = True,
     include: GetAvailabilityInclude | Unset = UNSET,
+    channel: GetAvailabilityChannel | Unset = UNSET,
+    vrbo_listing_number: str | Unset = UNSET,
     hotel_id: str | Unset = UNSET,
 
-) -> Response[ChannelAvailability | PropertyAvailability | Error]:
+) -> Response[ChannelAvailability | PropertyAvailability | VrboChannelAvailability | Error]:
     """ Get property availability
 
      Channel-agnostic day-by-day availability calendar for a property over a date window. Returns a thin
@@ -378,6 +428,13 @@ async def asyncio_detailed(
     channel_source_not_available`, naming `POST /v1/channels/booking/listings/map`. For several listings
     (a whole Booking.com property in one Booking.com call) use `GET /v1/availability?listing_ids=…`.
 
+    On a **Vrbo** listing `source=channel` reads Vrbo's calendar live — the read `GET
+    /v1/channels/vrbo/listings/{id}/availability` makes, one Vrbo read for the window: each day has the
+    fields above (`maxNights` is always `null`, Vrbo has none) plus `availabilityType`, `blockedBy`
+    (`reservation`, `block`, `ical`) and `reservationRef`. When Vrbo does not return the bookings and
+    blocks, `available` is `null` and `warning` says so. `include=channel_data` adds Vrbo's answer. A
+    listing on Booking.com and Vrbo needs `channel=booking` or `channel=vrbo` (`422 ambiguous_channel`).
+
     Args:
         property_id (int):
         from_ (datetime.date):
@@ -386,6 +443,8 @@ async def asyncio_detailed(
         source (GetAvailabilitySource | Unset):  Default: GetAvailabilitySource.STORED.
         room_level (bool | Unset):  Default: True.
         include (GetAvailabilityInclude | Unset):
+        channel (GetAvailabilityChannel | Unset):
+        vrbo_listing_number (str | Unset):
         hotel_id (str | Unset):
 
     Raises:
@@ -393,7 +452,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ChannelAvailability | PropertyAvailability | Error]
+        Response[ChannelAvailability | PropertyAvailability | VrboChannelAvailability | Error]
      """
 
 
@@ -405,6 +464,8 @@ number_of_days=number_of_days,
 source=source,
 room_level=room_level,
 include=include,
+channel=channel,
+vrbo_listing_number=vrbo_listing_number,
 hotel_id=hotel_id,
 
     )
@@ -425,9 +486,11 @@ async def asyncio(
     source: GetAvailabilitySource | Unset = GetAvailabilitySource.STORED,
     room_level: bool | Unset = True,
     include: GetAvailabilityInclude | Unset = UNSET,
+    channel: GetAvailabilityChannel | Unset = UNSET,
+    vrbo_listing_number: str | Unset = UNSET,
     hotel_id: str | Unset = UNSET,
 
-) -> ChannelAvailability | PropertyAvailability | Error | None:
+) -> ChannelAvailability | PropertyAvailability | VrboChannelAvailability | Error | None:
     """ Get property availability
 
      Channel-agnostic day-by-day availability calendar for a property over a date window. Returns a thin
@@ -472,6 +535,13 @@ async def asyncio(
     channel_source_not_available`, naming `POST /v1/channels/booking/listings/map`. For several listings
     (a whole Booking.com property in one Booking.com call) use `GET /v1/availability?listing_ids=…`.
 
+    On a **Vrbo** listing `source=channel` reads Vrbo's calendar live — the read `GET
+    /v1/channels/vrbo/listings/{id}/availability` makes, one Vrbo read for the window: each day has the
+    fields above (`maxNights` is always `null`, Vrbo has none) plus `availabilityType`, `blockedBy`
+    (`reservation`, `block`, `ical`) and `reservationRef`. When Vrbo does not return the bookings and
+    blocks, `available` is `null` and `warning` says so. `include=channel_data` adds Vrbo's answer. A
+    listing on Booking.com and Vrbo needs `channel=booking` or `channel=vrbo` (`422 ambiguous_channel`).
+
     Args:
         property_id (int):
         from_ (datetime.date):
@@ -480,6 +550,8 @@ async def asyncio(
         source (GetAvailabilitySource | Unset):  Default: GetAvailabilitySource.STORED.
         room_level (bool | Unset):  Default: True.
         include (GetAvailabilityInclude | Unset):
+        channel (GetAvailabilityChannel | Unset):
+        vrbo_listing_number (str | Unset):
         hotel_id (str | Unset):
 
     Raises:
@@ -487,7 +559,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ChannelAvailability | PropertyAvailability | Error
+        ChannelAvailability | PropertyAvailability | VrboChannelAvailability | Error
      """
 
 
@@ -500,6 +572,8 @@ number_of_days=number_of_days,
 source=source,
 room_level=room_level,
 include=include,
+channel=channel,
+vrbo_listing_number=vrbo_listing_number,
 hotel_id=hotel_id,
 
     )).parsed

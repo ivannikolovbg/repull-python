@@ -866,7 +866,11 @@ from .get_airbnb_property_response_200_status_type_2_type_1 import GetAirbnbProp
 from .get_airbnb_property_response_200_status_type_3_type_1 import GetAirbnbPropertyResponse200StatusType3Type1
 from .get_airbnb_thread_response_200 import GetAirbnbThreadResponse200
 from .get_auth_health_response_200 import GetAuthHealthResponse200
+from .get_availability_channel import GetAvailabilityChannel
 from .get_availability_include import GetAvailabilityInclude
+from .get_availability_job_response_200 import GetAvailabilityJobResponse200
+from .get_availability_job_response_200_data import GetAvailabilityJobResponse200Data
+from .get_availability_job_response_200_data_stats_type_0 import GetAvailabilityJobResponse200DataStatsType0
 from .get_availability_source import GetAvailabilitySource
 from .get_billing_include import GetBillingInclude
 from .get_billing_response_200 import GetBillingResponse200
@@ -1048,6 +1052,14 @@ from .get_length_of_stay_discounts_response_200_data_channels_item import GetLen
 from .get_length_of_stay_discounts_response_200_data_channels_item_channel import GetLengthOfStayDiscountsResponse200DataChannelsItemChannel
 from .get_length_of_stay_discounts_response_200_data_channels_item_supported_min_nights_type_0 import GetLengthOfStayDiscountsResponse200DataChannelsItemSupportedMinNightsType0
 from .get_length_of_stay_discounts_response_200_data_discounts_item import GetLengthOfStayDiscountsResponse200DataDiscountsItem
+from .get_listing_base_rates_channel import GetListingBaseRatesChannel
+from .get_listing_base_rates_response_200 import GetListingBaseRatesResponse200
+from .get_listing_base_rates_response_200_data import GetListingBaseRatesResponse200Data
+from .get_listing_base_rates_response_200_data_days_item import GetListingBaseRatesResponse200DataDaysItem
+from .get_listing_base_rates_response_200_data_freshness import GetListingBaseRatesResponse200DataFreshness
+from .get_listing_base_rates_response_200_data_freshness_accounts_item import GetListingBaseRatesResponse200DataFreshnessAccountsItem
+from .get_listing_base_rates_response_200_data_freshness_reason import GetListingBaseRatesResponse200DataFreshnessReason
+from .get_listing_base_rates_response_200_data_freshness_source import GetListingBaseRatesResponse200DataFreshnessSource
 from .get_listing_calendar_settings_response_200 import GetListingCalendarSettingsResponse200
 from .get_listing_calendar_settings_response_200_channel import GetListingCalendarSettingsResponse200Channel
 from .get_listing_calendar_settings_response_200_min_nights_by_weekday_type_0_item import GetListingCalendarSettingsResponse200MinNightsByWeekdayType0Item
@@ -1558,6 +1570,7 @@ from .list_airbnb_thread_messages_response_200_data_item import ListAirbnbThread
 from .list_airbnb_thread_messages_response_200_pagination import ListAirbnbThreadMessagesResponse200Pagination
 from .list_airbnb_transactions_response_200 import ListAirbnbTransactionsResponse200
 from .list_airbnb_transactions_status import ListAirbnbTransactionsStatus
+from .list_availability_channel import ListAvailabilityChannel
 from .list_availability_include import ListAvailabilityInclude
 from .list_availability_source import ListAvailabilitySource
 from .list_booking_properties_status import ListBookingPropertiesStatus
@@ -2978,6 +2991,17 @@ from .update_expedia_listing_room_response_200_expedia import UpdateExpediaListi
 from .update_expedia_listing_room_response_202 import UpdateExpediaListingRoomResponse202
 from .update_expedia_listing_room_response_202_expedia import UpdateExpediaListingRoomResponse202Expedia
 from .update_expedia_listing_room_response_202_status import UpdateExpediaListingRoomResponse202Status
+from .update_listing_base_rates_body import UpdateListingBaseRatesBody
+from .update_listing_base_rates_body_nightly_rates import UpdateListingBaseRatesBodyNightlyRates
+from .update_listing_base_rates_body_weekday_prices import UpdateListingBaseRatesBodyWeekdayPrices
+from .update_listing_base_rates_channel import UpdateListingBaseRatesChannel
+from .update_listing_base_rates_response_200 import UpdateListingBaseRatesResponse200
+from .update_listing_base_rates_response_200_data import UpdateListingBaseRatesResponse200Data
+from .update_listing_base_rates_response_200_data_days_item import UpdateListingBaseRatesResponse200DataDaysItem
+from .update_listing_base_rates_response_200_data_freshness import UpdateListingBaseRatesResponse200DataFreshness
+from .update_listing_base_rates_response_200_data_freshness_accounts_item import UpdateListingBaseRatesResponse200DataFreshnessAccountsItem
+from .update_listing_base_rates_response_200_data_freshness_reason import UpdateListingBaseRatesResponse200DataFreshnessReason
+from .update_listing_base_rates_response_200_data_freshness_source import UpdateListingBaseRatesResponse200DataFreshnessSource
 from .update_listing_calendar_settings_body import UpdateListingCalendarSettingsBody
 from .update_listing_calendar_settings_body_min_nights_by_weekday_item import UpdateListingCalendarSettingsBodyMinNightsByWeekdayItem
 from .update_listing_calendar_settings_response_200 import UpdateListingCalendarSettingsResponse200
@@ -3292,6 +3316,16 @@ from .usage_quota_warning_payload_top_operation_type_0 import UsageQuotaWarningP
 from .verify_tiket_claim_body import VerifyTiketClaimBody
 from .vrbo_calendar_access import VrboCalendarAccess
 from .vrbo_calendar_access_managed_by import VrboCalendarAccessManagedBy
+from .vrbo_calendar_job_queued import VrboCalendarJobQueued
+from .vrbo_calendar_job_queued_data import VrboCalendarJobQueuedData
+from .vrbo_channel_availability import VrboChannelAvailability
+from .vrbo_channel_availability_channel import VrboChannelAvailabilityChannel
+from .vrbo_channel_availability_channel_data import VrboChannelAvailabilityChannelData
+from .vrbo_channel_availability_days_item import VrboChannelAvailabilityDaysItem
+from .vrbo_channel_availability_days_item_availability_type_type_1 import VrboChannelAvailabilityDaysItemAvailabilityTypeType1
+from .vrbo_channel_availability_days_item_availability_type_type_2_type_1 import VrboChannelAvailabilityDaysItemAvailabilityTypeType2Type1
+from .vrbo_channel_availability_days_item_availability_type_type_3_type_1 import VrboChannelAvailabilityDaysItemAvailabilityTypeType3Type1
+from .vrbo_channel_availability_source import VrboChannelAvailabilitySource
 from .vrbo_import_status import VrboImportStatus
 from .vrbo_import_status_access_type import VrboImportStatusAccessType
 from .vrbo_import_status_state import VrboImportStatusState
@@ -3308,6 +3342,9 @@ from .vrbo_login_response_200_phone_options_item import VrboLoginResponse200Phon
 from .vrbo_login_response_200_status import VrboLoginResponse200Status
 from .vrbo_notifications import VrboNotifications
 from .vrbo_notifications_state import VrboNotificationsState
+from .vrbo_only_availability_write import VrboOnlyAvailabilityWrite
+from .vrbo_only_availability_write_channels_item import VrboOnlyAvailabilityWriteChannelsItem
+from .vrbo_only_availability_write_operations_item import VrboOnlyAvailabilityWriteOperationsItem
 from .vrbo_reservation import VrboReservation
 from .vrbo_reservation_action_body import VrboReservationActionBody
 from .vrbo_reservation_action_body_action import VrboReservationActionBodyAction
@@ -4215,7 +4252,11 @@ __all__ = (
     "GetAirbnbPropertyResponse200StatusType3Type1",
     "GetAirbnbThreadResponse200",
     "GetAuthHealthResponse200",
+    "GetAvailabilityChannel",
     "GetAvailabilityInclude",
+    "GetAvailabilityJobResponse200",
+    "GetAvailabilityJobResponse200Data",
+    "GetAvailabilityJobResponse200DataStatsType0",
     "GetAvailabilitySource",
     "GetBillingInclude",
     "GetBillingResponse200",
@@ -4397,6 +4438,14 @@ __all__ = (
     "GetLengthOfStayDiscountsResponse200DataChannelsItemChannel",
     "GetLengthOfStayDiscountsResponse200DataChannelsItemSupportedMinNightsType0",
     "GetLengthOfStayDiscountsResponse200DataDiscountsItem",
+    "GetListingBaseRatesChannel",
+    "GetListingBaseRatesResponse200",
+    "GetListingBaseRatesResponse200Data",
+    "GetListingBaseRatesResponse200DataDaysItem",
+    "GetListingBaseRatesResponse200DataFreshness",
+    "GetListingBaseRatesResponse200DataFreshnessAccountsItem",
+    "GetListingBaseRatesResponse200DataFreshnessReason",
+    "GetListingBaseRatesResponse200DataFreshnessSource",
     "GetListingCalendarSettingsResponse200",
     "GetListingCalendarSettingsResponse200Channel",
     "GetListingCalendarSettingsResponse200MinNightsByWeekdayType0Item",
@@ -4907,6 +4956,7 @@ __all__ = (
     "ListAirbnbThreadMessagesResponse200Pagination",
     "ListAirbnbTransactionsResponse200",
     "ListAirbnbTransactionsStatus",
+    "ListAvailabilityChannel",
     "ListAvailabilityInclude",
     "ListAvailabilitySource",
     "ListBookingPropertiesStatus",
@@ -6327,6 +6377,17 @@ __all__ = (
     "UpdateExpediaListingRoomResponse202",
     "UpdateExpediaListingRoomResponse202Expedia",
     "UpdateExpediaListingRoomResponse202Status",
+    "UpdateListingBaseRatesBody",
+    "UpdateListingBaseRatesBodyNightlyRates",
+    "UpdateListingBaseRatesBodyWeekdayPrices",
+    "UpdateListingBaseRatesChannel",
+    "UpdateListingBaseRatesResponse200",
+    "UpdateListingBaseRatesResponse200Data",
+    "UpdateListingBaseRatesResponse200DataDaysItem",
+    "UpdateListingBaseRatesResponse200DataFreshness",
+    "UpdateListingBaseRatesResponse200DataFreshnessAccountsItem",
+    "UpdateListingBaseRatesResponse200DataFreshnessReason",
+    "UpdateListingBaseRatesResponse200DataFreshnessSource",
     "UpdateListingCalendarSettingsBody",
     "UpdateListingCalendarSettingsBodyMinNightsByWeekdayItem",
     "UpdateListingCalendarSettingsResponse200",
@@ -6641,6 +6702,16 @@ __all__ = (
     "VerifyTiketClaimBody",
     "VrboCalendarAccess",
     "VrboCalendarAccessManagedBy",
+    "VrboCalendarJobQueued",
+    "VrboCalendarJobQueuedData",
+    "VrboChannelAvailability",
+    "VrboChannelAvailabilityChannel",
+    "VrboChannelAvailabilityChannelData",
+    "VrboChannelAvailabilityDaysItem",
+    "VrboChannelAvailabilityDaysItemAvailabilityTypeType1",
+    "VrboChannelAvailabilityDaysItemAvailabilityTypeType2Type1",
+    "VrboChannelAvailabilityDaysItemAvailabilityTypeType3Type1",
+    "VrboChannelAvailabilitySource",
     "VrboImportStatus",
     "VrboImportStatusAccessType",
     "VrboImportStatusState",
@@ -6657,6 +6728,9 @@ __all__ = (
     "VrboLoginResponse200Status",
     "VrboNotifications",
     "VrboNotificationsState",
+    "VrboOnlyAvailabilityWrite",
+    "VrboOnlyAvailabilityWriteChannelsItem",
+    "VrboOnlyAvailabilityWriteOperationsItem",
     "VrboReservation",
     "VrboReservationActionBody",
     "VrboReservationActionBodyAction",

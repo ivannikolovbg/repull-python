@@ -138,7 +138,13 @@ def sync_detailed(
 ) -> Response[Error | GetVrboListingAvailabilityResponse200]:
     """ Get the Vrbo calendar
 
-     The listing's calendar as Vrbo shows it, night by night — the counterpart of `GET
+     **Deprecated** — use `GET /v1/availability/{id}?source=channel (a write job: GET
+    /v1/availability/{id}/jobs/{jobId})`, which does the same for every channel. This endpoint keeps
+    working; every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#vrbo-availability). It is removed only
+    once no one calls it.
+
+    The listing's calendar as Vrbo shows it, night by night — the counterpart of `GET
     /v1/channels/airbnb/listings/{id}/availability`: whether each night is `available`, what holds it
     (`blockedBy`: a `reservation`, a `block` or an imported `ical` calendar, with the booking's
     `reservationRef`), the nightly price, minimum stay and whether guests can arrive or leave that day.
@@ -189,7 +195,13 @@ def sync(
 ) -> Error | GetVrboListingAvailabilityResponse200 | None:
     """ Get the Vrbo calendar
 
-     The listing's calendar as Vrbo shows it, night by night — the counterpart of `GET
+     **Deprecated** — use `GET /v1/availability/{id}?source=channel (a write job: GET
+    /v1/availability/{id}/jobs/{jobId})`, which does the same for every channel. This endpoint keeps
+    working; every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#vrbo-availability). It is removed only
+    once no one calls it.
+
+    The listing's calendar as Vrbo shows it, night by night — the counterpart of `GET
     /v1/channels/airbnb/listings/{id}/availability`: whether each night is `available`, what holds it
     (`blockedBy`: a `reservation`, a `block` or an imported `ical` calendar, with the booking's
     `reservationRef`), the nightly price, minimum stay and whether guests can arrive or leave that day.
@@ -235,7 +247,13 @@ async def asyncio_detailed(
 ) -> Response[Error | GetVrboListingAvailabilityResponse200]:
     """ Get the Vrbo calendar
 
-     The listing's calendar as Vrbo shows it, night by night — the counterpart of `GET
+     **Deprecated** — use `GET /v1/availability/{id}?source=channel (a write job: GET
+    /v1/availability/{id}/jobs/{jobId})`, which does the same for every channel. This endpoint keeps
+    working; every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#vrbo-availability). It is removed only
+    once no one calls it.
+
+    The listing's calendar as Vrbo shows it, night by night — the counterpart of `GET
     /v1/channels/airbnb/listings/{id}/availability`: whether each night is `available`, what holds it
     (`blockedBy`: a `reservation`, a `block` or an imported `ical` calendar, with the booking's
     `reservationRef`), the nightly price, minimum stay and whether guests can arrive or leave that day.
@@ -286,7 +304,13 @@ async def asyncio(
 ) -> Error | GetVrboListingAvailabilityResponse200 | None:
     """ Get the Vrbo calendar
 
-     The listing's calendar as Vrbo shows it, night by night — the counterpart of `GET
+     **Deprecated** — use `GET /v1/availability/{id}?source=channel (a write job: GET
+    /v1/availability/{id}/jobs/{jobId})`, which does the same for every channel. This endpoint keeps
+    working; every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#vrbo-availability). It is removed only
+    once no one calls it.
+
+    The listing's calendar as Vrbo shows it, night by night — the counterpart of `GET
     /v1/channels/airbnb/listings/{id}/availability`: whether each night is `available`, what holds it
     (`blockedBy`: a `reservation`, a `block` or an imported `ical` calendar, with the booking's
     `reservationRef`), the nightly price, minimum stay and whether guests can arrive or leave that day.

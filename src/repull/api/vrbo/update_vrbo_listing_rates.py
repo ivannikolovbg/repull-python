@@ -148,7 +148,12 @@ def sync_detailed(
 ) -> Response[Error | UpdateVrboListingRatesResponse200]:
     r""" Update the Vrbo rates and stay discounts
 
-     Change the rates and stay discounts of the listing's existing Vrbo listing. **Partial:** send only
+     **Deprecated** — use `PUT /v1/listings/{id}/base-rates`, which does the same for every channel. This
+    endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#vrbo-rates). It is removed only once no
+    one calls it.
+
+    Change the rates and stay discounts of the listing's existing Vrbo listing. **Partial:** send only
     the fields to change; a field you leave out is never changed on Vrbo, and a field sent as `null`
     means \"none\" (where the field can be cleared). Fields Vrbo can change but never empty once set are
     refused with `422 invalid_params` when sent empty or `null`, rather than answering OK while Vrbo
@@ -208,7 +213,12 @@ def sync(
 ) -> Error | UpdateVrboListingRatesResponse200 | None:
     r""" Update the Vrbo rates and stay discounts
 
-     Change the rates and stay discounts of the listing's existing Vrbo listing. **Partial:** send only
+     **Deprecated** — use `PUT /v1/listings/{id}/base-rates`, which does the same for every channel. This
+    endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#vrbo-rates). It is removed only once no
+    one calls it.
+
+    Change the rates and stay discounts of the listing's existing Vrbo listing. **Partial:** send only
     the fields to change; a field you leave out is never changed on Vrbo, and a field sent as `null`
     means \"none\" (where the field can be cleared). Fields Vrbo can change but never empty once set are
     refused with `422 invalid_params` when sent empty or `null`, rather than answering OK while Vrbo
@@ -263,7 +273,12 @@ async def asyncio_detailed(
 ) -> Response[Error | UpdateVrboListingRatesResponse200]:
     r""" Update the Vrbo rates and stay discounts
 
-     Change the rates and stay discounts of the listing's existing Vrbo listing. **Partial:** send only
+     **Deprecated** — use `PUT /v1/listings/{id}/base-rates`, which does the same for every channel. This
+    endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#vrbo-rates). It is removed only once no
+    one calls it.
+
+    Change the rates and stay discounts of the listing's existing Vrbo listing. **Partial:** send only
     the fields to change; a field you leave out is never changed on Vrbo, and a field sent as `null`
     means \"none\" (where the field can be cleared). Fields Vrbo can change but never empty once set are
     refused with `422 invalid_params` when sent empty or `null`, rather than answering OK while Vrbo
@@ -323,7 +338,12 @@ async def asyncio(
 ) -> Error | UpdateVrboListingRatesResponse200 | None:
     r""" Update the Vrbo rates and stay discounts
 
-     Change the rates and stay discounts of the listing's existing Vrbo listing. **Partial:** send only
+     **Deprecated** — use `PUT /v1/listings/{id}/base-rates`, which does the same for every channel. This
+    endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#vrbo-rates). It is removed only once no
+    one calls it.
+
+    Change the rates and stay discounts of the listing's existing Vrbo listing. **Partial:** send only
     the fields to change; a field you leave out is never changed on Vrbo, and a field sent as `null`
     means \"none\" (where the field can be cleared). Fields Vrbo can change but never empty once set are
     refused with `422 invalid_params` when sent empty or `null`, rather than answering OK while Vrbo

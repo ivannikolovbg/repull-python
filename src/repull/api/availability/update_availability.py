@@ -15,6 +15,8 @@ from ...models.rate_plan_availability_write_request import RatePlanAvailabilityW
 from ...models.rate_plan_availability_write_result import RatePlanAvailabilityWriteResult
 from ...models.update_availability_airbnb_only_availability_write import UpdateAvailabilityAirbnbOnlyAvailabilityWrite
 from ...models.update_availability_airbnb_only_availability_write_result import UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult
+from ...models.vrbo_calendar_job_queued import VrboCalendarJobQueued
+from ...models.vrbo_only_availability_write import VrboOnlyAvailabilityWrite
 from typing import cast
 
 
@@ -22,7 +24,7 @@ from typing import cast
 def _get_kwargs(
     property_id: int,
     *,
-    body: AvailabilityWriteRequest | RatePlanAvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite,
+    body: AvailabilityWriteRequest | RatePlanAvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite | VrboOnlyAvailabilityWrite,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
@@ -42,6 +44,8 @@ def _get_kwargs(
         _kwargs["json"] = body.to_dict()
     elif isinstance(body, RatePlanAvailabilityWriteRequest):
         _kwargs["json"] = body.to_dict()
+    elif isinstance(body, VrboOnlyAvailabilityWrite):
+        _kwargs["json"] = body.to_dict()
     else:
         _kwargs["json"] = body.to_dict()
 
@@ -54,7 +58,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error | VrboCalendarJobQueued | None:
     if response.status_code == 200:
         def _parse_response_200(data: object) -> AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult:
             try:
@@ -88,6 +92,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         response_200 = _parse_response_200(response.json())
 
         return response_200
+
+    if response.status_code == 202:
+        response_202 = VrboCalendarJobQueued.from_dict(response.json())
+
+
+
+        return response_202
 
     if response.status_code == 401:
         response_401 = Error.from_dict(response.json())
@@ -130,7 +141,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error | VrboCalendarJobQueued]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -143,9 +154,9 @@ def sync_detailed(
     property_id: int,
     *,
     client: AuthenticatedClient | Client,
-    body: AvailabilityWriteRequest | RatePlanAvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite,
+    body: AvailabilityWriteRequest | RatePlanAvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite | VrboOnlyAvailabilityWrite,
 
-) -> Response[AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error]:
+) -> Response[AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error | VrboCalendarJobQueued]:
     r""" Set prices, block or unblock dates
 
      Writes the calendar for one property AND pushes to every connected channel in the same step. A write
@@ -188,17 +199,25 @@ def sync_detailed(
     /v1/availability/batch` with `items[]`. Occupancy rules (derived pricing) are on `PATCH
     /v1/listings/{id}/rate-plans/{ratePlanId}` (`occupancyRules`).
 
+    **Vrbo only (`channels: [\"vrbo\"]`).** Queues the change on Vrbo alone — the write `PUT
+    /v1/channels/vrbo/listings/{id}/availability` makes, with the same Vrbo calendar job: `operations[]`
+    (or one change at the top level), each with `dates` or `startDate` + `endDate` and any of
+    `available`, `price`, `minNights`, `closedToArrival`, `closedToDeparture`. Answers `202` with the
+    `jobId` and a `Location` header: `GET /v1/availability/{propertyId}/jobs/{jobId}`. Repull's calendar
+    is not changed, and its next push for those nights sends its own values again. Weekday prices and
+    stay discounts: `PUT /v1/listings/{id}/base-rates`.
+
     Args:
         property_id (int):
         body (AvailabilityWriteRequest | RatePlanAvailabilityWriteRequest |
-            UpdateAvailabilityAirbnbOnlyAvailabilityWrite):
+            UpdateAvailabilityAirbnbOnlyAvailabilityWrite | VrboOnlyAvailabilityWrite):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error]
+        Response[AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error | VrboCalendarJobQueued]
      """
 
 
@@ -218,9 +237,9 @@ def sync(
     property_id: int,
     *,
     client: AuthenticatedClient | Client,
-    body: AvailabilityWriteRequest | RatePlanAvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite,
+    body: AvailabilityWriteRequest | RatePlanAvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite | VrboOnlyAvailabilityWrite,
 
-) -> AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error | None:
+) -> AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error | VrboCalendarJobQueued | None:
     r""" Set prices, block or unblock dates
 
      Writes the calendar for one property AND pushes to every connected channel in the same step. A write
@@ -263,17 +282,25 @@ def sync(
     /v1/availability/batch` with `items[]`. Occupancy rules (derived pricing) are on `PATCH
     /v1/listings/{id}/rate-plans/{ratePlanId}` (`occupancyRules`).
 
+    **Vrbo only (`channels: [\"vrbo\"]`).** Queues the change on Vrbo alone — the write `PUT
+    /v1/channels/vrbo/listings/{id}/availability` makes, with the same Vrbo calendar job: `operations[]`
+    (or one change at the top level), each with `dates` or `startDate` + `endDate` and any of
+    `available`, `price`, `minNights`, `closedToArrival`, `closedToDeparture`. Answers `202` with the
+    `jobId` and a `Location` header: `GET /v1/availability/{propertyId}/jobs/{jobId}`. Repull's calendar
+    is not changed, and its next push for those nights sends its own values again. Weekday prices and
+    stay discounts: `PUT /v1/listings/{id}/base-rates`.
+
     Args:
         property_id (int):
         body (AvailabilityWriteRequest | RatePlanAvailabilityWriteRequest |
-            UpdateAvailabilityAirbnbOnlyAvailabilityWrite):
+            UpdateAvailabilityAirbnbOnlyAvailabilityWrite | VrboOnlyAvailabilityWrite):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error
+        AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error | VrboCalendarJobQueued
      """
 
 
@@ -288,9 +315,9 @@ async def asyncio_detailed(
     property_id: int,
     *,
     client: AuthenticatedClient | Client,
-    body: AvailabilityWriteRequest | RatePlanAvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite,
+    body: AvailabilityWriteRequest | RatePlanAvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite | VrboOnlyAvailabilityWrite,
 
-) -> Response[AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error]:
+) -> Response[AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error | VrboCalendarJobQueued]:
     r""" Set prices, block or unblock dates
 
      Writes the calendar for one property AND pushes to every connected channel in the same step. A write
@@ -333,17 +360,25 @@ async def asyncio_detailed(
     /v1/availability/batch` with `items[]`. Occupancy rules (derived pricing) are on `PATCH
     /v1/listings/{id}/rate-plans/{ratePlanId}` (`occupancyRules`).
 
+    **Vrbo only (`channels: [\"vrbo\"]`).** Queues the change on Vrbo alone — the write `PUT
+    /v1/channels/vrbo/listings/{id}/availability` makes, with the same Vrbo calendar job: `operations[]`
+    (or one change at the top level), each with `dates` or `startDate` + `endDate` and any of
+    `available`, `price`, `minNights`, `closedToArrival`, `closedToDeparture`. Answers `202` with the
+    `jobId` and a `Location` header: `GET /v1/availability/{propertyId}/jobs/{jobId}`. Repull's calendar
+    is not changed, and its next push for those nights sends its own values again. Weekday prices and
+    stay discounts: `PUT /v1/listings/{id}/base-rates`.
+
     Args:
         property_id (int):
         body (AvailabilityWriteRequest | RatePlanAvailabilityWriteRequest |
-            UpdateAvailabilityAirbnbOnlyAvailabilityWrite):
+            UpdateAvailabilityAirbnbOnlyAvailabilityWrite | VrboOnlyAvailabilityWrite):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error]
+        Response[AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error | VrboCalendarJobQueued]
      """
 
 
@@ -363,9 +398,9 @@ async def asyncio(
     property_id: int,
     *,
     client: AuthenticatedClient | Client,
-    body: AvailabilityWriteRequest | RatePlanAvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite,
+    body: AvailabilityWriteRequest | RatePlanAvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite | VrboOnlyAvailabilityWrite,
 
-) -> AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error | None:
+) -> AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error | VrboCalendarJobQueued | None:
     r""" Set prices, block or unblock dates
 
      Writes the calendar for one property AND pushes to every connected channel in the same step. A write
@@ -408,17 +443,25 @@ async def asyncio(
     /v1/availability/batch` with `items[]`. Occupancy rules (derived pricing) are on `PATCH
     /v1/listings/{id}/rate-plans/{ratePlanId}` (`occupancyRules`).
 
+    **Vrbo only (`channels: [\"vrbo\"]`).** Queues the change on Vrbo alone — the write `PUT
+    /v1/channels/vrbo/listings/{id}/availability` makes, with the same Vrbo calendar job: `operations[]`
+    (or one change at the top level), each with `dates` or `startDate` + `endDate` and any of
+    `available`, `price`, `minNights`, `closedToArrival`, `closedToDeparture`. Answers `202` with the
+    `jobId` and a `Location` header: `GET /v1/availability/{propertyId}/jobs/{jobId}`. Repull's calendar
+    is not changed, and its next push for those nights sends its own values again. Weekday prices and
+    stay discounts: `PUT /v1/listings/{id}/base-rates`.
+
     Args:
         property_id (int):
         body (AvailabilityWriteRequest | RatePlanAvailabilityWriteRequest |
-            UpdateAvailabilityAirbnbOnlyAvailabilityWrite):
+            UpdateAvailabilityAirbnbOnlyAvailabilityWrite | VrboOnlyAvailabilityWrite):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error
+        AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error | VrboCalendarJobQueued
      """
 
 
