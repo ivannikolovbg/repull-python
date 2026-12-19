@@ -68,7 +68,13 @@ def sync_detailed(
 ) -> Response[Any | Error]:
     r""" Get Airbnb availability
 
-     Read the per-day availability calendar for an Airbnb listing. Returns one row per day including
+     **Deprecated** — use `GET /v1/availability/{id} (with dates), or GET /v1/listings/{id}/calendar-
+    settings (without dates)`, which does the same for every channel. This endpoint keeps working; every
+    response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#airbnb-availability). It is removed only
+    once no one calls it.
+
+    Read the per-day availability calendar for an Airbnb listing. Returns one row per day including
     price overrides, min-stay, and blocked status.
 
     The calendar is served from Repull's stored copy, refreshed by the periodic sync. A successful
@@ -115,7 +121,13 @@ def sync(
 ) -> Any | Error | None:
     r""" Get Airbnb availability
 
-     Read the per-day availability calendar for an Airbnb listing. Returns one row per day including
+     **Deprecated** — use `GET /v1/availability/{id} (with dates), or GET /v1/listings/{id}/calendar-
+    settings (without dates)`, which does the same for every channel. This endpoint keeps working; every
+    response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#airbnb-availability). It is removed only
+    once no one calls it.
+
+    Read the per-day availability calendar for an Airbnb listing. Returns one row per day including
     price overrides, min-stay, and blocked status.
 
     The calendar is served from Repull's stored copy, refreshed by the periodic sync. A successful
@@ -157,7 +169,13 @@ async def asyncio_detailed(
 ) -> Response[Any | Error]:
     r""" Get Airbnb availability
 
-     Read the per-day availability calendar for an Airbnb listing. Returns one row per day including
+     **Deprecated** — use `GET /v1/availability/{id} (with dates), or GET /v1/listings/{id}/calendar-
+    settings (without dates)`, which does the same for every channel. This endpoint keeps working; every
+    response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#airbnb-availability). It is removed only
+    once no one calls it.
+
+    Read the per-day availability calendar for an Airbnb listing. Returns one row per day including
     price overrides, min-stay, and blocked status.
 
     The calendar is served from Repull's stored copy, refreshed by the periodic sync. A successful
@@ -204,7 +222,13 @@ async def asyncio(
 ) -> Any | Error | None:
     r""" Get Airbnb availability
 
-     Read the per-day availability calendar for an Airbnb listing. Returns one row per day including
+     **Deprecated** — use `GET /v1/availability/{id} (with dates), or GET /v1/listings/{id}/calendar-
+    settings (without dates)`, which does the same for every channel. This endpoint keeps working; every
+    response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#airbnb-availability). It is removed only
+    once no one calls it.
+
+    Read the per-day availability calendar for an Airbnb listing. Returns one row per day including
     price overrides, min-stay, and blocked status.
 
     The calendar is served from Repull's stored copy, refreshed by the periodic sync. A successful

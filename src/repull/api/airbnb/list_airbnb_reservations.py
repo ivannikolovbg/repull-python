@@ -140,7 +140,13 @@ def sync_detailed(
 ) -> Response[AirbnbReservationListResponse | Error]:
     r""" List Airbnb reservations
 
-     Cursor-paginated list of reservations sourced directly from Airbnb. Use this when you need Airbnb-
+     **Deprecated** — use `GET /v1/reservations?platform=airbnb&include=channel_data (airbnb_listing_id,
+    account, start_date / end_date, status)`, which does the same for every channel. This endpoint keeps
+    working; every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#airbnb-reservations). It is removed only
+    once no one calls it.
+
+    Cursor-paginated list of reservations sourced directly from Airbnb. Use this when you need Airbnb-
     specific fields (guest payout split, cancellation policy snapshot) that the unified
     `/v1/reservations` endpoint flattens away.
 
@@ -230,7 +236,13 @@ def sync(
 ) -> AirbnbReservationListResponse | Error | None:
     r""" List Airbnb reservations
 
-     Cursor-paginated list of reservations sourced directly from Airbnb. Use this when you need Airbnb-
+     **Deprecated** — use `GET /v1/reservations?platform=airbnb&include=channel_data (airbnb_listing_id,
+    account, start_date / end_date, status)`, which does the same for every channel. This endpoint keeps
+    working; every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#airbnb-reservations). It is removed only
+    once no one calls it.
+
+    Cursor-paginated list of reservations sourced directly from Airbnb. Use this when you need Airbnb-
     specific fields (guest payout split, cancellation policy snapshot) that the unified
     `/v1/reservations` endpoint flattens away.
 
@@ -315,7 +327,13 @@ async def asyncio_detailed(
 ) -> Response[AirbnbReservationListResponse | Error]:
     r""" List Airbnb reservations
 
-     Cursor-paginated list of reservations sourced directly from Airbnb. Use this when you need Airbnb-
+     **Deprecated** — use `GET /v1/reservations?platform=airbnb&include=channel_data (airbnb_listing_id,
+    account, start_date / end_date, status)`, which does the same for every channel. This endpoint keeps
+    working; every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#airbnb-reservations). It is removed only
+    once no one calls it.
+
+    Cursor-paginated list of reservations sourced directly from Airbnb. Use this when you need Airbnb-
     specific fields (guest payout split, cancellation policy snapshot) that the unified
     `/v1/reservations` endpoint flattens away.
 
@@ -405,7 +423,13 @@ async def asyncio(
 ) -> AirbnbReservationListResponse | Error | None:
     r""" List Airbnb reservations
 
-     Cursor-paginated list of reservations sourced directly from Airbnb. Use this when you need Airbnb-
+     **Deprecated** — use `GET /v1/reservations?platform=airbnb&include=channel_data (airbnb_listing_id,
+    account, start_date / end_date, status)`, which does the same for every channel. This endpoint keeps
+    working; every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#airbnb-reservations). It is removed only
+    once no one calls it.
+
+    Cursor-paginated list of reservations sourced directly from Airbnb. Use this when you need Airbnb-
     specific fields (guest payout split, cancellation policy snapshot) that the unified
     `/v1/reservations` endpoint flattens away.
 

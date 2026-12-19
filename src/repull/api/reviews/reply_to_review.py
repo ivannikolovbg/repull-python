@@ -72,6 +72,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_404
 
+    if response.status_code == 409:
+        response_409 = Error.from_dict(response.json())
+
+
+
+        return response_409
+
     if response.status_code == 422:
         response_422 = Error.from_dict(response.json())
 
@@ -136,6 +143,23 @@ def sync_detailed(
     naming it (Hostaway today); `GET /v1/connect/{provider}` → `capabilities.pms.reviews.reply` says so
     beforehand. A revoked PMS connection is `403 connection_reauth_required`.
 
+    **Booking.com moderates replies.** Every reply is checked by Booking.com before guests see it. The
+    answer (and `GET /v1/reviews/{id}` from then on) carries `response` as Booking.com holds it and
+    `replyStatus`: `pending` (awaiting Booking.com's approval), `published` (approved) or `rejected`.
+    Repull reads the review back from Booking.com right after the reply is sent, and the review sync
+    keeps `replyStatus` current — no webhook needed. Before sending, Repull reads what Booking.com
+    holds: a review that already has a reply (sent through Repull or straight on the Extranet) is `409
+    already_replied` carrying that reply, `replyStatus` and `replyStatusAt`; a review with a score but
+    no written comment is `422 reply_not_allowed` (Booking.com takes no reply to it). When Booking.com
+    **rejected** the reply, send the edited text with this same call: Repull sends it as an edit through
+    the property's Booking.com Extranet login (Booking.com's Reviews API cannot change a reply), and the
+    review goes back to `pending`. Without an Extranet login for the property the edit is `409
+    reply_edit_unavailable` — edit it in the Booking.com Extranet. Booking.com shows no reason per
+    rejected reply, only its reply guidelines. Booking.com refusing the reply as sent is `422
+    booking_rejected` with Booking.com's own reason in `message` (resending the same text is refused
+    again); Booking.com not completing the request (an outage or timeout on their side) is `502
+    booking_error` — retry with backoff.
+
     To review a guest (Airbnb, Vrbo and Expedia), use `POST /v1/reviews/{id}/guest-review`.
 
     **Inactive listings:** a review of an inactive listing returns `403 listing_inactive` and no reply
@@ -194,6 +218,23 @@ def sync(
     naming it (Hostaway today); `GET /v1/connect/{provider}` → `capabilities.pms.reviews.reply` says so
     beforehand. A revoked PMS connection is `403 connection_reauth_required`.
 
+    **Booking.com moderates replies.** Every reply is checked by Booking.com before guests see it. The
+    answer (and `GET /v1/reviews/{id}` from then on) carries `response` as Booking.com holds it and
+    `replyStatus`: `pending` (awaiting Booking.com's approval), `published` (approved) or `rejected`.
+    Repull reads the review back from Booking.com right after the reply is sent, and the review sync
+    keeps `replyStatus` current — no webhook needed. Before sending, Repull reads what Booking.com
+    holds: a review that already has a reply (sent through Repull or straight on the Extranet) is `409
+    already_replied` carrying that reply, `replyStatus` and `replyStatusAt`; a review with a score but
+    no written comment is `422 reply_not_allowed` (Booking.com takes no reply to it). When Booking.com
+    **rejected** the reply, send the edited text with this same call: Repull sends it as an edit through
+    the property's Booking.com Extranet login (Booking.com's Reviews API cannot change a reply), and the
+    review goes back to `pending`. Without an Extranet login for the property the edit is `409
+    reply_edit_unavailable` — edit it in the Booking.com Extranet. Booking.com shows no reason per
+    rejected reply, only its reply guidelines. Booking.com refusing the reply as sent is `422
+    booking_rejected` with Booking.com's own reason in `message` (resending the same text is refused
+    again); Booking.com not completing the request (an outage or timeout on their side) is `502
+    booking_error` — retry with backoff.
+
     To review a guest (Airbnb, Vrbo and Expedia), use `POST /v1/reviews/{id}/guest-review`.
 
     **Inactive listings:** a review of an inactive listing returns `403 listing_inactive` and no reply
@@ -246,6 +287,23 @@ async def asyncio_detailed(
     pms_rejected` carrying its reason. A PMS whose API has no reply returns `422 pms_write_unsupported`
     naming it (Hostaway today); `GET /v1/connect/{provider}` → `capabilities.pms.reviews.reply` says so
     beforehand. A revoked PMS connection is `403 connection_reauth_required`.
+
+    **Booking.com moderates replies.** Every reply is checked by Booking.com before guests see it. The
+    answer (and `GET /v1/reviews/{id}` from then on) carries `response` as Booking.com holds it and
+    `replyStatus`: `pending` (awaiting Booking.com's approval), `published` (approved) or `rejected`.
+    Repull reads the review back from Booking.com right after the reply is sent, and the review sync
+    keeps `replyStatus` current — no webhook needed. Before sending, Repull reads what Booking.com
+    holds: a review that already has a reply (sent through Repull or straight on the Extranet) is `409
+    already_replied` carrying that reply, `replyStatus` and `replyStatusAt`; a review with a score but
+    no written comment is `422 reply_not_allowed` (Booking.com takes no reply to it). When Booking.com
+    **rejected** the reply, send the edited text with this same call: Repull sends it as an edit through
+    the property's Booking.com Extranet login (Booking.com's Reviews API cannot change a reply), and the
+    review goes back to `pending`. Without an Extranet login for the property the edit is `409
+    reply_edit_unavailable` — edit it in the Booking.com Extranet. Booking.com shows no reason per
+    rejected reply, only its reply guidelines. Booking.com refusing the reply as sent is `422
+    booking_rejected` with Booking.com's own reason in `message` (resending the same text is refused
+    again); Booking.com not completing the request (an outage or timeout on their side) is `502
+    booking_error` — retry with backoff.
 
     To review a guest (Airbnb, Vrbo and Expedia), use `POST /v1/reviews/{id}/guest-review`.
 
@@ -304,6 +362,23 @@ async def asyncio(
     pms_rejected` carrying its reason. A PMS whose API has no reply returns `422 pms_write_unsupported`
     naming it (Hostaway today); `GET /v1/connect/{provider}` → `capabilities.pms.reviews.reply` says so
     beforehand. A revoked PMS connection is `403 connection_reauth_required`.
+
+    **Booking.com moderates replies.** Every reply is checked by Booking.com before guests see it. The
+    answer (and `GET /v1/reviews/{id}` from then on) carries `response` as Booking.com holds it and
+    `replyStatus`: `pending` (awaiting Booking.com's approval), `published` (approved) or `rejected`.
+    Repull reads the review back from Booking.com right after the reply is sent, and the review sync
+    keeps `replyStatus` current — no webhook needed. Before sending, Repull reads what Booking.com
+    holds: a review that already has a reply (sent through Repull or straight on the Extranet) is `409
+    already_replied` carrying that reply, `replyStatus` and `replyStatusAt`; a review with a score but
+    no written comment is `422 reply_not_allowed` (Booking.com takes no reply to it). When Booking.com
+    **rejected** the reply, send the edited text with this same call: Repull sends it as an edit through
+    the property's Booking.com Extranet login (Booking.com's Reviews API cannot change a reply), and the
+    review goes back to `pending`. Without an Extranet login for the property the edit is `409
+    reply_edit_unavailable` — edit it in the Booking.com Extranet. Booking.com shows no reason per
+    rejected reply, only its reply guidelines. Booking.com refusing the reply as sent is `422
+    booking_rejected` with Booking.com's own reason in `message` (resending the same text is refused
+    again); Booking.com not completing the request (an outage or timeout on their side) is `502
+    booking_error` — retry with backoff.
 
     To review a guest (Airbnb, Vrbo and Expedia), use `POST /v1/reviews/{id}/guest-review`.
 

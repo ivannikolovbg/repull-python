@@ -243,6 +243,8 @@ from .auto_map_connection_units_body import AutoMapConnectionUnitsBody
 from .auto_map_connection_units_response_200 import AutoMapConnectionUnitsResponse200
 from .auto_map_connection_units_response_200_results_item import AutoMapConnectionUnitsResponse200ResultsItem
 from .availability_batch_write_request import AvailabilityBatchWriteRequest
+from .availability_list import AvailabilityList
+from .availability_list_errors_item import AvailabilityListErrorsItem
 from .availability_write_request import AvailabilityWriteRequest
 from .availability_write_result import AvailabilityWriteResult
 from .availability_write_result_synced import AvailabilityWriteResultSynced
@@ -429,6 +431,11 @@ from .cancel_reservation_response_200_cancelled_in import CancelReservationRespo
 from .cancel_reservation_response_200_channel_booking import CancelReservationResponse200ChannelBooking
 from .cancel_reservation_response_200_channel_booking_not_released_on_item import CancelReservationResponse200ChannelBookingNotReleasedOnItem
 from .cancel_reservation_response_200_status import CancelReservationResponse200Status
+from .channel_availability import ChannelAvailability
+from .channel_availability_channel import ChannelAvailabilityChannel
+from .channel_availability_channel_data import ChannelAvailabilityChannelData
+from .channel_availability_day import ChannelAvailabilityDay
+from .channel_availability_source import ChannelAvailabilitySource
 from .channel_degraded_event import ChannelDegradedEvent
 from .channel_degraded_event_event import ChannelDegradedEventEvent
 from .channel_degraded_payload import ChannelDegradedPayload
@@ -437,6 +444,7 @@ from .channel_degraded_payload_object_status import ChannelDegradedPayloadObject
 from .channel_market_state_item import ChannelMarketStateItem
 from .channel_market_state_item_channel import ChannelMarketStateItemChannel
 from .channel_market_state_item_state import ChannelMarketStateItemState
+from .channel_rate_plan_night import ChannelRatePlanNight
 from .channel_sync_failed_event import ChannelSyncFailedEvent
 from .channel_sync_failed_event_event import ChannelSyncFailedEventEvent
 from .channel_sync_failure_payload import ChannelSyncFailurePayload
@@ -858,6 +866,8 @@ from .get_airbnb_property_response_200_status_type_2_type_1 import GetAirbnbProp
 from .get_airbnb_property_response_200_status_type_3_type_1 import GetAirbnbPropertyResponse200StatusType3Type1
 from .get_airbnb_thread_response_200 import GetAirbnbThreadResponse200
 from .get_auth_health_response_200 import GetAuthHealthResponse200
+from .get_availability_include import GetAvailabilityInclude
+from .get_availability_source import GetAvailabilitySource
 from .get_billing_include import GetBillingInclude
 from .get_billing_response_200 import GetBillingResponse200
 from .get_billing_response_200_billable_type_0 import GetBillingResponse200BillableType0
@@ -1548,6 +1558,8 @@ from .list_airbnb_thread_messages_response_200_data_item import ListAirbnbThread
 from .list_airbnb_thread_messages_response_200_pagination import ListAirbnbThreadMessagesResponse200Pagination
 from .list_airbnb_transactions_response_200 import ListAirbnbTransactionsResponse200
 from .list_airbnb_transactions_status import ListAirbnbTransactionsStatus
+from .list_availability_include import ListAvailabilityInclude
+from .list_availability_source import ListAvailabilitySource
 from .list_booking_properties_status import ListBookingPropertiesStatus
 from .list_booking_reservations_response_200_type_1 import ListBookingReservationsResponse200Type1
 from .list_booking_reservations_type import ListBookingReservationsType
@@ -1933,6 +1945,7 @@ from .migration_report_issues_item import MigrationReportIssuesItem
 from .migration_report_issues_item_severity import MigrationReportIssuesItemSeverity
 from .migration_reservation_ref import MigrationReservationRef
 from .migration_state import MigrationState
+from .occupancy_price import OccupancyPrice
 from .pagination import Pagination
 from .payment_completed_event import PaymentCompletedEvent
 from .payment_completed_event_event import PaymentCompletedEventEvent
@@ -2023,6 +2036,7 @@ from .property_ import Property
 from .property_availability import PropertyAvailability
 from .property_availability_coverage import PropertyAvailabilityCoverage
 from .property_availability_day import PropertyAvailabilityDay
+from .property_availability_stored_window import PropertyAvailabilityStoredWindow
 from .property_availability_unit import PropertyAvailabilityUnit
 from .property_list_response import PropertyListResponse
 from .property_status import PropertyStatus
@@ -2062,6 +2076,21 @@ from .quote import Quote
 from .quote_pricing import QuotePricing
 from .quote_pricing_source import QuotePricingSource
 from .rate_plan import RatePlan
+from .rate_plan_availability_batch_write_request import RatePlanAvailabilityBatchWriteRequest
+from .rate_plan_availability_batch_write_request_items_item import RatePlanAvailabilityBatchWriteRequestItemsItem
+from .rate_plan_availability_batch_write_result import RatePlanAvailabilityBatchWriteResult
+from .rate_plan_availability_batch_write_result_applied import RatePlanAvailabilityBatchWriteResultApplied
+from .rate_plan_availability_batch_write_result_hotels_item import RatePlanAvailabilityBatchWriteResultHotelsItem
+from .rate_plan_availability_batch_write_result_hotels_item_availability import RatePlanAvailabilityBatchWriteResultHotelsItemAvailability
+from .rate_plan_availability_batch_write_result_hotels_item_rates import RatePlanAvailabilityBatchWriteResultHotelsItemRates
+from .rate_plan_availability_batch_write_result_items_item import RatePlanAvailabilityBatchWriteResultItemsItem
+from .rate_plan_availability_write_request import RatePlanAvailabilityWriteRequest
+from .rate_plan_availability_write_request_channels_item import RatePlanAvailabilityWriteRequestChannelsItem
+from .rate_plan_availability_write_result import RatePlanAvailabilityWriteResult
+from .rate_plan_availability_write_result_applied import RatePlanAvailabilityWriteResultApplied
+from .rate_plan_availability_write_result_availability import RatePlanAvailabilityWriteResultAvailability
+from .rate_plan_availability_write_result_channel import RatePlanAvailabilityWriteResultChannel
+from .rate_plan_availability_write_result_rates import RatePlanAvailabilityWriteResultRates
 from .rate_plan_cancellation_policy_type_0 import RatePlanCancellationPolicyType0
 from .rate_plan_cancellation_policy_type_0_code_type_1 import RatePlanCancellationPolicyType0CodeType1
 from .rate_plan_cancellation_policy_type_0_code_type_2_type_1 import RatePlanCancellationPolicyType0CodeType2Type1
@@ -2108,6 +2137,8 @@ from .rate_plan_update_request import RatePlanUpdateRequest
 from .rate_plan_update_request_cancellation_policy import RatePlanUpdateRequestCancellationPolicy
 from .rate_plan_update_request_derived import RatePlanUpdateRequestDerived
 from .rate_plan_update_request_meal_plan import RatePlanUpdateRequestMealPlan
+from .rate_plan_update_request_occupancy_rules import RatePlanUpdateRequestOccupancyRules
+from .rate_plan_update_request_occupancy_rules_occupancies_item import RatePlanUpdateRequestOccupancyRulesOccupanciesItem
 from .rate_plan_update_request_pricing_type import RatePlanUpdateRequestPricingType
 from .reactivate_workspace_response_200 import ReactivateWorkspaceResponse200
 from .reactivate_workspace_response_200_data import ReactivateWorkspaceResponse200Data
@@ -2149,6 +2180,9 @@ from .reply_booking_review_body import ReplyBookingReviewBody
 from .reply_booking_review_response_200 import ReplyBookingReviewResponse200
 from .reply_to_review_body import ReplyToReviewBody
 from .reply_to_review_response_201 import ReplyToReviewResponse201
+from .reply_to_review_response_201_reply_status_type_1 import ReplyToReviewResponse201ReplyStatusType1
+from .reply_to_review_response_201_reply_status_type_2_type_1 import ReplyToReviewResponse201ReplyStatusType2Type1
+from .reply_to_review_response_201_reply_status_type_3_type_1 import ReplyToReviewResponse201ReplyStatusType3Type1
 from .report_guest_misconduct_body import ReportGuestMisconductBody
 from .report_guest_misconduct_body_damage import ReportGuestMisconductBodyDamage
 from .report_guest_misconduct_response_200 import ReportGuestMisconductResponse200
@@ -2346,6 +2380,9 @@ from .review_created_event_event import ReviewCreatedEventEvent
 from .review_created_payload import ReviewCreatedPayload
 from .review_list_response import ReviewListResponse
 from .review_platform import ReviewPlatform
+from .review_reply_status_type_1 import ReviewReplyStatusType1
+from .review_reply_status_type_2_type_1 import ReviewReplyStatusType2Type1
+from .review_reply_status_type_3_type_1 import ReviewReplyStatusType3Type1
 from .review_responded_event import ReviewRespondedEvent
 from .review_responded_event_event import ReviewRespondedEventEvent
 from .review_responded_payload import ReviewRespondedPayload
@@ -3555,6 +3592,8 @@ __all__ = (
     "AutoMapConnectionUnitsResponse200",
     "AutoMapConnectionUnitsResponse200ResultsItem",
     "AvailabilityBatchWriteRequest",
+    "AvailabilityList",
+    "AvailabilityListErrorsItem",
     "AvailabilityWriteRequest",
     "AvailabilityWriteResult",
     "AvailabilityWriteResultSynced",
@@ -3741,6 +3780,11 @@ __all__ = (
     "CancelReservationResponse200ChannelBooking",
     "CancelReservationResponse200ChannelBookingNotReleasedOnItem",
     "CancelReservationResponse200Status",
+    "ChannelAvailability",
+    "ChannelAvailabilityChannel",
+    "ChannelAvailabilityChannelData",
+    "ChannelAvailabilityDay",
+    "ChannelAvailabilitySource",
     "ChannelDegradedEvent",
     "ChannelDegradedEventEvent",
     "ChannelDegradedPayload",
@@ -3749,6 +3793,7 @@ __all__ = (
     "ChannelMarketStateItem",
     "ChannelMarketStateItemChannel",
     "ChannelMarketStateItemState",
+    "ChannelRatePlanNight",
     "ChannelSyncFailedEvent",
     "ChannelSyncFailedEventEvent",
     "ChannelSyncFailurePayload",
@@ -4170,6 +4215,8 @@ __all__ = (
     "GetAirbnbPropertyResponse200StatusType3Type1",
     "GetAirbnbThreadResponse200",
     "GetAuthHealthResponse200",
+    "GetAvailabilityInclude",
+    "GetAvailabilitySource",
     "GetBillingInclude",
     "GetBillingResponse200",
     "GetBillingResponse200BillableType0",
@@ -4860,6 +4907,8 @@ __all__ = (
     "ListAirbnbThreadMessagesResponse200Pagination",
     "ListAirbnbTransactionsResponse200",
     "ListAirbnbTransactionsStatus",
+    "ListAvailabilityInclude",
+    "ListAvailabilitySource",
     "ListBookingPropertiesStatus",
     "ListBookingReservationsResponse200Type1",
     "ListBookingReservationsType",
@@ -5245,6 +5294,7 @@ __all__ = (
     "MigrationReportIssuesItemSeverity",
     "MigrationReservationRef",
     "MigrationState",
+    "OccupancyPrice",
     "Pagination",
     "PaymentCompletedEvent",
     "PaymentCompletedEventEvent",
@@ -5335,6 +5385,7 @@ __all__ = (
     "PropertyAvailability",
     "PropertyAvailabilityCoverage",
     "PropertyAvailabilityDay",
+    "PropertyAvailabilityStoredWindow",
     "PropertyAvailabilityUnit",
     "PropertyListResponse",
     "PropertyStatus",
@@ -5374,6 +5425,21 @@ __all__ = (
     "QuotePricing",
     "QuotePricingSource",
     "RatePlan",
+    "RatePlanAvailabilityBatchWriteRequest",
+    "RatePlanAvailabilityBatchWriteRequestItemsItem",
+    "RatePlanAvailabilityBatchWriteResult",
+    "RatePlanAvailabilityBatchWriteResultApplied",
+    "RatePlanAvailabilityBatchWriteResultHotelsItem",
+    "RatePlanAvailabilityBatchWriteResultHotelsItemAvailability",
+    "RatePlanAvailabilityBatchWriteResultHotelsItemRates",
+    "RatePlanAvailabilityBatchWriteResultItemsItem",
+    "RatePlanAvailabilityWriteRequest",
+    "RatePlanAvailabilityWriteRequestChannelsItem",
+    "RatePlanAvailabilityWriteResult",
+    "RatePlanAvailabilityWriteResultApplied",
+    "RatePlanAvailabilityWriteResultAvailability",
+    "RatePlanAvailabilityWriteResultChannel",
+    "RatePlanAvailabilityWriteResultRates",
     "RatePlanCancellationPolicyType0",
     "RatePlanCancellationPolicyType0CodeType1",
     "RatePlanCancellationPolicyType0CodeType2Type1",
@@ -5420,6 +5486,8 @@ __all__ = (
     "RatePlanUpdateRequestCancellationPolicy",
     "RatePlanUpdateRequestDerived",
     "RatePlanUpdateRequestMealPlan",
+    "RatePlanUpdateRequestOccupancyRules",
+    "RatePlanUpdateRequestOccupancyRulesOccupanciesItem",
     "RatePlanUpdateRequestPricingType",
     "ReactivateWorkspaceResponse200",
     "ReactivateWorkspaceResponse200Data",
@@ -5461,6 +5529,9 @@ __all__ = (
     "ReplyBookingReviewResponse200",
     "ReplyToReviewBody",
     "ReplyToReviewResponse201",
+    "ReplyToReviewResponse201ReplyStatusType1",
+    "ReplyToReviewResponse201ReplyStatusType2Type1",
+    "ReplyToReviewResponse201ReplyStatusType3Type1",
     "ReportGuestMisconductBody",
     "ReportGuestMisconductBodyDamage",
     "ReportGuestMisconductResponse200",
@@ -5658,6 +5729,9 @@ __all__ = (
     "ReviewCreatedPayload",
     "ReviewListResponse",
     "ReviewPlatform",
+    "ReviewReplyStatusType1",
+    "ReviewReplyStatusType2Type1",
+    "ReviewReplyStatusType3Type1",
     "ReviewRespondedEvent",
     "ReviewRespondedEventEvent",
     "ReviewRespondedPayload",

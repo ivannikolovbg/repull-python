@@ -153,6 +153,12 @@ def sync_detailed(
     The calendar plan can't be made derived, unlinked from its room or deactivated: `409
     calendar_plan_protected`.
 
+    **Occupancy rules (Booking.com):** `occupancyRules: { leadingOccupancy, occupancies: [{ persons,
+    additional | percentage, round? }] }`, sent on its own, sets the prices for fewer guests (derived
+    pricing) — the write `PUT /v1/channels/booking/availability` with `type: \"derived-pricing\"` makes.
+    The list replaces the rate plan's rules; `leadingOccupancy` must be the rate plan's `maxPersons`.
+    The answer has `applied` (`verified` when read back) and the rules Booking.com holds.
+
     **Expedia:** the fields of `PUT /v1/channels/expedia/listings/{id}/rates/{ratePlanId}`, and
     `active`.
 
@@ -216,6 +222,12 @@ def sync(
     The calendar plan can't be made derived, unlinked from its room or deactivated: `409
     calendar_plan_protected`.
 
+    **Occupancy rules (Booking.com):** `occupancyRules: { leadingOccupancy, occupancies: [{ persons,
+    additional | percentage, round? }] }`, sent on its own, sets the prices for fewer guests (derived
+    pricing) — the write `PUT /v1/channels/booking/availability` with `type: \"derived-pricing\"` makes.
+    The list replaces the rate plan's rules; `leadingOccupancy` must be the rate plan's `maxPersons`.
+    The answer has `applied` (`verified` when read back) and the rules Booking.com holds.
+
     **Expedia:** the fields of `PUT /v1/channels/expedia/listings/{id}/rates/{ratePlanId}`, and
     `active`.
 
@@ -273,6 +285,12 @@ async def asyncio_detailed(
 
     The calendar plan can't be made derived, unlinked from its room or deactivated: `409
     calendar_plan_protected`.
+
+    **Occupancy rules (Booking.com):** `occupancyRules: { leadingOccupancy, occupancies: [{ persons,
+    additional | percentage, round? }] }`, sent on its own, sets the prices for fewer guests (derived
+    pricing) — the write `PUT /v1/channels/booking/availability` with `type: \"derived-pricing\"` makes.
+    The list replaces the rate plan's rules; `leadingOccupancy` must be the rate plan's `maxPersons`.
+    The answer has `applied` (`verified` when read back) and the rules Booking.com holds.
 
     **Expedia:** the fields of `PUT /v1/channels/expedia/listings/{id}/rates/{ratePlanId}`, and
     `active`.
@@ -336,6 +354,12 @@ async def asyncio(
 
     The calendar plan can't be made derived, unlinked from its room or deactivated: `409
     calendar_plan_protected`.
+
+    **Occupancy rules (Booking.com):** `occupancyRules: { leadingOccupancy, occupancies: [{ persons,
+    additional | percentage, round? }] }`, sent on its own, sets the prices for fewer guests (derived
+    pricing) — the write `PUT /v1/channels/booking/availability` with `type: \"derived-pricing\"` makes.
+    The list replaces the rate plan's rules; `leadingOccupancy` must be the rate plan's `maxPersons`.
+    The answer has `applied` (`verified` when read back) and the rules Booking.com holds.
 
     **Expedia:** the fields of `PUT /v1/channels/expedia/listings/{id}/rates/{ratePlanId}`, and
     `active`.

@@ -8,7 +8,10 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
+from ...models.channel_availability import ChannelAvailability
 from ...models.error import Error
+from ...models.get_availability_include import GetAvailabilityInclude
+from ...models.get_availability_source import GetAvailabilitySource
 from ...models.property_availability import PropertyAvailability
 from ...types import UNSET, Unset
 from dateutil.parser import isoparse
@@ -23,6 +26,10 @@ def _get_kwargs(
     from_: datetime.date,
     to: datetime.date,
     number_of_days: int | Unset = UNSET,
+    source: GetAvailabilitySource | Unset = GetAvailabilitySource.STORED,
+    room_level: bool | Unset = True,
+    include: GetAvailabilityInclude | Unset = UNSET,
+    hotel_id: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -39,6 +46,22 @@ def _get_kwargs(
 
     params["number_of_days"] = number_of_days
 
+    json_source: str | Unset = UNSET
+    if not isinstance(source, Unset):
+        json_source = source.value
+
+    params["source"] = json_source
+
+    params["room_level"] = room_level
+
+    json_include: str | Unset = UNSET
+    if not isinstance(include, Unset):
+        json_include = include.value
+
+    params["include"] = json_include
+
+    params["hotel_id"] = hotel_id
+
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -54,11 +77,28 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | PropertyAvailability | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> ChannelAvailability | PropertyAvailability | Error | None:
     if response.status_code == 200:
-        response_200 = PropertyAvailability.from_dict(response.json())
+        def _parse_response_200(data: object) -> ChannelAvailability | PropertyAvailability:
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                response_200_type_0 = PropertyAvailability.from_dict(data)
 
 
+
+                return response_200_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            if not isinstance(data, dict):
+                raise TypeError()
+            response_200_type_1 = ChannelAvailability.from_dict(data)
+
+
+
+            return response_200_type_1
+
+        response_200 = _parse_response_200(response.json())
 
         return response_200
 
@@ -89,7 +129,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | PropertyAvailability]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[ChannelAvailability | PropertyAvailability | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -105,8 +145,12 @@ def sync_detailed(
     from_: datetime.date,
     to: datetime.date,
     number_of_days: int | Unset = UNSET,
+    source: GetAvailabilitySource | Unset = GetAvailabilitySource.STORED,
+    room_level: bool | Unset = True,
+    include: GetAvailabilityInclude | Unset = UNSET,
+    hotel_id: str | Unset = UNSET,
 
-) -> Response[Error | PropertyAvailability]:
+) -> Response[ChannelAvailability | PropertyAvailability | Error]:
     """ Get property availability
 
      Channel-agnostic day-by-day availability calendar for a property over a date window. Returns a thin
@@ -128,31 +172,45 @@ def sync_detailed(
     not exist or belongs to a different workspace.
 
     Each day carries availability, units left, price, min-nights, `maxNights`, `closedToArrival`,
-    `closedToDeparture`, `availabilityType` (`available`, `booked` or `blocked`) and the night's `notes`
-    — the stored calendar the Airbnb channel read (`GET /v1/channels/airbnb/listings/{id}/availability`)
-    returned, from the same rows. It does not expose Booking.com's per-rate-plan restrictions or the
-    dedicated stop-sell flag; for those per rate plan use the channel routes: `GET`/`PUT
-    /v1/channels/booking/availability` (with the room + rate ids from `GET
-    /v1/channels/booking/properties/{id}/rooms`). To **write** calendar values — price, availability,
-    minimum and maximum stay, closed to arrival and closed to departure — use `PUT
-    /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`), which updates the property
-    calendar and pushes to its connected channels; channel-only settings stay on the channel routes.
+    `closedToDeparture`, `availabilityType` (`available`, `booked` or `blocked`), the night's `notes`
+    and `fullStayRequired`. The response also carries `storedWindow` (the first and last date Repull
+    holds for the property) and, for a property on Airbnb, `dataFreshness` (when its Airbnb calendar was
+    last synced). That is everything the Airbnb channel read (`GET
+    /v1/channels/airbnb/listings/{id}/availability`) returned with dates, from the same rows. To
+    **write** calendar values — price, availability, minimum and maximum stay, closed to arrival and
+    closed to departure — use `PUT /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`),
+    which updates the property calendar and pushes to its connected channels; channel-only settings stay
+    on the channel routes.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
     cannot be read or changed through the API until it is activated.
+
+    **`source=channel`** reads Booking.com live for the listing's room instead of the stored calendar —
+    the read `GET /v1/channels/booking/availability` makes, in one Booking.com call. Each day keeps the
+    fields above and adds `roomsToSell`, `booked` and `rates`: per rate plan `ratePlanId`
+    (`booking:<id>`), `price`, `occupancyPrices`, `closed`, `minNights`, `maxNights`,
+    `minNightsArrival`, `maxNightsArrival`, `closedToArrival`, `closedToDeparture`, `booked`. The read
+    is room level by default; `room_level=false` asks Booking.com per rate plan. `include=channel_data`
+    adds Booking.com's answer as it came. A listing whose Booking.com room is not mapped answers `422
+    channel_source_not_available`, naming `POST /v1/channels/booking/listings/map`. For several listings
+    (a whole Booking.com property in one Booking.com call) use `GET /v1/availability?listing_ids=…`.
 
     Args:
         property_id (int):
         from_ (datetime.date):
         to (datetime.date):
         number_of_days (int | Unset):
+        source (GetAvailabilitySource | Unset):  Default: GetAvailabilitySource.STORED.
+        room_level (bool | Unset):  Default: True.
+        include (GetAvailabilityInclude | Unset):
+        hotel_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | PropertyAvailability]
+        Response[ChannelAvailability | PropertyAvailability | Error]
      """
 
 
@@ -161,6 +219,10 @@ def sync_detailed(
 from_=from_,
 to=to,
 number_of_days=number_of_days,
+source=source,
+room_level=room_level,
+include=include,
+hotel_id=hotel_id,
 
     )
 
@@ -177,8 +239,12 @@ def sync(
     from_: datetime.date,
     to: datetime.date,
     number_of_days: int | Unset = UNSET,
+    source: GetAvailabilitySource | Unset = GetAvailabilitySource.STORED,
+    room_level: bool | Unset = True,
+    include: GetAvailabilityInclude | Unset = UNSET,
+    hotel_id: str | Unset = UNSET,
 
-) -> Error | PropertyAvailability | None:
+) -> ChannelAvailability | PropertyAvailability | Error | None:
     """ Get property availability
 
      Channel-agnostic day-by-day availability calendar for a property over a date window. Returns a thin
@@ -200,31 +266,45 @@ def sync(
     not exist or belongs to a different workspace.
 
     Each day carries availability, units left, price, min-nights, `maxNights`, `closedToArrival`,
-    `closedToDeparture`, `availabilityType` (`available`, `booked` or `blocked`) and the night's `notes`
-    — the stored calendar the Airbnb channel read (`GET /v1/channels/airbnb/listings/{id}/availability`)
-    returned, from the same rows. It does not expose Booking.com's per-rate-plan restrictions or the
-    dedicated stop-sell flag; for those per rate plan use the channel routes: `GET`/`PUT
-    /v1/channels/booking/availability` (with the room + rate ids from `GET
-    /v1/channels/booking/properties/{id}/rooms`). To **write** calendar values — price, availability,
-    minimum and maximum stay, closed to arrival and closed to departure — use `PUT
-    /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`), which updates the property
-    calendar and pushes to its connected channels; channel-only settings stay on the channel routes.
+    `closedToDeparture`, `availabilityType` (`available`, `booked` or `blocked`), the night's `notes`
+    and `fullStayRequired`. The response also carries `storedWindow` (the first and last date Repull
+    holds for the property) and, for a property on Airbnb, `dataFreshness` (when its Airbnb calendar was
+    last synced). That is everything the Airbnb channel read (`GET
+    /v1/channels/airbnb/listings/{id}/availability`) returned with dates, from the same rows. To
+    **write** calendar values — price, availability, minimum and maximum stay, closed to arrival and
+    closed to departure — use `PUT /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`),
+    which updates the property calendar and pushes to its connected channels; channel-only settings stay
+    on the channel routes.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
     cannot be read or changed through the API until it is activated.
+
+    **`source=channel`** reads Booking.com live for the listing's room instead of the stored calendar —
+    the read `GET /v1/channels/booking/availability` makes, in one Booking.com call. Each day keeps the
+    fields above and adds `roomsToSell`, `booked` and `rates`: per rate plan `ratePlanId`
+    (`booking:<id>`), `price`, `occupancyPrices`, `closed`, `minNights`, `maxNights`,
+    `minNightsArrival`, `maxNightsArrival`, `closedToArrival`, `closedToDeparture`, `booked`. The read
+    is room level by default; `room_level=false` asks Booking.com per rate plan. `include=channel_data`
+    adds Booking.com's answer as it came. A listing whose Booking.com room is not mapped answers `422
+    channel_source_not_available`, naming `POST /v1/channels/booking/listings/map`. For several listings
+    (a whole Booking.com property in one Booking.com call) use `GET /v1/availability?listing_ids=…`.
 
     Args:
         property_id (int):
         from_ (datetime.date):
         to (datetime.date):
         number_of_days (int | Unset):
+        source (GetAvailabilitySource | Unset):  Default: GetAvailabilitySource.STORED.
+        room_level (bool | Unset):  Default: True.
+        include (GetAvailabilityInclude | Unset):
+        hotel_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | PropertyAvailability
+        ChannelAvailability | PropertyAvailability | Error
      """
 
 
@@ -234,6 +314,10 @@ client=client,
 from_=from_,
 to=to,
 number_of_days=number_of_days,
+source=source,
+room_level=room_level,
+include=include,
+hotel_id=hotel_id,
 
     ).parsed
 
@@ -244,8 +328,12 @@ async def asyncio_detailed(
     from_: datetime.date,
     to: datetime.date,
     number_of_days: int | Unset = UNSET,
+    source: GetAvailabilitySource | Unset = GetAvailabilitySource.STORED,
+    room_level: bool | Unset = True,
+    include: GetAvailabilityInclude | Unset = UNSET,
+    hotel_id: str | Unset = UNSET,
 
-) -> Response[Error | PropertyAvailability]:
+) -> Response[ChannelAvailability | PropertyAvailability | Error]:
     """ Get property availability
 
      Channel-agnostic day-by-day availability calendar for a property over a date window. Returns a thin
@@ -267,31 +355,45 @@ async def asyncio_detailed(
     not exist or belongs to a different workspace.
 
     Each day carries availability, units left, price, min-nights, `maxNights`, `closedToArrival`,
-    `closedToDeparture`, `availabilityType` (`available`, `booked` or `blocked`) and the night's `notes`
-    — the stored calendar the Airbnb channel read (`GET /v1/channels/airbnb/listings/{id}/availability`)
-    returned, from the same rows. It does not expose Booking.com's per-rate-plan restrictions or the
-    dedicated stop-sell flag; for those per rate plan use the channel routes: `GET`/`PUT
-    /v1/channels/booking/availability` (with the room + rate ids from `GET
-    /v1/channels/booking/properties/{id}/rooms`). To **write** calendar values — price, availability,
-    minimum and maximum stay, closed to arrival and closed to departure — use `PUT
-    /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`), which updates the property
-    calendar and pushes to its connected channels; channel-only settings stay on the channel routes.
+    `closedToDeparture`, `availabilityType` (`available`, `booked` or `blocked`), the night's `notes`
+    and `fullStayRequired`. The response also carries `storedWindow` (the first and last date Repull
+    holds for the property) and, for a property on Airbnb, `dataFreshness` (when its Airbnb calendar was
+    last synced). That is everything the Airbnb channel read (`GET
+    /v1/channels/airbnb/listings/{id}/availability`) returned with dates, from the same rows. To
+    **write** calendar values — price, availability, minimum and maximum stay, closed to arrival and
+    closed to departure — use `PUT /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`),
+    which updates the property calendar and pushes to its connected channels; channel-only settings stay
+    on the channel routes.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
     cannot be read or changed through the API until it is activated.
+
+    **`source=channel`** reads Booking.com live for the listing's room instead of the stored calendar —
+    the read `GET /v1/channels/booking/availability` makes, in one Booking.com call. Each day keeps the
+    fields above and adds `roomsToSell`, `booked` and `rates`: per rate plan `ratePlanId`
+    (`booking:<id>`), `price`, `occupancyPrices`, `closed`, `minNights`, `maxNights`,
+    `minNightsArrival`, `maxNightsArrival`, `closedToArrival`, `closedToDeparture`, `booked`. The read
+    is room level by default; `room_level=false` asks Booking.com per rate plan. `include=channel_data`
+    adds Booking.com's answer as it came. A listing whose Booking.com room is not mapped answers `422
+    channel_source_not_available`, naming `POST /v1/channels/booking/listings/map`. For several listings
+    (a whole Booking.com property in one Booking.com call) use `GET /v1/availability?listing_ids=…`.
 
     Args:
         property_id (int):
         from_ (datetime.date):
         to (datetime.date):
         number_of_days (int | Unset):
+        source (GetAvailabilitySource | Unset):  Default: GetAvailabilitySource.STORED.
+        room_level (bool | Unset):  Default: True.
+        include (GetAvailabilityInclude | Unset):
+        hotel_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | PropertyAvailability]
+        Response[ChannelAvailability | PropertyAvailability | Error]
      """
 
 
@@ -300,6 +402,10 @@ async def asyncio_detailed(
 from_=from_,
 to=to,
 number_of_days=number_of_days,
+source=source,
+room_level=room_level,
+include=include,
+hotel_id=hotel_id,
 
     )
 
@@ -316,8 +422,12 @@ async def asyncio(
     from_: datetime.date,
     to: datetime.date,
     number_of_days: int | Unset = UNSET,
+    source: GetAvailabilitySource | Unset = GetAvailabilitySource.STORED,
+    room_level: bool | Unset = True,
+    include: GetAvailabilityInclude | Unset = UNSET,
+    hotel_id: str | Unset = UNSET,
 
-) -> Error | PropertyAvailability | None:
+) -> ChannelAvailability | PropertyAvailability | Error | None:
     """ Get property availability
 
      Channel-agnostic day-by-day availability calendar for a property over a date window. Returns a thin
@@ -339,31 +449,45 @@ async def asyncio(
     not exist or belongs to a different workspace.
 
     Each day carries availability, units left, price, min-nights, `maxNights`, `closedToArrival`,
-    `closedToDeparture`, `availabilityType` (`available`, `booked` or `blocked`) and the night's `notes`
-    — the stored calendar the Airbnb channel read (`GET /v1/channels/airbnb/listings/{id}/availability`)
-    returned, from the same rows. It does not expose Booking.com's per-rate-plan restrictions or the
-    dedicated stop-sell flag; for those per rate plan use the channel routes: `GET`/`PUT
-    /v1/channels/booking/availability` (with the room + rate ids from `GET
-    /v1/channels/booking/properties/{id}/rooms`). To **write** calendar values — price, availability,
-    minimum and maximum stay, closed to arrival and closed to departure — use `PUT
-    /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`), which updates the property
-    calendar and pushes to its connected channels; channel-only settings stay on the channel routes.
+    `closedToDeparture`, `availabilityType` (`available`, `booked` or `blocked`), the night's `notes`
+    and `fullStayRequired`. The response also carries `storedWindow` (the first and last date Repull
+    holds for the property) and, for a property on Airbnb, `dataFreshness` (when its Airbnb calendar was
+    last synced). That is everything the Airbnb channel read (`GET
+    /v1/channels/airbnb/listings/{id}/availability`) returned with dates, from the same rows. To
+    **write** calendar values — price, availability, minimum and maximum stay, closed to arrival and
+    closed to departure — use `PUT /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`),
+    which updates the property calendar and pushes to its connected channels; channel-only settings stay
+    on the channel routes.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
     cannot be read or changed through the API until it is activated.
+
+    **`source=channel`** reads Booking.com live for the listing's room instead of the stored calendar —
+    the read `GET /v1/channels/booking/availability` makes, in one Booking.com call. Each day keeps the
+    fields above and adds `roomsToSell`, `booked` and `rates`: per rate plan `ratePlanId`
+    (`booking:<id>`), `price`, `occupancyPrices`, `closed`, `minNights`, `maxNights`,
+    `minNightsArrival`, `maxNightsArrival`, `closedToArrival`, `closedToDeparture`, `booked`. The read
+    is room level by default; `room_level=false` asks Booking.com per rate plan. `include=channel_data`
+    adds Booking.com's answer as it came. A listing whose Booking.com room is not mapped answers `422
+    channel_source_not_available`, naming `POST /v1/channels/booking/listings/map`. For several listings
+    (a whole Booking.com property in one Booking.com call) use `GET /v1/availability?listing_ids=…`.
 
     Args:
         property_id (int):
         from_ (datetime.date):
         to (datetime.date):
         number_of_days (int | Unset):
+        source (GetAvailabilitySource | Unset):  Default: GetAvailabilitySource.STORED.
+        room_level (bool | Unset):  Default: True.
+        include (GetAvailabilityInclude | Unset):
+        hotel_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | PropertyAvailability
+        ChannelAvailability | PropertyAvailability | Error
      """
 
 
@@ -373,5 +497,9 @@ client=client,
 from_=from_,
 to=to,
 number_of_days=number_of_days,
+source=source,
+room_level=room_level,
+include=include,
+hotel_id=hotel_id,
 
     )).parsed

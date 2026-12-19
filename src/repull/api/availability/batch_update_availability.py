@@ -11,13 +11,15 @@ from ... import errors
 from ...models.availability_batch_write_request import AvailabilityBatchWriteRequest
 from ...models.availability_write_result import AvailabilityWriteResult
 from ...models.error import Error
+from ...models.rate_plan_availability_batch_write_request import RatePlanAvailabilityBatchWriteRequest
+from ...models.rate_plan_availability_batch_write_result import RatePlanAvailabilityBatchWriteResult
 from typing import cast
 
 
 
 def _get_kwargs(
     *,
-    body: AvailabilityBatchWriteRequest,
+    body: AvailabilityBatchWriteRequest | RatePlanAvailabilityBatchWriteRequest,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
@@ -32,7 +34,12 @@ def _get_kwargs(
         "url": "/v1/availability/batch",
     }
 
-    _kwargs["json"] = body.to_dict()
+    
+    if isinstance(body, AvailabilityBatchWriteRequest):
+        _kwargs["json"] = body.to_dict()
+    else:
+        _kwargs["json"] = body.to_dict()
+
 
 
     headers["Content-Type"] = "application/json"
@@ -42,11 +49,28 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> AvailabilityWriteResult | Error | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> AvailabilityWriteResult | RatePlanAvailabilityBatchWriteResult | Error | None:
     if response.status_code == 200:
-        response_200 = AvailabilityWriteResult.from_dict(response.json())
+        def _parse_response_200(data: object) -> AvailabilityWriteResult | RatePlanAvailabilityBatchWriteResult:
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                response_200_type_0 = AvailabilityWriteResult.from_dict(data)
 
 
+
+                return response_200_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            if not isinstance(data, dict):
+                raise TypeError()
+            response_200_type_1 = RatePlanAvailabilityBatchWriteResult.from_dict(data)
+
+
+
+            return response_200_type_1
+
+        response_200 = _parse_response_200(response.json())
 
         return response_200
 
@@ -91,7 +115,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[AvailabilityWriteResult | Error]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[AvailabilityWriteResult | RatePlanAvailabilityBatchWriteResult | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -103,9 +127,9 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-    body: AvailabilityBatchWriteRequest,
+    body: AvailabilityBatchWriteRequest | RatePlanAvailabilityBatchWriteRequest,
 
-) -> Response[AvailabilityWriteResult | Error]:
+) -> Response[AvailabilityWriteResult | RatePlanAvailabilityBatchWriteResult | Error]:
     r""" Update availability across many properties
 
      Applies ONE settings object across up to 500 properties and pushes the result to every connected
@@ -114,8 +138,15 @@ def sync_detailed(
     Ownership is checked before anything is written: a batch containing a property from another
     workspace is refused as a whole and names the offending ids, rather than being partially applied.
 
-    Per-property *different* values are separate calls — presenting them as one request would be a false
-    claim about atomicity.
+    **Booking.com rate plans, different values per listing: `items[]`.** Instead of `propertyIds`, send
+    `items: [{ propertyId, ratePlanId, dates, … }]` — each item is the body of `PUT
+    /v1/availability/{propertyId}` with `ratePlanId` — plus an optional top-level `verify`. Items are
+    grouped by Booking.com property and each property gets ONE price write and ONE rooms-to-
+    sell/restrictions write, the same Booking.com requests `PUT /v1/channels/booking/availability` sends
+    for the same updates. Every item is checked and resolved before anything is sent; one bad item
+    refuses the batch, named as `items[i]…`. The answer lists each item (`hotelId`, `roomId`, `applied`,
+    and its positions in that property's `rates` / `availability` reports) and each property's reports
+    under `hotels`.
 
     Returns `403 listing_inactive` naming every inactive listing when any listing in the request is
     inactive; nothing is written.
@@ -127,14 +158,14 @@ def sync_detailed(
     /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
 
     Args:
-        body (AvailabilityBatchWriteRequest):
+        body (AvailabilityBatchWriteRequest | RatePlanAvailabilityBatchWriteRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AvailabilityWriteResult | Error]
+        Response[AvailabilityWriteResult | RatePlanAvailabilityBatchWriteResult | Error]
      """
 
 
@@ -152,9 +183,9 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient | Client,
-    body: AvailabilityBatchWriteRequest,
+    body: AvailabilityBatchWriteRequest | RatePlanAvailabilityBatchWriteRequest,
 
-) -> AvailabilityWriteResult | Error | None:
+) -> AvailabilityWriteResult | RatePlanAvailabilityBatchWriteResult | Error | None:
     r""" Update availability across many properties
 
      Applies ONE settings object across up to 500 properties and pushes the result to every connected
@@ -163,8 +194,15 @@ def sync(
     Ownership is checked before anything is written: a batch containing a property from another
     workspace is refused as a whole and names the offending ids, rather than being partially applied.
 
-    Per-property *different* values are separate calls — presenting them as one request would be a false
-    claim about atomicity.
+    **Booking.com rate plans, different values per listing: `items[]`.** Instead of `propertyIds`, send
+    `items: [{ propertyId, ratePlanId, dates, … }]` — each item is the body of `PUT
+    /v1/availability/{propertyId}` with `ratePlanId` — plus an optional top-level `verify`. Items are
+    grouped by Booking.com property and each property gets ONE price write and ONE rooms-to-
+    sell/restrictions write, the same Booking.com requests `PUT /v1/channels/booking/availability` sends
+    for the same updates. Every item is checked and resolved before anything is sent; one bad item
+    refuses the batch, named as `items[i]…`. The answer lists each item (`hotelId`, `roomId`, `applied`,
+    and its positions in that property's `rates` / `availability` reports) and each property's reports
+    under `hotels`.
 
     Returns `403 listing_inactive` naming every inactive listing when any listing in the request is
     inactive; nothing is written.
@@ -176,14 +214,14 @@ def sync(
     /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
 
     Args:
-        body (AvailabilityBatchWriteRequest):
+        body (AvailabilityBatchWriteRequest | RatePlanAvailabilityBatchWriteRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AvailabilityWriteResult | Error
+        AvailabilityWriteResult | RatePlanAvailabilityBatchWriteResult | Error
      """
 
 
@@ -196,9 +234,9 @@ body=body,
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-    body: AvailabilityBatchWriteRequest,
+    body: AvailabilityBatchWriteRequest | RatePlanAvailabilityBatchWriteRequest,
 
-) -> Response[AvailabilityWriteResult | Error]:
+) -> Response[AvailabilityWriteResult | RatePlanAvailabilityBatchWriteResult | Error]:
     r""" Update availability across many properties
 
      Applies ONE settings object across up to 500 properties and pushes the result to every connected
@@ -207,8 +245,15 @@ async def asyncio_detailed(
     Ownership is checked before anything is written: a batch containing a property from another
     workspace is refused as a whole and names the offending ids, rather than being partially applied.
 
-    Per-property *different* values are separate calls — presenting them as one request would be a false
-    claim about atomicity.
+    **Booking.com rate plans, different values per listing: `items[]`.** Instead of `propertyIds`, send
+    `items: [{ propertyId, ratePlanId, dates, … }]` — each item is the body of `PUT
+    /v1/availability/{propertyId}` with `ratePlanId` — plus an optional top-level `verify`. Items are
+    grouped by Booking.com property and each property gets ONE price write and ONE rooms-to-
+    sell/restrictions write, the same Booking.com requests `PUT /v1/channels/booking/availability` sends
+    for the same updates. Every item is checked and resolved before anything is sent; one bad item
+    refuses the batch, named as `items[i]…`. The answer lists each item (`hotelId`, `roomId`, `applied`,
+    and its positions in that property's `rates` / `availability` reports) and each property's reports
+    under `hotels`.
 
     Returns `403 listing_inactive` naming every inactive listing when any listing in the request is
     inactive; nothing is written.
@@ -220,14 +265,14 @@ async def asyncio_detailed(
     /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
 
     Args:
-        body (AvailabilityBatchWriteRequest):
+        body (AvailabilityBatchWriteRequest | RatePlanAvailabilityBatchWriteRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AvailabilityWriteResult | Error]
+        Response[AvailabilityWriteResult | RatePlanAvailabilityBatchWriteResult | Error]
      """
 
 
@@ -245,9 +290,9 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-    body: AvailabilityBatchWriteRequest,
+    body: AvailabilityBatchWriteRequest | RatePlanAvailabilityBatchWriteRequest,
 
-) -> AvailabilityWriteResult | Error | None:
+) -> AvailabilityWriteResult | RatePlanAvailabilityBatchWriteResult | Error | None:
     r""" Update availability across many properties
 
      Applies ONE settings object across up to 500 properties and pushes the result to every connected
@@ -256,8 +301,15 @@ async def asyncio(
     Ownership is checked before anything is written: a batch containing a property from another
     workspace is refused as a whole and names the offending ids, rather than being partially applied.
 
-    Per-property *different* values are separate calls — presenting them as one request would be a false
-    claim about atomicity.
+    **Booking.com rate plans, different values per listing: `items[]`.** Instead of `propertyIds`, send
+    `items: [{ propertyId, ratePlanId, dates, … }]` — each item is the body of `PUT
+    /v1/availability/{propertyId}` with `ratePlanId` — plus an optional top-level `verify`. Items are
+    grouped by Booking.com property and each property gets ONE price write and ONE rooms-to-
+    sell/restrictions write, the same Booking.com requests `PUT /v1/channels/booking/availability` sends
+    for the same updates. Every item is checked and resolved before anything is sent; one bad item
+    refuses the batch, named as `items[i]…`. The answer lists each item (`hotelId`, `roomId`, `applied`,
+    and its positions in that property's `rates` / `availability` reports) and each property's reports
+    under `hotels`.
 
     Returns `403 listing_inactive` naming every inactive listing when any listing in the request is
     inactive; nothing is written.
@@ -269,14 +321,14 @@ async def asyncio(
     /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
 
     Args:
-        body (AvailabilityBatchWriteRequest):
+        body (AvailabilityBatchWriteRequest | RatePlanAvailabilityBatchWriteRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AvailabilityWriteResult | Error
+        AvailabilityWriteResult | RatePlanAvailabilityBatchWriteResult | Error
      """
 
 

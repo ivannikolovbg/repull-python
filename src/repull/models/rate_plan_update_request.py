@@ -16,6 +16,7 @@ from typing import cast
 
 if TYPE_CHECKING:
   from ..models.rate_plan_update_request_derived import RatePlanUpdateRequestDerived
+  from ..models.rate_plan_update_request_occupancy_rules import RatePlanUpdateRequestOccupancyRules
 
 
 
@@ -45,6 +46,11 @@ class RatePlanUpdateRequest:
             confirm (bool | Unset): Required as `true` with a `pricingType` that changes a room-rate: you accept that
                 Booking.com removes its prices. Without it the request is refused with `422 confirmation_required` and nothing
                 is sent.
+            occupancy_rules (RatePlanUpdateRequestOccupancyRules | Unset): Booking.com only, sent on its own (with `verify`
+                and `propertyId` at most): the rate plan's occupancy rules — prices for fewer guests derived from the full-
+                occupancy price. The list REPLACES the rules the rate plan has; `[]` removes them. Read back unless `verify:
+                false`.
+            verify (bool | Unset): With `occupancyRules`: read the rules back off Booking.com. Default: True.
      """
 
     name: str | Unset = UNSET
@@ -57,6 +63,8 @@ class RatePlanUpdateRequest:
     pricing_type: RatePlanUpdateRequestPricingType | Unset = UNSET
     max_occupancy: int | Unset = UNSET
     confirm: bool | Unset = UNSET
+    occupancy_rules: RatePlanUpdateRequestOccupancyRules | Unset = UNSET
+    verify: bool | Unset = True
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -65,6 +73,7 @@ class RatePlanUpdateRequest:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.rate_plan_update_request_derived import RatePlanUpdateRequestDerived
+        from ..models.rate_plan_update_request_occupancy_rules import RatePlanUpdateRequestOccupancyRules
         name = self.name
 
         derived: dict[str, Any] | Unset = UNSET
@@ -100,6 +109,12 @@ class RatePlanUpdateRequest:
 
         confirm = self.confirm
 
+        occupancy_rules: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.occupancy_rules, Unset):
+            occupancy_rules = self.occupancy_rules.to_dict()
+
+        verify = self.verify
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -125,6 +140,10 @@ class RatePlanUpdateRequest:
             field_dict["maxOccupancy"] = max_occupancy
         if confirm is not UNSET:
             field_dict["confirm"] = confirm
+        if occupancy_rules is not UNSET:
+            field_dict["occupancyRules"] = occupancy_rules
+        if verify is not UNSET:
+            field_dict["verify"] = verify
 
         return field_dict
 
@@ -133,6 +152,7 @@ class RatePlanUpdateRequest:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.rate_plan_update_request_derived import RatePlanUpdateRequestDerived
+        from ..models.rate_plan_update_request_occupancy_rules import RatePlanUpdateRequestOccupancyRules
         d = dict(src_dict)
         name = d.pop("name", UNSET)
 
@@ -187,6 +207,18 @@ class RatePlanUpdateRequest:
 
         confirm = d.pop("confirm", UNSET)
 
+        _occupancy_rules = d.pop("occupancyRules", UNSET)
+        occupancy_rules: RatePlanUpdateRequestOccupancyRules | Unset
+        if isinstance(_occupancy_rules,  Unset):
+            occupancy_rules = UNSET
+        else:
+            occupancy_rules = RatePlanUpdateRequestOccupancyRules.from_dict(_occupancy_rules)
+
+
+
+
+        verify = d.pop("verify", UNSET)
+
         rate_plan_update_request = cls(
             name=name,
             derived=derived,
@@ -198,6 +230,8 @@ class RatePlanUpdateRequest:
             pricing_type=pricing_type,
             max_occupancy=max_occupancy,
             confirm=confirm,
+            occupancy_rules=occupancy_rules,
+            verify=verify,
         )
 
 

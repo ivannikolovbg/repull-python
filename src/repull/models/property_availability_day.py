@@ -46,6 +46,8 @@ class PropertyAvailabilityDay:
             availability_type (None | str | Unset): Why the night is or isn't bookable: `available`, `booked` (a reservation
                 holds it) or `blocked` (closed by the host or a rule). Null when not stored. Example: booked.
             notes (None | str | Unset): The host's note on the night (Airbnb calendar notes). Null when none.
+            full_stay_required (bool | Unset): The calendar's full-stay-required flag on this night, as stored (the Airbnb
+                channel read returned it inside `restrictions`). `false` when not set.
             units (list[PropertyAvailabilityUnit] | Unset): Only on a listing with units (a Mews or Cloudbeds room type, a
                 Guesty multi-unit listing): each active unit and whether it is free that night. A unit is taken when a stay is
                 on it, a room block covers it, or (for a unit that is a listing of its own) its own calendar is closed. Ids are
@@ -63,6 +65,7 @@ class PropertyAvailabilityDay:
     closed_to_departure: bool | Unset = UNSET
     availability_type: None | str | Unset = UNSET
     notes: None | str | Unset = UNSET
+    full_stay_required: bool | Unset = UNSET
     units: list[PropertyAvailabilityUnit] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -104,6 +107,8 @@ class PropertyAvailabilityDay:
         else:
             notes = self.notes
 
+        full_stay_required = self.full_stay_required
+
         units: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.units, Unset):
             units = []
@@ -133,6 +138,8 @@ class PropertyAvailabilityDay:
             field_dict["availabilityType"] = availability_type
         if notes is not UNSET:
             field_dict["notes"] = notes
+        if full_stay_required is not UNSET:
+            field_dict["fullStayRequired"] = full_stay_required
         if units is not UNSET:
             field_dict["units"] = units
 
@@ -191,6 +198,8 @@ class PropertyAvailabilityDay:
         notes = _parse_notes(d.pop("notes", UNSET))
 
 
+        full_stay_required = d.pop("fullStayRequired", UNSET)
+
         _units = d.pop("units", UNSET)
         units: list[PropertyAvailabilityUnit] | Unset = UNSET
         if _units is not UNSET:
@@ -214,6 +223,7 @@ class PropertyAvailabilityDay:
             closed_to_departure=closed_to_departure,
             availability_type=availability_type,
             notes=notes,
+            full_stay_required=full_stay_required,
             units=units,
         )
 

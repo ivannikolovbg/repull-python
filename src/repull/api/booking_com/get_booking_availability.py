@@ -144,7 +144,12 @@ def sync_detailed(
 ) -> Response[BookingAvailabilityStateResponse | Error]:
     """ Read current Booking.com rates/availability/restrictions
 
-     **Official Booking.com connection only (raw Booking.com data).** This reads Booking.com's own rates
+     **Deprecated** — use `GET /v1/availability?listing_ids=…&source=channel`, which does the same for
+    every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link`
+    to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#booking-availability).
+    It is removed only once no one calls it.
+
+    **Official Booking.com connection only (raw Booking.com data).** This reads Booking.com's own rates
     and availability API, so it answers only for properties on the official Booking.com connection. To
     read a listing's calendar on any channel and connection type, use `GET
     /v1/availability/{propertyId}`. For a property connected through the Booking.com Extranet login it
@@ -208,7 +213,12 @@ def sync(
 ) -> BookingAvailabilityStateResponse | Error | None:
     """ Read current Booking.com rates/availability/restrictions
 
-     **Official Booking.com connection only (raw Booking.com data).** This reads Booking.com's own rates
+     **Deprecated** — use `GET /v1/availability?listing_ids=…&source=channel`, which does the same for
+    every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link`
+    to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#booking-availability).
+    It is removed only once no one calls it.
+
+    **Official Booking.com connection only (raw Booking.com data).** This reads Booking.com's own rates
     and availability API, so it answers only for properties on the official Booking.com connection. To
     read a listing's calendar on any channel and connection type, use `GET
     /v1/availability/{propertyId}`. For a property connected through the Booking.com Extranet login it
@@ -267,7 +277,12 @@ async def asyncio_detailed(
 ) -> Response[BookingAvailabilityStateResponse | Error]:
     """ Read current Booking.com rates/availability/restrictions
 
-     **Official Booking.com connection only (raw Booking.com data).** This reads Booking.com's own rates
+     **Deprecated** — use `GET /v1/availability?listing_ids=…&source=channel`, which does the same for
+    every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link`
+    to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#booking-availability).
+    It is removed only once no one calls it.
+
+    **Official Booking.com connection only (raw Booking.com data).** This reads Booking.com's own rates
     and availability API, so it answers only for properties on the official Booking.com connection. To
     read a listing's calendar on any channel and connection type, use `GET
     /v1/availability/{propertyId}`. For a property connected through the Booking.com Extranet login it
@@ -331,7 +346,12 @@ async def asyncio(
 ) -> BookingAvailabilityStateResponse | Error | None:
     """ Read current Booking.com rates/availability/restrictions
 
-     **Official Booking.com connection only (raw Booking.com data).** This reads Booking.com's own rates
+     **Deprecated** — use `GET /v1/availability?listing_ids=…&source=channel`, which does the same for
+    every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link`
+    to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#booking-availability).
+    It is removed only once no one calls it.
+
+    **Official Booking.com connection only (raw Booking.com data).** This reads Booking.com's own rates
     and availability API, so it answers only for properties on the official Booking.com connection. To
     read a listing's calendar on any channel and connection type, use `GET
     /v1/availability/{propertyId}`. For a property connected through the Booking.com Extranet login it

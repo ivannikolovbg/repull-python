@@ -8,8 +8,13 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.reply_to_review_response_201_reply_status_type_1 import ReplyToReviewResponse201ReplyStatusType1
+from ..models.reply_to_review_response_201_reply_status_type_2_type_1 import ReplyToReviewResponse201ReplyStatusType2Type1
+from ..models.reply_to_review_response_201_reply_status_type_3_type_1 import ReplyToReviewResponse201ReplyStatusType3Type1
 from ..types import UNSET, Unset
+from dateutil.parser import isoparse
 from typing import cast
+import datetime
 
 
 
@@ -27,7 +32,15 @@ class ReplyToReviewResponse201:
             id (str | Unset):
             platform (str | Unset):
             pms (None | str | Unset): The PMS the reply went through, when the review came from one.
-            response (str | Unset):
+            response (str | Unset): The reply. Booking.com: as Booking.com holds it after the read-back.
+            reply_status (None | ReplyToReviewResponse201ReplyStatusType1 | ReplyToReviewResponse201ReplyStatusType2Type1 |
+                ReplyToReviewResponse201ReplyStatusType3Type1 | Unset): Booking.com: where the reply stands in Booking.com's
+                moderation — `pending` right after sending (Booking.com approves replies before guests see them), `published`
+                once approved. Same field as on `GET /v1/reviews/{id}`, which keeps it current.
+            reply_status_at (datetime.datetime | None | Unset): Booking.com: when Booking.com recorded `replyStatus`
+                (approval time for `published`, send time for `pending`).
+            edited (bool | Unset): Booking.com: `true` when the reply replaced one Booking.com had rejected (sent as an edit
+                through the Extranet login).
             job_id (None | str | Unset): Expedia: the Partner Central job posting the reply.
             status (str | Unset): Expedia: `queued` — the reply is being posted through Partner Central.
      """
@@ -36,6 +49,9 @@ class ReplyToReviewResponse201:
     platform: str | Unset = UNSET
     pms: None | str | Unset = UNSET
     response: str | Unset = UNSET
+    reply_status: None | ReplyToReviewResponse201ReplyStatusType1 | ReplyToReviewResponse201ReplyStatusType2Type1 | ReplyToReviewResponse201ReplyStatusType3Type1 | Unset = UNSET
+    reply_status_at: datetime.datetime | None | Unset = UNSET
+    edited: bool | Unset = UNSET
     job_id: None | str | Unset = UNSET
     status: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -56,6 +72,28 @@ class ReplyToReviewResponse201:
             pms = self.pms
 
         response = self.response
+
+        reply_status: None | str | Unset
+        if isinstance(self.reply_status, Unset):
+            reply_status = UNSET
+        elif isinstance(self.reply_status, ReplyToReviewResponse201ReplyStatusType1):
+            reply_status = self.reply_status.value
+        elif isinstance(self.reply_status, ReplyToReviewResponse201ReplyStatusType2Type1):
+            reply_status = self.reply_status.value
+        elif isinstance(self.reply_status, ReplyToReviewResponse201ReplyStatusType3Type1):
+            reply_status = self.reply_status.value
+        else:
+            reply_status = self.reply_status
+
+        reply_status_at: None | str | Unset
+        if isinstance(self.reply_status_at, Unset):
+            reply_status_at = UNSET
+        elif isinstance(self.reply_status_at, datetime.datetime):
+            reply_status_at = self.reply_status_at.isoformat()
+        else:
+            reply_status_at = self.reply_status_at
+
+        edited = self.edited
 
         job_id: None | str | Unset
         if isinstance(self.job_id, Unset):
@@ -78,6 +116,12 @@ class ReplyToReviewResponse201:
             field_dict["pms"] = pms
         if response is not UNSET:
             field_dict["response"] = response
+        if reply_status is not UNSET:
+            field_dict["replyStatus"] = reply_status
+        if reply_status_at is not UNSET:
+            field_dict["replyStatusAt"] = reply_status_at
+        if edited is not UNSET:
+            field_dict["edited"] = edited
         if job_id is not UNSET:
             field_dict["jobId"] = job_id
         if status is not UNSET:
@@ -106,6 +150,68 @@ class ReplyToReviewResponse201:
 
         response = d.pop("response", UNSET)
 
+        def _parse_reply_status(data: object) -> None | ReplyToReviewResponse201ReplyStatusType1 | ReplyToReviewResponse201ReplyStatusType2Type1 | ReplyToReviewResponse201ReplyStatusType3Type1 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                reply_status_type_1 = ReplyToReviewResponse201ReplyStatusType1(data)
+
+
+
+                return reply_status_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                reply_status_type_2_type_1 = ReplyToReviewResponse201ReplyStatusType2Type1(data)
+
+
+
+                return reply_status_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                reply_status_type_3_type_1 = ReplyToReviewResponse201ReplyStatusType3Type1(data)
+
+
+
+                return reply_status_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ReplyToReviewResponse201ReplyStatusType1 | ReplyToReviewResponse201ReplyStatusType2Type1 | ReplyToReviewResponse201ReplyStatusType3Type1 | Unset, data)
+
+        reply_status = _parse_reply_status(d.pop("replyStatus", UNSET))
+
+
+        def _parse_reply_status_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                reply_status_at_type_0 = isoparse(data)
+
+
+
+                return reply_status_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        reply_status_at = _parse_reply_status_at(d.pop("replyStatusAt", UNSET))
+
+
+        edited = d.pop("edited", UNSET)
+
         def _parse_job_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -123,6 +229,9 @@ class ReplyToReviewResponse201:
             platform=platform,
             pms=pms,
             response=response,
+            reply_status=reply_status,
+            reply_status_at=reply_status_at,
+            edited=edited,
             job_id=job_id,
             status=status,
         )

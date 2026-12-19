@@ -11,6 +11,8 @@ from ... import errors
 from ...models.availability_write_request import AvailabilityWriteRequest
 from ...models.availability_write_result import AvailabilityWriteResult
 from ...models.error import Error
+from ...models.rate_plan_availability_write_request import RatePlanAvailabilityWriteRequest
+from ...models.rate_plan_availability_write_result import RatePlanAvailabilityWriteResult
 from ...models.update_availability_airbnb_only_availability_write import UpdateAvailabilityAirbnbOnlyAvailabilityWrite
 from ...models.update_availability_airbnb_only_availability_write_result import UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult
 from typing import cast
@@ -20,7 +22,7 @@ from typing import cast
 def _get_kwargs(
     property_id: int,
     *,
-    body: AvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite,
+    body: AvailabilityWriteRequest | RatePlanAvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
@@ -38,6 +40,8 @@ def _get_kwargs(
     
     if isinstance(body, AvailabilityWriteRequest):
         _kwargs["json"] = body.to_dict()
+    elif isinstance(body, RatePlanAvailabilityWriteRequest):
+        _kwargs["json"] = body.to_dict()
     else:
         _kwargs["json"] = body.to_dict()
 
@@ -50,9 +54,9 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> AvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error | None:
     if response.status_code == 200:
-        def _parse_response_200(data: object) -> AvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult:
+        def _parse_response_200(data: object) -> AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
@@ -61,6 +65,16 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
 
                 return response_200_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                response_200_type_1 = RatePlanAvailabilityWriteResult.from_dict(data)
+
+
+
+                return response_200_type_1
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             if not isinstance(data, dict):
@@ -116,7 +130,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[AvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -129,9 +143,9 @@ def sync_detailed(
     property_id: int,
     *,
     client: AuthenticatedClient | Client,
-    body: AvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite,
+    body: AvailabilityWriteRequest | RatePlanAvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite,
 
-) -> Response[AvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error]:
+) -> Response[AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error]:
     r""" Set prices, block or unblock dates
 
      Writes the calendar for one property AND pushes to every connected channel in the same step. A write
@@ -161,16 +175,30 @@ def sync_detailed(
     channel-only change, the next calendar push from Repull sends Repull's own values to Airbnb again.
     This replaces `PUT /v1/channels/airbnb/listings/{id}/availability` with `type: \"calendar\"`.
 
+    **One Booking.com rate plan.** With `ratePlanId` (`booking:<id>`) the write goes to that rate plan
+    on Booking.com only — the write `PUT /v1/channels/booking/availability` makes, with the same answer
+    under `rates` and `availability`: `price` or `occupancyPrices`, `minNights`, `maxNights`,
+    `minNightsArrival`, `maxNightsArrival`, the advance booking window `minAdvanceRes` / `maxAdvanceRes`
+    (`\"2D\"`, `\"12H\"`, `\"1D6H\"`, at most `\"360D\"`; `\"0D\"` removes it), `closedToArrival`,
+    `closedToDeparture`, `available` / `closed` (stop-sell), `availableUnits` (rooms to sell),
+    `currency` and `verify` (read back, default `true`). Repull's stored calendar is not changed by it.
+    `occupancyPrices`, `minNightsArrival`, `maxNightsArrival`, `closed`, `currency` and `verify` need
+    `ratePlanId`. A listing whose Booking.com room is not mapped answers `422 booking_room_not_mapped`,
+    naming `POST /v1/channels/booking/listings/map`. Many listings and rate plans in one call: `PATCH
+    /v1/availability/batch` with `items[]`. Occupancy rules (derived pricing) are on `PATCH
+    /v1/listings/{id}/rate-plans/{ratePlanId}` (`occupancyRules`).
+
     Args:
         property_id (int):
-        body (AvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite):
+        body (AvailabilityWriteRequest | RatePlanAvailabilityWriteRequest |
+            UpdateAvailabilityAirbnbOnlyAvailabilityWrite):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error]
+        Response[AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error]
      """
 
 
@@ -190,9 +218,9 @@ def sync(
     property_id: int,
     *,
     client: AuthenticatedClient | Client,
-    body: AvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite,
+    body: AvailabilityWriteRequest | RatePlanAvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite,
 
-) -> AvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error | None:
+) -> AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error | None:
     r""" Set prices, block or unblock dates
 
      Writes the calendar for one property AND pushes to every connected channel in the same step. A write
@@ -222,16 +250,30 @@ def sync(
     channel-only change, the next calendar push from Repull sends Repull's own values to Airbnb again.
     This replaces `PUT /v1/channels/airbnb/listings/{id}/availability` with `type: \"calendar\"`.
 
+    **One Booking.com rate plan.** With `ratePlanId` (`booking:<id>`) the write goes to that rate plan
+    on Booking.com only — the write `PUT /v1/channels/booking/availability` makes, with the same answer
+    under `rates` and `availability`: `price` or `occupancyPrices`, `minNights`, `maxNights`,
+    `minNightsArrival`, `maxNightsArrival`, the advance booking window `minAdvanceRes` / `maxAdvanceRes`
+    (`\"2D\"`, `\"12H\"`, `\"1D6H\"`, at most `\"360D\"`; `\"0D\"` removes it), `closedToArrival`,
+    `closedToDeparture`, `available` / `closed` (stop-sell), `availableUnits` (rooms to sell),
+    `currency` and `verify` (read back, default `true`). Repull's stored calendar is not changed by it.
+    `occupancyPrices`, `minNightsArrival`, `maxNightsArrival`, `closed`, `currency` and `verify` need
+    `ratePlanId`. A listing whose Booking.com room is not mapped answers `422 booking_room_not_mapped`,
+    naming `POST /v1/channels/booking/listings/map`. Many listings and rate plans in one call: `PATCH
+    /v1/availability/batch` with `items[]`. Occupancy rules (derived pricing) are on `PATCH
+    /v1/listings/{id}/rate-plans/{ratePlanId}` (`occupancyRules`).
+
     Args:
         property_id (int):
-        body (AvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite):
+        body (AvailabilityWriteRequest | RatePlanAvailabilityWriteRequest |
+            UpdateAvailabilityAirbnbOnlyAvailabilityWrite):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error
+        AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error
      """
 
 
@@ -246,9 +288,9 @@ async def asyncio_detailed(
     property_id: int,
     *,
     client: AuthenticatedClient | Client,
-    body: AvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite,
+    body: AvailabilityWriteRequest | RatePlanAvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite,
 
-) -> Response[AvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error]:
+) -> Response[AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error]:
     r""" Set prices, block or unblock dates
 
      Writes the calendar for one property AND pushes to every connected channel in the same step. A write
@@ -278,16 +320,30 @@ async def asyncio_detailed(
     channel-only change, the next calendar push from Repull sends Repull's own values to Airbnb again.
     This replaces `PUT /v1/channels/airbnb/listings/{id}/availability` with `type: \"calendar\"`.
 
+    **One Booking.com rate plan.** With `ratePlanId` (`booking:<id>`) the write goes to that rate plan
+    on Booking.com only — the write `PUT /v1/channels/booking/availability` makes, with the same answer
+    under `rates` and `availability`: `price` or `occupancyPrices`, `minNights`, `maxNights`,
+    `minNightsArrival`, `maxNightsArrival`, the advance booking window `minAdvanceRes` / `maxAdvanceRes`
+    (`\"2D\"`, `\"12H\"`, `\"1D6H\"`, at most `\"360D\"`; `\"0D\"` removes it), `closedToArrival`,
+    `closedToDeparture`, `available` / `closed` (stop-sell), `availableUnits` (rooms to sell),
+    `currency` and `verify` (read back, default `true`). Repull's stored calendar is not changed by it.
+    `occupancyPrices`, `minNightsArrival`, `maxNightsArrival`, `closed`, `currency` and `verify` need
+    `ratePlanId`. A listing whose Booking.com room is not mapped answers `422 booking_room_not_mapped`,
+    naming `POST /v1/channels/booking/listings/map`. Many listings and rate plans in one call: `PATCH
+    /v1/availability/batch` with `items[]`. Occupancy rules (derived pricing) are on `PATCH
+    /v1/listings/{id}/rate-plans/{ratePlanId}` (`occupancyRules`).
+
     Args:
         property_id (int):
-        body (AvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite):
+        body (AvailabilityWriteRequest | RatePlanAvailabilityWriteRequest |
+            UpdateAvailabilityAirbnbOnlyAvailabilityWrite):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error]
+        Response[AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error]
      """
 
 
@@ -307,9 +363,9 @@ async def asyncio(
     property_id: int,
     *,
     client: AuthenticatedClient | Client,
-    body: AvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite,
+    body: AvailabilityWriteRequest | RatePlanAvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite,
 
-) -> AvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error | None:
+) -> AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error | None:
     r""" Set prices, block or unblock dates
 
      Writes the calendar for one property AND pushes to every connected channel in the same step. A write
@@ -339,16 +395,30 @@ async def asyncio(
     channel-only change, the next calendar push from Repull sends Repull's own values to Airbnb again.
     This replaces `PUT /v1/channels/airbnb/listings/{id}/availability` with `type: \"calendar\"`.
 
+    **One Booking.com rate plan.** With `ratePlanId` (`booking:<id>`) the write goes to that rate plan
+    on Booking.com only — the write `PUT /v1/channels/booking/availability` makes, with the same answer
+    under `rates` and `availability`: `price` or `occupancyPrices`, `minNights`, `maxNights`,
+    `minNightsArrival`, `maxNightsArrival`, the advance booking window `minAdvanceRes` / `maxAdvanceRes`
+    (`\"2D\"`, `\"12H\"`, `\"1D6H\"`, at most `\"360D\"`; `\"0D\"` removes it), `closedToArrival`,
+    `closedToDeparture`, `available` / `closed` (stop-sell), `availableUnits` (rooms to sell),
+    `currency` and `verify` (read back, default `true`). Repull's stored calendar is not changed by it.
+    `occupancyPrices`, `minNightsArrival`, `maxNightsArrival`, `closed`, `currency` and `verify` need
+    `ratePlanId`. A listing whose Booking.com room is not mapped answers `422 booking_room_not_mapped`,
+    naming `POST /v1/channels/booking/listings/map`. Many listings and rate plans in one call: `PATCH
+    /v1/availability/batch` with `items[]`. Occupancy rules (derived pricing) are on `PATCH
+    /v1/listings/{id}/rate-plans/{ratePlanId}` (`occupancyRules`).
+
     Args:
         property_id (int):
-        body (AvailabilityWriteRequest | UpdateAvailabilityAirbnbOnlyAvailabilityWrite):
+        body (AvailabilityWriteRequest | RatePlanAvailabilityWriteRequest |
+            UpdateAvailabilityAirbnbOnlyAvailabilityWrite):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error
+        AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error
      """
 
 

@@ -9,6 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..models.review_platform import ReviewPlatform
+from ..models.review_reply_status_type_1 import ReviewReplyStatusType1
+from ..models.review_reply_status_type_2_type_1 import ReviewReplyStatusType2Type1
+from ..models.review_reply_status_type_3_type_1 import ReviewReplyStatusType3Type1
 from ..models.review_reviewer_role import ReviewReviewerRole
 from ..types import UNSET, Unset
 from dateutil.parser import isoparse
@@ -70,6 +73,14 @@ class Review:
             is_reviewee_recommended (bool | None | Unset): Did the reviewer recommend the reviewee? Used for guest-side
                 reviews.
             response (None | ReviewResponse | Unset):
+            reply_status (None | ReviewReplyStatusType1 | ReviewReplyStatusType2Type1 | ReviewReplyStatusType3Type1 |
+                Unset): Booking.com: where the reply in `response` stands in Booking.com's moderation — `pending` (sent,
+                awaiting Booking.com's approval; guests do not see it yet), `published` (approved, shown on Booking.com) or
+                `rejected` (Booking.com rejected it; send the edited text with `POST /v1/reviews/{id}/reply`). Booking.com gives
+                no reason per rejected reply. Kept current by the review sync. `null` when there is no reply, or on channels
+                that publish replies without moderation.
+            reply_status_at (datetime.datetime | None | Unset): When Booking.com recorded `replyStatus`: the approval time
+                for `published`, the time the reply was sent for `pending` and `rejected`. `null` when `replyStatus` is.
             submitted_at (datetime.datetime | None | Unset):
             updated_at (datetime.datetime | None | Unset):
             expires_at (datetime.datetime | None | Unset): When the review window closes (Airbnb has a 14-day window after
@@ -96,6 +107,8 @@ class Review:
     private_feedback: None | str | Unset = UNSET
     is_reviewee_recommended: bool | None | Unset = UNSET
     response: None | ReviewResponse | Unset = UNSET
+    reply_status: None | ReviewReplyStatusType1 | ReviewReplyStatusType2Type1 | ReviewReplyStatusType3Type1 | Unset = UNSET
+    reply_status_at: datetime.datetime | None | Unset = UNSET
     submitted_at: datetime.datetime | None | Unset = UNSET
     updated_at: datetime.datetime | None | Unset = UNSET
     expires_at: datetime.datetime | None | Unset = UNSET
@@ -216,6 +229,26 @@ class Review:
         else:
             response = self.response
 
+        reply_status: None | str | Unset
+        if isinstance(self.reply_status, Unset):
+            reply_status = UNSET
+        elif isinstance(self.reply_status, ReviewReplyStatusType1):
+            reply_status = self.reply_status.value
+        elif isinstance(self.reply_status, ReviewReplyStatusType2Type1):
+            reply_status = self.reply_status.value
+        elif isinstance(self.reply_status, ReviewReplyStatusType3Type1):
+            reply_status = self.reply_status.value
+        else:
+            reply_status = self.reply_status
+
+        reply_status_at: None | str | Unset
+        if isinstance(self.reply_status_at, Unset):
+            reply_status_at = UNSET
+        elif isinstance(self.reply_status_at, datetime.datetime):
+            reply_status_at = self.reply_status_at.isoformat()
+        else:
+            reply_status_at = self.reply_status_at
+
         submitted_at: None | str | Unset
         if isinstance(self.submitted_at, Unset):
             submitted_at = UNSET
@@ -289,6 +322,10 @@ class Review:
             field_dict["isRevieweeRecommended"] = is_reviewee_recommended
         if response is not UNSET:
             field_dict["response"] = response
+        if reply_status is not UNSET:
+            field_dict["replyStatus"] = reply_status
+        if reply_status_at is not UNSET:
+            field_dict["replyStatusAt"] = reply_status_at
         if submitted_at is not UNSET:
             field_dict["submittedAt"] = submitted_at
         if updated_at is not UNSET:
@@ -496,6 +533,66 @@ class Review:
         response = _parse_response(d.pop("response", UNSET))
 
 
+        def _parse_reply_status(data: object) -> None | ReviewReplyStatusType1 | ReviewReplyStatusType2Type1 | ReviewReplyStatusType3Type1 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                reply_status_type_1 = ReviewReplyStatusType1(data)
+
+
+
+                return reply_status_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                reply_status_type_2_type_1 = ReviewReplyStatusType2Type1(data)
+
+
+
+                return reply_status_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                reply_status_type_3_type_1 = ReviewReplyStatusType3Type1(data)
+
+
+
+                return reply_status_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ReviewReplyStatusType1 | ReviewReplyStatusType2Type1 | ReviewReplyStatusType3Type1 | Unset, data)
+
+        reply_status = _parse_reply_status(d.pop("replyStatus", UNSET))
+
+
+        def _parse_reply_status_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                reply_status_at_type_0 = isoparse(data)
+
+
+
+                return reply_status_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        reply_status_at = _parse_reply_status_at(d.pop("replyStatusAt", UNSET))
+
+
         def _parse_submitted_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
@@ -587,6 +684,8 @@ class Review:
             private_feedback=private_feedback,
             is_reviewee_recommended=is_reviewee_recommended,
             response=response,
+            reply_status=reply_status,
+            reply_status_at=reply_status_at,
             submitted_at=submitted_at,
             updated_at=updated_at,
             expires_at=expires_at,
