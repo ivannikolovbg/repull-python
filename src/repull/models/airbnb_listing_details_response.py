@@ -42,7 +42,8 @@ class AirbnbListingDetailsResponse:
                 unrelated to the Repull record being active.
             check_in_option (AirbnbListingDetailsResponseCheckInOptionType0 | None | Unset): `{ category, instruction }` —
                 how the guest gets in.
-            listing_nickname (None | str | Unset):
+            listing_nickname (None | str | Unset): The listing's internal name in Airbnb — host-only, never shown to guests.
+                Set it with `PUT …/details` and `listing_nickname`.
             locked_fields (list[str] | Unset): Attributes Airbnb has locked from API updates on this listing, because the
                 host edited them on Airbnb. The host can unlock a field on Airbnb (desktop): Listings → the listing → Listing
                 editor → Settings → Edit preferences → Property management software → “Manage from … app instead”; after that,

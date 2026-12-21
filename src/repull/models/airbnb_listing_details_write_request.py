@@ -27,9 +27,9 @@ T = TypeVar("T", bound="AirbnbListingDetailsWriteRequest")
 
 @_attrs_define
 class AirbnbListingDetailsWriteRequest:
-    """ Update what kind of property this is, when the quiet hours are, how the guest gets in, the house manual, directions
-    or Wi-Fi details. At least one field required. These are among the attributes Airbnb locks on established listings —
-    see `blockedFields` on the response.
+    """ Update what kind of property this is, when the quiet hours are, how the guest gets in, the house manual, directions,
+    Wi-Fi details or the host-only listing nickname. At least one field required. These are among the attributes Airbnb
+    locks on established listings — see `blockedFields` on the response.
 
         Attributes:
             property_type_group (AirbnbListingDetailsWriteRequestPropertyTypeGroup | Unset): The coarse building family.
@@ -46,6 +46,10 @@ class AirbnbListingDetailsWriteRequest:
             directions (None | str | Unset): Directions to the property, shown to booked guests.
             wifi_network (None | str | Unset): Wi-Fi network name.
             wifi_password (None | str | Unset): Wi-Fi password.
+            listing_nickname (str | Unset): The listing's internal name in Airbnb — shown only to the host (in the listings
+                list, calendar and reservations), never to guests. 1-40 characters; Airbnb refuses longer. Not the guest-facing
+                title, which is `name` on `PUT …/descriptions`. Read it back as `listingNickname` on `GET …/details`. Example:
+                Storgatan 12.
      """
 
     property_type_group: AirbnbListingDetailsWriteRequestPropertyTypeGroup | Unset = UNSET
@@ -57,6 +61,7 @@ class AirbnbListingDetailsWriteRequest:
     directions: None | str | Unset = UNSET
     wifi_network: None | str | Unset = UNSET
     wifi_password: None | str | Unset = UNSET
+    listing_nickname: str | Unset = UNSET
 
 
 
@@ -114,6 +119,8 @@ class AirbnbListingDetailsWriteRequest:
         else:
             wifi_password = self.wifi_password
 
+        listing_nickname = self.listing_nickname
+
 
         field_dict: dict[str, Any] = {}
 
@@ -137,6 +144,8 @@ class AirbnbListingDetailsWriteRequest:
             field_dict["wifi_network"] = wifi_network
         if wifi_password is not UNSET:
             field_dict["wifi_password"] = wifi_password
+        if listing_nickname is not UNSET:
+            field_dict["listing_nickname"] = listing_nickname
 
         return field_dict
 
@@ -231,6 +240,8 @@ class AirbnbListingDetailsWriteRequest:
         wifi_password = _parse_wifi_password(d.pop("wifi_password", UNSET))
 
 
+        listing_nickname = d.pop("listing_nickname", UNSET)
+
         airbnb_listing_details_write_request = cls(
             property_type_group=property_type_group,
             property_type_category=property_type_category,
@@ -241,6 +252,7 @@ class AirbnbListingDetailsWriteRequest:
             directions=directions,
             wifi_network=wifi_network,
             wifi_password=wifi_password,
+            listing_nickname=listing_nickname,
         )
 
         return airbnb_listing_details_write_request

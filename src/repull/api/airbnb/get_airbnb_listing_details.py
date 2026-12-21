@@ -101,8 +101,9 @@ def sync_detailed(
     """ Get Airbnb listing details
 
      What kind of property Airbnb thinks this is — property type group and category, room type, capacity
-    — plus the check-in method (`checkInOption`), whether the listing is live (`hasAvailability`), and
-    **`lockedFields`: the attributes Airbnb has locked from API updates on this listing**.
+    — plus the check-in method (`checkInOption`), the host-only internal name (`listingNickname`),
+    whether the listing is live (`hasAvailability`), and **`lockedFields`: the attributes Airbnb has
+    locked from API updates on this listing**.
 
     **Pure DB read** from the local mirror, one entry per Airbnb connection.
 
@@ -148,8 +149,9 @@ def sync(
     """ Get Airbnb listing details
 
      What kind of property Airbnb thinks this is — property type group and category, room type, capacity
-    — plus the check-in method (`checkInOption`), whether the listing is live (`hasAvailability`), and
-    **`lockedFields`: the attributes Airbnb has locked from API updates on this listing**.
+    — plus the check-in method (`checkInOption`), the host-only internal name (`listingNickname`),
+    whether the listing is live (`hasAvailability`), and **`lockedFields`: the attributes Airbnb has
+    locked from API updates on this listing**.
 
     **Pure DB read** from the local mirror, one entry per Airbnb connection.
 
@@ -190,8 +192,9 @@ async def asyncio_detailed(
     """ Get Airbnb listing details
 
      What kind of property Airbnb thinks this is — property type group and category, room type, capacity
-    — plus the check-in method (`checkInOption`), whether the listing is live (`hasAvailability`), and
-    **`lockedFields`: the attributes Airbnb has locked from API updates on this listing**.
+    — plus the check-in method (`checkInOption`), the host-only internal name (`listingNickname`),
+    whether the listing is live (`hasAvailability`), and **`lockedFields`: the attributes Airbnb has
+    locked from API updates on this listing**.
 
     **Pure DB read** from the local mirror, one entry per Airbnb connection.
 
@@ -237,8 +240,9 @@ async def asyncio(
     """ Get Airbnb listing details
 
      What kind of property Airbnb thinks this is — property type group and category, room type, capacity
-    — plus the check-in method (`checkInOption`), whether the listing is live (`hasAvailability`), and
-    **`lockedFields`: the attributes Airbnb has locked from API updates on this listing**.
+    — plus the check-in method (`checkInOption`), the host-only internal name (`listingNickname`),
+    whether the listing is live (`hasAvailability`), and **`lockedFields`: the attributes Airbnb has
+    locked from API updates on this listing**.
 
     **Pure DB read** from the local mirror, one entry per Airbnb connection.
 
