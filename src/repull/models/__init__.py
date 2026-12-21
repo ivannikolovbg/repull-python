@@ -887,6 +887,8 @@ from .get_channel_health_channel import GetChannelHealthChannel
 from .get_channel_health_response_200 import GetChannelHealthResponse200
 from .get_channel_health_response_200_status import GetChannelHealthResponse200Status
 from .get_channel_health_response_200_vrbo import GetChannelHealthResponse200Vrbo
+from .get_channel_logins_health_response_200 import GetChannelLoginsHealthResponse200
+from .get_channel_logins_health_response_503 import GetChannelLoginsHealthResponse503
 from .get_connect_write_policy_response_200 import GetConnectWritePolicyResponse200
 from .get_conversation_special_offer_response_200 import GetConversationSpecialOfferResponse200
 from .get_conversation_special_offer_response_200_channel import GetConversationSpecialOfferResponse200Channel
@@ -4277,6 +4279,8 @@ __all__ = (
     "GetChannelHealthResponse200",
     "GetChannelHealthResponse200Status",
     "GetChannelHealthResponse200Vrbo",
+    "GetChannelLoginsHealthResponse200",
+    "GetChannelLoginsHealthResponse503",
     "GetConnectWritePolicyResponse200",
     "GetConversationSpecialOfferResponse200",
     "GetConversationSpecialOfferResponse200Channel",
