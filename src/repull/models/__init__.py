@@ -1972,6 +1972,7 @@ from .payout_completed_event import PayoutCompletedEvent
 from .payout_completed_event_event import PayoutCompletedEventEvent
 from .payout_completed_payload import PayoutCompletedPayload
 from .payout_completed_payload_channel import PayoutCompletedPayloadChannel
+from .payout_completed_payload_platform import PayoutCompletedPayloadPlatform
 from .plan_notice import PlanNotice
 from .plan_notice_code import PlanNoticeCode
 from .pms_capabilities import PmsCapabilities
@@ -3356,6 +3357,9 @@ from .vrbo_reservation_action_response_200_data_payment_type_0_total import Vrbo
 from .vrbo_reservation_action_response_200_data_penalties import VrboReservationActionResponse200DataPenalties
 from .vrbo_reservation_action_response_200_data_terms_item import VrboReservationActionResponse200DataTermsItem
 from .vrbo_reservation_list_response import VrboReservationListResponse
+from .vrbo_transaction import VrboTransaction
+from .vrbo_transaction_payout import VrboTransactionPayout
+from .vrbo_transaction_status import VrboTransactionStatus
 from .webhook_delivery import WebhookDelivery
 from .webhook_delivery_detail import WebhookDeliveryDetail
 from .webhook_delivery_detail_request_headers_type_0 import WebhookDeliveryDetailRequestHeadersType0
@@ -5358,6 +5362,7 @@ __all__ = (
     "PayoutCompletedEventEvent",
     "PayoutCompletedPayload",
     "PayoutCompletedPayloadChannel",
+    "PayoutCompletedPayloadPlatform",
     "PlanNotice",
     "PlanNoticeCode",
     "PmsCapabilities",
@@ -6742,6 +6747,9 @@ __all__ = (
     "VrboReservationActionResponse200DataPenalties",
     "VrboReservationActionResponse200DataTermsItem",
     "VrboReservationListResponse",
+    "VrboTransaction",
+    "VrboTransactionPayout",
+    "VrboTransactionStatus",
     "WebhookDelivery",
     "WebhookDeliveryDetail",
     "WebhookDeliveryDetailRequestHeadersType0",
