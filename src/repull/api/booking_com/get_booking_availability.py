@@ -160,8 +160,10 @@ def sync_detailed(
     symmetric with the PUT.
 
     Proxies Booking's `getRoomRateAvailability` — the returned fields (price, rooms-to-sell, min/max
-    stay, closed-to-arrival/departure, stop-sell) are whatever Booking.com emits for the window. A
-    listing-id-keyed equivalent is available at `GET /v1/channels/booking/listings/{id}/pricing`.
+    stay, closed-to-arrival/departure, stop-sell) are whatever Booking.com emits for the window.
+    `number_of_days` can be up to 366: Booking.com answers at most 31 days per read, so a longer window
+    is read in 31-day pieces and merged into one answer. A listing-id-keyed equivalent is available at
+    `GET /v1/channels/booking/listings/{id}/pricing`.
 
     `property_id` must be a Booking.com property connected to this workspace (`GET
     /v1/channels/booking/properties` lists them). Any other id — including one connected to a different
@@ -229,8 +231,10 @@ def sync(
     symmetric with the PUT.
 
     Proxies Booking's `getRoomRateAvailability` — the returned fields (price, rooms-to-sell, min/max
-    stay, closed-to-arrival/departure, stop-sell) are whatever Booking.com emits for the window. A
-    listing-id-keyed equivalent is available at `GET /v1/channels/booking/listings/{id}/pricing`.
+    stay, closed-to-arrival/departure, stop-sell) are whatever Booking.com emits for the window.
+    `number_of_days` can be up to 366: Booking.com answers at most 31 days per read, so a longer window
+    is read in 31-day pieces and merged into one answer. A listing-id-keyed equivalent is available at
+    `GET /v1/channels/booking/listings/{id}/pricing`.
 
     `property_id` must be a Booking.com property connected to this workspace (`GET
     /v1/channels/booking/properties` lists them). Any other id — including one connected to a different
@@ -293,8 +297,10 @@ async def asyncio_detailed(
     symmetric with the PUT.
 
     Proxies Booking's `getRoomRateAvailability` — the returned fields (price, rooms-to-sell, min/max
-    stay, closed-to-arrival/departure, stop-sell) are whatever Booking.com emits for the window. A
-    listing-id-keyed equivalent is available at `GET /v1/channels/booking/listings/{id}/pricing`.
+    stay, closed-to-arrival/departure, stop-sell) are whatever Booking.com emits for the window.
+    `number_of_days` can be up to 366: Booking.com answers at most 31 days per read, so a longer window
+    is read in 31-day pieces and merged into one answer. A listing-id-keyed equivalent is available at
+    `GET /v1/channels/booking/listings/{id}/pricing`.
 
     `property_id` must be a Booking.com property connected to this workspace (`GET
     /v1/channels/booking/properties` lists them). Any other id — including one connected to a different
@@ -362,8 +368,10 @@ async def asyncio(
     symmetric with the PUT.
 
     Proxies Booking's `getRoomRateAvailability` — the returned fields (price, rooms-to-sell, min/max
-    stay, closed-to-arrival/departure, stop-sell) are whatever Booking.com emits for the window. A
-    listing-id-keyed equivalent is available at `GET /v1/channels/booking/listings/{id}/pricing`.
+    stay, closed-to-arrival/departure, stop-sell) are whatever Booking.com emits for the window.
+    `number_of_days` can be up to 366: Booking.com answers at most 31 days per read, so a longer window
+    is read in 31-day pieces and merged into one answer. A listing-id-keyed equivalent is available at
+    `GET /v1/channels/booking/listings/{id}/pricing`.
 
     `property_id` must be a Booking.com property connected to this workspace (`GET
     /v1/channels/booking/properties` lists them). Any other id — including one connected to a different

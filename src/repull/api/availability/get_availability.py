@@ -210,14 +210,17 @@ def sync_detailed(
     cannot be read or changed through the API until it is activated.
 
     **`source=channel`** reads Booking.com live for the listing's room instead of the stored calendar —
-    the read `GET /v1/channels/booking/availability` makes, in one Booking.com call. Each day keeps the
-    fields above and adds `roomsToSell`, `booked` and `rates`: per rate plan `ratePlanId`
-    (`booking:<id>`), `price`, `occupancyPrices`, `closed`, `minNights`, `maxNights`,
-    `minNightsArrival`, `maxNightsArrival`, `closedToArrival`, `closedToDeparture`, `booked`. The read
-    is room level by default; `room_level=false` asks Booking.com per rate plan. `include=channel_data`
-    adds Booking.com's answer as it came. A listing whose Booking.com room is not mapped answers `422
+    the read `GET /v1/channels/booking/availability` makes: one Booking.com call for up to 31 days, and
+    for a longer window (up to 366 days) consecutive 31-day calls merged into one calendar, since
+    Booking.com answers at most 31 days per read. Each day keeps the fields above and adds
+    `roomsToSell`, `booked` and `rates`: per rate plan `ratePlanId` (`booking:<id>`), `price`,
+    `occupancyPrices`, `closed`, `minNights`, `maxNights`, `minNightsArrival`, `maxNightsArrival`,
+    `closedToArrival`, `closedToDeparture`, `booked`. The read is room level by default;
+    `room_level=false` asks Booking.com per rate plan. `include=channel_data` adds Booking.com's answer
+    as it came. A listing whose Booking.com room is not mapped answers `422
     channel_source_not_available`, naming `POST /v1/channels/booking/listings/map`. For several listings
-    (a whole Booking.com property in one Booking.com call) use `GET /v1/availability?listing_ids=…`.
+    (a whole Booking.com property in one Booking.com call per 31 days) use `GET
+    /v1/availability?listing_ids=…`.
 
     On a **Vrbo** listing `source=channel` reads Vrbo's calendar live — the read `GET
     /v1/channels/vrbo/listings/{id}/availability` makes, one Vrbo read for the window: each day has the
@@ -317,14 +320,17 @@ def sync(
     cannot be read or changed through the API until it is activated.
 
     **`source=channel`** reads Booking.com live for the listing's room instead of the stored calendar —
-    the read `GET /v1/channels/booking/availability` makes, in one Booking.com call. Each day keeps the
-    fields above and adds `roomsToSell`, `booked` and `rates`: per rate plan `ratePlanId`
-    (`booking:<id>`), `price`, `occupancyPrices`, `closed`, `minNights`, `maxNights`,
-    `minNightsArrival`, `maxNightsArrival`, `closedToArrival`, `closedToDeparture`, `booked`. The read
-    is room level by default; `room_level=false` asks Booking.com per rate plan. `include=channel_data`
-    adds Booking.com's answer as it came. A listing whose Booking.com room is not mapped answers `422
+    the read `GET /v1/channels/booking/availability` makes: one Booking.com call for up to 31 days, and
+    for a longer window (up to 366 days) consecutive 31-day calls merged into one calendar, since
+    Booking.com answers at most 31 days per read. Each day keeps the fields above and adds
+    `roomsToSell`, `booked` and `rates`: per rate plan `ratePlanId` (`booking:<id>`), `price`,
+    `occupancyPrices`, `closed`, `minNights`, `maxNights`, `minNightsArrival`, `maxNightsArrival`,
+    `closedToArrival`, `closedToDeparture`, `booked`. The read is room level by default;
+    `room_level=false` asks Booking.com per rate plan. `include=channel_data` adds Booking.com's answer
+    as it came. A listing whose Booking.com room is not mapped answers `422
     channel_source_not_available`, naming `POST /v1/channels/booking/listings/map`. For several listings
-    (a whole Booking.com property in one Booking.com call) use `GET /v1/availability?listing_ids=…`.
+    (a whole Booking.com property in one Booking.com call per 31 days) use `GET
+    /v1/availability?listing_ids=…`.
 
     On a **Vrbo** listing `source=channel` reads Vrbo's calendar live — the read `GET
     /v1/channels/vrbo/listings/{id}/availability` makes, one Vrbo read for the window: each day has the
@@ -419,14 +425,17 @@ async def asyncio_detailed(
     cannot be read or changed through the API until it is activated.
 
     **`source=channel`** reads Booking.com live for the listing's room instead of the stored calendar —
-    the read `GET /v1/channels/booking/availability` makes, in one Booking.com call. Each day keeps the
-    fields above and adds `roomsToSell`, `booked` and `rates`: per rate plan `ratePlanId`
-    (`booking:<id>`), `price`, `occupancyPrices`, `closed`, `minNights`, `maxNights`,
-    `minNightsArrival`, `maxNightsArrival`, `closedToArrival`, `closedToDeparture`, `booked`. The read
-    is room level by default; `room_level=false` asks Booking.com per rate plan. `include=channel_data`
-    adds Booking.com's answer as it came. A listing whose Booking.com room is not mapped answers `422
+    the read `GET /v1/channels/booking/availability` makes: one Booking.com call for up to 31 days, and
+    for a longer window (up to 366 days) consecutive 31-day calls merged into one calendar, since
+    Booking.com answers at most 31 days per read. Each day keeps the fields above and adds
+    `roomsToSell`, `booked` and `rates`: per rate plan `ratePlanId` (`booking:<id>`), `price`,
+    `occupancyPrices`, `closed`, `minNights`, `maxNights`, `minNightsArrival`, `maxNightsArrival`,
+    `closedToArrival`, `closedToDeparture`, `booked`. The read is room level by default;
+    `room_level=false` asks Booking.com per rate plan. `include=channel_data` adds Booking.com's answer
+    as it came. A listing whose Booking.com room is not mapped answers `422
     channel_source_not_available`, naming `POST /v1/channels/booking/listings/map`. For several listings
-    (a whole Booking.com property in one Booking.com call) use `GET /v1/availability?listing_ids=…`.
+    (a whole Booking.com property in one Booking.com call per 31 days) use `GET
+    /v1/availability?listing_ids=…`.
 
     On a **Vrbo** listing `source=channel` reads Vrbo's calendar live — the read `GET
     /v1/channels/vrbo/listings/{id}/availability` makes, one Vrbo read for the window: each day has the
@@ -526,14 +535,17 @@ async def asyncio(
     cannot be read or changed through the API until it is activated.
 
     **`source=channel`** reads Booking.com live for the listing's room instead of the stored calendar —
-    the read `GET /v1/channels/booking/availability` makes, in one Booking.com call. Each day keeps the
-    fields above and adds `roomsToSell`, `booked` and `rates`: per rate plan `ratePlanId`
-    (`booking:<id>`), `price`, `occupancyPrices`, `closed`, `minNights`, `maxNights`,
-    `minNightsArrival`, `maxNightsArrival`, `closedToArrival`, `closedToDeparture`, `booked`. The read
-    is room level by default; `room_level=false` asks Booking.com per rate plan. `include=channel_data`
-    adds Booking.com's answer as it came. A listing whose Booking.com room is not mapped answers `422
+    the read `GET /v1/channels/booking/availability` makes: one Booking.com call for up to 31 days, and
+    for a longer window (up to 366 days) consecutive 31-day calls merged into one calendar, since
+    Booking.com answers at most 31 days per read. Each day keeps the fields above and adds
+    `roomsToSell`, `booked` and `rates`: per rate plan `ratePlanId` (`booking:<id>`), `price`,
+    `occupancyPrices`, `closed`, `minNights`, `maxNights`, `minNightsArrival`, `maxNightsArrival`,
+    `closedToArrival`, `closedToDeparture`, `booked`. The read is room level by default;
+    `room_level=false` asks Booking.com per rate plan. `include=channel_data` adds Booking.com's answer
+    as it came. A listing whose Booking.com room is not mapped answers `422
     channel_source_not_available`, naming `POST /v1/channels/booking/listings/map`. For several listings
-    (a whole Booking.com property in one Booking.com call) use `GET /v1/availability?listing_ids=…`.
+    (a whole Booking.com property in one Booking.com call per 31 days) use `GET
+    /v1/availability?listing_ids=…`.
 
     On a **Vrbo** listing `source=channel` reads Vrbo's calendar live — the read `GET
     /v1/channels/vrbo/listings/{id}/availability` makes, one Vrbo read for the window: each day has the
