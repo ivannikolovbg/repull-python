@@ -133,7 +133,11 @@ def sync_detailed(
     there is no setting for it in Airbnb. `403 connection_reauth_required` — Airbnb no longer accepts
     the connection at all (reconnect; retrying won't help). `403 listing_inactive` — the listing is
     inactive. `404 not_found` — no Airbnb-connected listing with this id in the workspace. `422
-    airbnb_rejected` — Airbnb refused the change; `message` carries its reason. `429
+    airbnb_rejected` — Airbnb refused the change; `message` carries its reason. `422
+    airbnb_pricing_model_required` — Airbnb has no pricing model set for the listing; set one with `PUT
+    /v1/channels/airbnb/listings/{id}/pricing` `{\"type\":\"model\",\"modelType\":\"STANDARD\"}` and
+    retry. On Full access a `type: \"calendar\"` write sets STANDARD itself when Airbnb reports no model
+    and retries once; the response then carries `pricingModelSet: \"STANDARD\"` and a `warning`. `429
     airbnb_rate_limited` — back off. `502 airbnb_error` — Airbnb outage or timeout; retry.
 
     **Nights a reservation holds.** Airbnb receives every operation as sent, but Repull's calendar never
@@ -203,7 +207,11 @@ def sync(
     there is no setting for it in Airbnb. `403 connection_reauth_required` — Airbnb no longer accepts
     the connection at all (reconnect; retrying won't help). `403 listing_inactive` — the listing is
     inactive. `404 not_found` — no Airbnb-connected listing with this id in the workspace. `422
-    airbnb_rejected` — Airbnb refused the change; `message` carries its reason. `429
+    airbnb_rejected` — Airbnb refused the change; `message` carries its reason. `422
+    airbnb_pricing_model_required` — Airbnb has no pricing model set for the listing; set one with `PUT
+    /v1/channels/airbnb/listings/{id}/pricing` `{\"type\":\"model\",\"modelType\":\"STANDARD\"}` and
+    retry. On Full access a `type: \"calendar\"` write sets STANDARD itself when Airbnb reports no model
+    and retries once; the response then carries `pricingModelSet: \"STANDARD\"` and a `warning`. `429
     airbnb_rate_limited` — back off. `502 airbnb_error` — Airbnb outage or timeout; retry.
 
     **Nights a reservation holds.** Airbnb receives every operation as sent, but Repull's calendar never
@@ -268,7 +276,11 @@ async def asyncio_detailed(
     there is no setting for it in Airbnb. `403 connection_reauth_required` — Airbnb no longer accepts
     the connection at all (reconnect; retrying won't help). `403 listing_inactive` — the listing is
     inactive. `404 not_found` — no Airbnb-connected listing with this id in the workspace. `422
-    airbnb_rejected` — Airbnb refused the change; `message` carries its reason. `429
+    airbnb_rejected` — Airbnb refused the change; `message` carries its reason. `422
+    airbnb_pricing_model_required` — Airbnb has no pricing model set for the listing; set one with `PUT
+    /v1/channels/airbnb/listings/{id}/pricing` `{\"type\":\"model\",\"modelType\":\"STANDARD\"}` and
+    retry. On Full access a `type: \"calendar\"` write sets STANDARD itself when Airbnb reports no model
+    and retries once; the response then carries `pricingModelSet: \"STANDARD\"` and a `warning`. `429
     airbnb_rate_limited` — back off. `502 airbnb_error` — Airbnb outage or timeout; retry.
 
     **Nights a reservation holds.** Airbnb receives every operation as sent, but Repull's calendar never
@@ -338,7 +350,11 @@ async def asyncio(
     there is no setting for it in Airbnb. `403 connection_reauth_required` — Airbnb no longer accepts
     the connection at all (reconnect; retrying won't help). `403 listing_inactive` — the listing is
     inactive. `404 not_found` — no Airbnb-connected listing with this id in the workspace. `422
-    airbnb_rejected` — Airbnb refused the change; `message` carries its reason. `429
+    airbnb_rejected` — Airbnb refused the change; `message` carries its reason. `422
+    airbnb_pricing_model_required` — Airbnb has no pricing model set for the listing; set one with `PUT
+    /v1/channels/airbnb/listings/{id}/pricing` `{\"type\":\"model\",\"modelType\":\"STANDARD\"}` and
+    retry. On Full access a `type: \"calendar\"` write sets STANDARD itself when Airbnb reports no model
+    and retries once; the response then carries `pricingModelSet: \"STANDARD\"` and a `warning`. `429
     airbnb_rate_limited` — back off. `502 airbnb_error` — Airbnb outage or timeout; retry.
 
     **Nights a reservation holds.** Airbnb receives every operation as sent, but Repull's calendar never

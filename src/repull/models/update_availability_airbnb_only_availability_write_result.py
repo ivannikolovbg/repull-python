@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.update_availability_airbnb_only_availability_write_result_pricing_model_set import UpdateAvailabilityAirbnbOnlyAvailabilityWriteResultPricingModelSet
 from ..types import UNSET, Unset
 from typing import cast
 
@@ -29,11 +30,15 @@ class UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult:
         Attributes:
             success (bool | Unset):
             kept_closed (list[KeptClosedNight] | Unset):
+            pricing_model_set (UpdateAvailabilityAirbnbOnlyAvailabilityWriteResultPricingModelSet | Unset): Present only
+                when Airbnb refused the write because the listing had no pricing model, and Repull set this model (Full access
+                only) and applied the write.
             warning (str | Unset):
      """
 
     success: bool | Unset = UNSET
     kept_closed: list[KeptClosedNight] | Unset = UNSET
+    pricing_model_set: UpdateAvailabilityAirbnbOnlyAvailabilityWriteResultPricingModelSet | Unset = UNSET
     warning: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -54,6 +59,11 @@ class UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult:
 
 
 
+        pricing_model_set: str | Unset = UNSET
+        if not isinstance(self.pricing_model_set, Unset):
+            pricing_model_set = self.pricing_model_set.value
+
+
         warning = self.warning
 
 
@@ -65,6 +75,8 @@ class UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult:
             field_dict["success"] = success
         if kept_closed is not UNSET:
             field_dict["keptClosed"] = kept_closed
+        if pricing_model_set is not UNSET:
+            field_dict["pricingModelSet"] = pricing_model_set
         if warning is not UNSET:
             field_dict["warning"] = warning
 
@@ -90,11 +102,22 @@ class UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult:
                 kept_closed.append(kept_closed_item)
 
 
+        _pricing_model_set = d.pop("pricingModelSet", UNSET)
+        pricing_model_set: UpdateAvailabilityAirbnbOnlyAvailabilityWriteResultPricingModelSet | Unset
+        if isinstance(_pricing_model_set,  Unset):
+            pricing_model_set = UNSET
+        else:
+            pricing_model_set = UpdateAvailabilityAirbnbOnlyAvailabilityWriteResultPricingModelSet(_pricing_model_set)
+
+
+
+
         warning = d.pop("warning", UNSET)
 
         update_availability_airbnb_only_availability_write_result = cls(
             success=success,
             kept_closed=kept_closed,
+            pricing_model_set=pricing_model_set,
             warning=warning,
         )
 

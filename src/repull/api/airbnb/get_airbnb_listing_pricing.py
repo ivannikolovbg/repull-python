@@ -66,10 +66,17 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[Any | Error]:
-    """ Get Airbnb pricing
+    r""" Get Airbnb pricing
 
      Read the current pricing config (base price, weekend uplift, length-of-stay discounts, smart-pricing
     bounds) for an Airbnb listing.
+
+    `model` is the listing's Airbnb pricing-and-availability model: `{ modelType, inModelTransition,
+    updatedAt }`, where `modelType` is `STANDARD`, `LOS_RECORD` or `RATE_PLAN` (null when Airbnb has
+    none set) and `inModelTransition` is true while Airbnb moves the listing between models. It is kept
+    current by `PUT .../pricing` `type: \"model\"`, by `POST /v1/listings/{id}/pull/airbnb` and by the
+    Airbnb import. When Repull has not stored it yet, a Full access connection reads it from Airbnb
+    once; `model` is `null` when the model is not known.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
     cannot be read or changed through the API until it is activated.
@@ -103,10 +110,17 @@ def sync(
     client: AuthenticatedClient | Client,
 
 ) -> Any | Error | None:
-    """ Get Airbnb pricing
+    r""" Get Airbnb pricing
 
      Read the current pricing config (base price, weekend uplift, length-of-stay discounts, smart-pricing
     bounds) for an Airbnb listing.
+
+    `model` is the listing's Airbnb pricing-and-availability model: `{ modelType, inModelTransition,
+    updatedAt }`, where `modelType` is `STANDARD`, `LOS_RECORD` or `RATE_PLAN` (null when Airbnb has
+    none set) and `inModelTransition` is true while Airbnb moves the listing between models. It is kept
+    current by `PUT .../pricing` `type: \"model\"`, by `POST /v1/listings/{id}/pull/airbnb` and by the
+    Airbnb import. When Repull has not stored it yet, a Full access connection reads it from Airbnb
+    once; `model` is `null` when the model is not known.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
     cannot be read or changed through the API until it is activated.
@@ -135,10 +149,17 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[Any | Error]:
-    """ Get Airbnb pricing
+    r""" Get Airbnb pricing
 
      Read the current pricing config (base price, weekend uplift, length-of-stay discounts, smart-pricing
     bounds) for an Airbnb listing.
+
+    `model` is the listing's Airbnb pricing-and-availability model: `{ modelType, inModelTransition,
+    updatedAt }`, where `modelType` is `STANDARD`, `LOS_RECORD` or `RATE_PLAN` (null when Airbnb has
+    none set) and `inModelTransition` is true while Airbnb moves the listing between models. It is kept
+    current by `PUT .../pricing` `type: \"model\"`, by `POST /v1/listings/{id}/pull/airbnb` and by the
+    Airbnb import. When Repull has not stored it yet, a Full access connection reads it from Airbnb
+    once; `model` is `null` when the model is not known.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
     cannot be read or changed through the API until it is activated.
@@ -172,10 +193,17 @@ async def asyncio(
     client: AuthenticatedClient | Client,
 
 ) -> Any | Error | None:
-    """ Get Airbnb pricing
+    r""" Get Airbnb pricing
 
      Read the current pricing config (base price, weekend uplift, length-of-stay discounts, smart-pricing
     bounds) for an Airbnb listing.
+
+    `model` is the listing's Airbnb pricing-and-availability model: `{ modelType, inModelTransition,
+    updatedAt }`, where `modelType` is `STANDARD`, `LOS_RECORD` or `RATE_PLAN` (null when Airbnb has
+    none set) and `inModelTransition` is true while Airbnb moves the listing between models. It is kept
+    current by `PUT .../pricing` `type: \"model\"`, by `POST /v1/listings/{id}/pull/airbnb` and by the
+    Airbnb import. When Repull has not stored it yet, a Full access connection reads it from Airbnb
+    once; `model` is `null` when the model is not known.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
     cannot be read or changed through the API until it is activated.

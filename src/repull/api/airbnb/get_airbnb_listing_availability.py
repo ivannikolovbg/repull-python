@@ -77,6 +77,10 @@ def sync_detailed(
     Read the per-day availability calendar for an Airbnb listing. Returns one row per day including
     price overrides, min-stay, and blocked status.
 
+    `model` is the listing's Airbnb pricing-and-availability model as Repull last stored it: `{
+    modelType, inModelTransition, updatedAt }`, or `null` when none is stored yet (`GET .../pricing`
+    reads it from Airbnb on a Full access connection).
+
     The calendar is served from Repull's stored copy, refreshed by the periodic sync. A successful
     calendar write through `PUT .../availability` or `PUT .../pricing` (`type: \"calendar\"`) updates
     the stored days immediately, so reading back right after a write returns the values you published.
@@ -130,6 +134,10 @@ def sync(
     Read the per-day availability calendar for an Airbnb listing. Returns one row per day including
     price overrides, min-stay, and blocked status.
 
+    `model` is the listing's Airbnb pricing-and-availability model as Repull last stored it: `{
+    modelType, inModelTransition, updatedAt }`, or `null` when none is stored yet (`GET .../pricing`
+    reads it from Airbnb on a Full access connection).
+
     The calendar is served from Repull's stored copy, refreshed by the periodic sync. A successful
     calendar write through `PUT .../availability` or `PUT .../pricing` (`type: \"calendar\"`) updates
     the stored days immediately, so reading back right after a write returns the values you published.
@@ -177,6 +185,10 @@ async def asyncio_detailed(
 
     Read the per-day availability calendar for an Airbnb listing. Returns one row per day including
     price overrides, min-stay, and blocked status.
+
+    `model` is the listing's Airbnb pricing-and-availability model as Repull last stored it: `{
+    modelType, inModelTransition, updatedAt }`, or `null` when none is stored yet (`GET .../pricing`
+    reads it from Airbnb on a Full access connection).
 
     The calendar is served from Repull's stored copy, refreshed by the periodic sync. A successful
     calendar write through `PUT .../availability` or `PUT .../pricing` (`type: \"calendar\"`) updates
@@ -230,6 +242,10 @@ async def asyncio(
 
     Read the per-day availability calendar for an Airbnb listing. Returns one row per day including
     price overrides, min-stay, and blocked status.
+
+    `model` is the listing's Airbnb pricing-and-availability model as Repull last stored it: `{
+    modelType, inModelTransition, updatedAt }`, or `null` when none is stored yet (`GET .../pricing`
+    reads it from Airbnb on a Full access connection).
 
     The calendar is served from Repull's stored copy, refreshed by the periodic sync. A successful
     calendar write through `PUT .../availability` or `PUT .../pricing` (`type: \"calendar\"`) updates

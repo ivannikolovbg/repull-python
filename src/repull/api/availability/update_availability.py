@@ -184,7 +184,11 @@ def sync_detailed(
     `availableUnits` (Airbnb multi-unit listings). Repull's calendar is updated once Airbnb accepts; a
     night a reservation holds stays closed in Repull's calendar and is listed in `keptClosed`. Like any
     channel-only change, the next calendar push from Repull sends Repull's own values to Airbnb again.
-    This replaces `PUT /v1/channels/airbnb/listings/{id}/availability` with `type: \"calendar\"`.
+    Airbnb refuses calendar writes on a listing with no pricing model set: on a Full access connection
+    Repull then sets STANDARD (Airbnb's default per-night model), retries once, and answers with
+    `pricingModelSet: \"STANDARD\"` and a `warning`; otherwise the answer is `422
+    airbnb_pricing_model_required`, whose `fix` is the call that sets the model. This replaces `PUT
+    /v1/channels/airbnb/listings/{id}/availability` with `type: \"calendar\"`.
 
     **One Booking.com rate plan.** With `ratePlanId` (`booking:<id>`) the write goes to that rate plan
     on Booking.com only — the write `PUT /v1/channels/booking/availability` makes, with the same answer
@@ -267,7 +271,11 @@ def sync(
     `availableUnits` (Airbnb multi-unit listings). Repull's calendar is updated once Airbnb accepts; a
     night a reservation holds stays closed in Repull's calendar and is listed in `keptClosed`. Like any
     channel-only change, the next calendar push from Repull sends Repull's own values to Airbnb again.
-    This replaces `PUT /v1/channels/airbnb/listings/{id}/availability` with `type: \"calendar\"`.
+    Airbnb refuses calendar writes on a listing with no pricing model set: on a Full access connection
+    Repull then sets STANDARD (Airbnb's default per-night model), retries once, and answers with
+    `pricingModelSet: \"STANDARD\"` and a `warning`; otherwise the answer is `422
+    airbnb_pricing_model_required`, whose `fix` is the call that sets the model. This replaces `PUT
+    /v1/channels/airbnb/listings/{id}/availability` with `type: \"calendar\"`.
 
     **One Booking.com rate plan.** With `ratePlanId` (`booking:<id>`) the write goes to that rate plan
     on Booking.com only — the write `PUT /v1/channels/booking/availability` makes, with the same answer
@@ -345,7 +353,11 @@ async def asyncio_detailed(
     `availableUnits` (Airbnb multi-unit listings). Repull's calendar is updated once Airbnb accepts; a
     night a reservation holds stays closed in Repull's calendar and is listed in `keptClosed`. Like any
     channel-only change, the next calendar push from Repull sends Repull's own values to Airbnb again.
-    This replaces `PUT /v1/channels/airbnb/listings/{id}/availability` with `type: \"calendar\"`.
+    Airbnb refuses calendar writes on a listing with no pricing model set: on a Full access connection
+    Repull then sets STANDARD (Airbnb's default per-night model), retries once, and answers with
+    `pricingModelSet: \"STANDARD\"` and a `warning`; otherwise the answer is `422
+    airbnb_pricing_model_required`, whose `fix` is the call that sets the model. This replaces `PUT
+    /v1/channels/airbnb/listings/{id}/availability` with `type: \"calendar\"`.
 
     **One Booking.com rate plan.** With `ratePlanId` (`booking:<id>`) the write goes to that rate plan
     on Booking.com only — the write `PUT /v1/channels/booking/availability` makes, with the same answer
@@ -428,7 +440,11 @@ async def asyncio(
     `availableUnits` (Airbnb multi-unit listings). Repull's calendar is updated once Airbnb accepts; a
     night a reservation holds stays closed in Repull's calendar and is listed in `keptClosed`. Like any
     channel-only change, the next calendar push from Repull sends Repull's own values to Airbnb again.
-    This replaces `PUT /v1/channels/airbnb/listings/{id}/availability` with `type: \"calendar\"`.
+    Airbnb refuses calendar writes on a listing with no pricing model set: on a Full access connection
+    Repull then sets STANDARD (Airbnb's default per-night model), retries once, and answers with
+    `pricingModelSet: \"STANDARD\"` and a `warning`; otherwise the answer is `422
+    airbnb_pricing_model_required`, whose `fix` is the call that sets the model. This replaces `PUT
+    /v1/channels/airbnb/listings/{id}/availability` with `type: \"calendar\"`.
 
     **One Booking.com rate plan.** With `ratePlanId` (`booking:<id>`) the write goes to that rate plan
     on Booking.com only — the write `PUT /v1/channels/booking/availability` makes, with the same answer
