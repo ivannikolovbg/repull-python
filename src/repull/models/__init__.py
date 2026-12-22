@@ -876,6 +876,8 @@ from .get_billing_include import GetBillingInclude
 from .get_billing_response_200 import GetBillingResponse200
 from .get_billing_response_200_billable_type_0 import GetBillingResponse200BillableType0
 from .get_billing_response_200_billable_type_0_by_listing_item import GetBillingResponse200BillableType0ByListingItem
+from .get_billing_response_200_billable_type_0_by_listing_item_connectivity import GetBillingResponse200BillableType0ByListingItemConnectivity
+from .get_billing_response_200_billable_type_0_split_type_0 import GetBillingResponse200BillableType0SplitType0
 from .get_billing_response_200_billable_type_0_unit import GetBillingResponse200BillableType0Unit
 from .get_billing_response_200_billing_unit import GetBillingResponse200BillingUnit
 from .get_billing_response_200_limits import GetBillingResponse200Limits
@@ -4286,6 +4288,8 @@ __all__ = (
     "GetBillingResponse200",
     "GetBillingResponse200BillableType0",
     "GetBillingResponse200BillableType0ByListingItem",
+    "GetBillingResponse200BillableType0ByListingItemConnectivity",
+    "GetBillingResponse200BillableType0SplitType0",
     "GetBillingResponse200BillableType0Unit",
     "GetBillingResponse200BillingUnit",
     "GetBillingResponse200Limits",

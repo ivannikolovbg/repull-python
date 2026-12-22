@@ -14,6 +14,7 @@ from typing import cast
 
 if TYPE_CHECKING:
   from ..models.get_billing_response_200_billable_type_0_by_listing_item import GetBillingResponse200BillableType0ByListingItem
+  from ..models.get_billing_response_200_billable_type_0_split_type_0 import GetBillingResponse200BillableType0SplitType0
 
 
 
@@ -35,6 +36,14 @@ class GetBillingResponse200BillableType0:
             listings (int | Unset): Billable listings. Example: 62.
             rooms (int | Unset): Rooms across the billable listings. Each listing counts its physical rooms (for example a
                 Booking.com room type's number of rooms, or a multi-unit listing's units), at least 1. Example: 109.
+            ota (int | Unset): Of `quantity`, the count (in `unit`) for listings connected to at least one booking channel
+                (Airbnb, Booking.com, Vrbo, Expedia and other OTAs). A listing on both a channel and a PMS counts here. Example:
+                48.
+            pms (int | Unset): Of `quantity`, the count (in `unit`) for listings connected through a PMS only, with no
+                booking channel. `ota + pms = quantity`. Example: 14.
+            split (GetBillingResponse200BillableType0SplitType0 | None | Unset): Only when the plan bills channel-connected
+                and PMS-only listings separately; otherwise `null`. Counts in `unit`. The included listings are free whichever
+                kind they are.
             by_listing (list[GetBillingResponse200BillableType0ByListingItem] | Unset): Only with `?include=listings`: each
                 billable listing and the rooms it counts for. A sub-workspace sees its own listings; the plan owner sees every
                 listing on the plan.
@@ -44,6 +53,9 @@ class GetBillingResponse200BillableType0:
     quantity: int | Unset = UNSET
     listings: int | Unset = UNSET
     rooms: int | Unset = UNSET
+    ota: int | Unset = UNSET
+    pms: int | Unset = UNSET
+    split: GetBillingResponse200BillableType0SplitType0 | None | Unset = UNSET
     by_listing: list[GetBillingResponse200BillableType0ByListingItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -53,6 +65,7 @@ class GetBillingResponse200BillableType0:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.get_billing_response_200_billable_type_0_by_listing_item import GetBillingResponse200BillableType0ByListingItem
+        from ..models.get_billing_response_200_billable_type_0_split_type_0 import GetBillingResponse200BillableType0SplitType0
         unit: str | Unset = UNSET
         if not isinstance(self.unit, Unset):
             unit = self.unit.value
@@ -63,6 +76,18 @@ class GetBillingResponse200BillableType0:
         listings = self.listings
 
         rooms = self.rooms
+
+        ota = self.ota
+
+        pms = self.pms
+
+        split: dict[str, Any] | None | Unset
+        if isinstance(self.split, Unset):
+            split = UNSET
+        elif isinstance(self.split, GetBillingResponse200BillableType0SplitType0):
+            split = self.split.to_dict()
+        else:
+            split = self.split
 
         by_listing: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.by_listing, Unset):
@@ -86,6 +111,12 @@ class GetBillingResponse200BillableType0:
             field_dict["listings"] = listings
         if rooms is not UNSET:
             field_dict["rooms"] = rooms
+        if ota is not UNSET:
+            field_dict["ota"] = ota
+        if pms is not UNSET:
+            field_dict["pms"] = pms
+        if split is not UNSET:
+            field_dict["split"] = split
         if by_listing is not UNSET:
             field_dict["byListing"] = by_listing
 
@@ -96,6 +127,7 @@ class GetBillingResponse200BillableType0:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.get_billing_response_200_billable_type_0_by_listing_item import GetBillingResponse200BillableType0ByListingItem
+        from ..models.get_billing_response_200_billable_type_0_split_type_0 import GetBillingResponse200BillableType0SplitType0
         d = dict(src_dict)
         _unit = d.pop("unit", UNSET)
         unit: GetBillingResponse200BillableType0Unit | Unset
@@ -112,6 +144,30 @@ class GetBillingResponse200BillableType0:
         listings = d.pop("listings", UNSET)
 
         rooms = d.pop("rooms", UNSET)
+
+        ota = d.pop("ota", UNSET)
+
+        pms = d.pop("pms", UNSET)
+
+        def _parse_split(data: object) -> GetBillingResponse200BillableType0SplitType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                split_type_0 = GetBillingResponse200BillableType0SplitType0.from_dict(data)
+
+
+
+                return split_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(GetBillingResponse200BillableType0SplitType0 | None | Unset, data)
+
+        split = _parse_split(d.pop("split", UNSET))
+
 
         _by_listing = d.pop("byListing", UNSET)
         by_listing: list[GetBillingResponse200BillableType0ByListingItem] | Unset = UNSET
@@ -130,6 +186,9 @@ class GetBillingResponse200BillableType0:
             quantity=quantity,
             listings=listings,
             rooms=rooms,
+            ota=ota,
+            pms=pms,
+            split=split,
             by_listing=by_listing,
         )
 

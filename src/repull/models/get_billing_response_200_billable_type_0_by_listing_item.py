@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.get_billing_response_200_billable_type_0_by_listing_item_connectivity import GetBillingResponse200BillableType0ByListingItemConnectivity
 from ..types import UNSET, Unset
 from typing import cast
 
@@ -27,11 +28,14 @@ class GetBillingResponse200BillableType0ByListingItem:
             listing_id (str | Unset):  Example: 34488.
             name (None | str | Unset):
             rooms (int | Unset):  Example: 4.
+            connectivity (GetBillingResponse200BillableType0ByListingItemConnectivity | Unset): `ota` when the listing is
+                connected to a booking channel (even if also to a PMS), `pms` when only a PMS connects it.
      """
 
     listing_id: str | Unset = UNSET
     name: None | str | Unset = UNSET
     rooms: int | Unset = UNSET
+    connectivity: GetBillingResponse200BillableType0ByListingItemConnectivity | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -49,6 +53,11 @@ class GetBillingResponse200BillableType0ByListingItem:
 
         rooms = self.rooms
 
+        connectivity: str | Unset = UNSET
+        if not isinstance(self.connectivity, Unset):
+            connectivity = self.connectivity.value
+
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -60,6 +69,8 @@ class GetBillingResponse200BillableType0ByListingItem:
             field_dict["name"] = name
         if rooms is not UNSET:
             field_dict["rooms"] = rooms
+        if connectivity is not UNSET:
+            field_dict["connectivity"] = connectivity
 
         return field_dict
 
@@ -82,10 +93,21 @@ class GetBillingResponse200BillableType0ByListingItem:
 
         rooms = d.pop("rooms", UNSET)
 
+        _connectivity = d.pop("connectivity", UNSET)
+        connectivity: GetBillingResponse200BillableType0ByListingItemConnectivity | Unset
+        if isinstance(_connectivity,  Unset):
+            connectivity = UNSET
+        else:
+            connectivity = GetBillingResponse200BillableType0ByListingItemConnectivity(_connectivity)
+
+
+
+
         get_billing_response_200_billable_type_0_by_listing_item = cls(
             listing_id=listing_id,
             name=name,
             rooms=rooms,
+            connectivity=connectivity,
         )
 
 
