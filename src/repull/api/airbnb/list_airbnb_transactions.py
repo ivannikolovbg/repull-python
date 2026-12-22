@@ -147,7 +147,13 @@ def sync_detailed(
 ) -> Response[Error | ListAirbnbTransactionsResponse200]:
     """ List Airbnb transactions (settlement ledger)
 
-     The Airbnb settlement ledger for this workspace: every payout Airbnb sent to the host, each followed
+     **Deprecated** — use `GET /v1/transactions?platform=airbnb (account_id, start_date, end_date,
+    status, type, payout_id, confirmation_code; Airbnb fields in `details.airbnb`)`, which does the same
+    for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a
+    `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#airbnb-
+    transactions). It is removed only once no one calls it.
+
+    The Airbnb settlement ledger for this workspace: every payout Airbnb sent to the host, each followed
     by the lines it paid — reservations and their installments, adjustments, resolution payouts and
     adjustments, cancellation fees. A payout's lines' signed `amount`s sum to its `payout.paidOutAmount`
     exactly, negative lines included (an adjustment offset against a later payout appears under that
@@ -241,7 +247,13 @@ def sync(
 ) -> Error | ListAirbnbTransactionsResponse200 | None:
     """ List Airbnb transactions (settlement ledger)
 
-     The Airbnb settlement ledger for this workspace: every payout Airbnb sent to the host, each followed
+     **Deprecated** — use `GET /v1/transactions?platform=airbnb (account_id, start_date, end_date,
+    status, type, payout_id, confirmation_code; Airbnb fields in `details.airbnb`)`, which does the same
+    for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a
+    `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#airbnb-
+    transactions). It is removed only once no one calls it.
+
+    The Airbnb settlement ledger for this workspace: every payout Airbnb sent to the host, each followed
     by the lines it paid — reservations and their installments, adjustments, resolution payouts and
     adjustments, cancellation fees. A payout's lines' signed `amount`s sum to its `payout.paidOutAmount`
     exactly, negative lines included (an adjustment offset against a later payout appears under that
@@ -330,7 +342,13 @@ async def asyncio_detailed(
 ) -> Response[Error | ListAirbnbTransactionsResponse200]:
     """ List Airbnb transactions (settlement ledger)
 
-     The Airbnb settlement ledger for this workspace: every payout Airbnb sent to the host, each followed
+     **Deprecated** — use `GET /v1/transactions?platform=airbnb (account_id, start_date, end_date,
+    status, type, payout_id, confirmation_code; Airbnb fields in `details.airbnb`)`, which does the same
+    for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a
+    `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#airbnb-
+    transactions). It is removed only once no one calls it.
+
+    The Airbnb settlement ledger for this workspace: every payout Airbnb sent to the host, each followed
     by the lines it paid — reservations and their installments, adjustments, resolution payouts and
     adjustments, cancellation fees. A payout's lines' signed `amount`s sum to its `payout.paidOutAmount`
     exactly, negative lines included (an adjustment offset against a later payout appears under that
@@ -424,7 +442,13 @@ async def asyncio(
 ) -> Error | ListAirbnbTransactionsResponse200 | None:
     """ List Airbnb transactions (settlement ledger)
 
-     The Airbnb settlement ledger for this workspace: every payout Airbnb sent to the host, each followed
+     **Deprecated** — use `GET /v1/transactions?platform=airbnb (account_id, start_date, end_date,
+    status, type, payout_id, confirmation_code; Airbnb fields in `details.airbnb`)`, which does the same
+    for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a
+    `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#airbnb-
+    transactions). It is removed only once no one calls it.
+
+    The Airbnb settlement ledger for this workspace: every payout Airbnb sent to the host, each followed
     by the lines it paid — reservations and their installments, adjustments, resolution payouts and
     adjustments, cancellation fees. A payout's lines' signed `amount`s sum to its `payout.paidOutAmount`
     exactly, negative lines included (an adjustment offset against a later payout appears under that

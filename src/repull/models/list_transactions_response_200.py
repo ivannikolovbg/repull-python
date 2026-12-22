@@ -13,6 +13,7 @@ from typing import cast
 
 if TYPE_CHECKING:
   from ..models.cursor_pagination import CursorPagination
+  from ..models.ledger_freshness import LedgerFreshness
   from ..models.transaction import Transaction
 
 
@@ -31,10 +32,14 @@ class ListTransactionsResponse200:
             pagination (CursorPagination | Unset): Canonical cursor-based pagination envelope. Pass `nextCursor` back as
                 `?cursor=` to fetch the next page; stop when `hasMore` is `false`. The cursor is opaque base64 — do not parse or
                 construct it by hand.
+            data_freshness (LedgerFreshness | Unset): When each connected account's transactions were last read from its
+                channel. `stale` is `true` only when every account is; `reason` is `partial_account_staleness` when some are —
+                read `accounts[]`.
      """
 
     data: list[Transaction] | Unset = UNSET
     pagination: CursorPagination | Unset = UNSET
+    data_freshness: LedgerFreshness | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -43,6 +48,7 @@ class ListTransactionsResponse200:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.cursor_pagination import CursorPagination
+        from ..models.ledger_freshness import LedgerFreshness
         from ..models.transaction import Transaction
         data: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.data, Unset):
@@ -57,6 +63,10 @@ class ListTransactionsResponse200:
         if not isinstance(self.pagination, Unset):
             pagination = self.pagination.to_dict()
 
+        data_freshness: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.data_freshness, Unset):
+            data_freshness = self.data_freshness.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -66,6 +76,8 @@ class ListTransactionsResponse200:
             field_dict["data"] = data
         if pagination is not UNSET:
             field_dict["pagination"] = pagination
+        if data_freshness is not UNSET:
+            field_dict["dataFreshness"] = data_freshness
 
         return field_dict
 
@@ -74,6 +86,7 @@ class ListTransactionsResponse200:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.cursor_pagination import CursorPagination
+        from ..models.ledger_freshness import LedgerFreshness
         from ..models.transaction import Transaction
         d = dict(src_dict)
         _data = d.pop("data", UNSET)
@@ -98,9 +111,20 @@ class ListTransactionsResponse200:
 
 
 
+        _data_freshness = d.pop("dataFreshness", UNSET)
+        data_freshness: LedgerFreshness | Unset
+        if isinstance(_data_freshness,  Unset):
+            data_freshness = UNSET
+        else:
+            data_freshness = LedgerFreshness.from_dict(_data_freshness)
+
+
+
+
         list_transactions_response_200 = cls(
             data=data,
             pagination=pagination,
+            data_freshness=data_freshness,
         )
 
 

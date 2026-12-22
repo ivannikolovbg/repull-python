@@ -89,7 +89,12 @@ def sync_detailed(
 ) -> Response[ListBookingTransactionsResponse200]:
     r""" List Booking.com transactions (settlement ledger)
 
-     The Booking.com settlement ledger for this workspace: every payout (Payments by Booking.com → bank
+     **Deprecated** — use `GET /v1/transactions?platform=booking`, which does the same for every channel.
+    This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the
+    [migration guide](https://repull.dev/docs/channel-endpoints-migration#booking-transactions). It is
+    removed only once no one calls it.
+
+    The Booking.com settlement ledger for this workspace: every payout (Payments by Booking.com → bank
     transfer) and reservation charge, with the gross the guest paid, Booking's commission and payments
     service fee, and the net paid out, each tied to its reservation. Official Connectivity-API and
     extranet-connected accounts are returned together as one Booking.com — there is no
@@ -146,7 +151,12 @@ def sync(
 ) -> ListBookingTransactionsResponse200 | None:
     r""" List Booking.com transactions (settlement ledger)
 
-     The Booking.com settlement ledger for this workspace: every payout (Payments by Booking.com → bank
+     **Deprecated** — use `GET /v1/transactions?platform=booking`, which does the same for every channel.
+    This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the
+    [migration guide](https://repull.dev/docs/channel-endpoints-migration#booking-transactions). It is
+    removed only once no one calls it.
+
+    The Booking.com settlement ledger for this workspace: every payout (Payments by Booking.com → bank
     transfer) and reservation charge, with the gross the guest paid, Booking's commission and payments
     service fee, and the net paid out, each tied to its reservation. Official Connectivity-API and
     extranet-connected accounts are returned together as one Booking.com — there is no
@@ -198,7 +208,12 @@ async def asyncio_detailed(
 ) -> Response[ListBookingTransactionsResponse200]:
     r""" List Booking.com transactions (settlement ledger)
 
-     The Booking.com settlement ledger for this workspace: every payout (Payments by Booking.com → bank
+     **Deprecated** — use `GET /v1/transactions?platform=booking`, which does the same for every channel.
+    This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the
+    [migration guide](https://repull.dev/docs/channel-endpoints-migration#booking-transactions). It is
+    removed only once no one calls it.
+
+    The Booking.com settlement ledger for this workspace: every payout (Payments by Booking.com → bank
     transfer) and reservation charge, with the gross the guest paid, Booking's commission and payments
     service fee, and the net paid out, each tied to its reservation. Official Connectivity-API and
     extranet-connected accounts are returned together as one Booking.com — there is no
@@ -255,7 +270,12 @@ async def asyncio(
 ) -> ListBookingTransactionsResponse200 | None:
     r""" List Booking.com transactions (settlement ledger)
 
-     The Booking.com settlement ledger for this workspace: every payout (Payments by Booking.com → bank
+     **Deprecated** — use `GET /v1/transactions?platform=booking`, which does the same for every channel.
+    This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the
+    [migration guide](https://repull.dev/docs/channel-endpoints-migration#booking-transactions). It is
+    removed only once no one calls it.
+
+    The Booking.com settlement ledger for this workspace: every payout (Payments by Booking.com → bank
     transfer) and reservation charge, with the gross the guest paid, Booking's commission and payments
     service fee, and the net paid out, each tied to its reservation. Official Connectivity-API and
     extranet-connected accounts are returned together as one Booking.com — there is no

@@ -139,9 +139,14 @@ def sync_detailed(
     account_id: str | Unset = UNSET,
 
 ) -> Response[Error | SyncAirbnbTransactionsResponse200]:
-    """ Refresh Airbnb transactions
+    r""" Refresh Airbnb transactions
 
-     Pull the transaction history from Airbnb into the ledger `GET` serves. Every connected Airbnb
+     **Deprecated** — use `POST /v1/transactions/refresh with `platform: \"airbnb\"``, which does the
+    same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and
+    a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#airbnb-
+    transactions). It is removed only once no one calls it.
+
+    Pull the transaction history from Airbnb into the ledger `GET` serves. Every connected Airbnb
     account is refreshed, or only `?account_id=`. Without dates: settled lines from the last 12 months,
     and every line not paid out yet from 12 months back to 12 months ahead — released lines that are
     held or accumulating keep their past release date, so the window reaches back for them. Safe to
@@ -183,9 +188,14 @@ def sync(
     account_id: str | Unset = UNSET,
 
 ) -> Error | SyncAirbnbTransactionsResponse200 | None:
-    """ Refresh Airbnb transactions
+    r""" Refresh Airbnb transactions
 
-     Pull the transaction history from Airbnb into the ledger `GET` serves. Every connected Airbnb
+     **Deprecated** — use `POST /v1/transactions/refresh with `platform: \"airbnb\"``, which does the
+    same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and
+    a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#airbnb-
+    transactions). It is removed only once no one calls it.
+
+    Pull the transaction history from Airbnb into the ledger `GET` serves. Every connected Airbnb
     account is refreshed, or only `?account_id=`. Without dates: settled lines from the last 12 months,
     and every line not paid out yet from 12 months back to 12 months ahead — released lines that are
     held or accumulating keep their past release date, so the window reaches back for them. Safe to
@@ -222,9 +232,14 @@ async def asyncio_detailed(
     account_id: str | Unset = UNSET,
 
 ) -> Response[Error | SyncAirbnbTransactionsResponse200]:
-    """ Refresh Airbnb transactions
+    r""" Refresh Airbnb transactions
 
-     Pull the transaction history from Airbnb into the ledger `GET` serves. Every connected Airbnb
+     **Deprecated** — use `POST /v1/transactions/refresh with `platform: \"airbnb\"``, which does the
+    same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and
+    a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#airbnb-
+    transactions). It is removed only once no one calls it.
+
+    Pull the transaction history from Airbnb into the ledger `GET` serves. Every connected Airbnb
     account is refreshed, or only `?account_id=`. Without dates: settled lines from the last 12 months,
     and every line not paid out yet from 12 months back to 12 months ahead — released lines that are
     held or accumulating keep their past release date, so the window reaches back for them. Safe to
@@ -266,9 +281,14 @@ async def asyncio(
     account_id: str | Unset = UNSET,
 
 ) -> Error | SyncAirbnbTransactionsResponse200 | None:
-    """ Refresh Airbnb transactions
+    r""" Refresh Airbnb transactions
 
-     Pull the transaction history from Airbnb into the ledger `GET` serves. Every connected Airbnb
+     **Deprecated** — use `POST /v1/transactions/refresh with `platform: \"airbnb\"``, which does the
+    same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and
+    a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#airbnb-
+    transactions). It is removed only once no one calls it.
+
+    Pull the transaction history from Airbnb into the ledger `GET` serves. Every connected Airbnb
     account is refreshed, or only `?account_id=`. Without dates: settled lines from the last 12 months,
     and every line not paid out yet from 12 months back to 12 months ahead — released lines that are
     held or accumulating keep their past release date, so the window reaches back for them. Safe to

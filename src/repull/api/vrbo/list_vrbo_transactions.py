@@ -126,7 +126,12 @@ def sync_detailed(
 ) -> Response[Error | ListVrboTransactionsResponse200]:
     """ List Vrbo transactions (payout ledger)
 
-     The Vrbo payout ledger for this workspace — the counterpart of `GET
+     **Deprecated** — use `GET /v1/transactions?platform=vrbo (Vrbo fields in `details.vrbo`)`, which
+    does the same for every channel. This endpoint keeps working; every response carries `Deprecation:
+    true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-
+    migration#vrbo-transactions). It is removed only once no one calls it.
+
+    The Vrbo payout ledger for this workspace — the counterpart of `GET
     /v1/channels/airbnb/transactions`: every bank deposit Vrbo made to the host, each followed by the
     bookings it paid. A deposit's lines' signed `amount`s sum to its `payout.paidOutAmount` exactly; a
     negative line (`type: Adjustment`) is money taken back from that deposit. `status: UPCOMING` lines
@@ -207,7 +212,12 @@ def sync(
 ) -> Error | ListVrboTransactionsResponse200 | None:
     """ List Vrbo transactions (payout ledger)
 
-     The Vrbo payout ledger for this workspace — the counterpart of `GET
+     **Deprecated** — use `GET /v1/transactions?platform=vrbo (Vrbo fields in `details.vrbo`)`, which
+    does the same for every channel. This endpoint keeps working; every response carries `Deprecation:
+    true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-
+    migration#vrbo-transactions). It is removed only once no one calls it.
+
+    The Vrbo payout ledger for this workspace — the counterpart of `GET
     /v1/channels/airbnb/transactions`: every bank deposit Vrbo made to the host, each followed by the
     bookings it paid. A deposit's lines' signed `amount`s sum to its `payout.paidOutAmount` exactly; a
     negative line (`type: Adjustment`) is money taken back from that deposit. `status: UPCOMING` lines
@@ -283,7 +293,12 @@ async def asyncio_detailed(
 ) -> Response[Error | ListVrboTransactionsResponse200]:
     """ List Vrbo transactions (payout ledger)
 
-     The Vrbo payout ledger for this workspace — the counterpart of `GET
+     **Deprecated** — use `GET /v1/transactions?platform=vrbo (Vrbo fields in `details.vrbo`)`, which
+    does the same for every channel. This endpoint keeps working; every response carries `Deprecation:
+    true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-
+    migration#vrbo-transactions). It is removed only once no one calls it.
+
+    The Vrbo payout ledger for this workspace — the counterpart of `GET
     /v1/channels/airbnb/transactions`: every bank deposit Vrbo made to the host, each followed by the
     bookings it paid. A deposit's lines' signed `amount`s sum to its `payout.paidOutAmount` exactly; a
     negative line (`type: Adjustment`) is money taken back from that deposit. `status: UPCOMING` lines
@@ -364,7 +379,12 @@ async def asyncio(
 ) -> Error | ListVrboTransactionsResponse200 | None:
     """ List Vrbo transactions (payout ledger)
 
-     The Vrbo payout ledger for this workspace — the counterpart of `GET
+     **Deprecated** — use `GET /v1/transactions?platform=vrbo (Vrbo fields in `details.vrbo`)`, which
+    does the same for every channel. This endpoint keeps working; every response carries `Deprecation:
+    true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-
+    migration#vrbo-transactions). It is removed only once no one calls it.
+
+    The Vrbo payout ledger for this workspace — the counterpart of `GET
     /v1/channels/airbnb/transactions`: every bank deposit Vrbo made to the host, each followed by the
     bookings it paid. A deposit's lines' signed `amount`s sum to its `payout.paidOutAmount` exactly; a
     negative line (`type: Adjustment`) is money taken back from that deposit. `status: UPCOMING` lines

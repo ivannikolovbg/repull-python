@@ -97,9 +97,14 @@ def sync_detailed(
     account_id: str | Unset = UNSET,
 
 ) -> Response[Error | SyncVrboTransactionsResponse200]:
-    """ Refresh the Vrbo payout ledger
+    r""" Refresh the Vrbo payout ledger
 
-     Read the ledger from Vrbo now — every connected Vrbo account, or the one in `?account_id=` — and
+     **Deprecated** — use `POST /v1/transactions/refresh with `platform: \"vrbo\"``, which does the same
+    for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a
+    `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#vrbo-
+    transactions). It is removed only once no one calls it.
+
+    Read the ledger from Vrbo now — every connected Vrbo account, or the one in `?account_id=` — and
     keep it; then read it with GET. Body (optional): `start_date` / `end_date` (YYYY-MM-DD) for the
     deposits to read; without them, the last 12 months. The payouts Vrbo has scheduled are always read
     again. One account failing never stops the others: it carries `error` in `accounts[]`. About 15
@@ -137,9 +142,14 @@ def sync(
     account_id: str | Unset = UNSET,
 
 ) -> Error | SyncVrboTransactionsResponse200 | None:
-    """ Refresh the Vrbo payout ledger
+    r""" Refresh the Vrbo payout ledger
 
-     Read the ledger from Vrbo now — every connected Vrbo account, or the one in `?account_id=` — and
+     **Deprecated** — use `POST /v1/transactions/refresh with `platform: \"vrbo\"``, which does the same
+    for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a
+    `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#vrbo-
+    transactions). It is removed only once no one calls it.
+
+    Read the ledger from Vrbo now — every connected Vrbo account, or the one in `?account_id=` — and
     keep it; then read it with GET. Body (optional): `start_date` / `end_date` (YYYY-MM-DD) for the
     deposits to read; without them, the last 12 months. The payouts Vrbo has scheduled are always read
     again. One account failing never stops the others: it carries `error` in `accounts[]`. About 15
@@ -172,9 +182,14 @@ async def asyncio_detailed(
     account_id: str | Unset = UNSET,
 
 ) -> Response[Error | SyncVrboTransactionsResponse200]:
-    """ Refresh the Vrbo payout ledger
+    r""" Refresh the Vrbo payout ledger
 
-     Read the ledger from Vrbo now — every connected Vrbo account, or the one in `?account_id=` — and
+     **Deprecated** — use `POST /v1/transactions/refresh with `platform: \"vrbo\"``, which does the same
+    for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a
+    `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#vrbo-
+    transactions). It is removed only once no one calls it.
+
+    Read the ledger from Vrbo now — every connected Vrbo account, or the one in `?account_id=` — and
     keep it; then read it with GET. Body (optional): `start_date` / `end_date` (YYYY-MM-DD) for the
     deposits to read; without them, the last 12 months. The payouts Vrbo has scheduled are always read
     again. One account failing never stops the others: it carries `error` in `accounts[]`. About 15
@@ -212,9 +227,14 @@ async def asyncio(
     account_id: str | Unset = UNSET,
 
 ) -> Error | SyncVrboTransactionsResponse200 | None:
-    """ Refresh the Vrbo payout ledger
+    r""" Refresh the Vrbo payout ledger
 
-     Read the ledger from Vrbo now — every connected Vrbo account, or the one in `?account_id=` — and
+     **Deprecated** — use `POST /v1/transactions/refresh with `platform: \"vrbo\"``, which does the same
+    for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a
+    `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#vrbo-
+    transactions). It is removed only once no one calls it.
+
+    Read the ledger from Vrbo now — every connected Vrbo account, or the one in `?account_id=` — and
     keep it; then read it with GET. Body (optional): `start_date` / `end_date` (YYYY-MM-DD) for the
     deposits to read; without them, the last 12 months. The payouts Vrbo has scheduled are always read
     again. One account failing never stops the others: it carries `error` in `accounts[]`. About 15

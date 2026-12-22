@@ -137,7 +137,13 @@ def sync_detailed(
 ) -> Response[Error | ListExpediaTransactionsResponse200 | ListExpediaTransactionsResponse202]:
     """ Payments from Expedia
 
-     Payments, invoices and statements from Partner Central's accounting pages (default: the last 12
+     **Deprecated** — use `GET /v1/transactions?platform=expedia (read again with POST
+    /v1/transactions/refresh)`, which does the same for every channel. This endpoint keeps working;
+    every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#expedia-transactions). It is removed only
+    once no one calls it.
+
+    Payments, invoices and statements from Partner Central's accounting pages (default: the last 12
     months), read live. Pass `propertyId` when the workspace has several Expedia properties. They are
     Expedia's own documents and cannot be redacted, so the call answers `403 listing_inactive` while the
     property sells a listing that is inactive in Repull — activate it to read them.
@@ -182,7 +188,13 @@ def sync(
 ) -> Error | ListExpediaTransactionsResponse200 | ListExpediaTransactionsResponse202 | None:
     """ Payments from Expedia
 
-     Payments, invoices and statements from Partner Central's accounting pages (default: the last 12
+     **Deprecated** — use `GET /v1/transactions?platform=expedia (read again with POST
+    /v1/transactions/refresh)`, which does the same for every channel. This endpoint keeps working;
+    every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#expedia-transactions). It is removed only
+    once no one calls it.
+
+    Payments, invoices and statements from Partner Central's accounting pages (default: the last 12
     months), read live. Pass `propertyId` when the workspace has several Expedia properties. They are
     Expedia's own documents and cannot be redacted, so the call answers `403 listing_inactive` while the
     property sells a listing that is inactive in Repull — activate it to read them.
@@ -222,7 +234,13 @@ async def asyncio_detailed(
 ) -> Response[Error | ListExpediaTransactionsResponse200 | ListExpediaTransactionsResponse202]:
     """ Payments from Expedia
 
-     Payments, invoices and statements from Partner Central's accounting pages (default: the last 12
+     **Deprecated** — use `GET /v1/transactions?platform=expedia (read again with POST
+    /v1/transactions/refresh)`, which does the same for every channel. This endpoint keeps working;
+    every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#expedia-transactions). It is removed only
+    once no one calls it.
+
+    Payments, invoices and statements from Partner Central's accounting pages (default: the last 12
     months), read live. Pass `propertyId` when the workspace has several Expedia properties. They are
     Expedia's own documents and cannot be redacted, so the call answers `403 listing_inactive` while the
     property sells a listing that is inactive in Repull — activate it to read them.
@@ -267,7 +285,13 @@ async def asyncio(
 ) -> Error | ListExpediaTransactionsResponse200 | ListExpediaTransactionsResponse202 | None:
     """ Payments from Expedia
 
-     Payments, invoices and statements from Partner Central's accounting pages (default: the last 12
+     **Deprecated** — use `GET /v1/transactions?platform=expedia (read again with POST
+    /v1/transactions/refresh)`, which does the same for every channel. This endpoint keeps working;
+    every response carries `Deprecation: true` and a `Link` to the [migration
+    guide](https://repull.dev/docs/channel-endpoints-migration#expedia-transactions). It is removed only
+    once no one calls it.
+
+    Payments, invoices and statements from Partner Central's accounting pages (default: the last 12
     months), read live. Pass `propertyId` when the workspace has several Expedia properties. They are
     Expedia's own documents and cannot be redacted, so the call answers `403 listing_inactive` while the
     property sells a listing that is inactive in Repull — activate it to read them.

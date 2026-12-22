@@ -14,7 +14,9 @@ from typing import cast
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.record_account_type_0 import RecordAccountType0
   from ..models.transaction_booking_payments_api_type_0 import TransactionBookingPaymentsApiType0
+  from ..models.transaction_details import TransactionDetails
   from ..models.transaction_fees import TransactionFees
   from ..models.transaction_payout import TransactionPayout
 
@@ -28,23 +30,29 @@ T = TypeVar("T", bound="Transaction")
 
 @_attrs_define
 class Transaction:
-    """ One row of the unified transactions & payments ledger: a payout (`isPayout: true`) or a reservation charge / refund,
-    on any channel. `platform` is normalized — `booking` is Booking.com however the account was connected (never
-    `booking_extranet`). For a payout, `amount` is the net the host received, `grossAmount` the guest-paid gross, and
-    `fees` the deductions (commission, payments service fee, processing fee).
+    """ One row of the unified transactions & payments ledger: a payout (`isPayout: true`), a line it paid, a reservation
+    charge / refund, an unpaid line or an Expedia invoice, on any channel. `platform` is normalized — `booking` is
+    Booking.com however the account was connected (never `booking_extranet`). For a payout, `amount` is the net the host
+    received, `grossAmount` the guest-paid gross (Booking.com), and `fees` the deductions (commission, payments service
+    fee, processing fee). The channel's own fields are in `details`.
 
         Attributes:
-            transaction_id (None | str): Stable id of the transaction (the underlying payment id). Upsert on it. Example:
-                booking_payout_5463377687_bank_transfer.
+            transaction_id (None | str): Stable id of the transaction. Upsert on it. Airbnb rows: `c<workspace>:<the line's
+                Airbnb ledger id>` (the ledger id alone is `details.airbnb.transactionId`); Expedia rows: `expedia:<property
+                id>:payment:<id>` / `…:invoice:<number>`. Example: booking_payout_5463377687_bank_transfer.
             platform (None | str): Normalized channel: `airbnb`, `booking` (Booking.com, however connected — never
-                `booking_extranet`), or `vrbo`. Example: booking.
+                `booking_extranet`), `vrbo` or `expedia` (other sources, such as website payments, pass through as stored).
+                Example: booking.
             is_payout (bool): `true` when this is money that reached the host (a payout).
             fees (TransactionFees):
             payout (TransactionPayout):
             type_ (None | str | Unset): Transaction type: `Payout`, `Reservation`, `Refund`, …. Example: Payout.
-            status (None | str | Unset): Normalized settlement status (`COMPLETED` / `UPCOMING`; the raw value passes
-                through when it maps to neither). Example: COMPLETED.
-            date (None | str | Unset): Transaction / payout date (the channel's display form or ISO). Example: 27 Aug 2026.
+            status (None | str | Unset): Normalized settlement status: `COMPLETED` (paid out), `RELEASED` (Airbnb released
+                it and has not paid it out yet — the payout is held or accumulating toward the next one; it becomes `COMPLETED`
+                under its payout), `UPCOMING` (not released / scheduled). The stored value passes through when it maps to none.
+                Example: COMPLETED.
+            date (None | str | Unset): Transaction / payout date: `YYYY-MM-DD`, an ISO timestamp (Airbnb), or Booking.com's
+                display form. Example: 27 Aug 2026.
             currency (None | str | Unset):  Example: NOK.
             amount (float | None | Unset): Net amount; for a payout, what the host received. Example: 18597.12.
             gross_amount (float | None | Unset): Guest-paid gross (payouts). Example: 22272.
@@ -56,6 +64,11 @@ class Transaction:
             collapsed_line_count (int | None | Unset): Deprecated: always `null`. Rows on inactive listings are no longer
                 summed into one row.
             synced_at (datetime.datetime | None | Unset):
+            account (None | RecordAccountType0 | Unset): The connected account this row belongs to — the same block as on
+                reservations and webhooks (Airbnb: the host; Booking.com: the hotel's account; Vrbo: the sign-in; Expedia: the
+                Partner Central login, `hotelId` the property). Filter on it with `?account=`. Null when it cannot be resolved.
+            details (TransactionDetails | Unset): The channel's own fields for this row: exactly one block is set — the
+                row's `platform` — and the others are `null`. Always present.
             booking_payments_api (None | TransactionBookingPaymentsApiType0 | Unset): Booking.com only: the booking's payout
                 and price breakdown as Booking.com's Payments API reports it (read when Booking.com notifies a payout change).
                 Null on other channels and for bookings not read yet. Money is in `currency`.
@@ -78,6 +91,8 @@ class Transaction:
     on_inactive_listing: bool | Unset = UNSET
     collapsed_line_count: int | None | Unset = UNSET
     synced_at: datetime.datetime | None | Unset = UNSET
+    account: None | RecordAccountType0 | Unset = UNSET
+    details: TransactionDetails | Unset = UNSET
     booking_payments_api: None | TransactionBookingPaymentsApiType0 | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -86,7 +101,9 @@ class Transaction:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.record_account_type_0 import RecordAccountType0
         from ..models.transaction_booking_payments_api_type_0 import TransactionBookingPaymentsApiType0
+        from ..models.transaction_details import TransactionDetails
         from ..models.transaction_fees import TransactionFees
         from ..models.transaction_payout import TransactionPayout
         transaction_id: None | str
@@ -171,6 +188,18 @@ class Transaction:
         else:
             synced_at = self.synced_at
 
+        account: dict[str, Any] | None | Unset
+        if isinstance(self.account, Unset):
+            account = UNSET
+        elif isinstance(self.account, RecordAccountType0):
+            account = self.account.to_dict()
+        else:
+            account = self.account
+
+        details: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.details, Unset):
+            details = self.details.to_dict()
+
         booking_payments_api: dict[str, Any] | None | Unset
         if isinstance(self.booking_payments_api, Unset):
             booking_payments_api = UNSET
@@ -213,6 +242,10 @@ class Transaction:
             field_dict["collapsedLineCount"] = collapsed_line_count
         if synced_at is not UNSET:
             field_dict["syncedAt"] = synced_at
+        if account is not UNSET:
+            field_dict["account"] = account
+        if details is not UNSET:
+            field_dict["details"] = details
         if booking_payments_api is not UNSET:
             field_dict["bookingPaymentsApi"] = booking_payments_api
 
@@ -222,7 +255,9 @@ class Transaction:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.record_account_type_0 import RecordAccountType0
         from ..models.transaction_booking_payments_api_type_0 import TransactionBookingPaymentsApiType0
+        from ..models.transaction_details import TransactionDetails
         from ..models.transaction_fees import TransactionFees
         from ..models.transaction_payout import TransactionPayout
         d = dict(src_dict)
@@ -376,6 +411,36 @@ class Transaction:
         synced_at = _parse_synced_at(d.pop("syncedAt", UNSET))
 
 
+        def _parse_account(data: object) -> None | RecordAccountType0 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_record_account_type_0 = RecordAccountType0.from_dict(data)
+
+
+
+                return componentsschemas_record_account_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | RecordAccountType0 | Unset, data)
+
+        account = _parse_account(d.pop("account", UNSET))
+
+
+        _details = d.pop("details", UNSET)
+        details: TransactionDetails | Unset
+        if isinstance(_details,  Unset):
+            details = UNSET
+        else:
+            details = TransactionDetails.from_dict(_details)
+
+
+
+
         def _parse_booking_payments_api(data: object) -> None | TransactionBookingPaymentsApiType0 | Unset:
             if data is None:
                 return data
@@ -414,6 +479,8 @@ class Transaction:
             on_inactive_listing=on_inactive_listing,
             collapsed_line_count=collapsed_line_count,
             synced_at=synced_at,
+            account=account,
+            details=details,
             booking_payments_api=booking_payments_api,
         )
 

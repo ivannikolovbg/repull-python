@@ -27,7 +27,8 @@ T = TypeVar("T", bound="TransactionPayout")
 class TransactionPayout:
     """ 
         Attributes:
-            payout_id (None | str): Reference of the payout this row belongs to. Example: gkvDj0Jm9ZaA6IiO.
+            payout_id (None | str): Reference of the payout this row belongs to. A payout row carries its own reference, so
+                a payout and the lines it paid share one value (group on it to reconcile a deposit). Example: gkvDj0Jm9ZaA6IiO.
             payout_date (None | str):
             paid_out_amount (float | None): On a payout row: the net paid out to the host. When an Airbnb payout also paid
                 lines on listings inactive in Repull (not served), the sum of the lines served, not the bank transfer. Example:
