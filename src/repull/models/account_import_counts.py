@@ -30,6 +30,9 @@ class AccountImportCounts:
             messages (int | Unset):
             reviews (int | Unset):
             payments (int | Unset):
+            unplaced_reservations (int | Unset): Expedia: bookings the import pulled that are on no listing yet because
+                their units are not mapped (the import is then `partial` with reason `needs_mapping`). They land on their
+                listings once the units are mapped. Not counted in `reservations`.
      """
 
     listings: int | Unset = UNSET
@@ -38,6 +41,7 @@ class AccountImportCounts:
     messages: int | Unset = UNSET
     reviews: int | Unset = UNSET
     payments: int | Unset = UNSET
+    unplaced_reservations: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -57,6 +61,8 @@ class AccountImportCounts:
 
         payments = self.payments
 
+        unplaced_reservations = self.unplaced_reservations
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -74,6 +80,8 @@ class AccountImportCounts:
             field_dict["reviews"] = reviews
         if payments is not UNSET:
             field_dict["payments"] = payments
+        if unplaced_reservations is not UNSET:
+            field_dict["unplacedReservations"] = unplaced_reservations
 
         return field_dict
 
@@ -94,6 +102,8 @@ class AccountImportCounts:
 
         payments = d.pop("payments", UNSET)
 
+        unplaced_reservations = d.pop("unplacedReservations", UNSET)
+
         account_import_counts = cls(
             listings=listings,
             reservations=reservations,
@@ -101,6 +111,7 @@ class AccountImportCounts:
             messages=messages,
             reviews=reviews,
             payments=payments,
+            unplaced_reservations=unplaced_reservations,
         )
 
 

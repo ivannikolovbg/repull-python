@@ -39,11 +39,13 @@ class AccountImport:
             status (AccountImportStatus | Unset):
             trigger (AccountImportTrigger | Unset):
             outcome (AccountImportOutcome | Unset): `completed` imports only: `partial` when some units failed (see
-                `stages`).
-            reason (None | str | Unset): `failed` imports only: why it stopped — e.g. `needs_permissions`,
-                `duplicate_account`, `stalled` (stopped reporting progress), `did_not_start` (queued, but no worker picked it up
-                within 10 minutes: start it again with `POST /v1/connections/{id}/imports`), `queue_failed` (could not be
-                queued).
+                `stages`), or when bookings it pulled wait for units to be mapped (`reason: needs_mapping`,
+                `counts.unplacedReservations`).
+            reason (None | str | Unset): `partial` imports: why it is not complete — `units_failed`, or `needs_mapping`
+                (bookings wait for units to be mapped; finish the mapping through the connection's `fixUrl`). `failed` imports:
+                why it stopped — e.g. `needs_permissions`, `duplicate_account`, `stalled` (stopped reporting progress),
+                `did_not_start` (queued, but no worker picked it up within 10 minutes: start it again with `POST
+                /v1/connections/{id}/imports`), `queue_failed` (could not be queued).
             started_at (datetime.datetime | Unset):
             last_activity_at (datetime.datetime | Unset):
             completed_at (datetime.datetime | None | Unset):
