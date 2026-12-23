@@ -10,7 +10,10 @@ from ..types import UNSET, Unset
 
 from ..models.get_usage_tier_response_200_billable_type_0_unit import GetUsageTierResponse200BillableType0Unit
 from ..types import UNSET, Unset
+from typing import cast
 
+if TYPE_CHECKING:
+  from ..models.get_usage_tier_response_200_billable_type_0_split_type_0 import GetUsageTierResponse200BillableType0SplitType0
 
 
 
@@ -32,12 +35,23 @@ class GetUsageTierResponse200BillableType0:
             listings (int | Unset): Billable listings. Example: 62.
             rooms (int | Unset): Rooms across the billable listings. Each listing counts its physical rooms (for example a
                 Booking.com room type's number of rooms, or a multi-unit listing's units), at least 1. Example: 109.
+            ota (int | Unset): Of `quantity`, the count (in `unit`) for listings connected to at least one booking channel
+                (Airbnb, Booking.com, Vrbo, Expedia and other OTAs). A listing on both a channel and a PMS counts here. Example:
+                48.
+            pms (int | Unset): Of `quantity`, the count (in `unit`) for listings connected through a PMS only, with no
+                booking channel. `ota + pms = quantity`. Example: 14.
+            split (GetUsageTierResponse200BillableType0SplitType0 | None | Unset): Only when the plan bills channel-
+                connected and PMS-only listings separately; otherwise `null`. Counts in `unit`. The included listings are free
+                whichever kind they are.
      """
 
     unit: GetUsageTierResponse200BillableType0Unit | Unset = UNSET
     quantity: int | Unset = UNSET
     listings: int | Unset = UNSET
     rooms: int | Unset = UNSET
+    ota: int | Unset = UNSET
+    pms: int | Unset = UNSET
+    split: GetUsageTierResponse200BillableType0SplitType0 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -45,6 +59,7 @@ class GetUsageTierResponse200BillableType0:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.get_usage_tier_response_200_billable_type_0_split_type_0 import GetUsageTierResponse200BillableType0SplitType0
         unit: str | Unset = UNSET
         if not isinstance(self.unit, Unset):
             unit = self.unit.value
@@ -55,6 +70,18 @@ class GetUsageTierResponse200BillableType0:
         listings = self.listings
 
         rooms = self.rooms
+
+        ota = self.ota
+
+        pms = self.pms
+
+        split: dict[str, Any] | None | Unset
+        if isinstance(self.split, Unset):
+            split = UNSET
+        elif isinstance(self.split, GetUsageTierResponse200BillableType0SplitType0):
+            split = self.split.to_dict()
+        else:
+            split = self.split
 
 
         field_dict: dict[str, Any] = {}
@@ -69,6 +96,12 @@ class GetUsageTierResponse200BillableType0:
             field_dict["listings"] = listings
         if rooms is not UNSET:
             field_dict["rooms"] = rooms
+        if ota is not UNSET:
+            field_dict["ota"] = ota
+        if pms is not UNSET:
+            field_dict["pms"] = pms
+        if split is not UNSET:
+            field_dict["split"] = split
 
         return field_dict
 
@@ -76,6 +109,7 @@ class GetUsageTierResponse200BillableType0:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.get_usage_tier_response_200_billable_type_0_split_type_0 import GetUsageTierResponse200BillableType0SplitType0
         d = dict(src_dict)
         _unit = d.pop("unit", UNSET)
         unit: GetUsageTierResponse200BillableType0Unit | Unset
@@ -93,11 +127,38 @@ class GetUsageTierResponse200BillableType0:
 
         rooms = d.pop("rooms", UNSET)
 
+        ota = d.pop("ota", UNSET)
+
+        pms = d.pop("pms", UNSET)
+
+        def _parse_split(data: object) -> GetUsageTierResponse200BillableType0SplitType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                split_type_0 = GetUsageTierResponse200BillableType0SplitType0.from_dict(data)
+
+
+
+                return split_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(GetUsageTierResponse200BillableType0SplitType0 | None | Unset, data)
+
+        split = _parse_split(d.pop("split", UNSET))
+
+
         get_usage_tier_response_200_billable_type_0 = cls(
             unit=unit,
             quantity=quantity,
             listings=listings,
             rooms=rooms,
+            ota=ota,
+            pms=pms,
+            split=split,
         )
 
 

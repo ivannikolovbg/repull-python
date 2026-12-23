@@ -1123,6 +1123,7 @@ from .get_usage_summary_response_200_totals import GetUsageSummaryResponse200Tot
 from .get_usage_summary_response_200_used import GetUsageSummaryResponse200Used
 from .get_usage_tier_response_200 import GetUsageTierResponse200
 from .get_usage_tier_response_200_billable_type_0 import GetUsageTierResponse200BillableType0
+from .get_usage_tier_response_200_billable_type_0_split_type_0 import GetUsageTierResponse200BillableType0SplitType0
 from .get_usage_tier_response_200_billable_type_0_unit import GetUsageTierResponse200BillableType0Unit
 from .get_usage_tier_response_200_billing_unit import GetUsageTierResponse200BillingUnit
 from .get_usage_tier_response_200_limits import GetUsageTierResponse200Limits
@@ -4535,6 +4536,7 @@ __all__ = (
     "GetUsageSummaryResponse200Used",
     "GetUsageTierResponse200",
     "GetUsageTierResponse200BillableType0",
+    "GetUsageTierResponse200BillableType0SplitType0",
     "GetUsageTierResponse200BillableType0Unit",
     "GetUsageTierResponse200BillingUnit",
     "GetUsageTierResponse200Limits",
