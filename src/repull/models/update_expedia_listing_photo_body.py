@@ -28,12 +28,14 @@ class UpdateExpediaListingPhotoBody:
             caption (str | Unset):
             label (None | str | Unset):
             room_type_ids (list[str] | Unset):
+            room_cover (bool | Unset):
      """
 
     photo_id: str
     caption: str | Unset = UNSET
     label: None | str | Unset = UNSET
     room_type_ids: list[str] | Unset = UNSET
+    room_cover: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -57,6 +59,8 @@ class UpdateExpediaListingPhotoBody:
 
 
 
+        room_cover = self.room_cover
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -69,6 +73,8 @@ class UpdateExpediaListingPhotoBody:
             field_dict["label"] = label
         if room_type_ids is not UNSET:
             field_dict["room_type_ids"] = room_type_ids
+        if room_cover is not UNSET:
+            field_dict["room_cover"] = room_cover
 
         return field_dict
 
@@ -94,11 +100,14 @@ class UpdateExpediaListingPhotoBody:
         room_type_ids = cast(list[str], d.pop("room_type_ids", UNSET))
 
 
+        room_cover = d.pop("room_cover", UNSET)
+
         update_expedia_listing_photo_body = cls(
             photo_id=photo_id,
             caption=caption,
             label=label,
             room_type_ids=room_type_ids,
+            room_cover=room_cover,
         )
 
 

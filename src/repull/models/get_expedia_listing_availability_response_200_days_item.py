@@ -29,9 +29,10 @@ class GetExpediaListingAvailabilityResponse200DaysItem:
             date (datetime.date | Unset):
             available (bool | Unset): The unit is free (counts toward the room type's units on Expedia).
             available_units (int | Unset):
-            price (float | None | Unset): The price Expedia gets for this unit: the listing's Expedia price when set, else
-                its base price.
-            base_price (float | None | Unset):
+            price (float | None | Unset): The price Expedia sells this unit's night at, as the Expedia push sends it: the
+                listing's Expedia price when set, else its base price plus the property's Expedia markup (a 177 base with an 18%
+                markup is 208.86).
+            base_price (float | None | Unset): The calendar's nightly base price, before the Expedia markup.
             min_nights (int | None | Unset):
             max_nights (int | None | Unset):
             closed_to_arrival (bool | Unset):

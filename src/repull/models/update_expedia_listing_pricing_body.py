@@ -27,7 +27,7 @@ class UpdateExpediaListingPricingBody:
     """ 
         Attributes:
             dates (list[datetime.date]):
-            price (float | Unset): Nightly base price.
+            price (float | Unset): Nightly base price. Expedia is sent it plus the property's Expedia markup.
             min_nights (int | Unset):
             max_nights (int | Unset):
      """

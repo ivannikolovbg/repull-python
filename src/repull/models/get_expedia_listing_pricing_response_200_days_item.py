@@ -27,8 +27,10 @@ class GetExpediaListingPricingResponse200DaysItem:
     """ 
         Attributes:
             date (datetime.date | Unset):
-            price (float | None | Unset):
-            base_price (float | None | Unset):
+            price (float | None | Unset): The price Expedia sells this unit's night at, as the Expedia push sends it: the
+                listing's Expedia price when set, else its base price plus the property's Expedia markup (a 177 base with an 18%
+                markup is 208.86).
+            base_price (float | None | Unset): The calendar's nightly base price, before the Expedia markup.
             min_nights (int | None | Unset):
             max_nights (int | None | Unset):
      """
