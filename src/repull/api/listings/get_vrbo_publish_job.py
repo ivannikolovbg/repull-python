@@ -10,6 +10,7 @@ from ... import errors
 
 from ...models.error import Error
 from ...models.get_vrbo_publish_job_response_200 import GetVrboPublishJobResponse200
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -17,7 +18,7 @@ from typing import cast
 def _get_kwargs(
     id: int,
     *,
-    job_id: str,
+    job_id: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -91,7 +92,7 @@ def sync_detailed(
     id: int,
     *,
     client: AuthenticatedClient | Client,
-    job_id: str,
+    job_id: str | Unset = UNSET,
 
 ) -> Response[Error | GetVrboPublishJobResponse200]:
     """ Progress of a Vrbo listing creation or update
@@ -105,7 +106,7 @@ def sync_detailed(
 
     Args:
         id (int):
-        job_id (str):
+        job_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -132,7 +133,7 @@ def sync(
     id: int,
     *,
     client: AuthenticatedClient | Client,
-    job_id: str,
+    job_id: str | Unset = UNSET,
 
 ) -> Error | GetVrboPublishJobResponse200 | None:
     """ Progress of a Vrbo listing creation or update
@@ -146,7 +147,7 @@ def sync(
 
     Args:
         id (int):
-        job_id (str):
+        job_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -168,7 +169,7 @@ async def asyncio_detailed(
     id: int,
     *,
     client: AuthenticatedClient | Client,
-    job_id: str,
+    job_id: str | Unset = UNSET,
 
 ) -> Response[Error | GetVrboPublishJobResponse200]:
     """ Progress of a Vrbo listing creation or update
@@ -182,7 +183,7 @@ async def asyncio_detailed(
 
     Args:
         id (int):
-        job_id (str):
+        job_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -209,7 +210,7 @@ async def asyncio(
     id: int,
     *,
     client: AuthenticatedClient | Client,
-    job_id: str,
+    job_id: str | Unset = UNSET,
 
 ) -> Error | GetVrboPublishJobResponse200 | None:
     """ Progress of a Vrbo listing creation or update
@@ -223,7 +224,7 @@ async def asyncio(
 
     Args:
         id (int):
-        job_id (str):
+        job_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
