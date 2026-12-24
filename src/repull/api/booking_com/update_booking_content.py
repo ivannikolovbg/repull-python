@@ -125,7 +125,10 @@ def sync_detailed(
     - `photos`: `photos: [{ url }]`, uploaded in the background. With `room_id`, send `photo_ids`
     instead to add photos that have finished processing to that room.
     - `settings`: `settings: { <block>: {…} }`, for example `{ \"pets\": { \"pets_allowed\":
-    \"PETS_ALLOWED\" } }`. Each block is written separately and reported in `results`.
+    \"PETS_ALLOWED\" } }`. Each block is written separately and reported in `results`. Setting
+    `pets_allowed` to `PETS_NOT_ALLOWED` also removes the property's pet fee
+    (`results.pets.petFeeRemoved`) and sets `policies.booking.allowsPets` to `false` on the listings
+    mapped to it, so a later push does not add a pet fee back.
     - `policies`: `policyCode` (152 = free cancellation at any time, 1 = non-refundable, …), optional
     `prepaymentRequired`; add `policyId` to change an existing policy. A property holds at most 7
     policies and none can be deleted.
@@ -204,7 +207,10 @@ def sync(
     - `photos`: `photos: [{ url }]`, uploaded in the background. With `room_id`, send `photo_ids`
     instead to add photos that have finished processing to that room.
     - `settings`: `settings: { <block>: {…} }`, for example `{ \"pets\": { \"pets_allowed\":
-    \"PETS_ALLOWED\" } }`. Each block is written separately and reported in `results`.
+    \"PETS_ALLOWED\" } }`. Each block is written separately and reported in `results`. Setting
+    `pets_allowed` to `PETS_NOT_ALLOWED` also removes the property's pet fee
+    (`results.pets.petFeeRemoved`) and sets `policies.booking.allowsPets` to `false` on the listings
+    mapped to it, so a later push does not add a pet fee back.
     - `policies`: `policyCode` (152 = free cancellation at any time, 1 = non-refundable, …), optional
     `prepaymentRequired`; add `policyId` to change an existing policy. A property holds at most 7
     policies and none can be deleted.
@@ -278,7 +284,10 @@ async def asyncio_detailed(
     - `photos`: `photos: [{ url }]`, uploaded in the background. With `room_id`, send `photo_ids`
     instead to add photos that have finished processing to that room.
     - `settings`: `settings: { <block>: {…} }`, for example `{ \"pets\": { \"pets_allowed\":
-    \"PETS_ALLOWED\" } }`. Each block is written separately and reported in `results`.
+    \"PETS_ALLOWED\" } }`. Each block is written separately and reported in `results`. Setting
+    `pets_allowed` to `PETS_NOT_ALLOWED` also removes the property's pet fee
+    (`results.pets.petFeeRemoved`) and sets `policies.booking.allowsPets` to `false` on the listings
+    mapped to it, so a later push does not add a pet fee back.
     - `policies`: `policyCode` (152 = free cancellation at any time, 1 = non-refundable, …), optional
     `prepaymentRequired`; add `policyId` to change an existing policy. A property holds at most 7
     policies and none can be deleted.
@@ -357,7 +366,10 @@ async def asyncio(
     - `photos`: `photos: [{ url }]`, uploaded in the background. With `room_id`, send `photo_ids`
     instead to add photos that have finished processing to that room.
     - `settings`: `settings: { <block>: {…} }`, for example `{ \"pets\": { \"pets_allowed\":
-    \"PETS_ALLOWED\" } }`. Each block is written separately and reported in `results`.
+    \"PETS_ALLOWED\" } }`. Each block is written separately and reported in `results`. Setting
+    `pets_allowed` to `PETS_NOT_ALLOWED` also removes the property's pet fee
+    (`results.pets.petFeeRemoved`) and sets `policies.booking.allowsPets` to `false` on the listings
+    mapped to it, so a later push does not add a pet fee back.
     - `policies`: `policyCode` (152 = free cancellation at any time, 1 = non-refundable, …), optional
     `prepaymentRequired`; add `policyId` to change an existing policy. A property holds at most 7
     policies and none can be deleted.

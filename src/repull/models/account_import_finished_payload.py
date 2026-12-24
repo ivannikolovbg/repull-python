@@ -42,7 +42,7 @@ class AccountImportFinishedPayload:
             stages (list[AccountImportStage] | Unset):
             counts (AccountImportCounts | Unset): What the import brought in. A channel reports the keys it imports.
             reason (None | str | Unset): `account.import.failed`: why it stopped. `account.import.completed` with `outcome:
-                partial`: why it is not complete (`units_failed`, `needs_mapping`).
+                partial`: why it is not complete (`units_failed`, `needs_mapping`, `unplaced_reservations`).
      """
 
     import_id: UUID | Unset = UNSET

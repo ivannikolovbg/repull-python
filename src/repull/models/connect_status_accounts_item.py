@@ -50,7 +50,8 @@ class ConnectStatusAccountsItem:
                 the sign-in is not active — `reconnecting` (`required: false`: Vrbo signed it out and Repull is signing it back
                 in automatically), `reconnect_required` (the host has to sign in again: Vrbo wants a code or a new password, the
                 automatic sign-in kept failing for 30 minutes, or the account was disconnected) or `sign_in_required` (a sign-in
-                that was never finished). Null when nothing is needed.
+                that was never finished). Expedia: `reconnecting`, `reconnect_required` or `sign_in_required` the same way while
+                the login is not signed in, else `needs_mapping` while units are left to map. Null when nothing is needed.
             fix_url (None | str | Unset): Booking.com: a link that opens room mapping for this hotel (no new Connect session
                 needed). Vrbo: a durable link that opens hosted Connect on this account's sign-in form. Send the host to it when
                 `action` is set; present whenever `action` is.

@@ -59,7 +59,10 @@ class Connection:
                 Booking.com Extranet rooms, Vrbo units, Expedia units; `required` is false when only some Vrbo or Expedia units
                 are left). Vrbo: when Vrbo signed a login out, `reason: reconnecting` (`required: false`) while Repull signs it
                 back in automatically, then `reconnect_required` if the host is needed (a code, a new password); this comes
-                before `needs_mapping`, and each login's own is on `GET /v1/connect/vrbo-login` `accounts[]`. Booking.com
+                before `needs_mapping`, and each login's own is on `GET /v1/connect/vrbo-login` `accounts[]`. Expedia: the same
+                rule as Vrbo — `reason: reconnecting` (`required: false`) for a few seconds while Repull signs a working login
+                back in, `reconnect_required` when the login is not signed in (`sign_in_required` for a sign-in that was never
+                finished); this also comes before `needs_mapping`, and `fixUrl` opens the sign-in for that login. Booking.com
                 Extranet: `reason: reconnect_required` while Booking.com refuses the user's sign-in; `fixUrl` opens a screen
                 with the user's login to sign in once at Booking.com, or to invite a new user. Booking.com Extranet and Vrbo:
                 `reason: import_incomplete` when the login is signed in but its latest import stopped (completed `partial`,

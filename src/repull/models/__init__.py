@@ -713,6 +713,9 @@ from .error_error_listings_item import ErrorErrorListingsItem
 from .error_error_support import ErrorErrorSupport
 from .error_error_upgrade import ErrorErrorUpgrade
 from .error_error_upgrade_plan import ErrorErrorUpgradePlan
+from .error_error_upstream import ErrorErrorUpstream
+from .error_error_upstream_body_type_0 import ErrorErrorUpstreamBodyType0
+from .error_error_upstream_provider import ErrorErrorUpstreamProvider
 from .expedia_create_property_request import ExpediaCreatePropertyRequest
 from .expedia_create_property_request_property import ExpediaCreatePropertyRequestProperty
 from .expedia_create_property_request_property_address import ExpediaCreatePropertyRequestPropertyAddress
@@ -4126,6 +4129,9 @@ __all__ = (
     "ErrorErrorSupport",
     "ErrorErrorUpgrade",
     "ErrorErrorUpgradePlan",
+    "ErrorErrorUpstream",
+    "ErrorErrorUpstreamBodyType0",
+    "ErrorErrorUpstreamProvider",
     "ExpediaCreatePropertyRequest",
     "ExpediaCreatePropertyRequestProperty",
     "ExpediaCreatePropertyRequestPropertyAddress",

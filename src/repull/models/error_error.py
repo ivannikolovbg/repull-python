@@ -18,6 +18,7 @@ if TYPE_CHECKING:
   from ..models.error_error_listings_item import ErrorErrorListingsItem
   from ..models.error_error_support import ErrorErrorSupport
   from ..models.error_error_upgrade import ErrorErrorUpgrade
+  from ..models.error_error_upstream import ErrorErrorUpstream
 
 
 
@@ -80,6 +81,12 @@ class ErrorError:
                 on `code: "listing_not_api_connected"` (HTTP 403). Example: none.
             retry_after (int | Unset): Seconds the client should wait before retrying. Mirrors the `Retry-After` HTTP
                 header. Present on rate-limit responses and on transient upstream failures that are safe to retry. Example: 60.
+            upstream (ErrorErrorUpstream | Unset): The channel's own answer, kept in full. Present when Booking.com refused
+                or failed the call (`booking_rejected`, `booking_error`, `booking_create_partial`, `booking_rate_limited`,
+                `connection_reauth_required`). `body` is Booking.com's `errors` / `warnings` (with their codes) and `ruid`, or
+                the XML / text it sent, capped at 4 KB. It is stored with the request, so quoting `request_id` to support is
+                enough — no need to resend the call. Example: {'provider': 'booking', 'status': 400, 'body': {'errors':
+                [{'code': 1006, 'message': 'Invalid legal entity id'}], 'warnings': [], 'ruid': 'UmFuZG9tSVYkc2RlIyh9YW1'}}.
             tier (str | Unset): The plan the request was counted against. Present on quota refusals (`rate_limit_exceeded`,
                 `daily_limit_exceeded`, `credits_exhausted`) and on `billing_required`. Example: free.
             scope (str | Unset): Which limit refused the request: `monthly` (the plan's request quota), `daily` (the daily
@@ -126,6 +133,7 @@ class ErrorError:
     airbnb_listing_id: str | Unset = UNSET
     sync_category: str | Unset = UNSET
     retry_after: int | Unset = UNSET
+    upstream: ErrorErrorUpstream | Unset = UNSET
     tier: str | Unset = UNSET
     scope: str | Unset = UNSET
     limit: int | Unset = UNSET
@@ -149,6 +157,7 @@ class ErrorError:
         from ..models.error_error_listings_item import ErrorErrorListingsItem
         from ..models.error_error_support import ErrorErrorSupport
         from ..models.error_error_upgrade import ErrorErrorUpgrade
+        from ..models.error_error_upstream import ErrorErrorUpstream
         code = self.code
 
         message = self.message
@@ -203,6 +212,10 @@ class ErrorError:
         sync_category = self.sync_category
 
         retry_after = self.retry_after
+
+        upstream: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.upstream, Unset):
+            upstream = self.upstream.to_dict()
 
         tier = self.tier
 
@@ -272,6 +285,8 @@ class ErrorError:
             field_dict["sync_category"] = sync_category
         if retry_after is not UNSET:
             field_dict["retry_after"] = retry_after
+        if upstream is not UNSET:
+            field_dict["upstream"] = upstream
         if tier is not UNSET:
             field_dict["tier"] = tier
         if scope is not UNSET:
@@ -307,6 +322,7 @@ class ErrorError:
         from ..models.error_error_listings_item import ErrorErrorListingsItem
         from ..models.error_error_support import ErrorErrorSupport
         from ..models.error_error_upgrade import ErrorErrorUpgrade
+        from ..models.error_error_upstream import ErrorErrorUpstream
         d = dict(src_dict)
         code = d.pop("code")
 
@@ -356,6 +372,16 @@ class ErrorError:
         sync_category = d.pop("sync_category", UNSET)
 
         retry_after = d.pop("retry_after", UNSET)
+
+        _upstream = d.pop("upstream", UNSET)
+        upstream: ErrorErrorUpstream | Unset
+        if isinstance(_upstream,  Unset):
+            upstream = UNSET
+        else:
+            upstream = ErrorErrorUpstream.from_dict(_upstream)
+
+
+
 
         tier = d.pop("tier", UNSET)
 
@@ -432,6 +458,7 @@ class ErrorError:
             airbnb_listing_id=airbnb_listing_id,
             sync_category=sync_category,
             retry_after=retry_after,
+            upstream=upstream,
             tier=tier,
             scope=scope,
             limit=limit,
