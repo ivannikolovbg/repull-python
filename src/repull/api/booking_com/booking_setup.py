@@ -231,9 +231,10 @@ def sync_detailed(
     position on the listing and do not pre-adjust it yourself.
 
     The property name comes from `name`, else the listing's guest title. Check-in/check-out times,
-    currency, capacity and price come from the listing. Its postal code is taken from the listing's own
-    `postalCode`; when the listing has none, it falls back to a connected Airbnb listing. A listing with
-    neither is created without a postal code, so set `postalCode` on the listing first.
+    capacity and price come from the listing; the currency is `currency`, else the listing's (see
+    Currencies across channels: https://repull.dev/docs/currencies). Its postal code is taken from the
+    listing's own `postalCode`; when the listing has none, it falls back to a connected Airbnb listing.
+    A listing with neither is created without a postal code, so set `postalCode` on the listing first.
 
     ## Guards
 
@@ -396,9 +397,10 @@ def sync(
     position on the listing and do not pre-adjust it yourself.
 
     The property name comes from `name`, else the listing's guest title. Check-in/check-out times,
-    currency, capacity and price come from the listing. Its postal code is taken from the listing's own
-    `postalCode`; when the listing has none, it falls back to a connected Airbnb listing. A listing with
-    neither is created without a postal code, so set `postalCode` on the listing first.
+    capacity and price come from the listing; the currency is `currency`, else the listing's (see
+    Currencies across channels: https://repull.dev/docs/currencies). Its postal code is taken from the
+    listing's own `postalCode`; when the listing has none, it falls back to a connected Airbnb listing.
+    A listing with neither is created without a postal code, so set `postalCode` on the listing first.
 
     ## Guards
 
@@ -556,9 +558,10 @@ async def asyncio_detailed(
     position on the listing and do not pre-adjust it yourself.
 
     The property name comes from `name`, else the listing's guest title. Check-in/check-out times,
-    currency, capacity and price come from the listing. Its postal code is taken from the listing's own
-    `postalCode`; when the listing has none, it falls back to a connected Airbnb listing. A listing with
-    neither is created without a postal code, so set `postalCode` on the listing first.
+    capacity and price come from the listing; the currency is `currency`, else the listing's (see
+    Currencies across channels: https://repull.dev/docs/currencies). Its postal code is taken from the
+    listing's own `postalCode`; when the listing has none, it falls back to a connected Airbnb listing.
+    A listing with neither is created without a postal code, so set `postalCode` on the listing first.
 
     ## Guards
 
@@ -721,9 +724,10 @@ async def asyncio(
     position on the listing and do not pre-adjust it yourself.
 
     The property name comes from `name`, else the listing's guest title. Check-in/check-out times,
-    currency, capacity and price come from the listing. Its postal code is taken from the listing's own
-    `postalCode`; when the listing has none, it falls back to a connected Airbnb listing. A listing with
-    neither is created without a postal code, so set `postalCode` on the listing first.
+    capacity and price come from the listing; the currency is `currency`, else the listing's (see
+    Currencies across channels: https://repull.dev/docs/currencies). Its postal code is taken from the
+    listing's own `postalCode`; when the listing has none, it falls back to a connected Airbnb listing.
+    A listing with neither is created without a postal code, so set `postalCode` on the listing first.
 
     ## Guards
 

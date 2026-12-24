@@ -249,6 +249,8 @@ from .availability_write_request import AvailabilityWriteRequest
 from .availability_write_result import AvailabilityWriteResult
 from .availability_write_result_synced import AvailabilityWriteResultSynced
 from .availability_write_result_synced_channels_item import AvailabilityWriteResultSyncedChannelsItem
+from .availability_write_result_synced_channels_item_price_refused import AvailabilityWriteResultSyncedChannelsItemPriceRefused
+from .availability_write_result_synced_channels_item_price_refused_code import AvailabilityWriteResultSyncedChannelsItemPriceRefusedCode
 from .availability_write_result_synced_channels_item_status import AvailabilityWriteResultSyncedChannelsItemStatus
 from .availability_write_settings import AvailabilityWriteSettings
 from .billing_notice import BillingNotice
@@ -1085,9 +1087,13 @@ from .get_listing_ical_response_200_vrbo_item import GetListingIcalResponse200Vr
 from .get_listing_ical_response_200_vrbo_item_status import GetListingIcalResponse200VrboItemStatus
 from .get_listing_markups_response_200 import GetListingMarkupsResponse200
 from .get_listing_markups_response_200_airbnb_item import GetListingMarkupsResponse200AirbnbItem
+from .get_listing_markups_response_200_airbnb_item_fx import GetListingMarkupsResponse200AirbnbItemFx
 from .get_listing_markups_response_200_booking_item import GetListingMarkupsResponse200BookingItem
+from .get_listing_markups_response_200_booking_item_fx import GetListingMarkupsResponse200BookingItemFx
 from .get_listing_markups_response_200_expedia_item import GetListingMarkupsResponse200ExpediaItem
+from .get_listing_markups_response_200_expedia_item_fx import GetListingMarkupsResponse200ExpediaItemFx
 from .get_listing_markups_response_200_vrbo_item import GetListingMarkupsResponse200VrboItem
+from .get_listing_markups_response_200_vrbo_item_fx import GetListingMarkupsResponse200VrboItemFx
 from .get_listing_publish_expedia_response_200 import GetListingPublishExpediaResponse200
 from .get_listing_segments_level import GetListingSegmentsLevel
 from .get_mcp_health_response_200 import GetMcpHealthResponse200
@@ -1717,6 +1723,7 @@ from .listing_capabilities_pricing import ListingCapabilitiesPricing
 from .listing_capabilities_rate_plans import ListingCapabilitiesRatePlans
 from .listing_capabilities_rate_plans_channels_item import ListingCapabilitiesRatePlansChannelsItem
 from .listing_channel import ListingChannel
+from .listing_channel_fx import ListingChannelFx
 from .listing_comp import ListingComp
 from .listing_comp_nightly import ListingCompNightly
 from .listing_comp_ratings import ListingCompRatings
@@ -2529,6 +2536,7 @@ from .set_length_of_stay_prices_response_200_data_results_item_error import SetL
 from .set_length_of_stay_prices_response_200_data_results_item_status import SetLengthOfStayPricesResponse200DataResultsItemStatus
 from .set_listing_markup_body import SetListingMarkupBody
 from .set_listing_markup_body_channel import SetListingMarkupBodyChannel
+from .set_listing_markup_body_fx import SetListingMarkupBodyFx
 from .set_usage_spend_cap_body import SetUsageSpendCapBody
 from .set_vrbo_listing_cover_photo_body import SetVrboListingCoverPhotoBody
 from .set_vrbo_listing_cover_photo_response_200 import SetVrboListingCoverPhotoResponse200
@@ -3665,6 +3673,8 @@ __all__ = (
     "AvailabilityWriteResult",
     "AvailabilityWriteResultSynced",
     "AvailabilityWriteResultSyncedChannelsItem",
+    "AvailabilityWriteResultSyncedChannelsItemPriceRefused",
+    "AvailabilityWriteResultSyncedChannelsItemPriceRefusedCode",
     "AvailabilityWriteResultSyncedChannelsItemStatus",
     "AvailabilityWriteSettings",
     "BillingNotice",
@@ -4501,9 +4511,13 @@ __all__ = (
     "GetListingIcalResponse200VrboItemStatus",
     "GetListingMarkupsResponse200",
     "GetListingMarkupsResponse200AirbnbItem",
+    "GetListingMarkupsResponse200AirbnbItemFx",
     "GetListingMarkupsResponse200BookingItem",
+    "GetListingMarkupsResponse200BookingItemFx",
     "GetListingMarkupsResponse200ExpediaItem",
+    "GetListingMarkupsResponse200ExpediaItemFx",
     "GetListingMarkupsResponse200VrboItem",
+    "GetListingMarkupsResponse200VrboItemFx",
     "GetListingPublishExpediaResponse200",
     "GetListingSegmentsLevel",
     "GetMcpHealthResponse200",
@@ -5078,6 +5092,7 @@ __all__ = (
     "ListingCapabilitiesRatePlans",
     "ListingCapabilitiesRatePlansChannelsItem",
     "ListingChannel",
+    "ListingChannelFx",
     "ListingComp",
     "ListingCompNightly",
     "ListingCompRatings",
@@ -5945,6 +5960,7 @@ __all__ = (
     "SetLengthOfStayPricesResponse200DataResultsItemStatus",
     "SetListingMarkupBody",
     "SetListingMarkupBodyChannel",
+    "SetListingMarkupBodyFx",
     "SetUsageSpendCapBody",
     "SetVrboListingCoverPhotoBody",
     "SetVrboListingCoverPhotoResponse200",

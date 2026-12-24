@@ -11,6 +11,8 @@ from ..types import UNSET, Unset
 from ..types import UNSET, Unset
 from typing import cast
 
+if TYPE_CHECKING:
+  from ..models.get_listing_markups_response_200_expedia_item_fx import GetListingMarkupsResponse200ExpediaItemFx
 
 
 
@@ -27,12 +29,18 @@ class GetListingMarkupsResponse200ExpediaItem:
             property_id (str | Unset): Expedia property id (Partner Central).
             markup_percent (float | None | Unset): Percent added on Expedia, for every listing on this property. Example:
                 25.
+            channel_currency (None | str | Unset): The channel's currency — every price is read in it. `null` when not known
+                (e.g. Vrbo). Example: EUR.
+            fx (GetListingMarkupsResponse200ExpediaItemFx | Unset): FX conversion for this listing on this channel. Off
+                unless `enabled`.
             listing_ids (list[str] | Unset): Listings in this workspace priced through this property — all share this
                 markup.
      """
 
     property_id: str | Unset = UNSET
     markup_percent: float | None | Unset = UNSET
+    channel_currency: None | str | Unset = UNSET
+    fx: GetListingMarkupsResponse200ExpediaItemFx | Unset = UNSET
     listing_ids: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -41,6 +49,7 @@ class GetListingMarkupsResponse200ExpediaItem:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.get_listing_markups_response_200_expedia_item_fx import GetListingMarkupsResponse200ExpediaItemFx
         property_id = self.property_id
 
         markup_percent: float | None | Unset
@@ -48,6 +57,16 @@ class GetListingMarkupsResponse200ExpediaItem:
             markup_percent = UNSET
         else:
             markup_percent = self.markup_percent
+
+        channel_currency: None | str | Unset
+        if isinstance(self.channel_currency, Unset):
+            channel_currency = UNSET
+        else:
+            channel_currency = self.channel_currency
+
+        fx: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.fx, Unset):
+            fx = self.fx.to_dict()
 
         listing_ids: list[str] | Unset = UNSET
         if not isinstance(self.listing_ids, Unset):
@@ -64,6 +83,10 @@ class GetListingMarkupsResponse200ExpediaItem:
             field_dict["propertyId"] = property_id
         if markup_percent is not UNSET:
             field_dict["markupPercent"] = markup_percent
+        if channel_currency is not UNSET:
+            field_dict["channelCurrency"] = channel_currency
+        if fx is not UNSET:
+            field_dict["fx"] = fx
         if listing_ids is not UNSET:
             field_dict["listingIds"] = listing_ids
 
@@ -73,6 +96,7 @@ class GetListingMarkupsResponse200ExpediaItem:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.get_listing_markups_response_200_expedia_item_fx import GetListingMarkupsResponse200ExpediaItemFx
         d = dict(src_dict)
         property_id = d.pop("propertyId", UNSET)
 
@@ -86,12 +110,34 @@ class GetListingMarkupsResponse200ExpediaItem:
         markup_percent = _parse_markup_percent(d.pop("markupPercent", UNSET))
 
 
+        def _parse_channel_currency(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        channel_currency = _parse_channel_currency(d.pop("channelCurrency", UNSET))
+
+
+        _fx = d.pop("fx", UNSET)
+        fx: GetListingMarkupsResponse200ExpediaItemFx | Unset
+        if isinstance(_fx,  Unset):
+            fx = UNSET
+        else:
+            fx = GetListingMarkupsResponse200ExpediaItemFx.from_dict(_fx)
+
+
+
+
         listing_ids = cast(list[str], d.pop("listingIds", UNSET))
 
 
         get_listing_markups_response_200_expedia_item = cls(
             property_id=property_id,
             markup_percent=markup_percent,
+            channel_currency=channel_currency,
+            fx=fx,
             listing_ids=listing_ids,
         )
 

@@ -85,6 +85,9 @@ class Listing:
             address (ListingAddress | Unset): The listing's postal address, unit included. Each part is read from the
                 listing first, then from the connected channels (Airbnb, Vrbo, Booking.com). On an inactive row only `city` is
                 present.
+            currency (None | str | Unset): `GET /v1/listings/{id}` only. The listing's currency — what its calendar prices
+                are in. Each channel reads prices in its own `channels[].channelCurrency`; when they differ, prices reach that
+                channel only with FX conversion on (`channels[].fx`). See https://repull.dev/docs/currencies. Example: USD.
             latitude (None | str | Unset): `GET /v1/listings/{id}` only. Map pin latitude in decimal degrees, as a string;
                 the same value as `GET /v1/properties/{id}`. Null when the listing has no coordinates. Example: 25.7617.
             longitude (None | str | Unset): `GET /v1/listings/{id}` only. Map pin longitude in decimal degrees, as a string;
@@ -131,6 +134,7 @@ class Listing:
     name: str | Unset = UNSET
     public_name: None | str | Unset = UNSET
     address: ListingAddress | Unset = UNSET
+    currency: None | str | Unset = UNSET
     latitude: None | str | Unset = UNSET
     longitude: None | str | Unset = UNSET
     thumbnail_url: None | str | Unset = UNSET
@@ -222,6 +226,12 @@ class Listing:
         address: dict[str, Any] | Unset = UNSET
         if not isinstance(self.address, Unset):
             address = self.address.to_dict()
+
+        currency: None | str | Unset
+        if isinstance(self.currency, Unset):
+            currency = UNSET
+        else:
+            currency = self.currency
 
         latitude: None | str | Unset
         if isinstance(self.latitude, Unset):
@@ -377,6 +387,8 @@ class Listing:
             field_dict["publicName"] = public_name
         if address is not UNSET:
             field_dict["address"] = address
+        if currency is not UNSET:
+            field_dict["currency"] = currency
         if latitude is not UNSET:
             field_dict["latitude"] = latitude
         if longitude is not UNSET:
@@ -534,6 +546,16 @@ class Listing:
             address = ListingAddress.from_dict(_address)
 
 
+
+
+        def _parse_currency(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        currency = _parse_currency(d.pop("currency", UNSET))
 
 
         def _parse_latitude(data: object) -> None | str | Unset:
@@ -789,6 +811,7 @@ class Listing:
             name=name,
             public_name=public_name,
             address=address,
+            currency=currency,
             latitude=latitude,
             longitude=longitude,
             thumbnail_url=thumbnail_url,

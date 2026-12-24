@@ -12,6 +12,8 @@ from ..models.set_listing_markup_body_channel import SetListingMarkupBodyChannel
 from ..types import UNSET, Unset
 from typing import cast
 
+if TYPE_CHECKING:
+  from ..models.set_listing_markup_body_fx import SetListingMarkupBodyFx
 
 
 
@@ -26,8 +28,10 @@ class SetListingMarkupBody:
     """ 
         Attributes:
             channel (SetListingMarkupBodyChannel):
-            markup_percent (float | None): 15 = +15%; -2 = 2% below the listing's price. Above -100 and below 100. `null`
-                removes the markup.
+            markup_percent (float | None | Unset): 15 = +15%; -2 = 2% below the listing's price. Above -100 and below 100.
+                `null` removes the markup. Required unless `fx` is sent.
+            fx (SetListingMarkupBodyFx | Unset): FX conversion for this listing on this channel: `{ "enabled": true,
+                "markupPct": 2 }`. `markupPct` 0-20; omitted, the stored value is kept (0 the first time).
             hotel_id (str | Unset): Booking.com property — required when the listing is on more than one.
             account_id (str | Unset): Ignored. The Vrbo markup is per listing, so there is no account to name; accepted so
                 existing calls keep working.
@@ -37,7 +41,8 @@ class SetListingMarkupBody:
      """
 
     channel: SetListingMarkupBodyChannel
-    markup_percent: float | None
+    markup_percent: float | None | Unset = UNSET
+    fx: SetListingMarkupBodyFx | Unset = UNSET
     hotel_id: str | Unset = UNSET
     account_id: str | Unset = UNSET
     property_id: str | Unset = UNSET
@@ -48,10 +53,18 @@ class SetListingMarkupBody:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.set_listing_markup_body_fx import SetListingMarkupBodyFx
         channel = self.channel.value
 
-        markup_percent: float | None
-        markup_percent = self.markup_percent
+        markup_percent: float | None | Unset
+        if isinstance(self.markup_percent, Unset):
+            markup_percent = UNSET
+        else:
+            markup_percent = self.markup_percent
+
+        fx: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.fx, Unset):
+            fx = self.fx.to_dict()
 
         hotel_id = self.hotel_id
 
@@ -64,8 +77,11 @@ class SetListingMarkupBody:
         field_dict.update(self.additional_properties)
         field_dict.update({
             "channel": channel,
-            "markupPercent": markup_percent,
         })
+        if markup_percent is not UNSET:
+            field_dict["markupPercent"] = markup_percent
+        if fx is not UNSET:
+            field_dict["fx"] = fx
         if hotel_id is not UNSET:
             field_dict["hotelId"] = hotel_id
         if account_id is not UNSET:
@@ -79,18 +95,31 @@ class SetListingMarkupBody:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.set_listing_markup_body_fx import SetListingMarkupBodyFx
         d = dict(src_dict)
         channel = SetListingMarkupBodyChannel(d.pop("channel"))
 
 
 
 
-        def _parse_markup_percent(data: object) -> float | None:
+        def _parse_markup_percent(data: object) -> float | None | Unset:
             if data is None:
                 return data
-            return cast(float | None, data)
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
 
-        markup_percent = _parse_markup_percent(d.pop("markupPercent"))
+        markup_percent = _parse_markup_percent(d.pop("markupPercent", UNSET))
+
+
+        _fx = d.pop("fx", UNSET)
+        fx: SetListingMarkupBodyFx | Unset
+        if isinstance(_fx,  Unset):
+            fx = UNSET
+        else:
+            fx = SetListingMarkupBodyFx.from_dict(_fx)
+
+
 
 
         hotel_id = d.pop("hotelId", UNSET)
@@ -102,6 +131,7 @@ class SetListingMarkupBody:
         set_listing_markup_body = cls(
             channel=channel,
             markup_percent=markup_percent,
+            fx=fx,
             hotel_id=hotel_id,
             account_id=account_id,
             property_id=property_id,

@@ -75,6 +75,13 @@ class BookingSetupBody:
                 /v1/channels/booking/content` `type: "settings"`. **Payments by Booking.com itself cannot be switched off
                 through any Booking.com API** — only in the Extranet or by your Booking.com account manager.
                 `acceptedPaymentTypes` is accepted as an alias. Example: [1, 2, 3].
+            currency (str | Unset): `create-property` only. The currency the Booking.com property runs in (ISO 4217, e.g.
+                `EUR`). Default: the listing's currency — never chosen for you. Booking.com allows only its listed currencies
+                for the property's country (one, or two in its dual-currency countries, e.g. Tunisia: EUR or TND) and the
+                currency can't be changed after the property is created, so it is checked before anything is created: one
+                Booking.com doesn't allow is refused with `422 currency_not_allowed` naming the ones it does (`valid_values`).
+                When it differs from the listing's currency, prices reach Booking.com only once FX conversion is on for this
+                listing (`PUT /v1/listings/{id}/markups` with `fx`); see `nextSteps`. Example: EUR.
             copy_fees (bool | Unset): `create-property` only. `false` creates the property without copying the listing's
                 fees (cleaning fee, pet fee) as Booking.com charges, now or on later publishes; set them with `PUT
                 /v1/channels/booking/charges`. Default `true`. `copyFees` is accepted as an alias.
@@ -96,6 +103,7 @@ class BookingSetupBody:
     pricing_type: BookingSetupBodyPricingType | Unset = UNSET
     max_occupancy: int | Unset = UNSET
     accepted_payment_types: list[int] | Unset = UNSET
+    currency: str | Unset = UNSET
     copy_fees: bool | Unset = UNSET
     leid: int | Unset = UNSET
     contacts: list[BookingSetupBodyContactsItem] | Unset = UNSET
@@ -159,6 +167,8 @@ class BookingSetupBody:
 
 
 
+        currency = self.currency
+
         copy_fees = self.copy_fees
 
         leid = self.leid
@@ -204,6 +214,8 @@ class BookingSetupBody:
             field_dict["max_occupancy"] = max_occupancy
         if accepted_payment_types is not UNSET:
             field_dict["accepted_payment_types"] = accepted_payment_types
+        if currency is not UNSET:
+            field_dict["currency"] = currency
         if copy_fees is not UNSET:
             field_dict["copy_fees"] = copy_fees
         if leid is not UNSET:
@@ -297,6 +309,8 @@ class BookingSetupBody:
         accepted_payment_types = cast(list[int], d.pop("accepted_payment_types", UNSET))
 
 
+        currency = d.pop("currency", UNSET)
+
         copy_fees = d.pop("copy_fees", UNSET)
 
         leid = d.pop("leid", UNSET)
@@ -328,6 +342,7 @@ class BookingSetupBody:
             pricing_type=pricing_type,
             max_occupancy=max_occupancy,
             accepted_payment_types=accepted_payment_types,
+            currency=currency,
             copy_fees=copy_fees,
             leid=leid,
             contacts=contacts,

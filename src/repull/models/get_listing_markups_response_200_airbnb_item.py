@@ -11,6 +11,8 @@ from ..types import UNSET, Unset
 from ..types import UNSET, Unset
 from typing import cast
 
+if TYPE_CHECKING:
+  from ..models.get_listing_markups_response_200_airbnb_item_fx import GetListingMarkupsResponse200AirbnbItemFx
 
 
 
@@ -27,10 +29,16 @@ class GetListingMarkupsResponse200AirbnbItem:
             airbnb_id (str | Unset): Airbnb listing id.
             markup_percent (float | None | Unset): Percent added to the listing's price on Airbnb. 35 = +35%; negative =
                 below the listing's price. `null` = none. Example: 35.
+            channel_currency (None | str | Unset): The channel's currency — every price is read in it. `null` when not known
+                (e.g. Vrbo). Example: EUR.
+            fx (GetListingMarkupsResponse200AirbnbItemFx | Unset): FX conversion for this listing on this channel. Off
+                unless `enabled`.
      """
 
     airbnb_id: str | Unset = UNSET
     markup_percent: float | None | Unset = UNSET
+    channel_currency: None | str | Unset = UNSET
+    fx: GetListingMarkupsResponse200AirbnbItemFx | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -38,6 +46,7 @@ class GetListingMarkupsResponse200AirbnbItem:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.get_listing_markups_response_200_airbnb_item_fx import GetListingMarkupsResponse200AirbnbItemFx
         airbnb_id = self.airbnb_id
 
         markup_percent: float | None | Unset
@@ -45,6 +54,16 @@ class GetListingMarkupsResponse200AirbnbItem:
             markup_percent = UNSET
         else:
             markup_percent = self.markup_percent
+
+        channel_currency: None | str | Unset
+        if isinstance(self.channel_currency, Unset):
+            channel_currency = UNSET
+        else:
+            channel_currency = self.channel_currency
+
+        fx: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.fx, Unset):
+            fx = self.fx.to_dict()
 
 
         field_dict: dict[str, Any] = {}
@@ -55,6 +74,10 @@ class GetListingMarkupsResponse200AirbnbItem:
             field_dict["airbnbId"] = airbnb_id
         if markup_percent is not UNSET:
             field_dict["markupPercent"] = markup_percent
+        if channel_currency is not UNSET:
+            field_dict["channelCurrency"] = channel_currency
+        if fx is not UNSET:
+            field_dict["fx"] = fx
 
         return field_dict
 
@@ -62,6 +85,7 @@ class GetListingMarkupsResponse200AirbnbItem:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.get_listing_markups_response_200_airbnb_item_fx import GetListingMarkupsResponse200AirbnbItemFx
         d = dict(src_dict)
         airbnb_id = d.pop("airbnbId", UNSET)
 
@@ -75,9 +99,31 @@ class GetListingMarkupsResponse200AirbnbItem:
         markup_percent = _parse_markup_percent(d.pop("markupPercent", UNSET))
 
 
+        def _parse_channel_currency(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        channel_currency = _parse_channel_currency(d.pop("channelCurrency", UNSET))
+
+
+        _fx = d.pop("fx", UNSET)
+        fx: GetListingMarkupsResponse200AirbnbItemFx | Unset
+        if isinstance(_fx,  Unset):
+            fx = UNSET
+        else:
+            fx = GetListingMarkupsResponse200AirbnbItemFx.from_dict(_fx)
+
+
+
+
         get_listing_markups_response_200_airbnb_item = cls(
             airbnb_id=airbnb_id,
             markup_percent=markup_percent,
+            channel_currency=channel_currency,
+            fx=fx,
         )
 
 

@@ -84,9 +84,10 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[Error | GetListingMarkupsResponse200]:
-    """ Get a listing's channel markups
+    r""" Get a listing's channel markups
 
-     The markup each channel adds to this listing's price.
+     The markup each channel adds to this listing's price, with the listing's `currency`, each channel's
+    `channelCurrency` and its `fx` setting.
 
     A listing's price on a channel is its own nightly price plus the channel's markup: a $200 night with
     a 35% Airbnb markup is sent to Airbnb as $270. The calendar keeps the listing's own price (`GET
@@ -101,6 +102,24 @@ def sync_detailed(
 
     Returns `404 not_found` for a listing that does not exist or is not in this workspace, and `403
     listing_inactive` for an inactive one.
+
+    ## Currencies (FX conversion)
+
+    A channel reads every price in **its own currency** — Booking.com ignores any currency sent with a
+    price. When the listing's `currency` and a channel's `channelCurrency` differ, no price is sent to
+    that channel unless FX conversion is on for this listing and channel: a price write answers `422
+    currency_mismatch` for those dates, and availability and restrictions are still sent. Nothing is
+    converted automatically.
+
+    Turn it on with `fx`: `{ \"channel\": \"booking\", \"fx\": { \"enabled\": true, \"markupPct\": 2 }
+    }`. Prices are then converted when they are sent, with the day's ECB euro reference rate (cached
+    daily), plus `markupPct` (0-20, default 0) on top; each push reports `currency`, `sourceCurrency`,
+    `fxRate`, `fxRateDate` and `fxMarkupPct`. With no rate for the pair (the ECB publishes about 30
+    currencies — not, e.g., TND, MAD or UAH), prices are refused with `422
+    currency_conversion_unavailable`, never sent wrong. `fx` belongs to the listing + channel (on
+    Booking.com too, unlike the markup). Saving it re-sends nothing: send the prices again.
+    `channelCurrency` is `null` where the channel's currency is not known (e.g. Vrbo); those channels
+    are not guarded. See https://repull.dev/docs/currencies.
 
     Args:
         id (str):
@@ -131,9 +150,10 @@ def sync(
     client: AuthenticatedClient | Client,
 
 ) -> Error | GetListingMarkupsResponse200 | None:
-    """ Get a listing's channel markups
+    r""" Get a listing's channel markups
 
-     The markup each channel adds to this listing's price.
+     The markup each channel adds to this listing's price, with the listing's `currency`, each channel's
+    `channelCurrency` and its `fx` setting.
 
     A listing's price on a channel is its own nightly price plus the channel's markup: a $200 night with
     a 35% Airbnb markup is sent to Airbnb as $270. The calendar keeps the listing's own price (`GET
@@ -148,6 +168,24 @@ def sync(
 
     Returns `404 not_found` for a listing that does not exist or is not in this workspace, and `403
     listing_inactive` for an inactive one.
+
+    ## Currencies (FX conversion)
+
+    A channel reads every price in **its own currency** — Booking.com ignores any currency sent with a
+    price. When the listing's `currency` and a channel's `channelCurrency` differ, no price is sent to
+    that channel unless FX conversion is on for this listing and channel: a price write answers `422
+    currency_mismatch` for those dates, and availability and restrictions are still sent. Nothing is
+    converted automatically.
+
+    Turn it on with `fx`: `{ \"channel\": \"booking\", \"fx\": { \"enabled\": true, \"markupPct\": 2 }
+    }`. Prices are then converted when they are sent, with the day's ECB euro reference rate (cached
+    daily), plus `markupPct` (0-20, default 0) on top; each push reports `currency`, `sourceCurrency`,
+    `fxRate`, `fxRateDate` and `fxMarkupPct`. With no rate for the pair (the ECB publishes about 30
+    currencies — not, e.g., TND, MAD or UAH), prices are refused with `422
+    currency_conversion_unavailable`, never sent wrong. `fx` belongs to the listing + channel (on
+    Booking.com too, unlike the markup). Saving it re-sends nothing: send the prices again.
+    `channelCurrency` is `null` where the channel's currency is not known (e.g. Vrbo); those channels
+    are not guarded. See https://repull.dev/docs/currencies.
 
     Args:
         id (str):
@@ -173,9 +211,10 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[Error | GetListingMarkupsResponse200]:
-    """ Get a listing's channel markups
+    r""" Get a listing's channel markups
 
-     The markup each channel adds to this listing's price.
+     The markup each channel adds to this listing's price, with the listing's `currency`, each channel's
+    `channelCurrency` and its `fx` setting.
 
     A listing's price on a channel is its own nightly price plus the channel's markup: a $200 night with
     a 35% Airbnb markup is sent to Airbnb as $270. The calendar keeps the listing's own price (`GET
@@ -190,6 +229,24 @@ async def asyncio_detailed(
 
     Returns `404 not_found` for a listing that does not exist or is not in this workspace, and `403
     listing_inactive` for an inactive one.
+
+    ## Currencies (FX conversion)
+
+    A channel reads every price in **its own currency** — Booking.com ignores any currency sent with a
+    price. When the listing's `currency` and a channel's `channelCurrency` differ, no price is sent to
+    that channel unless FX conversion is on for this listing and channel: a price write answers `422
+    currency_mismatch` for those dates, and availability and restrictions are still sent. Nothing is
+    converted automatically.
+
+    Turn it on with `fx`: `{ \"channel\": \"booking\", \"fx\": { \"enabled\": true, \"markupPct\": 2 }
+    }`. Prices are then converted when they are sent, with the day's ECB euro reference rate (cached
+    daily), plus `markupPct` (0-20, default 0) on top; each push reports `currency`, `sourceCurrency`,
+    `fxRate`, `fxRateDate` and `fxMarkupPct`. With no rate for the pair (the ECB publishes about 30
+    currencies — not, e.g., TND, MAD or UAH), prices are refused with `422
+    currency_conversion_unavailable`, never sent wrong. `fx` belongs to the listing + channel (on
+    Booking.com too, unlike the markup). Saving it re-sends nothing: send the prices again.
+    `channelCurrency` is `null` where the channel's currency is not known (e.g. Vrbo); those channels
+    are not guarded. See https://repull.dev/docs/currencies.
 
     Args:
         id (str):
@@ -220,9 +277,10 @@ async def asyncio(
     client: AuthenticatedClient | Client,
 
 ) -> Error | GetListingMarkupsResponse200 | None:
-    """ Get a listing's channel markups
+    r""" Get a listing's channel markups
 
-     The markup each channel adds to this listing's price.
+     The markup each channel adds to this listing's price, with the listing's `currency`, each channel's
+    `channelCurrency` and its `fx` setting.
 
     A listing's price on a channel is its own nightly price plus the channel's markup: a $200 night with
     a 35% Airbnb markup is sent to Airbnb as $270. The calendar keeps the listing's own price (`GET
@@ -237,6 +295,24 @@ async def asyncio(
 
     Returns `404 not_found` for a listing that does not exist or is not in this workspace, and `403
     listing_inactive` for an inactive one.
+
+    ## Currencies (FX conversion)
+
+    A channel reads every price in **its own currency** — Booking.com ignores any currency sent with a
+    price. When the listing's `currency` and a channel's `channelCurrency` differ, no price is sent to
+    that channel unless FX conversion is on for this listing and channel: a price write answers `422
+    currency_mismatch` for those dates, and availability and restrictions are still sent. Nothing is
+    converted automatically.
+
+    Turn it on with `fx`: `{ \"channel\": \"booking\", \"fx\": { \"enabled\": true, \"markupPct\": 2 }
+    }`. Prices are then converted when they are sent, with the day's ECB euro reference rate (cached
+    daily), plus `markupPct` (0-20, default 0) on top; each push reports `currency`, `sourceCurrency`,
+    `fxRate`, `fxRateDate` and `fxMarkupPct`. With no rate for the pair (the ECB publishes about 30
+    currencies — not, e.g., TND, MAD or UAH), prices are refused with `422
+    currency_conversion_unavailable`, never sent wrong. `fx` belongs to the listing + channel (on
+    Booking.com too, unlike the markup). Saving it re-sends nothing: send the prices again.
+    `channelCurrency` is `null` where the channel's currency is not known (e.g. Vrbo); those channels
+    are not guarded. See https://repull.dev/docs/currencies.
 
     Args:
         id (str):
