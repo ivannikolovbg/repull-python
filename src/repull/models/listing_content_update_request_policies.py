@@ -36,6 +36,9 @@ class ListingContentUpdateRequestPolicies:
             cancellation (None | str | Unset): Alias for `cancellationPolicy`.
             allows_children (bool | None | Unset):
             allows_infants (bool | None | Unset):
+            children_not_allowed_details (None | str | Unset): Why the place is not suitable for children or infants. Airbnb
+                requires it when `allowsChildren` or `allowsInfants` is false, and the Airbnb publish sends it with that
+                setting. `null` clears it. Example: Unfenced pool and steep stairs..
             allows_pets (bool | None | Unset):
             allows_smoking (bool | None | Unset):
             allows_events (bool | None | Unset):
@@ -67,6 +70,7 @@ class ListingContentUpdateRequestPolicies:
     cancellation: None | str | Unset = UNSET
     allows_children: bool | None | Unset = UNSET
     allows_infants: bool | None | Unset = UNSET
+    children_not_allowed_details: None | str | Unset = UNSET
     allows_pets: bool | None | Unset = UNSET
     allows_smoking: bool | None | Unset = UNSET
     allows_events: bool | None | Unset = UNSET
@@ -134,6 +138,12 @@ class ListingContentUpdateRequestPolicies:
             allows_infants = UNSET
         else:
             allows_infants = self.allows_infants
+
+        children_not_allowed_details: None | str | Unset
+        if isinstance(self.children_not_allowed_details, Unset):
+            children_not_allowed_details = UNSET
+        else:
+            children_not_allowed_details = self.children_not_allowed_details
 
         allows_pets: bool | None | Unset
         if isinstance(self.allows_pets, Unset):
@@ -230,6 +240,8 @@ class ListingContentUpdateRequestPolicies:
             field_dict["allowsChildren"] = allows_children
         if allows_infants is not UNSET:
             field_dict["allowsInfants"] = allows_infants
+        if children_not_allowed_details is not UNSET:
+            field_dict["childrenNotAllowedDetails"] = children_not_allowed_details
         if allows_pets is not UNSET:
             field_dict["allowsPets"] = allows_pets
         if allows_smoking is not UNSET:
@@ -340,6 +352,16 @@ class ListingContentUpdateRequestPolicies:
             return cast(bool | None | Unset, data)
 
         allows_infants = _parse_allows_infants(d.pop("allowsInfants", UNSET))
+
+
+        def _parse_children_not_allowed_details(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        children_not_allowed_details = _parse_children_not_allowed_details(d.pop("childrenNotAllowedDetails", UNSET))
 
 
         def _parse_allows_pets(data: object) -> bool | None | Unset:
@@ -486,6 +508,7 @@ class ListingContentUpdateRequestPolicies:
             cancellation=cancellation,
             allows_children=allows_children,
             allows_infants=allows_infants,
+            children_not_allowed_details=children_not_allowed_details,
             allows_pets=allows_pets,
             allows_smoking=allows_smoking,
             allows_events=allows_events,
