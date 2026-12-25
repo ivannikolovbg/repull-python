@@ -113,8 +113,9 @@ def sync_detailed(
     `PUT /v1/listings/{id}/content` (with `photosMode: \"append\"` to keep existing photos). The
     response's `nextStep` says the same.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -160,8 +161,9 @@ def sync(
     `PUT /v1/listings/{id}/content` (with `photosMode: \"append\"` to keep existing photos). The
     response's `nextStep` says the same.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -202,8 +204,9 @@ async def asyncio_detailed(
     `PUT /v1/listings/{id}/content` (with `photosMode: \"append\"` to keep existing photos). The
     response's `nextStep` says the same.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -249,8 +252,9 @@ async def asyncio(
     `PUT /v1/listings/{id}/content` (with `photosMode: \"append\"` to keep existing photos). The
     response's `nextStep` says the same.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):

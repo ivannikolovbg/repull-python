@@ -166,7 +166,8 @@ def sync_detailed(
     not_found`.
 
     Returns `403 listing_inactive` when any listing mapped to the Booking.com property is inactive. An
-    inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
+    inactive listing's data is kept, but it cannot be read or changed through the API until it is
+    activated. Activating it imports anything it is missing, including its calendar.
 
     Args:
         type_ (ListBookingReservationsType | Unset):  Default: ListBookingReservationsType.NEW.
@@ -217,7 +218,8 @@ def sync(
     not_found`.
 
     Returns `403 listing_inactive` when any listing mapped to the Booking.com property is inactive. An
-    inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
+    inactive listing's data is kept, but it cannot be read or changed through the API until it is
+    activated. Activating it imports anything it is missing, including its calendar.
 
     Args:
         type_ (ListBookingReservationsType | Unset):  Default: ListBookingReservationsType.NEW.
@@ -263,7 +265,8 @@ async def asyncio_detailed(
     not_found`.
 
     Returns `403 listing_inactive` when any listing mapped to the Booking.com property is inactive. An
-    inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
+    inactive listing's data is kept, but it cannot be read or changed through the API until it is
+    activated. Activating it imports anything it is missing, including its calendar.
 
     Args:
         type_ (ListBookingReservationsType | Unset):  Default: ListBookingReservationsType.NEW.
@@ -314,7 +317,8 @@ async def asyncio(
     not_found`.
 
     Returns `403 listing_inactive` when any listing mapped to the Booking.com property is inactive. An
-    inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
+    inactive listing's data is kept, but it cannot be read or changed through the API until it is
+    activated. Activating it imports anything it is missing, including its calendar.
 
     Args:
         type_ (ListBookingReservationsType | Unset):  Default: ListBookingReservationsType.NEW.

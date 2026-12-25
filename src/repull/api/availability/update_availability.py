@@ -166,8 +166,9 @@ def sync_detailed(
     group of nights. `closedToArrival` and `closedToDeparture` reach Airbnb, Booking.com and Vrbo.
     `maxNights` reaches Airbnb and Booking.com; Vrbo has no per-date maximum stay.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     **Nights a reservation holds are not opened.** `available: true` (or `availableUnits` above 0) on a
     night a reservation holds leaves that night unchanged, because a second guest could book it. Each
@@ -253,8 +254,9 @@ def sync(
     group of nights. `closedToArrival` and `closedToDeparture` reach Airbnb, Booking.com and Vrbo.
     `maxNights` reaches Airbnb and Booking.com; Vrbo has no per-date maximum stay.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     **Nights a reservation holds are not opened.** `available: true` (or `availableUnits` above 0) on a
     night a reservation holds leaves that night unchanged, because a second guest could book it. Each
@@ -335,8 +337,9 @@ async def asyncio_detailed(
     group of nights. `closedToArrival` and `closedToDeparture` reach Airbnb, Booking.com and Vrbo.
     `maxNights` reaches Airbnb and Booking.com; Vrbo has no per-date maximum stay.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     **Nights a reservation holds are not opened.** `available: true` (or `availableUnits` above 0) on a
     night a reservation holds leaves that night unchanged, because a second guest could book it. Each
@@ -422,8 +425,9 @@ async def asyncio(
     group of nights. `closedToArrival` and `closedToDeparture` reach Airbnb, Booking.com and Vrbo.
     `maxNights` reaches Airbnb and Booking.com; Vrbo has no per-date maximum stay.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     **Nights a reservation holds are not opened.** `available: true` (or `availableUnits` above 0) on a
     night a reservation holds leaves that night unchanged, because a second guest could book it. Each

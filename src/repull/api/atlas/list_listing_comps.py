@@ -139,8 +139,9 @@ def sync_detailed(
     Powered by Atlas. Comps with no coordinates are excluded — there's no way to rank them by distance.
     Listings without coordinates return `data: []` and a `warning` field.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -193,8 +194,9 @@ def sync(
     Powered by Atlas. Comps with no coordinates are excluded — there's no way to rank them by distance.
     Listings without coordinates return `data: []` and a `warning` field.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -242,8 +244,9 @@ async def asyncio_detailed(
     Powered by Atlas. Comps with no coordinates are excluded — there's no way to rank them by distance.
     Listings without coordinates return `data: []` and a `warning` field.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -296,8 +299,9 @@ async def asyncio(
     Powered by Atlas. Comps with no coordinates are excluded — there's no way to rank them by distance.
     Listings without coordinates return `data: []` and a `warning` field.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):

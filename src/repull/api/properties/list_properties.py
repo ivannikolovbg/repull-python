@@ -160,10 +160,11 @@ def sync_detailed(
     ASC` (and the cursor with it); see the parameter description. `GET /v1/listings` does NOT yet accept
     `updated_since` — use this endpoint for property-side incremental sync.
 
-    **Inactive properties:** an inactive property keeps syncing, but cannot be read or changed through
-    the API until it is activated. They are only listed when `status` asks for them, and then with `id`,
-    `name`, `status`, `lifecycleStatus`, `channels` and `updatedAt` only — enough to choose what to
-    activate with `PATCH /v1/listings/{id}`.
+    **Inactive properties:** an inactive property's data is kept, but it cannot be read or changed
+    through the API until it is activated. Activating it imports anything it is missing, including its
+    calendar. They are only listed when `status` asks for them, and then with `id`, `name`, `status`,
+    `lifecycleStatus`, `channels` and `updatedAt` only — enough to choose what to activate with `PATCH
+    /v1/listings/{id}`.
 
     Args:
         account (str | Unset):  Example: airbnb:79730216.
@@ -244,10 +245,11 @@ def sync(
     ASC` (and the cursor with it); see the parameter description. `GET /v1/listings` does NOT yet accept
     `updated_since` — use this endpoint for property-side incremental sync.
 
-    **Inactive properties:** an inactive property keeps syncing, but cannot be read or changed through
-    the API until it is activated. They are only listed when `status` asks for them, and then with `id`,
-    `name`, `status`, `lifecycleStatus`, `channels` and `updatedAt` only — enough to choose what to
-    activate with `PATCH /v1/listings/{id}`.
+    **Inactive properties:** an inactive property's data is kept, but it cannot be read or changed
+    through the API until it is activated. Activating it imports anything it is missing, including its
+    calendar. They are only listed when `status` asks for them, and then with `id`, `name`, `status`,
+    `lifecycleStatus`, `channels` and `updatedAt` only — enough to choose what to activate with `PATCH
+    /v1/listings/{id}`.
 
     Args:
         account (str | Unset):  Example: airbnb:79730216.
@@ -323,10 +325,11 @@ async def asyncio_detailed(
     ASC` (and the cursor with it); see the parameter description. `GET /v1/listings` does NOT yet accept
     `updated_since` — use this endpoint for property-side incremental sync.
 
-    **Inactive properties:** an inactive property keeps syncing, but cannot be read or changed through
-    the API until it is activated. They are only listed when `status` asks for them, and then with `id`,
-    `name`, `status`, `lifecycleStatus`, `channels` and `updatedAt` only — enough to choose what to
-    activate with `PATCH /v1/listings/{id}`.
+    **Inactive properties:** an inactive property's data is kept, but it cannot be read or changed
+    through the API until it is activated. Activating it imports anything it is missing, including its
+    calendar. They are only listed when `status` asks for them, and then with `id`, `name`, `status`,
+    `lifecycleStatus`, `channels` and `updatedAt` only — enough to choose what to activate with `PATCH
+    /v1/listings/{id}`.
 
     Args:
         account (str | Unset):  Example: airbnb:79730216.
@@ -407,10 +410,11 @@ async def asyncio(
     ASC` (and the cursor with it); see the parameter description. `GET /v1/listings` does NOT yet accept
     `updated_since` — use this endpoint for property-side incremental sync.
 
-    **Inactive properties:** an inactive property keeps syncing, but cannot be read or changed through
-    the API until it is activated. They are only listed when `status` asks for them, and then with `id`,
-    `name`, `status`, `lifecycleStatus`, `channels` and `updatedAt` only — enough to choose what to
-    activate with `PATCH /v1/listings/{id}`.
+    **Inactive properties:** an inactive property's data is kept, but it cannot be read or changed
+    through the API until it is activated. Activating it imports anything it is missing, including its
+    calendar. They are only listed when `status` asks for them, and then with `id`, `name`, `status`,
+    `lifecycleStatus`, `channels` and `updatedAt` only — enough to choose what to activate with `PATCH
+    /v1/listings/{id}`.
 
     Args:
         account (str | Unset):  Example: airbnb:79730216.

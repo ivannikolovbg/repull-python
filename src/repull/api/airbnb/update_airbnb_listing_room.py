@@ -139,8 +139,9 @@ def sync_detailed(
     On success both stored copies are rebuilt to match, so a read straight after this write returns the
     new arrangement. `stored` says whether that succeeded.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (str):
@@ -193,8 +194,9 @@ def sync(
     On success both stored copies are rebuilt to match, so a read straight after this write returns the
     new arrangement. `stored` says whether that succeeded.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (str):
@@ -242,8 +244,9 @@ async def asyncio_detailed(
     On success both stored copies are rebuilt to match, so a read straight after this write returns the
     new arrangement. `stored` says whether that succeeded.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (str):
@@ -296,8 +299,9 @@ async def asyncio(
     On success both stored copies are rebuilt to match, so a read straight after this write returns the
     new arrangement. `stored` says whether that succeeded.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (str):

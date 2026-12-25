@@ -95,8 +95,9 @@ def sync_detailed(
     Kept for backwards compatibility — prefer `POST /v1/reviews/{id}/guest-review` (review a guest) and
     `POST /v1/reviews/{id}/reply` (reply) for new integrations.
 
-    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing
-    keeps syncing, but cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing's
+    data is kept, but it cannot be read or changed through the API until it is activated. Activating it
+    imports anything it is missing, including its calendar.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -128,8 +129,9 @@ def sync(
     Kept for backwards compatibility — prefer `POST /v1/reviews/{id}/guest-review` (review a guest) and
     `POST /v1/reviews/{id}/reply` (reply) for new integrations.
 
-    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing
-    keeps syncing, but cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing's
+    data is kept, but it cannot be read or changed through the API until it is activated. Activating it
+    imports anything it is missing, including its calendar.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -156,8 +158,9 @@ async def asyncio_detailed(
     Kept for backwards compatibility — prefer `POST /v1/reviews/{id}/guest-review` (review a guest) and
     `POST /v1/reviews/{id}/reply` (reply) for new integrations.
 
-    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing
-    keeps syncing, but cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing's
+    data is kept, but it cannot be read or changed through the API until it is activated. Activating it
+    imports anything it is missing, including its calendar.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -189,8 +192,9 @@ async def asyncio(
     Kept for backwards compatibility — prefer `POST /v1/reviews/{id}/guest-review` (review a guest) and
     `POST /v1/reviews/{id}/reply` (reply) for new integrations.
 
-    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing
-    keeps syncing, but cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing's
+    data is kept, but it cannot be read or changed through the API until it is activated. Activating it
+    imports anything it is missing, including its calendar.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

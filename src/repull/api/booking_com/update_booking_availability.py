@@ -238,7 +238,8 @@ def sync_detailed(
     workspace — returns `404 not_found`, the same answer as an id that does not exist.
 
     Returns `403 listing_inactive` when any listing mapped to the Booking.com property is inactive. An
-    inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
+    inactive listing's data is kept, but it cannot be read or changed through the API until it is
+    activated. Activating it imports anything it is missing, including its calendar.
 
     Args:
         body (BookingAvailabilityUpdateRequest): Body for `PUT /v1/channels/booking/availability`.
@@ -356,7 +357,8 @@ def sync(
     workspace — returns `404 not_found`, the same answer as an id that does not exist.
 
     Returns `403 listing_inactive` when any listing mapped to the Booking.com property is inactive. An
-    inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
+    inactive listing's data is kept, but it cannot be read or changed through the API until it is
+    activated. Activating it imports anything it is missing, including its calendar.
 
     Args:
         body (BookingAvailabilityUpdateRequest): Body for `PUT /v1/channels/booking/availability`.
@@ -469,7 +471,8 @@ async def asyncio_detailed(
     workspace — returns `404 not_found`, the same answer as an id that does not exist.
 
     Returns `403 listing_inactive` when any listing mapped to the Booking.com property is inactive. An
-    inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
+    inactive listing's data is kept, but it cannot be read or changed through the API until it is
+    activated. Activating it imports anything it is missing, including its calendar.
 
     Args:
         body (BookingAvailabilityUpdateRequest): Body for `PUT /v1/channels/booking/availability`.
@@ -587,7 +590,8 @@ async def asyncio(
     workspace — returns `404 not_found`, the same answer as an id that does not exist.
 
     Returns `403 listing_inactive` when any listing mapped to the Booking.com property is inactive. An
-    inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
+    inactive listing's data is kept, but it cannot be read or changed through the API until it is
+    activated. Activating it imports anything it is missing, including its calendar.
 
     Args:
         body (BookingAvailabilityUpdateRequest): Body for `PUT /v1/channels/booking/availability`.

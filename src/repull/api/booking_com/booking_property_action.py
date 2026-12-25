@@ -202,8 +202,9 @@ def sync_detailed(
     Any other action returns a structured `422` naming the ones that are supported. To push content use
     `POST /v1/listings/{id}/publish/booking`; to map rooms use `POST /v1/connect/booking/map-rooms`.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -289,8 +290,9 @@ def sync(
     Any other action returns a structured `422` naming the ones that are supported. To push content use
     `POST /v1/listings/{id}/publish/booking`; to map rooms use `POST /v1/connect/booking/map-rooms`.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -371,8 +373,9 @@ async def asyncio_detailed(
     Any other action returns a structured `422` naming the ones that are supported. To push content use
     `POST /v1/listings/{id}/publish/booking`; to map rooms use `POST /v1/connect/booking/map-rooms`.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -458,8 +461,9 @@ async def asyncio(
     Any other action returns a structured `422` naming the ones that are supported. To push content use
     `POST /v1/listings/{id}/publish/booking`; to map rooms use `POST /v1/connect/booking/map-rooms`.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):

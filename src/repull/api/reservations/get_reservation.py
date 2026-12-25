@@ -130,8 +130,9 @@ def sync_detailed(
     window for the window-bound ones. Returns **404** if the id does not exist OR belongs to a different
     workspace — the API never differentiates the two so caller can't enumerate other workspaces' ids.
 
-    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing
-    keeps syncing, but cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing's
+    data is kept, but it cannot be read or changed through the API until it is activated. Activating it
+    imports anything it is missing, including its calendar.
 
     Args:
         id (int):
@@ -177,8 +178,9 @@ def sync(
     window for the window-bound ones. Returns **404** if the id does not exist OR belongs to a different
     workspace — the API never differentiates the two so caller can't enumerate other workspaces' ids.
 
-    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing
-    keeps syncing, but cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing's
+    data is kept, but it cannot be read or changed through the API until it is activated. Activating it
+    imports anything it is missing, including its calendar.
 
     Args:
         id (int):
@@ -219,8 +221,9 @@ async def asyncio_detailed(
     window for the window-bound ones. Returns **404** if the id does not exist OR belongs to a different
     workspace — the API never differentiates the two so caller can't enumerate other workspaces' ids.
 
-    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing
-    keeps syncing, but cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing's
+    data is kept, but it cannot be read or changed through the API until it is activated. Activating it
+    imports anything it is missing, including its calendar.
 
     Args:
         id (int):
@@ -266,8 +269,9 @@ async def asyncio(
     window for the window-bound ones. Returns **404** if the id does not exist OR belongs to a different
     workspace — the API never differentiates the two so caller can't enumerate other workspaces' ids.
 
-    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing
-    keeps syncing, but cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing's
+    data is kept, but it cannot be read or changed through the API until it is activated. Activating it
+    imports anything it is missing, including its calendar.
 
     Args:
         id (int):

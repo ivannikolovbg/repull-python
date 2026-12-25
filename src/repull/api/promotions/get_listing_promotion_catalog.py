@@ -101,8 +101,9 @@ def sync_detailed(
     Airbnb asks partners to show newly available discounts with a “New” badge and to grey out fields a
     discount does not support rather than hide them; `isNew` and `fields` carry what that needs.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -143,8 +144,9 @@ def sync(
     Airbnb asks partners to show newly available discounts with a “New” badge and to grey out fields a
     discount does not support rather than hide them; `isNew` and `fields` carry what that needs.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -180,8 +182,9 @@ async def asyncio_detailed(
     Airbnb asks partners to show newly available discounts with a “New” badge and to grey out fields a
     discount does not support rather than hide them; `isNew` and `fields` carry what that needs.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -222,8 +225,9 @@ async def asyncio(
     Airbnb asks partners to show newly available discounts with a “New” badge and to grey out fields a
     discount does not support rather than hide them; `isNew` and `fields` carry what that needs.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):

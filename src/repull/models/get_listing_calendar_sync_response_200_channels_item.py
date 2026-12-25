@@ -35,7 +35,10 @@ class GetListingCalendarSyncResponse200ChannelsItem:
             platform_id (None | str): The listing's id on the channel. Example: 5121372.
             sync_enabled (bool): Calendar pushes to this channel are on.
             status (GetListingCalendarSyncResponse200ChannelsItemStatus): `in_sync` — no future night has a problem;
-                `problems` — see `problems`; `off` — calendar sync is off for this channel.
+                `problems` — see `problems`; `off` — calendar sync is off for this channel; `never_synced` — Airbnb only: this
+                listing's calendar was never imported from Airbnb (for example, it was connected while unlisted on Airbnb), so
+                Repull holds only the nights written since and `lastSyncAt` is null. Activating the listing, or `POST
+                /v1/connections/{id}/imports` with `scope: "listings"`, imports the missing nights.
             last_sync_at (datetime.datetime | None): When a push last wrote to this listing's calendar.
             nights_with_problems (int):
             problems (list[GetListingCalendarSyncResponse200ChannelsItemProblemsItem]):

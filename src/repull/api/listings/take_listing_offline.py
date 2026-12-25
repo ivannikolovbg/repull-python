@@ -149,7 +149,7 @@ def sync_detailed(
     until reactivated |
     | Reverse it with | `POST /v1/listings/{id}/online` | `PATCH /v1/listings/{id}` `{\"active\": true}`
     |
-    | Data kept | Yes | Yes, and it keeps syncing |
+    | Data kept | Yes | Yes; activating imports anything missing, including the calendar |
 
     Neither one deletes anything, on either side.
 
@@ -165,8 +165,9 @@ def sync_detailed(
     taking a listing off Airbnb is not less urgent because its Booking.com mapping is untidy. Name the
     property with `hotelId` and send it again.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -231,7 +232,7 @@ def sync(
     until reactivated |
     | Reverse it with | `POST /v1/listings/{id}/online` | `PATCH /v1/listings/{id}` `{\"active\": true}`
     |
-    | Data kept | Yes | Yes, and it keeps syncing |
+    | Data kept | Yes | Yes; activating imports anything missing, including the calendar |
 
     Neither one deletes anything, on either side.
 
@@ -247,8 +248,9 @@ def sync(
     taking a listing off Airbnb is not less urgent because its Booking.com mapping is untidy. Name the
     property with `hotelId` and send it again.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -308,7 +310,7 @@ async def asyncio_detailed(
     until reactivated |
     | Reverse it with | `POST /v1/listings/{id}/online` | `PATCH /v1/listings/{id}` `{\"active\": true}`
     |
-    | Data kept | Yes | Yes, and it keeps syncing |
+    | Data kept | Yes | Yes; activating imports anything missing, including the calendar |
 
     Neither one deletes anything, on either side.
 
@@ -324,8 +326,9 @@ async def asyncio_detailed(
     taking a listing off Airbnb is not less urgent because its Booking.com mapping is untidy. Name the
     property with `hotelId` and send it again.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -390,7 +393,7 @@ async def asyncio(
     until reactivated |
     | Reverse it with | `POST /v1/listings/{id}/online` | `PATCH /v1/listings/{id}` `{\"active\": true}`
     |
-    | Data kept | Yes | Yes, and it keeps syncing |
+    | Data kept | Yes | Yes; activating imports anything missing, including the calendar |
 
     Neither one deletes anything, on either side.
 
@@ -406,8 +409,9 @@ async def asyncio(
     taking a listing off Airbnb is not less urgent because its Booking.com mapping is untidy. Name the
     property with `hotelId` and send it again.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):

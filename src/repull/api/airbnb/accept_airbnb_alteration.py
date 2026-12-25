@@ -128,8 +128,9 @@ def sync_detailed(
     connected Airbnb host for the workspace (else `404 no_connection`) and that the alteration id
     belongs to a reservation in your workspace (else `404 not_found`). No request body is required.
 
-    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing
-    keeps syncing, but cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing's
+    data is kept, but it cannot be read or changed through the API until it is activated. Activating it
+    imports anything it is missing, including its calendar.
 
     Args:
         id (str):
@@ -170,8 +171,9 @@ def sync(
     connected Airbnb host for the workspace (else `404 no_connection`) and that the alteration id
     belongs to a reservation in your workspace (else `404 not_found`). No request body is required.
 
-    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing
-    keeps syncing, but cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing's
+    data is kept, but it cannot be read or changed through the API until it is activated. Activating it
+    imports anything it is missing, including its calendar.
 
     Args:
         id (str):
@@ -207,8 +209,9 @@ async def asyncio_detailed(
     connected Airbnb host for the workspace (else `404 no_connection`) and that the alteration id
     belongs to a reservation in your workspace (else `404 not_found`). No request body is required.
 
-    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing
-    keeps syncing, but cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing's
+    data is kept, but it cannot be read or changed through the API until it is activated. Activating it
+    imports anything it is missing, including its calendar.
 
     Args:
         id (str):
@@ -249,8 +252,9 @@ async def asyncio(
     connected Airbnb host for the workspace (else `404 no_connection`) and that the alteration id
     belongs to a reservation in your workspace (else `404 not_found`). No request body is required.
 
-    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing
-    keeps syncing, but cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing's
+    data is kept, but it cannot be read or changed through the API until it is activated. Activating it
+    imports anything it is missing, including its calendar.
 
     Args:
         id (str):

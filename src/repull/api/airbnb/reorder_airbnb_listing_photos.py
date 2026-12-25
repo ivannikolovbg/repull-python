@@ -140,8 +140,9 @@ def sync_detailed(
     Validation is against our cached copy of the tour, so a listing whose photos have never synced
     returns `404` — use `PATCH /photos` (which needs no cache) until the first sync lands.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (str):
@@ -200,8 +201,9 @@ def sync(
     Validation is against our cached copy of the tour, so a listing whose photos have never synced
     returns `404` — use `PATCH /photos` (which needs no cache) until the first sync lands.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (str):
@@ -255,8 +257,9 @@ async def asyncio_detailed(
     Validation is against our cached copy of the tour, so a listing whose photos have never synced
     returns `404` — use `PATCH /photos` (which needs no cache) until the first sync lands.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (str):
@@ -315,8 +318,9 @@ async def asyncio(
     Validation is against our cached copy of the tour, so a listing whose photos have never synced
     returns `404` — use `PATCH /photos` (which needs no cache) until the first sync lands.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (str):

@@ -90,7 +90,8 @@ def sync_detailed(
     properties are returned.
 
     Returns `403 listing_inactive` when any listing mapped to the Booking.com property is inactive. An
-    inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
+    inactive listing's data is kept, but it cannot be read or changed through the API until it is
+    activated. Activating it imports anything it is missing, including its calendar.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -132,7 +133,8 @@ def sync(
     properties are returned.
 
     Returns `403 listing_inactive` when any listing mapped to the Booking.com property is inactive. An
-    inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
+    inactive listing's data is kept, but it cannot be read or changed through the API until it is
+    activated. Activating it imports anything it is missing, including its calendar.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -169,7 +171,8 @@ async def asyncio_detailed(
     properties are returned.
 
     Returns `403 listing_inactive` when any listing mapped to the Booking.com property is inactive. An
-    inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
+    inactive listing's data is kept, but it cannot be read or changed through the API until it is
+    activated. Activating it imports anything it is missing, including its calendar.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -211,7 +214,8 @@ async def asyncio(
     properties are returned.
 
     Returns `403 listing_inactive` when any listing mapped to the Booking.com property is inactive. An
-    inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
+    inactive listing's data is kept, but it cannot be read or changed through the API until it is
+    activated. Activating it imports anything it is missing, including its calendar.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

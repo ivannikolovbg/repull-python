@@ -134,19 +134,22 @@ def sync_detailed(
     **`listings`** — picks up listings you've added on Airbnb or in your PMS since you connected. Re-
     reads the connected account's listings now: a new property comes in as a new listing, together with
     its calendar (pricing and availability), and existing listings are refreshed. On an Airbnb full-
-    access connection Repull is the source of your calendars, so the calendars of listings already in
-    Repull are not re-read from Airbnb; on read-only and messaging connections they are. On a PMS
-    connection, when new properties come in, their reservations are imported too. Nothing else is re-
-    imported. The same import runs on its own once a day for every connected Airbnb and PMS account (on
-    a PMS, new properties only), and when an Airbnb host reconnects. A booking on a PMS property Repull
-    has not imported yet also brings that property in at once.
+    access connection Repull is the source of your calendars, so for listings already in Repull the
+    nights Repull holds are kept as they are and only the nights it is missing are filled in from Airbnb
+    (for example, the calendar of a listing that was connected while unlisted on Airbnb); on read-only
+    and messaging connections calendars are re-read from Airbnb. On a PMS connection, when new
+    properties come in, their reservations are imported too. Nothing else is re-imported. The same
+    import runs on its own once a day for every connected Airbnb and PMS account (on a PMS, new
+    properties only), and when an Airbnb host reconnects. A booking on a PMS property Repull has not
+    imported yet also brings that property in at once.
 
     With no body, Repull chooses: `full` for an account that has never fully imported, `listings`
     otherwise.
 
     New listings obey your plan's active-listing limit: past it they arrive inactive (not billed) and
     you can activate them with `PATCH /v1/listings/{id}`; on Airbnb an unlisted property also arrives
-    inactive. Existing listings keep their status.
+    inactive. Activating a listing imports anything it is missing, including its calendar. Existing
+    listings keep their status.
 
     Every scope runs in the background (`202`) and is recorded like any other import: follow it on `GET
     /v1/connections/{id}/imports` (`importId`, when returned, is its id there) or wait for
@@ -227,19 +230,22 @@ def sync(
     **`listings`** — picks up listings you've added on Airbnb or in your PMS since you connected. Re-
     reads the connected account's listings now: a new property comes in as a new listing, together with
     its calendar (pricing and availability), and existing listings are refreshed. On an Airbnb full-
-    access connection Repull is the source of your calendars, so the calendars of listings already in
-    Repull are not re-read from Airbnb; on read-only and messaging connections they are. On a PMS
-    connection, when new properties come in, their reservations are imported too. Nothing else is re-
-    imported. The same import runs on its own once a day for every connected Airbnb and PMS account (on
-    a PMS, new properties only), and when an Airbnb host reconnects. A booking on a PMS property Repull
-    has not imported yet also brings that property in at once.
+    access connection Repull is the source of your calendars, so for listings already in Repull the
+    nights Repull holds are kept as they are and only the nights it is missing are filled in from Airbnb
+    (for example, the calendar of a listing that was connected while unlisted on Airbnb); on read-only
+    and messaging connections calendars are re-read from Airbnb. On a PMS connection, when new
+    properties come in, their reservations are imported too. Nothing else is re-imported. The same
+    import runs on its own once a day for every connected Airbnb and PMS account (on a PMS, new
+    properties only), and when an Airbnb host reconnects. A booking on a PMS property Repull has not
+    imported yet also brings that property in at once.
 
     With no body, Repull chooses: `full` for an account that has never fully imported, `listings`
     otherwise.
 
     New listings obey your plan's active-listing limit: past it they arrive inactive (not billed) and
     you can activate them with `PATCH /v1/listings/{id}`; on Airbnb an unlisted property also arrives
-    inactive. Existing listings keep their status.
+    inactive. Activating a listing imports anything it is missing, including its calendar. Existing
+    listings keep their status.
 
     Every scope runs in the background (`202`) and is recorded like any other import: follow it on `GET
     /v1/connections/{id}/imports` (`importId`, when returned, is its id there) or wait for
@@ -315,19 +321,22 @@ async def asyncio_detailed(
     **`listings`** — picks up listings you've added on Airbnb or in your PMS since you connected. Re-
     reads the connected account's listings now: a new property comes in as a new listing, together with
     its calendar (pricing and availability), and existing listings are refreshed. On an Airbnb full-
-    access connection Repull is the source of your calendars, so the calendars of listings already in
-    Repull are not re-read from Airbnb; on read-only and messaging connections they are. On a PMS
-    connection, when new properties come in, their reservations are imported too. Nothing else is re-
-    imported. The same import runs on its own once a day for every connected Airbnb and PMS account (on
-    a PMS, new properties only), and when an Airbnb host reconnects. A booking on a PMS property Repull
-    has not imported yet also brings that property in at once.
+    access connection Repull is the source of your calendars, so for listings already in Repull the
+    nights Repull holds are kept as they are and only the nights it is missing are filled in from Airbnb
+    (for example, the calendar of a listing that was connected while unlisted on Airbnb); on read-only
+    and messaging connections calendars are re-read from Airbnb. On a PMS connection, when new
+    properties come in, their reservations are imported too. Nothing else is re-imported. The same
+    import runs on its own once a day for every connected Airbnb and PMS account (on a PMS, new
+    properties only), and when an Airbnb host reconnects. A booking on a PMS property Repull has not
+    imported yet also brings that property in at once.
 
     With no body, Repull chooses: `full` for an account that has never fully imported, `listings`
     otherwise.
 
     New listings obey your plan's active-listing limit: past it they arrive inactive (not billed) and
     you can activate them with `PATCH /v1/listings/{id}`; on Airbnb an unlisted property also arrives
-    inactive. Existing listings keep their status.
+    inactive. Activating a listing imports anything it is missing, including its calendar. Existing
+    listings keep their status.
 
     Every scope runs in the background (`202`) and is recorded like any other import: follow it on `GET
     /v1/connections/{id}/imports` (`importId`, when returned, is its id there) or wait for
@@ -408,19 +417,22 @@ async def asyncio(
     **`listings`** — picks up listings you've added on Airbnb or in your PMS since you connected. Re-
     reads the connected account's listings now: a new property comes in as a new listing, together with
     its calendar (pricing and availability), and existing listings are refreshed. On an Airbnb full-
-    access connection Repull is the source of your calendars, so the calendars of listings already in
-    Repull are not re-read from Airbnb; on read-only and messaging connections they are. On a PMS
-    connection, when new properties come in, their reservations are imported too. Nothing else is re-
-    imported. The same import runs on its own once a day for every connected Airbnb and PMS account (on
-    a PMS, new properties only), and when an Airbnb host reconnects. A booking on a PMS property Repull
-    has not imported yet also brings that property in at once.
+    access connection Repull is the source of your calendars, so for listings already in Repull the
+    nights Repull holds are kept as they are and only the nights it is missing are filled in from Airbnb
+    (for example, the calendar of a listing that was connected while unlisted on Airbnb); on read-only
+    and messaging connections calendars are re-read from Airbnb. On a PMS connection, when new
+    properties come in, their reservations are imported too. Nothing else is re-imported. The same
+    import runs on its own once a day for every connected Airbnb and PMS account (on a PMS, new
+    properties only), and when an Airbnb host reconnects. A booking on a PMS property Repull has not
+    imported yet also brings that property in at once.
 
     With no body, Repull chooses: `full` for an account that has never fully imported, `listings`
     otherwise.
 
     New listings obey your plan's active-listing limit: past it they arrive inactive (not billed) and
     you can activate them with `PATCH /v1/listings/{id}`; on Airbnb an unlisted property also arrives
-    inactive. Existing listings keep their status.
+    inactive. Activating a listing imports anything it is missing, including its calendar. Existing
+    listings keep their status.
 
     Every scope runs in the background (`202`) and is recorded like any other import: follow it on `GET
     /v1/connections/{id}/imports` (`importId`, when returned, is its id there) or wait for

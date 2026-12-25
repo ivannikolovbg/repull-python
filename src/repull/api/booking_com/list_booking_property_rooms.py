@@ -140,8 +140,9 @@ def sync_detailed(
     a rate amount must be written at. Each room carries `maxAdults`, Booking.com's capacity for the
     room, which is what a rate write falls back to when the rate plan states no `maxPersons`.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -206,8 +207,9 @@ def sync(
     a rate amount must be written at. Each room carries `maxAdults`, Booking.com's capacity for the
     room, which is what a rate write falls back to when the rate plan states no `maxPersons`.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -267,8 +269,9 @@ async def asyncio_detailed(
     a rate amount must be written at. Each room carries `maxAdults`, Booking.com's capacity for the
     room, which is what a rate write falls back to when the rate plan states no `maxPersons`.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -333,8 +336,9 @@ async def asyncio(
     a rate amount must be written at. Each room carries `maxAdults`, Booking.com's capacity for the
     room, which is what a rate write falls back to when the rate plan states no `maxPersons`.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):

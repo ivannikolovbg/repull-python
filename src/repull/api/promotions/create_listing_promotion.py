@@ -133,8 +133,9 @@ def sync_detailed(
     channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes
     return once Booking.com shows the change (it lags its own writes by a few seconds).
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -182,8 +183,9 @@ def sync(
     channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes
     return once Booking.com shows the change (it lags its own writes by a few seconds).
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -226,8 +228,9 @@ async def asyncio_detailed(
     channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes
     return once Booking.com shows the change (it lags its own writes by a few seconds).
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -275,8 +278,9 @@ async def asyncio(
     channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes
     return once Booking.com shows the change (it lags its own writes by a few seconds).
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):

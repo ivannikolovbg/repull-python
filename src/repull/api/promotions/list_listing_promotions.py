@@ -124,8 +124,9 @@ def sync_detailed(
     Pass `refresh=true` to re-read the channels first; otherwise the stored copy is returned (kept
     current by Airbnb's notifications and a sync every 30 minutes).
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -175,8 +176,9 @@ def sync(
     Pass `refresh=true` to re-read the channels first; otherwise the stored copy is returned (kept
     current by Airbnb's notifications and a sync every 30 minutes).
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -221,8 +223,9 @@ async def asyncio_detailed(
     Pass `refresh=true` to re-read the channels first; otherwise the stored copy is returned (kept
     current by Airbnb's notifications and a sync every 30 minutes).
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -272,8 +275,9 @@ async def asyncio(
     Pass `refresh=true` to re-read the channels first; otherwise the stored copy is returned (kept
     current by Airbnb's notifications and a sync every 30 minutes).
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):

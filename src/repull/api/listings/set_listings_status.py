@@ -112,9 +112,9 @@ def sync_detailed(
     \"4119\"], \"active\": false }` to deactivate them, or `\"active\": true` to activate them.
 
     An inactive listing is not counted toward your plan's listing limit or billed. It is NOT deleted and
-    nothing is pushed to the upstream channel (Airbnb / Booking.com / your PMS) — its data keeps
-    syncing, so it is complete the moment you activate it again. Until then it cannot be read, changed,
-    or receive webhooks.
+    nothing is pushed to the upstream channel (Airbnb / Booking.com / your PMS) — its data is kept, and
+    activating it imports anything it is missing, including its calendar. Until then it cannot be read,
+    changed, or receive webhooks.
 
     **Activating opens the listing's Booking.com property.** Repull opens a Booking.com property
     automatically only while every listing mapped to it is active. Keep a listing that is not ready
@@ -173,9 +173,9 @@ def sync(
     \"4119\"], \"active\": false }` to deactivate them, or `\"active\": true` to activate them.
 
     An inactive listing is not counted toward your plan's listing limit or billed. It is NOT deleted and
-    nothing is pushed to the upstream channel (Airbnb / Booking.com / your PMS) — its data keeps
-    syncing, so it is complete the moment you activate it again. Until then it cannot be read, changed,
-    or receive webhooks.
+    nothing is pushed to the upstream channel (Airbnb / Booking.com / your PMS) — its data is kept, and
+    activating it imports anything it is missing, including its calendar. Until then it cannot be read,
+    changed, or receive webhooks.
 
     **Activating opens the listing's Booking.com property.** Repull opens a Booking.com property
     automatically only while every listing mapped to it is active. Keep a listing that is not ready
@@ -229,9 +229,9 @@ async def asyncio_detailed(
     \"4119\"], \"active\": false }` to deactivate them, or `\"active\": true` to activate them.
 
     An inactive listing is not counted toward your plan's listing limit or billed. It is NOT deleted and
-    nothing is pushed to the upstream channel (Airbnb / Booking.com / your PMS) — its data keeps
-    syncing, so it is complete the moment you activate it again. Until then it cannot be read, changed,
-    or receive webhooks.
+    nothing is pushed to the upstream channel (Airbnb / Booking.com / your PMS) — its data is kept, and
+    activating it imports anything it is missing, including its calendar. Until then it cannot be read,
+    changed, or receive webhooks.
 
     **Activating opens the listing's Booking.com property.** Repull opens a Booking.com property
     automatically only while every listing mapped to it is active. Keep a listing that is not ready
@@ -290,9 +290,9 @@ async def asyncio(
     \"4119\"], \"active\": false }` to deactivate them, or `\"active\": true` to activate them.
 
     An inactive listing is not counted toward your plan's listing limit or billed. It is NOT deleted and
-    nothing is pushed to the upstream channel (Airbnb / Booking.com / your PMS) — its data keeps
-    syncing, so it is complete the moment you activate it again. Until then it cannot be read, changed,
-    or receive webhooks.
+    nothing is pushed to the upstream channel (Airbnb / Booking.com / your PMS) — its data is kept, and
+    activating it imports anything it is missing, including its calendar. Until then it cannot be read,
+    changed, or receive webhooks.
 
     **Activating opens the listing's Booking.com property.** Repull opens a Booking.com property
     automatically only while every listing mapped to it is active. Keep a listing that is not ready

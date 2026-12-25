@@ -159,8 +159,9 @@ def sync_detailed(
     A listing with no Booking.com property mapped at all is not an error: the call returns
     `result.published: false` with `result.reason` and `result.hotelId: null`, and nothing is pushed.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     A listing with no Booking.com room linked is refused with `409 listing_not_on_booking` and the next
     step, rather than answered with `published: false`.
@@ -240,8 +241,9 @@ def sync(
     A listing with no Booking.com property mapped at all is not an error: the call returns
     `result.published: false` with `result.reason` and `result.hotelId: null`, and nothing is pushed.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     A listing with no Booking.com room linked is refused with `409 listing_not_on_booking` and the next
     step, rather than answered with `published: false`.
@@ -316,8 +318,9 @@ async def asyncio_detailed(
     A listing with no Booking.com property mapped at all is not an error: the call returns
     `result.published: false` with `result.reason` and `result.hotelId: null`, and nothing is pushed.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     A listing with no Booking.com room linked is refused with `409 listing_not_on_booking` and the next
     step, rather than answered with `published: false`.
@@ -397,8 +400,9 @@ async def asyncio(
     A listing with no Booking.com property mapped at all is not an error: the call returns
     `result.published: false` with `result.reason` and `result.hotelId: null`, and nothing is pushed.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     A listing with no Booking.com room linked is refused with `409 listing_not_on_booking` and the next
     step, rather than answered with `published: false`.

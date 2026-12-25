@@ -110,8 +110,9 @@ def sync_detailed(
     `mappedVia` says which record carries each mapping. A listing with no Booking.com mapping returns
     404, and the message says which id space the path takes.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -158,8 +159,9 @@ def sync(
     `mappedVia` says which record carries each mapping. A listing with no Booking.com mapping returns
     404, and the message says which id space the path takes.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -201,8 +203,9 @@ async def asyncio_detailed(
     `mappedVia` says which record carries each mapping. A listing with no Booking.com mapping returns
     404, and the message says which id space the path takes.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -249,8 +252,9 @@ async def asyncio(
     `mappedVia` says which record carries each mapping. A listing with no Booking.com mapping returns
     404, and the message says which id space the path takes.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):

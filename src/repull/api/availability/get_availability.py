@@ -199,15 +199,17 @@ def sync_detailed(
     `closedToDeparture`, `availabilityType` (`available`, `booked` or `blocked`), the night's `notes`
     and `fullStayRequired`. The response also carries `storedWindow` (the first and last date Repull
     holds for the property) and, for a property on Airbnb, `dataFreshness` (when its Airbnb calendar was
-    last synced). That is everything the Airbnb channel read (`GET
-    /v1/channels/airbnb/listings/{id}/availability`) returned with dates, from the same rows. To
-    **write** calendar values — price, availability, minimum and maximum stay, closed to arrival and
-    closed to departure — use `PUT /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`),
-    which updates the property calendar and pushes to its connected channels; channel-only settings stay
-    on the channel routes.
+    last synced; `stale: true` with `reason: never_synced` and `lastSyncedAt: null` when the listing's
+    calendar was never imported from Airbnb, for example because it was connected while unlisted). That
+    is everything the Airbnb channel read (`GET /v1/channels/airbnb/listings/{id}/availability`)
+    returned with dates, from the same rows. To **write** calendar values — price, availability, minimum
+    and maximum stay, closed to arrival and closed to departure — use `PUT
+    /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`), which updates the property
+    calendar and pushes to its connected channels; channel-only settings stay on the channel routes.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     **`source=channel`** reads Booking.com live for the listing's room instead of the stored calendar —
     the read `GET /v1/channels/booking/availability` makes: one Booking.com call for up to 31 days, and
@@ -309,15 +311,17 @@ def sync(
     `closedToDeparture`, `availabilityType` (`available`, `booked` or `blocked`), the night's `notes`
     and `fullStayRequired`. The response also carries `storedWindow` (the first and last date Repull
     holds for the property) and, for a property on Airbnb, `dataFreshness` (when its Airbnb calendar was
-    last synced). That is everything the Airbnb channel read (`GET
-    /v1/channels/airbnb/listings/{id}/availability`) returned with dates, from the same rows. To
-    **write** calendar values — price, availability, minimum and maximum stay, closed to arrival and
-    closed to departure — use `PUT /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`),
-    which updates the property calendar and pushes to its connected channels; channel-only settings stay
-    on the channel routes.
+    last synced; `stale: true` with `reason: never_synced` and `lastSyncedAt: null` when the listing's
+    calendar was never imported from Airbnb, for example because it was connected while unlisted). That
+    is everything the Airbnb channel read (`GET /v1/channels/airbnb/listings/{id}/availability`)
+    returned with dates, from the same rows. To **write** calendar values — price, availability, minimum
+    and maximum stay, closed to arrival and closed to departure — use `PUT
+    /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`), which updates the property
+    calendar and pushes to its connected channels; channel-only settings stay on the channel routes.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     **`source=channel`** reads Booking.com live for the listing's room instead of the stored calendar —
     the read `GET /v1/channels/booking/availability` makes: one Booking.com call for up to 31 days, and
@@ -414,15 +418,17 @@ async def asyncio_detailed(
     `closedToDeparture`, `availabilityType` (`available`, `booked` or `blocked`), the night's `notes`
     and `fullStayRequired`. The response also carries `storedWindow` (the first and last date Repull
     holds for the property) and, for a property on Airbnb, `dataFreshness` (when its Airbnb calendar was
-    last synced). That is everything the Airbnb channel read (`GET
-    /v1/channels/airbnb/listings/{id}/availability`) returned with dates, from the same rows. To
-    **write** calendar values — price, availability, minimum and maximum stay, closed to arrival and
-    closed to departure — use `PUT /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`),
-    which updates the property calendar and pushes to its connected channels; channel-only settings stay
-    on the channel routes.
+    last synced; `stale: true` with `reason: never_synced` and `lastSyncedAt: null` when the listing's
+    calendar was never imported from Airbnb, for example because it was connected while unlisted). That
+    is everything the Airbnb channel read (`GET /v1/channels/airbnb/listings/{id}/availability`)
+    returned with dates, from the same rows. To **write** calendar values — price, availability, minimum
+    and maximum stay, closed to arrival and closed to departure — use `PUT
+    /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`), which updates the property
+    calendar and pushes to its connected channels; channel-only settings stay on the channel routes.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     **`source=channel`** reads Booking.com live for the listing's room instead of the stored calendar —
     the read `GET /v1/channels/booking/availability` makes: one Booking.com call for up to 31 days, and
@@ -524,15 +530,17 @@ async def asyncio(
     `closedToDeparture`, `availabilityType` (`available`, `booked` or `blocked`), the night's `notes`
     and `fullStayRequired`. The response also carries `storedWindow` (the first and last date Repull
     holds for the property) and, for a property on Airbnb, `dataFreshness` (when its Airbnb calendar was
-    last synced). That is everything the Airbnb channel read (`GET
-    /v1/channels/airbnb/listings/{id}/availability`) returned with dates, from the same rows. To
-    **write** calendar values — price, availability, minimum and maximum stay, closed to arrival and
-    closed to departure — use `PUT /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`),
-    which updates the property calendar and pushes to its connected channels; channel-only settings stay
-    on the channel routes.
+    last synced; `stale: true` with `reason: never_synced` and `lastSyncedAt: null` when the listing's
+    calendar was never imported from Airbnb, for example because it was connected while unlisted). That
+    is everything the Airbnb channel read (`GET /v1/channels/airbnb/listings/{id}/availability`)
+    returned with dates, from the same rows. To **write** calendar values — price, availability, minimum
+    and maximum stay, closed to arrival and closed to departure — use `PUT
+    /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`), which updates the property
+    calendar and pushes to its connected channels; channel-only settings stay on the channel routes.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     **`source=channel`** reads Booking.com live for the listing's room instead of the stored calendar —
     the read `GET /v1/channels/booking/availability` makes: one Booking.com call for up to 31 days, and

@@ -141,13 +141,14 @@ def sync_detailed(
     /v1/listings/{id}`, loaded for the whole page in one go. Combine comma-separated, e.g.
     `?include=content,thumbnail`. The default response stays lean; consumers must opt in.
 
-    **Inactive listings:** by default only active listings are returned. An inactive listing keeps
-    syncing, but cannot be read or changed through the API until it is activated, so when `status` asks
-    for inactive ones they carry only `id`, `name`, `status` and `channels` — enough to choose what to
-    activate with `PATCH /v1/listings/{id}`. The `content` and `details` expansions are not applied to
-    them. `?include=thumbnail` is the one exception: it adds `thumbnailUrl` to an inactive row so a
-    single request can render an active/inactive selection screen with pictures, instead of one follow-
-    up call per listing (which an inactive listing would answer with `403 listing_inactive` anyway).
+    **Inactive listings:** by default only active listings are returned. An inactive listing's data is
+    kept, but it cannot be read or changed through the API until it is activated (activating it imports
+    anything it is missing, including its calendar), so when `status` asks for inactive ones they carry
+    only `id`, `name`, `status` and `channels` — enough to choose what to activate with `PATCH
+    /v1/listings/{id}`. The `content` and `details` expansions are not applied to them.
+    `?include=thumbnail` is the one exception: it adds `thumbnailUrl` to an inactive row so a single
+    request can render an active/inactive selection screen with pictures, instead of one follow-up call
+    per listing (which an inactive listing would answer with `403 listing_inactive` anyway).
 
     Args:
         cursor (str | Unset):
@@ -218,13 +219,14 @@ def sync(
     /v1/listings/{id}`, loaded for the whole page in one go. Combine comma-separated, e.g.
     `?include=content,thumbnail`. The default response stays lean; consumers must opt in.
 
-    **Inactive listings:** by default only active listings are returned. An inactive listing keeps
-    syncing, but cannot be read or changed through the API until it is activated, so when `status` asks
-    for inactive ones they carry only `id`, `name`, `status` and `channels` — enough to choose what to
-    activate with `PATCH /v1/listings/{id}`. The `content` and `details` expansions are not applied to
-    them. `?include=thumbnail` is the one exception: it adds `thumbnailUrl` to an inactive row so a
-    single request can render an active/inactive selection screen with pictures, instead of one follow-
-    up call per listing (which an inactive listing would answer with `403 listing_inactive` anyway).
+    **Inactive listings:** by default only active listings are returned. An inactive listing's data is
+    kept, but it cannot be read or changed through the API until it is activated (activating it imports
+    anything it is missing, including its calendar), so when `status` asks for inactive ones they carry
+    only `id`, `name`, `status` and `channels` — enough to choose what to activate with `PATCH
+    /v1/listings/{id}`. The `content` and `details` expansions are not applied to them.
+    `?include=thumbnail` is the one exception: it adds `thumbnailUrl` to an inactive row so a single
+    request can render an active/inactive selection screen with pictures, instead of one follow-up call
+    per listing (which an inactive listing would answer with `403 listing_inactive` anyway).
 
     Args:
         cursor (str | Unset):
@@ -290,13 +292,14 @@ async def asyncio_detailed(
     /v1/listings/{id}`, loaded for the whole page in one go. Combine comma-separated, e.g.
     `?include=content,thumbnail`. The default response stays lean; consumers must opt in.
 
-    **Inactive listings:** by default only active listings are returned. An inactive listing keeps
-    syncing, but cannot be read or changed through the API until it is activated, so when `status` asks
-    for inactive ones they carry only `id`, `name`, `status` and `channels` — enough to choose what to
-    activate with `PATCH /v1/listings/{id}`. The `content` and `details` expansions are not applied to
-    them. `?include=thumbnail` is the one exception: it adds `thumbnailUrl` to an inactive row so a
-    single request can render an active/inactive selection screen with pictures, instead of one follow-
-    up call per listing (which an inactive listing would answer with `403 listing_inactive` anyway).
+    **Inactive listings:** by default only active listings are returned. An inactive listing's data is
+    kept, but it cannot be read or changed through the API until it is activated (activating it imports
+    anything it is missing, including its calendar), so when `status` asks for inactive ones they carry
+    only `id`, `name`, `status` and `channels` — enough to choose what to activate with `PATCH
+    /v1/listings/{id}`. The `content` and `details` expansions are not applied to them.
+    `?include=thumbnail` is the one exception: it adds `thumbnailUrl` to an inactive row so a single
+    request can render an active/inactive selection screen with pictures, instead of one follow-up call
+    per listing (which an inactive listing would answer with `403 listing_inactive` anyway).
 
     Args:
         cursor (str | Unset):
@@ -367,13 +370,14 @@ async def asyncio(
     /v1/listings/{id}`, loaded for the whole page in one go. Combine comma-separated, e.g.
     `?include=content,thumbnail`. The default response stays lean; consumers must opt in.
 
-    **Inactive listings:** by default only active listings are returned. An inactive listing keeps
-    syncing, but cannot be read or changed through the API until it is activated, so when `status` asks
-    for inactive ones they carry only `id`, `name`, `status` and `channels` — enough to choose what to
-    activate with `PATCH /v1/listings/{id}`. The `content` and `details` expansions are not applied to
-    them. `?include=thumbnail` is the one exception: it adds `thumbnailUrl` to an inactive row so a
-    single request can render an active/inactive selection screen with pictures, instead of one follow-
-    up call per listing (which an inactive listing would answer with `403 listing_inactive` anyway).
+    **Inactive listings:** by default only active listings are returned. An inactive listing's data is
+    kept, but it cannot be read or changed through the API until it is activated (activating it imports
+    anything it is missing, including its calendar), so when `status` asks for inactive ones they carry
+    only `id`, `name`, `status` and `channels` — enough to choose what to activate with `PATCH
+    /v1/listings/{id}`. The `content` and `details` expansions are not applied to them.
+    `?include=thumbnail` is the one exception: it adds `thumbnailUrl` to an inactive row so a single
+    request can render an active/inactive selection screen with pictures, instead of one follow-up call
+    per listing (which an inactive listing would answer with `403 listing_inactive` anyway).
 
     Args:
         cursor (str | Unset):

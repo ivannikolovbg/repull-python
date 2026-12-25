@@ -105,8 +105,9 @@ def sync_detailed(
     The response is the room object as Airbnb returned it. The new room is also seeded into our own
     copy, so the very next `GET /rooms` shows it rather than waiting for the sync.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (str):
@@ -148,8 +149,9 @@ def sync(
     The response is the room object as Airbnb returned it. The new room is also seeded into our own
     copy, so the very next `GET /rooms` shows it rather than waiting for the sync.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (str):
@@ -186,8 +188,9 @@ async def asyncio_detailed(
     The response is the room object as Airbnb returned it. The new room is also seeded into our own
     copy, so the very next `GET /rooms` shows it rather than waiting for the sync.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (str):
@@ -229,8 +232,9 @@ async def asyncio(
     The response is the room object as Airbnb returned it. The new room is also seeded into our own
     copy, so the very next `GET /rooms` shows it rather than waiting for the sync.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (str):

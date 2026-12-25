@@ -78,8 +78,9 @@ def sync_detailed(
     Airbnb import. When Repull has not stored it yet, a Full access connection reads it from Airbnb
     once; `model` is `null` when the model is not known.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (str):
@@ -122,8 +123,9 @@ def sync(
     Airbnb import. When Repull has not stored it yet, a Full access connection reads it from Airbnb
     once; `model` is `null` when the model is not known.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (str):
@@ -161,8 +163,9 @@ async def asyncio_detailed(
     Airbnb import. When Repull has not stored it yet, a Full access connection reads it from Airbnb
     once; `model` is `null` when the model is not known.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (str):
@@ -205,8 +208,9 @@ async def asyncio(
     Airbnb import. When Repull has not stored it yet, a Full access connection reads it from Airbnb
     once; `model` is `null` when the model is not known.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (str):

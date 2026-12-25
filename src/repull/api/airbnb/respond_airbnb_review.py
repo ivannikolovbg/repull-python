@@ -130,8 +130,9 @@ def sync_detailed(
     Post a public host response to a guest review. Airbnb allows one response per review — repeated
     POSTs return 409. Response text is capped at 1000 characters.
 
-    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing
-    keeps syncing, but cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing's
+    data is kept, but it cannot be read or changed through the API until it is activated. Activating it
+    imports anything it is missing, including its calendar.
 
     Args:
         id (str):
@@ -173,8 +174,9 @@ def sync(
     Post a public host response to a guest review. Airbnb allows one response per review — repeated
     POSTs return 409. Response text is capped at 1000 characters.
 
-    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing
-    keeps syncing, but cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing's
+    data is kept, but it cannot be read or changed through the API until it is activated. Activating it
+    imports anything it is missing, including its calendar.
 
     Args:
         id (str):
@@ -211,8 +213,9 @@ async def asyncio_detailed(
     Post a public host response to a guest review. Airbnb allows one response per review — repeated
     POSTs return 409. Response text is capped at 1000 characters.
 
-    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing
-    keeps syncing, but cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing's
+    data is kept, but it cannot be read or changed through the API until it is activated. Activating it
+    imports anything it is missing, including its calendar.
 
     Args:
         id (str):
@@ -254,8 +257,9 @@ async def asyncio(
     Post a public host response to a guest review. Airbnb allows one response per review — repeated
     POSTs return 409. Response text is capped at 1000 characters.
 
-    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing
-    keeps syncing, but cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing's
+    data is kept, but it cannot be read or changed through the API until it is activated. Activating it
+    imports anything it is missing, including its calendar.
 
     Args:
         id (str):

@@ -140,8 +140,8 @@ def sync_detailed(
     comes back as `422 airbnb_rejected` carrying Airbnb’s own message.
 
     Returns `403 listing_inactive` when the reservation’s listing, or the listing it is being moved to,
-    is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until
-    it is activated.
+    is inactive. An inactive listing's data is kept, but it cannot be read or changed through the API
+    until it is activated. Activating it imports anything it is missing, including its calendar.
 
     Args:
         body (AirbnbAlterationCreateRequest): A proposed change to an existing Airbnb reservation.
@@ -201,8 +201,8 @@ def sync(
     comes back as `422 airbnb_rejected` carrying Airbnb’s own message.
 
     Returns `403 listing_inactive` when the reservation’s listing, or the listing it is being moved to,
-    is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until
-    it is activated.
+    is inactive. An inactive listing's data is kept, but it cannot be read or changed through the API
+    until it is activated. Activating it imports anything it is missing, including its calendar.
 
     Args:
         body (AirbnbAlterationCreateRequest): A proposed change to an existing Airbnb reservation.
@@ -257,8 +257,8 @@ async def asyncio_detailed(
     comes back as `422 airbnb_rejected` carrying Airbnb’s own message.
 
     Returns `403 listing_inactive` when the reservation’s listing, or the listing it is being moved to,
-    is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until
-    it is activated.
+    is inactive. An inactive listing's data is kept, but it cannot be read or changed through the API
+    until it is activated. Activating it imports anything it is missing, including its calendar.
 
     Args:
         body (AirbnbAlterationCreateRequest): A proposed change to an existing Airbnb reservation.
@@ -318,8 +318,8 @@ async def asyncio(
     comes back as `422 airbnb_rejected` carrying Airbnb’s own message.
 
     Returns `403 listing_inactive` when the reservation’s listing, or the listing it is being moved to,
-    is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until
-    it is activated.
+    is inactive. An inactive listing's data is kept, but it cannot be read or changed through the API
+    until it is activated. Activating it imports anything it is missing, including its calendar.
 
     Args:
         body (AirbnbAlterationCreateRequest): A proposed change to an existing Airbnb reservation.

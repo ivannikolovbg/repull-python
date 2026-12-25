@@ -91,7 +91,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[Error | GetListingCalendarSyncResponse200]:
-    """ Calendar sync status per channel
+    r""" Calendar sync status per channel
 
      Is this listing's calendar — prices, minimum stays, availability — actually on every channel it is
     connected to, and if not, which nights and why. One shape for every channel.
@@ -108,6 +108,11 @@ def sync_detailed(
 
     Future nights only. `problems` lists up to 100 nights per channel; `nightsWithProblems` is always
     the full count.
+
+    An Airbnb listing whose calendar was never imported from Airbnb (for example, it was connected while
+    unlisted on Airbnb) reads `never_synced` with `lastSyncAt: null` — never `in_sync`, because nights
+    Repull does not hold cannot be in sync. Activating the listing imports its calendar; so does `POST
+    /v1/connections/{id}/imports` with `scope: \"listings\"`.
 
     Returns `403 listing_inactive` for an inactive listing.
 
@@ -140,7 +145,7 @@ def sync(
     client: AuthenticatedClient | Client,
 
 ) -> Error | GetListingCalendarSyncResponse200 | None:
-    """ Calendar sync status per channel
+    r""" Calendar sync status per channel
 
      Is this listing's calendar — prices, minimum stays, availability — actually on every channel it is
     connected to, and if not, which nights and why. One shape for every channel.
@@ -157,6 +162,11 @@ def sync(
 
     Future nights only. `problems` lists up to 100 nights per channel; `nightsWithProblems` is always
     the full count.
+
+    An Airbnb listing whose calendar was never imported from Airbnb (for example, it was connected while
+    unlisted on Airbnb) reads `never_synced` with `lastSyncAt: null` — never `in_sync`, because nights
+    Repull does not hold cannot be in sync. Activating the listing imports its calendar; so does `POST
+    /v1/connections/{id}/imports` with `scope: \"listings\"`.
 
     Returns `403 listing_inactive` for an inactive listing.
 
@@ -184,7 +194,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
 
 ) -> Response[Error | GetListingCalendarSyncResponse200]:
-    """ Calendar sync status per channel
+    r""" Calendar sync status per channel
 
      Is this listing's calendar — prices, minimum stays, availability — actually on every channel it is
     connected to, and if not, which nights and why. One shape for every channel.
@@ -201,6 +211,11 @@ async def asyncio_detailed(
 
     Future nights only. `problems` lists up to 100 nights per channel; `nightsWithProblems` is always
     the full count.
+
+    An Airbnb listing whose calendar was never imported from Airbnb (for example, it was connected while
+    unlisted on Airbnb) reads `never_synced` with `lastSyncAt: null` — never `in_sync`, because nights
+    Repull does not hold cannot be in sync. Activating the listing imports its calendar; so does `POST
+    /v1/connections/{id}/imports` with `scope: \"listings\"`.
 
     Returns `403 listing_inactive` for an inactive listing.
 
@@ -233,7 +248,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
 
 ) -> Error | GetListingCalendarSyncResponse200 | None:
-    """ Calendar sync status per channel
+    r""" Calendar sync status per channel
 
      Is this listing's calendar — prices, minimum stays, availability — actually on every channel it is
     connected to, and if not, which nights and why. One shape for every channel.
@@ -250,6 +265,11 @@ async def asyncio(
 
     Future nights only. `problems` lists up to 100 nights per channel; `nightsWithProblems` is always
     the full count.
+
+    An Airbnb listing whose calendar was never imported from Airbnb (for example, it was connected while
+    unlisted on Airbnb) reads `never_synced` with `lastSyncAt: null` — never `in_sync`, because nights
+    Repull does not hold cannot be in sync. Activating the listing imports its calendar; so does `POST
+    /v1/connections/{id}/imports` with `scope: \"listings\"`.
 
     Returns `403 listing_inactive` for an inactive listing.
 

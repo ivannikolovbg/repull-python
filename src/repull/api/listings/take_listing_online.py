@@ -146,8 +146,9 @@ def sync_detailed(
     until billing is sorted out. That refusal is reported as a billing refusal with the action that
     fixes it, never as a channel error: retrying, or reconnecting the channel, does nothing for it.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -209,8 +210,9 @@ def sync(
     until billing is sorted out. That refusal is reported as a billing refusal with the action that
     fixes it, never as a channel error: retrying, or reconnecting the channel, does nothing for it.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -267,8 +269,9 @@ async def asyncio_detailed(
     until billing is sorted out. That refusal is reported as a billing refusal with the action that
     fixes it, never as a channel error: retrying, or reconnecting the channel, does nothing for it.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -330,8 +333,9 @@ async def asyncio(
     until billing is sorted out. That refusal is reported as a billing refusal with the action that
     fixes it, never as a channel error: retrying, or reconnecting the channel, does nothing for it.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):

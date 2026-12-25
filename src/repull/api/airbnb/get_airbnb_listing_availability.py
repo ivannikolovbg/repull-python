@@ -84,15 +84,20 @@ def sync_detailed(
     The calendar is served from Repull's stored copy, refreshed by the periodic sync. A successful
     calendar write through `PUT .../availability` or `PUT .../pricing` (`type: \"calendar\"`) updates
     the stored days immediately, so reading back right after a write returns the values you published.
-    Changes made directly on Airbnb appear after the next sync (`dataFreshness.lastSyncedAt`).
+    Changes made directly on Airbnb appear after the next sync (`dataFreshness.lastSyncedAt`). When the
+    listing's calendar was never imported from Airbnb (for example, it was connected while unlisted),
+    `dataFreshness` reads `stale: true`, `reason: never_synced`, `lastSyncedAt: null`; activating the
+    listing, or `POST /v1/connections/{id}/imports` with `scope: \"listings\"`, imports the missing
+    nights.
 
     **Coverage:** with `start_date` + `end_date`, `data.coverage` gives `{ from, to }`, the first and
     last stored date for the listing (the sync keeps about 12 months ahead). A date outside that window
     is not stored, so a missing date there means \"not covered\", not \"nothing set\". Request it again
     once `coverage.to` reaches it.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (str):
@@ -141,15 +146,20 @@ def sync(
     The calendar is served from Repull's stored copy, refreshed by the periodic sync. A successful
     calendar write through `PUT .../availability` or `PUT .../pricing` (`type: \"calendar\"`) updates
     the stored days immediately, so reading back right after a write returns the values you published.
-    Changes made directly on Airbnb appear after the next sync (`dataFreshness.lastSyncedAt`).
+    Changes made directly on Airbnb appear after the next sync (`dataFreshness.lastSyncedAt`). When the
+    listing's calendar was never imported from Airbnb (for example, it was connected while unlisted),
+    `dataFreshness` reads `stale: true`, `reason: never_synced`, `lastSyncedAt: null`; activating the
+    listing, or `POST /v1/connections/{id}/imports` with `scope: \"listings\"`, imports the missing
+    nights.
 
     **Coverage:** with `start_date` + `end_date`, `data.coverage` gives `{ from, to }`, the first and
     last stored date for the listing (the sync keeps about 12 months ahead). A date outside that window
     is not stored, so a missing date there means \"not covered\", not \"nothing set\". Request it again
     once `coverage.to` reaches it.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (str):
@@ -193,15 +203,20 @@ async def asyncio_detailed(
     The calendar is served from Repull's stored copy, refreshed by the periodic sync. A successful
     calendar write through `PUT .../availability` or `PUT .../pricing` (`type: \"calendar\"`) updates
     the stored days immediately, so reading back right after a write returns the values you published.
-    Changes made directly on Airbnb appear after the next sync (`dataFreshness.lastSyncedAt`).
+    Changes made directly on Airbnb appear after the next sync (`dataFreshness.lastSyncedAt`). When the
+    listing's calendar was never imported from Airbnb (for example, it was connected while unlisted),
+    `dataFreshness` reads `stale: true`, `reason: never_synced`, `lastSyncedAt: null`; activating the
+    listing, or `POST /v1/connections/{id}/imports` with `scope: \"listings\"`, imports the missing
+    nights.
 
     **Coverage:** with `start_date` + `end_date`, `data.coverage` gives `{ from, to }`, the first and
     last stored date for the listing (the sync keeps about 12 months ahead). A date outside that window
     is not stored, so a missing date there means \"not covered\", not \"nothing set\". Request it again
     once `coverage.to` reaches it.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (str):
@@ -250,15 +265,20 @@ async def asyncio(
     The calendar is served from Repull's stored copy, refreshed by the periodic sync. A successful
     calendar write through `PUT .../availability` or `PUT .../pricing` (`type: \"calendar\"`) updates
     the stored days immediately, so reading back right after a write returns the values you published.
-    Changes made directly on Airbnb appear after the next sync (`dataFreshness.lastSyncedAt`).
+    Changes made directly on Airbnb appear after the next sync (`dataFreshness.lastSyncedAt`). When the
+    listing's calendar was never imported from Airbnb (for example, it was connected while unlisted),
+    `dataFreshness` reads `stale: true`, `reason: never_synced`, `lastSyncedAt: null`; activating the
+    listing, or `POST /v1/connections/{id}/imports` with `scope: \"listings\"`, imports the missing
+    nights.
 
     **Coverage:** with `start_date` + `end_date`, `data.coverage` gives `{ from, to }`, the first and
     last stored date for the listing (the sync keeps about 12 months ahead). A date outside that window
     is not stored, so a missing date there means \"not covered\", not \"nothing set\". Request it again
     once `coverage.to` reaches it.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (str):

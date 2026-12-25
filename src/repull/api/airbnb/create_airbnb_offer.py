@@ -147,8 +147,9 @@ def sync_detailed(
     `inquiry_expired` when the inquiry moved on, `422 airbnb_rejected` with Airbnb’s reason otherwise,
     `403 connection_reauth_required` when the grant does not allow it.
 
-    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing
-    keeps syncing, but cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing's
+    data is kept, but it cannot be read or changed through the API until it is activated. Activating it
+    imports anything it is missing, including its calendar.
 
     Send `Idempotency-Key`: a repeat with the same key replays the first response instead of acting
     twice (a `409 idempotency_key_in_use` while the first is still running). A 5xx, a `429
@@ -208,8 +209,9 @@ def sync(
     `inquiry_expired` when the inquiry moved on, `422 airbnb_rejected` with Airbnb’s reason otherwise,
     `403 connection_reauth_required` when the grant does not allow it.
 
-    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing
-    keeps syncing, but cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing's
+    data is kept, but it cannot be read or changed through the API until it is activated. Activating it
+    imports anything it is missing, including its calendar.
 
     Send `Idempotency-Key`: a repeat with the same key replays the first response instead of acting
     twice (a `409 idempotency_key_in_use` while the first is still running). A 5xx, a `429
@@ -264,8 +266,9 @@ async def asyncio_detailed(
     `inquiry_expired` when the inquiry moved on, `422 airbnb_rejected` with Airbnb’s reason otherwise,
     `403 connection_reauth_required` when the grant does not allow it.
 
-    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing
-    keeps syncing, but cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing's
+    data is kept, but it cannot be read or changed through the API until it is activated. Activating it
+    imports anything it is missing, including its calendar.
 
     Send `Idempotency-Key`: a repeat with the same key replays the first response instead of acting
     twice (a `409 idempotency_key_in_use` while the first is still running). A 5xx, a `429
@@ -325,8 +328,9 @@ async def asyncio(
     `inquiry_expired` when the inquiry moved on, `422 airbnb_rejected` with Airbnb’s reason otherwise,
     `403 connection_reauth_required` when the grant does not allow it.
 
-    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing
-    keeps syncing, but cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing's
+    data is kept, but it cannot be read or changed through the API until it is activated. Activating it
+    imports anything it is missing, including its calendar.
 
     Send `Idempotency-Key`: a repeat with the same key replays the first response instead of acting
     twice (a `409 idempotency_key_in_use` while the first is still running). A 5xx, a `429

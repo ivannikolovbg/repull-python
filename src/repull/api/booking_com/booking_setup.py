@@ -250,8 +250,8 @@ def sync_detailed(
     created.
 
     Returns `403 listing_inactive` when the listing — or any listing mapped to the Booking.com property
-    — is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API
-    until it is activated.
+    — is inactive. An inactive listing's data is kept, but it cannot be read or changed through the API
+    until it is activated. Activating it imports anything it is missing, including its calendar.
 
     If a property is created and a later step fails, the response is `422 booking_create_partial`
     carrying `property_id`. The property EXISTS. Do not retry `create-property`, which would open a
@@ -416,8 +416,8 @@ def sync(
     created.
 
     Returns `403 listing_inactive` when the listing — or any listing mapped to the Booking.com property
-    — is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API
-    until it is activated.
+    — is inactive. An inactive listing's data is kept, but it cannot be read or changed through the API
+    until it is activated. Activating it imports anything it is missing, including its calendar.
 
     If a property is created and a later step fails, the response is `422 booking_create_partial`
     carrying `property_id`. The property EXISTS. Do not retry `create-property`, which would open a
@@ -577,8 +577,8 @@ async def asyncio_detailed(
     created.
 
     Returns `403 listing_inactive` when the listing — or any listing mapped to the Booking.com property
-    — is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API
-    until it is activated.
+    — is inactive. An inactive listing's data is kept, but it cannot be read or changed through the API
+    until it is activated. Activating it imports anything it is missing, including its calendar.
 
     If a property is created and a later step fails, the response is `422 booking_create_partial`
     carrying `property_id`. The property EXISTS. Do not retry `create-property`, which would open a
@@ -743,8 +743,8 @@ async def asyncio(
     created.
 
     Returns `403 listing_inactive` when the listing — or any listing mapped to the Booking.com property
-    — is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API
-    until it is activated.
+    — is inactive. An inactive listing's data is kept, but it cannot be read or changed through the API
+    until it is activated. Activating it imports anything it is missing, including its calendar.
 
     If a property is created and a later step fails, the response is `422 booking_create_partial`
     carrying `property_id`. The property EXISTS. Do not retry `create-property`, which would open a

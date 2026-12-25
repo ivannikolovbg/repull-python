@@ -134,8 +134,9 @@ def sync_detailed(
     The platform-neutral copy behind `GET /v1/listings/{id}?include=amenities` uses a different amenity
     vocabulary and is refreshed by the next sync, except where an id happens to be identical in both.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (str):
@@ -190,8 +191,9 @@ def sync(
     The platform-neutral copy behind `GET /v1/listings/{id}?include=amenities` uses a different amenity
     vocabulary and is refreshed by the next sync, except where an id happens to be identical in both.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (str):
@@ -241,8 +243,9 @@ async def asyncio_detailed(
     The platform-neutral copy behind `GET /v1/listings/{id}?include=amenities` uses a different amenity
     vocabulary and is refreshed by the next sync, except where an id happens to be identical in both.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (str):
@@ -297,8 +300,9 @@ async def asyncio(
     The platform-neutral copy behind `GET /v1/listings/{id}?include=amenities` uses a different amenity
     vocabulary and is refreshed by the next sync, except where an id happens to be identical in both.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (str):

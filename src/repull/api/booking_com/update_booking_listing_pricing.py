@@ -184,8 +184,9 @@ def sync_detailed(
     `id` is a Repull listing id. When it is published under several Booking.com properties this returns
     `409 ambiguous_booking_mapping` and pushes nothing — name the property with `?hotel_id=` instead.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -262,8 +263,9 @@ def sync(
     `id` is a Repull listing id. When it is published under several Booking.com properties this returns
     `409 ambiguous_booking_mapping` and pushes nothing — name the property with `?hotel_id=` instead.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -335,8 +337,9 @@ async def asyncio_detailed(
     `id` is a Repull listing id. When it is published under several Booking.com properties this returns
     `409 ambiguous_booking_mapping` and pushes nothing — name the property with `?hotel_id=` instead.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -413,8 +416,9 @@ async def asyncio(
     `id` is a Repull listing id. When it is published under several Booking.com properties this returns
     `409 ambiguous_booking_mapping` and pushes nothing — name the property with `?hotel_id=` instead.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):

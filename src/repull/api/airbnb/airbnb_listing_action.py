@@ -168,7 +168,7 @@ def sync_detailed(
     | API access to the listing | `403 listing_inactive` until reactivated | Unchanged — you can still
     read and write it |
     | Reverse it with | `PATCH /v1/listings/{id}` `{ \"active\": true }` | `action: \"relist\"` |
-    | Data kept | Yes, and it keeps syncing | Yes |
+    | Data kept | Yes; activating imports anything missing, including the calendar | Yes |
 
     Neither one deletes anything on Airbnb. **There is no endpoint on this API that deletes an Airbnb
     listing** — the word `delete` on this route means \"deactivate the Repull record\" and nothing else.
@@ -250,7 +250,7 @@ def sync(
     | API access to the listing | `403 listing_inactive` until reactivated | Unchanged — you can still
     read and write it |
     | Reverse it with | `PATCH /v1/listings/{id}` `{ \"active\": true }` | `action: \"relist\"` |
-    | Data kept | Yes, and it keeps syncing | Yes |
+    | Data kept | Yes; activating imports anything missing, including the calendar | Yes |
 
     Neither one deletes anything on Airbnb. **There is no endpoint on this API that deletes an Airbnb
     listing** — the word `delete` on this route means \"deactivate the Repull record\" and nothing else.
@@ -327,7 +327,7 @@ async def asyncio_detailed(
     | API access to the listing | `403 listing_inactive` until reactivated | Unchanged — you can still
     read and write it |
     | Reverse it with | `PATCH /v1/listings/{id}` `{ \"active\": true }` | `action: \"relist\"` |
-    | Data kept | Yes, and it keeps syncing | Yes |
+    | Data kept | Yes; activating imports anything missing, including the calendar | Yes |
 
     Neither one deletes anything on Airbnb. **There is no endpoint on this API that deletes an Airbnb
     listing** — the word `delete` on this route means \"deactivate the Repull record\" and nothing else.
@@ -409,7 +409,7 @@ async def asyncio(
     | API access to the listing | `403 listing_inactive` until reactivated | Unchanged — you can still
     read and write it |
     | Reverse it with | `PATCH /v1/listings/{id}` `{ \"active\": true }` | `action: \"relist\"` |
-    | Data kept | Yes, and it keeps syncing | Yes |
+    | Data kept | Yes; activating imports anything missing, including the calendar | Yes |
 
     Neither one deletes anything on Airbnb. **There is no endpoint on this API that deletes an Airbnb
     listing** — the word `delete` on this route means \"deactivate the Repull record\" and nothing else.

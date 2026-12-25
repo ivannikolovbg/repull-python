@@ -152,8 +152,9 @@ def sync_detailed(
     rest in `otherHotelIds`; PUT refuses with `409 ambiguous_booking_mapping` rather than push rates
     into a property it guessed at. `?hotel_id=` names the property explicitly for either.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -214,8 +215,9 @@ def sync(
     rest in `otherHotelIds`; PUT refuses with `409 ambiguous_booking_mapping` rather than push rates
     into a property it guessed at. `?hotel_id=` names the property explicitly for either.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -271,8 +273,9 @@ async def asyncio_detailed(
     rest in `otherHotelIds`; PUT refuses with `409 ambiguous_booking_mapping` rather than push rates
     into a property it guessed at. `?hotel_id=` names the property explicitly for either.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -333,8 +336,9 @@ async def asyncio(
     rest in `otherHotelIds`; PUT refuses with `409 ambiguous_booking_mapping` rather than push rates
     into a property it guessed at. `?hotel_id=` names the property explicitly for either.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):

@@ -93,8 +93,9 @@ def sync_detailed(
     listing_not_api_connected` without sending anything. `GET /v1/channels/airbnb/listings` reports both
     fields for the whole portfolio in one call.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (str):
@@ -140,8 +141,9 @@ def sync(
     listing_not_api_connected` without sending anything. `GET /v1/channels/airbnb/listings` reports both
     fields for the whole portfolio in one call.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (str):
@@ -182,8 +184,9 @@ async def asyncio_detailed(
     listing_not_api_connected` without sending anything. `GET /v1/channels/airbnb/listings` reports both
     fields for the whole portfolio in one call.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (str):
@@ -229,8 +232,9 @@ async def asyncio(
     listing_not_api_connected` without sending anything. `GET /v1/channels/airbnb/listings` reports both
     fields for the whole portfolio in one call.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (str):

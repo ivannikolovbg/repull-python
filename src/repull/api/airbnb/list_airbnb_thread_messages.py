@@ -95,8 +95,9 @@ def sync_detailed(
     Each row carries `attachments` — photos and other files on that message, inbound or outbound — in
     the same shape as the unified endpoint.
 
-    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing
-    keeps syncing, but cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing's
+    data is kept, but it cannot be read or changed through the API until it is activated. Activating it
+    imports anything it is missing, including its calendar.
 
     Args:
         thread_id (str):
@@ -143,8 +144,9 @@ def sync(
     Each row carries `attachments` — photos and other files on that message, inbound or outbound — in
     the same shape as the unified endpoint.
 
-    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing
-    keeps syncing, but cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing's
+    data is kept, but it cannot be read or changed through the API until it is activated. Activating it
+    imports anything it is missing, including its calendar.
 
     Args:
         thread_id (str):
@@ -186,8 +188,9 @@ async def asyncio_detailed(
     Each row carries `attachments` — photos and other files on that message, inbound or outbound — in
     the same shape as the unified endpoint.
 
-    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing
-    keeps syncing, but cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing's
+    data is kept, but it cannot be read or changed through the API until it is activated. Activating it
+    imports anything it is missing, including its calendar.
 
     Args:
         thread_id (str):
@@ -234,8 +237,9 @@ async def asyncio(
     Each row carries `attachments` — photos and other files on that message, inbound or outbound — in
     the same shape as the unified endpoint.
 
-    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing
-    keeps syncing, but cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing's
+    data is kept, but it cannot be read or changed through the API until it is activated. Activating it
+    imports anything it is missing, including its calendar.
 
     Args:
         thread_id (str):

@@ -158,8 +158,9 @@ def sync_detailed(
     endpoint is served even when the account is over the plan-listings cap, since editing content on a
     listing you already own never grows the portfolio.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     **Airbnb properties.** For a listing Airbnb has grouped into a property (`airbnbPropertyId`),
     `appliedTo.property` names the changed sections Airbnb holds at the property level (`address`,
@@ -256,8 +257,9 @@ def sync(
     endpoint is served even when the account is over the plan-listings cap, since editing content on a
     listing you already own never grows the portfolio.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     **Airbnb properties.** For a listing Airbnb has grouped into a property (`airbnbPropertyId`),
     `appliedTo.property` names the changed sections Airbnb holds at the property level (`address`,
@@ -349,8 +351,9 @@ async def asyncio_detailed(
     endpoint is served even when the account is over the plan-listings cap, since editing content on a
     listing you already own never grows the portfolio.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     **Airbnb properties.** For a listing Airbnb has grouped into a property (`airbnbPropertyId`),
     `appliedTo.property` names the changed sections Airbnb holds at the property level (`address`,
@@ -447,8 +450,9 @@ async def asyncio(
     endpoint is served even when the account is over the plan-listings cap, since editing content on a
     listing you already own never grows the portfolio.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     **Airbnb properties.** For a listing Airbnb has grouped into a property (`airbnbPropertyId`),
     `appliedTo.property` names the changed sections Airbnb holds at the property level (`address`,

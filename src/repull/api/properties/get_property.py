@@ -113,8 +113,9 @@ def sync_detailed(
     amenities (sourced from the unified `listings_amenities` table). Returns `[]` when the property has
     no amenity rows. The default response stays lean; consumers must opt in.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -161,8 +162,9 @@ def sync(
     amenities (sourced from the unified `listings_amenities` table). Returns `[]` when the property has
     no amenity rows. The default response stays lean; consumers must opt in.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -204,8 +206,9 @@ async def asyncio_detailed(
     amenities (sourced from the unified `listings_amenities` table). Returns `[]` when the property has
     no amenity rows. The default response stays lean; consumers must opt in.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):
@@ -252,8 +255,9 @@ async def asyncio(
     amenities (sourced from the unified `listings_amenities` table). Returns `[]` when the property has
     no amenity rows. The default response stays lean; consumers must opt in.
 
-    Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but
-    cannot be read or changed through the API until it is activated.
+    Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
+    it cannot be read or changed through the API until it is activated. Activating it imports anything
+    it is missing, including its calendar.
 
     Args:
         id (int):

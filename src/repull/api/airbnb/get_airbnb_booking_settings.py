@@ -118,8 +118,9 @@ def sync_detailed(
     `advanceNotice.hours` (e.g. `1`), and write either one.
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
-    listing_inactive` when the listing is inactive — an inactive listing keeps syncing but cannot be
-    read or changed through the API until it is activated.
+    listing_inactive` when the listing is inactive — an inactive listing's data is kept, but it cannot
+    be read or changed through the API until it is activated, and activating it imports anything it is
+    missing, including its calendar.
 
     **Grouped listings (Airbnb properties).** For a listing Airbnb has grouped into a property
     (`airbnbPropertyId`), check-in/out, Instant Book and the cancellation settings (policies and the
@@ -175,8 +176,9 @@ def sync(
     `advanceNotice.hours` (e.g. `1`), and write either one.
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
-    listing_inactive` when the listing is inactive — an inactive listing keeps syncing but cannot be
-    read or changed through the API until it is activated.
+    listing_inactive` when the listing is inactive — an inactive listing's data is kept, but it cannot
+    be read or changed through the API until it is activated, and activating it imports anything it is
+    missing, including its calendar.
 
     **Grouped listings (Airbnb properties).** For a listing Airbnb has grouped into a property
     (`airbnbPropertyId`), check-in/out, Instant Book and the cancellation settings (policies and the
@@ -227,8 +229,9 @@ async def asyncio_detailed(
     `advanceNotice.hours` (e.g. `1`), and write either one.
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
-    listing_inactive` when the listing is inactive — an inactive listing keeps syncing but cannot be
-    read or changed through the API until it is activated.
+    listing_inactive` when the listing is inactive — an inactive listing's data is kept, but it cannot
+    be read or changed through the API until it is activated, and activating it imports anything it is
+    missing, including its calendar.
 
     **Grouped listings (Airbnb properties).** For a listing Airbnb has grouped into a property
     (`airbnbPropertyId`), check-in/out, Instant Book and the cancellation settings (policies and the
@@ -284,8 +287,9 @@ async def asyncio(
     `advanceNotice.hours` (e.g. `1`), and write either one.
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
-    listing_inactive` when the listing is inactive — an inactive listing keeps syncing but cannot be
-    read or changed through the API until it is activated.
+    listing_inactive` when the listing is inactive — an inactive listing's data is kept, but it cannot
+    be read or changed through the API until it is activated, and activating it imports anything it is
+    missing, including its calendar.
 
     **Grouped listings (Airbnb properties).** For a listing Airbnb has grouped into a property
     (`airbnbPropertyId`), check-in/out, Instant Book and the cancellation settings (policies and the

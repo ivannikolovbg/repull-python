@@ -43,7 +43,11 @@ class PropertyAvailability:
                 this property, whatever window you asked for. Outside it nothing is stored, so an empty read there means "not
                 covered", never "nothing set". (The Airbnb channel read returned this as `data.coverage`.)
             data_freshness (AirbnbDataFreshness | None | Unset): How recently the Airbnb calendar was synced into Repull's
-                copy, as on every Airbnb read. `null` when the property is not on Airbnb.
+                copy, as on every Airbnb read. `null` when the property is not on Airbnb. When this listing's calendar was never
+                imported from Airbnb (for example, it was connected while unlisted on Airbnb), it reads `stale: true`, `reason:
+                'never_synced'` and `lastSyncedAt: null` whatever the account's own last sync — Repull holds only the nights
+                written since. Activating the listing, or `POST /v1/connections/{id}/imports` with `scope: "listings"`, imports
+                the missing nights.
      """
 
     property_id: str
