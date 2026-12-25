@@ -272,6 +272,18 @@ from .airbnb_safety_disclosure import AirbnbSafetyDisclosure
 from .airbnb_safety_disclosure_type import AirbnbSafetyDisclosureType
 from .airbnb_safety_disclosures_response import AirbnbSafetyDisclosuresResponse
 from .airbnb_safety_disclosures_write_request import AirbnbSafetyDisclosuresWriteRequest
+from .airbnb_seamless_entry import AirbnbSeamlessEntry
+from .airbnb_seamless_entry_blocker import AirbnbSeamlessEntryBlocker
+from .airbnb_seamless_entry_blocker_code import AirbnbSeamlessEntryBlockerCode
+from .airbnb_seamless_entry_disconnected_event import AirbnbSeamlessEntryDisconnectedEvent
+from .airbnb_seamless_entry_disconnected_event_event import AirbnbSeamlessEntryDisconnectedEventEvent
+from .airbnb_seamless_entry_disconnected_payload import AirbnbSeamlessEntryDisconnectedPayload
+from .airbnb_seamless_entry_disconnected_payload_reason import AirbnbSeamlessEntryDisconnectedPayloadReason
+from .airbnb_seamless_entry_disconnected_payload_status import AirbnbSeamlessEntryDisconnectedPayloadStatus
+from .airbnb_seamless_entry_lock import AirbnbSeamlessEntryLock
+from .airbnb_seamless_entry_response import AirbnbSeamlessEntryResponse
+from .airbnb_seamless_entry_status import AirbnbSeamlessEntryStatus
+from .airbnb_seamless_entry_update_request import AirbnbSeamlessEntryUpdateRequest
 from .airbnb_setup_body import AirbnbSetupBody
 from .airbnb_setup_body_action import AirbnbSetupBodyAction
 from .airbnb_setup_body_type import AirbnbSetupBodyType
@@ -2453,6 +2465,8 @@ from .reservation_action_capabilities_windows_can_change_stay_type_0 import Rese
 from .reservation_action_capabilities_windows_can_report_invalid_card_type_0 import ReservationActionCapabilitiesWindowsCanReportInvalidCardType0
 from .reservation_action_capabilities_windows_can_report_misconduct_type_0 import ReservationActionCapabilitiesWindowsCanReportMisconductType0
 from .reservation_action_capabilities_windows_can_report_no_show_type_0 import ReservationActionCapabilitiesWindowsCanReportNoShowType0
+from .reservation_airbnb_seamless_entry import ReservationAirbnbSeamlessEntry
+from .reservation_airbnb_seamless_entry_status import ReservationAirbnbSeamlessEntryStatus
 from .reservation_alteration_created_event import ReservationAlterationCreatedEvent
 from .reservation_alteration_created_event_event import ReservationAlterationCreatedEventEvent
 from .reservation_alteration_created_payload import ReservationAlterationCreatedPayload
@@ -3907,6 +3921,18 @@ __all__ = (
     "AirbnbSafetyDisclosuresResponse",
     "AirbnbSafetyDisclosuresWriteRequest",
     "AirbnbSafetyDisclosureType",
+    "AirbnbSeamlessEntry",
+    "AirbnbSeamlessEntryBlocker",
+    "AirbnbSeamlessEntryBlockerCode",
+    "AirbnbSeamlessEntryDisconnectedEvent",
+    "AirbnbSeamlessEntryDisconnectedEventEvent",
+    "AirbnbSeamlessEntryDisconnectedPayload",
+    "AirbnbSeamlessEntryDisconnectedPayloadReason",
+    "AirbnbSeamlessEntryDisconnectedPayloadStatus",
+    "AirbnbSeamlessEntryLock",
+    "AirbnbSeamlessEntryResponse",
+    "AirbnbSeamlessEntryStatus",
+    "AirbnbSeamlessEntryUpdateRequest",
     "AirbnbSetupBody",
     "AirbnbSetupBodyAction",
     "AirbnbSetupBodyType",
@@ -6088,6 +6114,8 @@ __all__ = (
     "ReservationActionCapabilitiesWindowsCanReportInvalidCardType0",
     "ReservationActionCapabilitiesWindowsCanReportMisconductType0",
     "ReservationActionCapabilitiesWindowsCanReportNoShowType0",
+    "ReservationAirbnbSeamlessEntry",
+    "ReservationAirbnbSeamlessEntryStatus",
     "ReservationAlterationCreatedEvent",
     "ReservationAlterationCreatedEventEvent",
     "ReservationAlterationCreatedPayload",

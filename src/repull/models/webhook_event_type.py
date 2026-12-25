@@ -12,6 +12,7 @@ class WebhookEventType(str, Enum):
     AIRBNB_OPTIMIZE_OPPORTUNITIES_REFRESHED = "airbnb.optimize.opportunities_refreshed"
     AIRBNB_OPTIMIZE_WINDOW_ENDED = "airbnb.optimize.window_ended"
     AIRBNB_OPTIMIZE_WINDOW_STARTED = "airbnb.optimize.window_started"
+    AIRBNB_SEAMLESS_ENTRY_DISCONNECTED = "airbnb.seamless_entry.disconnected"
     AI_OPERATION_COMPLETED = "ai.operation.completed"
     AI_OPERATION_FAILED = "ai.operation.failed"
     BOOKING_UNACKNOWLEDGED = "booking.unacknowledged"
