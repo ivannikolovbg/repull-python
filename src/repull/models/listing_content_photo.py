@@ -32,7 +32,7 @@ class ListingContentPhoto:
             width (int | None | Unset):
             height (int | None | Unset):
             sort_order (int | Unset):
-            room_id (int | None | Unset): The listing room the photo is in (`rooms[].id`), or `null`. Example: 7101.
+            room_id (None | str | Unset): The listing room the photo is in (`rooms[].id`), or `null`. Example: 7101.
             tags (list[ListingContentPhotoTagsType0Item] | None | Unset): The photo's channel-neutral tags, or `null` when
                 none were set. Example: ['exterior'].
      """
@@ -44,7 +44,7 @@ class ListingContentPhoto:
     width: int | None | Unset = UNSET
     height: int | None | Unset = UNSET
     sort_order: int | Unset = UNSET
-    room_id: int | None | Unset = UNSET
+    room_id: None | str | Unset = UNSET
     tags: list[ListingContentPhotoTagsType0Item] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -87,7 +87,7 @@ class ListingContentPhoto:
 
         sort_order = self.sort_order
 
-        room_id: int | None | Unset
+        room_id: None | str | Unset
         if isinstance(self.room_id, Unset):
             room_id = UNSET
         else:
@@ -191,12 +191,12 @@ class ListingContentPhoto:
 
         sort_order = d.pop("sortOrder", UNSET)
 
-        def _parse_room_id(data: object) -> int | None | Unset:
+        def _parse_room_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(int | None | Unset, data)
+            return cast(None | str | Unset, data)
 
         room_id = _parse_room_id(d.pop("roomId", UNSET))
 

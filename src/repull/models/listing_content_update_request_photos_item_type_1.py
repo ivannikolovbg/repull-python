@@ -33,12 +33,12 @@ class ListingContentUpdateRequestPhotosItemType1:
             height (int | None | Unset):
             sort_order (int | None | Unset): Explicit position; defaults to the array index.
             source_url (None | str | Unset): Provenance URL; defaults to `url`.
-            room_id (int | None | Unset): One of the listing's rooms (`rooms[].id` of `GET
-                /v1/listings/{id}?include=rooms`); `null` or omitted = no room. A room this same request adds has no id yet: add
-                it first, then assign photos. An id that is not one of the listing's rooms is refused with `422 invalid_params`
-                naming `photos[i].roomId`. On publish: Airbnb puts the photo in that room (the photo tour); Booking.com puts it
-                in the listing's room gallery and adds the room type's tag; Expedia puts it on the room type. See
-                https://repull.dev/docs/create-a-listing#photo-rooms-tags. Example: 7101.
+            room_id (None | str | Unset): A string, like every Repull id (a number is accepted too). One of the listing's
+                rooms (`rooms[].id` of `GET /v1/listings/{id}?include=rooms`); `null` or omitted = no room. A room this same
+                request adds has no id yet: add it first, then assign photos. An id that is not one of the listing's rooms is
+                refused with `422 invalid_params` naming `photos[i].roomId`. On publish: Airbnb puts the photo in that room (the
+                photo tour); Booking.com puts it in the listing's room gallery and adds the room type's tag; Expedia puts it on
+                the room type. See https://repull.dev/docs/create-a-listing#photo-rooms-tags. Example: 7101.
             tags (list[ListingContentUpdateRequestPhotosItemType1TagsType0Item] | None | Unset): What the photo shows, in
                 channel-neutral tags. `null` or omitted = none set (each channel keeps its own tags); `[]` = none. An unknown
                 tag is refused with `422 invalid_params` naming `photos[i].tags[j]`. On publish: Booking.com gets the matching
@@ -56,7 +56,7 @@ class ListingContentUpdateRequestPhotosItemType1:
     height: int | None | Unset = UNSET
     sort_order: int | None | Unset = UNSET
     source_url: None | str | Unset = UNSET
-    room_id: int | None | Unset = UNSET
+    room_id: None | str | Unset = UNSET
     tags: list[ListingContentUpdateRequestPhotosItemType1TagsType0Item] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -109,7 +109,7 @@ class ListingContentUpdateRequestPhotosItemType1:
         else:
             source_url = self.source_url
 
-        room_id: int | None | Unset
+        room_id: None | str | Unset
         if isinstance(self.room_id, Unset):
             room_id = UNSET
         else:
@@ -232,12 +232,12 @@ class ListingContentUpdateRequestPhotosItemType1:
         source_url = _parse_source_url(d.pop("sourceUrl", UNSET))
 
 
-        def _parse_room_id(data: object) -> int | None | Unset:
+        def _parse_room_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(int | None | Unset, data)
+            return cast(None | str | Unset, data)
 
         room_id = _parse_room_id(d.pop("roomId", UNSET))
 

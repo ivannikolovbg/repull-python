@@ -30,7 +30,7 @@ class ListingPhoto:
             url (str | Unset): Public URL for the photo.
             path (str | Unset): Storage path — pass to `DELETE /v1/listings/{id}/photos` to remove this photo.
             size (int | Unset): File size in bytes.
-            room_id (int | None | Unset): The listing room this photo is in, when the file is one of the listing's photos
+            room_id (None | str | Unset): The listing room this photo is in, when the file is one of the listing's photos
                 (`PUT /v1/listings/{id}/content` `photos`); else `null`. Example: 7101.
             tags (list[ListingPhotoTagsType0Item] | None | Unset): The photo's channel-neutral tags, when the file is one of
                 the listing's photos and has tags; else `null`. Example: ['exterior'].
@@ -40,7 +40,7 @@ class ListingPhoto:
     url: str | Unset = UNSET
     path: str | Unset = UNSET
     size: int | Unset = UNSET
-    room_id: int | None | Unset = UNSET
+    room_id: None | str | Unset = UNSET
     tags: list[ListingPhotoTagsType0Item] | None | Unset = UNSET
     created_at: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -56,7 +56,7 @@ class ListingPhoto:
 
         size = self.size
 
-        room_id: int | None | Unset
+        room_id: None | str | Unset
         if isinstance(self.room_id, Unset):
             room_id = UNSET
         else:
@@ -110,12 +110,12 @@ class ListingPhoto:
 
         size = d.pop("size", UNSET)
 
-        def _parse_room_id(data: object) -> int | None | Unset:
+        def _parse_room_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(int | None | Unset, data)
+            return cast(None | str | Unset, data)
 
         room_id = _parse_room_id(d.pop("roomId", UNSET))
 

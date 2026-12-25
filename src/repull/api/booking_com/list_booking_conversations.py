@@ -8,6 +8,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
+from ...models.booking_conversation import BookingConversation
 from ...models.error import Error
 from typing import cast
 
@@ -32,7 +33,19 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | list[BookingConversation] | None:
+    if response.status_code == 200:
+        response_200 = []
+        _response_200 = response.json()
+        for componentsschemas_booking_conversation_list_response_item_data in (_response_200):
+            componentsschemas_booking_conversation_list_response_item = BookingConversation.from_dict(componentsschemas_booking_conversation_list_response_item_data)
+
+
+
+            response_200.append(componentsschemas_booking_conversation_list_response_item)
+
+        return response_200
+
     if response.status_code == 403:
         response_403 = Error.from_dict(response.json())
 
@@ -60,7 +73,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | list[BookingConversation]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -73,7 +86,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[Error]:
+) -> Response[Error | list[BookingConversation]]:
     """ List Booking.com conversations
 
      **Official Booking.com connection only (raw Booking.com data).** This reads Booking.com's own
@@ -98,7 +111,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error]
+        Response[Error | list[BookingConversation]]
      """
 
 
@@ -116,7 +129,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Error | None:
+) -> Error | list[BookingConversation] | None:
     """ List Booking.com conversations
 
      **Official Booking.com connection only (raw Booking.com data).** This reads Booking.com's own
@@ -141,7 +154,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error
+        Error | list[BookingConversation]
      """
 
 
@@ -154,7 +167,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[Error]:
+) -> Response[Error | list[BookingConversation]]:
     """ List Booking.com conversations
 
      **Official Booking.com connection only (raw Booking.com data).** This reads Booking.com's own
@@ -179,7 +192,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error]
+        Response[Error | list[BookingConversation]]
      """
 
 
@@ -197,7 +210,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Error | None:
+) -> Error | list[BookingConversation] | None:
     """ List Booking.com conversations
 
      **Official Booking.com connection only (raw Booking.com data).** This reads Booking.com's own
@@ -222,7 +235,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error
+        Error | list[BookingConversation]
      """
 
 

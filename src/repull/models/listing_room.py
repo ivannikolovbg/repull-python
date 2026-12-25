@@ -29,7 +29,7 @@ class ListingRoom:
             type_ (str | Unset): Room kind, Airbnb spelling: `bedroom`, `living_room`, `full_bathroom`, `kitchen`, …
                 Example: bedroom.
             name (None | str | Unset):
-            id (int | Unset): The room's id: what a photo's `roomId` refers to. Example: 7101.
+            id (str | Unset): The room's id: what a photo's `roomId` refers to. Example: 7101.
             number (int | None | Unset): Position among rooms of the same type (bedroom 1, 2, …).
             is_private (bool | None | Unset):
             beds (list[ListingRoomBedsItem] | Unset):
@@ -37,7 +37,7 @@ class ListingRoom:
 
     type_: str | Unset = UNSET
     name: None | str | Unset = UNSET
-    id: int | Unset = UNSET
+    id: str | Unset = UNSET
     number: int | None | Unset = UNSET
     is_private: bool | None | Unset = UNSET
     beds: list[ListingRoomBedsItem] | Unset = UNSET
