@@ -12,6 +12,7 @@ from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
+  from ..models.import_notice import ImportNotice
   from ..models.list_airbnb_thread_messages_response_200_data_freshness import ListAirbnbThreadMessagesResponse200DataFreshness
   from ..models.list_airbnb_thread_messages_response_200_data_item import ListAirbnbThreadMessagesResponse200DataItem
   from ..models.list_airbnb_thread_messages_response_200_pagination import ListAirbnbThreadMessagesResponse200Pagination
@@ -32,11 +33,20 @@ class ListAirbnbThreadMessagesResponse200:
             pagination (ListAirbnbThreadMessagesResponse200Pagination | Unset): Absent when `?all=true`.
             data_freshness (ListAirbnbThreadMessagesResponse200DataFreshness | Unset): When this workspace's Airbnb data was
                 last synced.
+            import_notice (ImportNotice | Unset): Added to the body of every data read (reservations, conversations and
+                messages, listings and properties, calendar, transactions and payouts, reviews, guests, inquiries, summaries —
+                unified and per channel) while an import of a connected account in scope is still running: the first import
+                after connecting, a room mapping or a reconnect. Lists, totals and counts in that response are not final — an
+                item not imported yet is missing, not absent. A per-channel read is in scope of that channel's imports, and
+                `?account_id=` narrows it to that account. The same response's `dataFreshness` says `reason: "importing"`. It
+                disappears once the import completes (the `account.import.completed` webhook) or fails. Tell the user the import
+                is still running; never present missing items as empty or totals as final.
      """
 
     data: list[ListAirbnbThreadMessagesResponse200DataItem] | Unset = UNSET
     pagination: ListAirbnbThreadMessagesResponse200Pagination | Unset = UNSET
     data_freshness: ListAirbnbThreadMessagesResponse200DataFreshness | Unset = UNSET
+    import_notice: ImportNotice | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -44,6 +54,7 @@ class ListAirbnbThreadMessagesResponse200:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.import_notice import ImportNotice
         from ..models.list_airbnb_thread_messages_response_200_data_freshness import ListAirbnbThreadMessagesResponse200DataFreshness
         from ..models.list_airbnb_thread_messages_response_200_data_item import ListAirbnbThreadMessagesResponse200DataItem
         from ..models.list_airbnb_thread_messages_response_200_pagination import ListAirbnbThreadMessagesResponse200Pagination
@@ -64,6 +75,10 @@ class ListAirbnbThreadMessagesResponse200:
         if not isinstance(self.data_freshness, Unset):
             data_freshness = self.data_freshness.to_dict()
 
+        import_notice: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.import_notice, Unset):
+            import_notice = self.import_notice.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -75,6 +90,8 @@ class ListAirbnbThreadMessagesResponse200:
             field_dict["pagination"] = pagination
         if data_freshness is not UNSET:
             field_dict["dataFreshness"] = data_freshness
+        if import_notice is not UNSET:
+            field_dict["importNotice"] = import_notice
 
         return field_dict
 
@@ -82,6 +99,7 @@ class ListAirbnbThreadMessagesResponse200:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.import_notice import ImportNotice
         from ..models.list_airbnb_thread_messages_response_200_data_freshness import ListAirbnbThreadMessagesResponse200DataFreshness
         from ..models.list_airbnb_thread_messages_response_200_data_item import ListAirbnbThreadMessagesResponse200DataItem
         from ..models.list_airbnb_thread_messages_response_200_pagination import ListAirbnbThreadMessagesResponse200Pagination
@@ -118,10 +136,21 @@ class ListAirbnbThreadMessagesResponse200:
 
 
 
+        _import_notice = d.pop("importNotice", UNSET)
+        import_notice: ImportNotice | Unset
+        if isinstance(_import_notice,  Unset):
+            import_notice = UNSET
+        else:
+            import_notice = ImportNotice.from_dict(_import_notice)
+
+
+
+
         list_airbnb_thread_messages_response_200 = cls(
             data=data,
             pagination=pagination,
             data_freshness=data_freshness,
+            import_notice=import_notice,
         )
 
 

@@ -8,8 +8,8 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.booking_host_profile import BookingHostProfile
 from ...models.error import Error
+from ...models.get_booking_host_profile_response_200 import GetBookingHostProfileResponse200
 from ...types import UNSET, Unset
 from typing import cast
 
@@ -44,9 +44,9 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | BookingHostProfile | Error | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | Error | GetBookingHostProfileResponse200 | None:
     if response.status_code == 200:
-        response_200 = BookingHostProfile.from_dict(response.json())
+        response_200 = GetBookingHostProfileResponse200.from_dict(response.json())
 
 
 
@@ -97,7 +97,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | BookingHostProfile | Error]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | Error | GetBookingHostProfileResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -112,7 +112,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     hotel_id: str | Unset = UNSET,
 
-) -> Response[Any | BookingHostProfile | Error]:
+) -> Response[Any | Error | GetBookingHostProfileResponse200]:
     r""" Get a Booking.com property's host profile
 
      Read the host profile Booking.com shows on the property page, live from Booking.com: the host or
@@ -143,7 +143,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | BookingHostProfile | Error]
+        Response[Any | Error | GetBookingHostProfileResponse200]
      """
 
 
@@ -165,7 +165,7 @@ def sync(
     client: AuthenticatedClient | Client,
     hotel_id: str | Unset = UNSET,
 
-) -> Any | BookingHostProfile | Error | None:
+) -> Any | Error | GetBookingHostProfileResponse200 | None:
     r""" Get a Booking.com property's host profile
 
      Read the host profile Booking.com shows on the property page, live from Booking.com: the host or
@@ -196,7 +196,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | BookingHostProfile | Error
+        Any | Error | GetBookingHostProfileResponse200
      """
 
 
@@ -213,7 +213,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     hotel_id: str | Unset = UNSET,
 
-) -> Response[Any | BookingHostProfile | Error]:
+) -> Response[Any | Error | GetBookingHostProfileResponse200]:
     r""" Get a Booking.com property's host profile
 
      Read the host profile Booking.com shows on the property page, live from Booking.com: the host or
@@ -244,7 +244,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | BookingHostProfile | Error]
+        Response[Any | Error | GetBookingHostProfileResponse200]
      """
 
 
@@ -266,7 +266,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     hotel_id: str | Unset = UNSET,
 
-) -> Any | BookingHostProfile | Error | None:
+) -> Any | Error | GetBookingHostProfileResponse200 | None:
     r""" Get a Booking.com property's host profile
 
      Read the host profile Booking.com shows on the property page, live from Booking.com: the host or
@@ -297,7 +297,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | BookingHostProfile | Error
+        Any | Error | GetBookingHostProfileResponse200
      """
 
 

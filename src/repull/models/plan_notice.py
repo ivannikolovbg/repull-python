@@ -27,9 +27,10 @@ class PlanNotice:
     connected to more listings than its plan lets it use — so a developer reading any payload, or an AI assistant
     relaying it, sees it. Connect keeps every listing it finds, but on a capped plan only as many as the plan allows are
     active; the rest are held back inactive and keep syncing. The same responses also carry the `X-Repull-Listings-Held-
-    Back` and `X-Repull-Active-Listing-Limit` headers. Using a held-back listing answers `403 listing_inactive` with
-    `reason: "plan_limit"`. Tell the user: they can see the held-back listings with `GET /v1/listings?status=all`,
-    choose which are active with `POST /v1/listings/status`, or upgrade.
+    Back` and `X-Repull-Active-Listing-Limit` headers. All data for a held-back listing (reservations, messages,
+    calendar, transactions, payouts, reviews) is hidden until it is activated. Using a held-back listing answers `403
+    listing_inactive` with `reason: "plan_limit"`. Tell the user: they can see the held-back listings with `GET
+    /v1/listings?status=all`, choose which are active with `POST /v1/listings/status`, or upgrade.
 
         Attributes:
             code (PlanNoticeCode): "listings_held_back": some connected listings are held inactive by the plan.
@@ -38,9 +39,10 @@ class PlanNotice:
             listings_held_back (int): Connected listings kept inactive because of the plan. Example: 40.
             active_listing_limit (int | None): The plan's cap on active listings. Example: 3.
             message (str):  Example: 40 more connected listings are held inactive because your plan allows 3 active
-                listings. They stay connected and keep syncing. Upgrade to Starter ($99 a month, 10 listings included), then
-                choose which listings to switch on: $5 a month per listing from the 11th to the 100th:
-                https://repull.dev/dashboard/billing?upgrade=starter.
+                listings. They stay connected and keep syncing. All data for listings above your plan's active-listing limit
+                (reservations, messages, calendar, transactions, payouts, reviews) is hidden until they're activated. Upgrade to
+                Starter ($99 a month, 10 listings included), then choose which listings to switch on: $5 a month per listing
+                from the 11th to the 100th: https://repull.dev/dashboard/billing?upgrade=starter.
             fix (str):
             billing_url (str):  Example: https://repull.dev/dashboard/billing.
             active_listing_count (int | Unset): Active listings right now. Only when the code is "listings_over_plan".

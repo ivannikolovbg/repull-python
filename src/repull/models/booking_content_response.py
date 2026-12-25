@@ -48,7 +48,12 @@ class BookingContentResponse:
             policies (list[BookingContentPolicy] | None | Unset): `type=policies`. Null for an Extranet property whose
                 cancellation policies have not been read yet (its `rules` may already be there).
             rules (BookingContentRules | None | Unset): `type=policies`, Extranet-connected properties only.
-            photos (list[BookingContentResponsePhotosItem] | Unset): `type=photos`.
+            photos (list[BookingContentResponsePhotosItem] | Unset): `type=photos`: every photo of the property (or of the
+                room with `room_id`), across all of Booking.com's pages.
+            truncated (bool | Unset): `type=photos`: present only when Repull could not read every page of the photo list;
+                `photos` then holds the pages read so far and `truncatedReason` says why.
+            truncated_reason (str | Unset): `type=photos`, with `truncated`: why the list stopped early (page limit reached,
+                a page Booking.com failed to serve, or a next-page link Repull would not follow).
             description (BookingContentResponseDescriptionType0 | None | Unset): `type=description`.
             settings (BookingContentResponseSettingsType0 | None | Unset): `type=settings`.
             contacts (list[BookingContentResponseContactsItem] | Unset): `type=contacts`.
@@ -63,6 +68,8 @@ class BookingContentResponse:
     policies: list[BookingContentPolicy] | None | Unset = UNSET
     rules: BookingContentRules | None | Unset = UNSET
     photos: list[BookingContentResponsePhotosItem] | Unset = UNSET
+    truncated: bool | Unset = UNSET
+    truncated_reason: str | Unset = UNSET
     description: BookingContentResponseDescriptionType0 | None | Unset = UNSET
     settings: BookingContentResponseSettingsType0 | None | Unset = UNSET
     contacts: list[BookingContentResponseContactsItem] | Unset = UNSET
@@ -138,6 +145,10 @@ class BookingContentResponse:
 
 
 
+        truncated = self.truncated
+
+        truncated_reason = self.truncated_reason
+
         description: dict[str, Any] | None | Unset
         if isinstance(self.description, Unset):
             description = UNSET
@@ -184,6 +195,10 @@ class BookingContentResponse:
             field_dict["rules"] = rules
         if photos is not UNSET:
             field_dict["photos"] = photos
+        if truncated is not UNSET:
+            field_dict["truncated"] = truncated
+        if truncated_reason is not UNSET:
+            field_dict["truncatedReason"] = truncated_reason
         if description is not UNSET:
             field_dict["description"] = description
         if settings is not UNSET:
@@ -310,6 +325,10 @@ class BookingContentResponse:
                 photos.append(photos_item)
 
 
+        truncated = d.pop("truncated", UNSET)
+
+        truncated_reason = d.pop("truncatedReason", UNSET)
+
         def _parse_description(data: object) -> BookingContentResponseDescriptionType0 | None | Unset:
             if data is None:
                 return data
@@ -372,6 +391,8 @@ class BookingContentResponse:
             policies=policies,
             rules=rules,
             photos=photos,
+            truncated=truncated,
+            truncated_reason=truncated_reason,
             description=description,
             settings=settings,
             contacts=contacts,

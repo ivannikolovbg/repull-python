@@ -11,6 +11,8 @@ from ..types import UNSET, Unset
 from ..types import UNSET, Unset
 from typing import cast
 
+if TYPE_CHECKING:
+  from ..models.import_notice import ImportNotice
 
 
 
@@ -30,11 +32,20 @@ class BookingPricingResponse:
             listing_id (str | Unset):
             other_hotel_ids (list[str] | Unset): Other Booking.com properties this listing is also published under. Empty in
                 the normal case. Pass one as `?hotel_id=` to read its pricing instead.
+            import_notice (ImportNotice | Unset): Added to the body of every data read (reservations, conversations and
+                messages, listings and properties, calendar, transactions and payouts, reviews, guests, inquiries, summaries —
+                unified and per channel) while an import of a connected account in scope is still running: the first import
+                after connecting, a room mapping or a reconnect. Lists, totals and counts in that response are not final — an
+                item not imported yet is missing, not absent. A per-channel read is in scope of that channel's imports, and
+                `?account_id=` narrows it to that account. The same response's `dataFreshness` says `reason: "importing"`. It
+                disappears once the import completes (the `account.import.completed` webhook) or fails. Tell the user the import
+                is still running; never present missing items as empty or totals as final.
      """
 
     hotel_id: str | Unset = UNSET
     listing_id: str | Unset = UNSET
     other_hotel_ids: list[str] | Unset = UNSET
+    import_notice: ImportNotice | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -42,6 +53,7 @@ class BookingPricingResponse:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.import_notice import ImportNotice
         hotel_id = self.hotel_id
 
         listing_id = self.listing_id
@@ -51,6 +63,10 @@ class BookingPricingResponse:
             other_hotel_ids = self.other_hotel_ids
 
 
+
+        import_notice: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.import_notice, Unset):
+            import_notice = self.import_notice.to_dict()
 
 
         field_dict: dict[str, Any] = {}
@@ -63,6 +79,8 @@ class BookingPricingResponse:
             field_dict["listingId"] = listing_id
         if other_hotel_ids is not UNSET:
             field_dict["otherHotelIds"] = other_hotel_ids
+        if import_notice is not UNSET:
+            field_dict["importNotice"] = import_notice
 
         return field_dict
 
@@ -70,6 +88,7 @@ class BookingPricingResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.import_notice import ImportNotice
         d = dict(src_dict)
         hotel_id = d.pop("hotelId", UNSET)
 
@@ -78,10 +97,21 @@ class BookingPricingResponse:
         other_hotel_ids = cast(list[str], d.pop("otherHotelIds", UNSET))
 
 
+        _import_notice = d.pop("importNotice", UNSET)
+        import_notice: ImportNotice | Unset
+        if isinstance(_import_notice,  Unset):
+            import_notice = UNSET
+        else:
+            import_notice = ImportNotice.from_dict(_import_notice)
+
+
+
+
         booking_pricing_response = cls(
             hotel_id=hotel_id,
             listing_id=listing_id,
             other_hotel_ids=other_hotel_ids,
+            import_notice=import_notice,
         )
 
 

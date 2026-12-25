@@ -13,6 +13,7 @@ from typing import cast
 
 if TYPE_CHECKING:
   from ..models.booking_publish_section_error import BookingPublishSectionError
+  from ..models.publish_photo_sync import PublishPhotoSync
 
 
 
@@ -43,6 +44,19 @@ class BookingPublishResult:
                 mapping, or the one you named. Always read it back: a listing can be mapped to several properties, and this
                 states which one actually received the content. Null when the listing is mapped to no property, in which case
                 nothing was pushed.
+            warnings (list[str] | Unset): Steps that did not fail the publish but need your attention — e.g. photos
+                Booking.com is still processing: their position and the main photo follow on the next publish.
+            photos (PublishPhotoSync | Unset): What the publish did to the channel's photos. Present only when the publish
+                pushed photos.
+
+                The channel is brought in line with the listing's own photos (`PUT /v1/listings/{id}/content`): new photos are
+                uploaded, photos the listing no longer has are deleted, and the listing's order is applied with its cover first
+                (the cover is the listing's thumbnail, else its first photo).
+
+                **Deletion rule:** only photos Repull put on the channel, or matched to one of the listing's photos in a
+                publish, are ever deleted. A photo the host added directly on the channel and that matches no listing photo is
+                never deleted — it stays, after the listing's photos (`keptChannelPhotos`). Nothing is deleted when the listing
+                has no photos, or when an upload of the same publish failed.
      """
 
     published: bool
@@ -50,6 +64,8 @@ class BookingPublishResult:
     errors: list[BookingPublishSectionError]
     reason: str | Unset = UNSET
     hotel_id: None | str | Unset = UNSET
+    warnings: list[str] | Unset = UNSET
+    photos: PublishPhotoSync | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -58,6 +74,7 @@ class BookingPublishResult:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.booking_publish_section_error import BookingPublishSectionError
+        from ..models.publish_photo_sync import PublishPhotoSync
         published = self.published
 
         sections = self.sections
@@ -79,6 +96,16 @@ class BookingPublishResult:
         else:
             hotel_id = self.hotel_id
 
+        warnings: list[str] | Unset = UNSET
+        if not isinstance(self.warnings, Unset):
+            warnings = self.warnings
+
+
+
+        photos: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.photos, Unset):
+            photos = self.photos.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -91,6 +118,10 @@ class BookingPublishResult:
             field_dict["reason"] = reason
         if hotel_id is not UNSET:
             field_dict["hotelId"] = hotel_id
+        if warnings is not UNSET:
+            field_dict["warnings"] = warnings
+        if photos is not UNSET:
+            field_dict["photos"] = photos
 
         return field_dict
 
@@ -99,6 +130,7 @@ class BookingPublishResult:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.booking_publish_section_error import BookingPublishSectionError
+        from ..models.publish_photo_sync import PublishPhotoSync
         d = dict(src_dict)
         published = d.pop("published")
 
@@ -127,12 +159,27 @@ class BookingPublishResult:
         hotel_id = _parse_hotel_id(d.pop("hotelId", UNSET))
 
 
+        warnings = cast(list[str], d.pop("warnings", UNSET))
+
+
+        _photos = d.pop("photos", UNSET)
+        photos: PublishPhotoSync | Unset
+        if isinstance(_photos,  Unset):
+            photos = UNSET
+        else:
+            photos = PublishPhotoSync.from_dict(_photos)
+
+
+
+
         booking_publish_result = cls(
             published=published,
             sections=sections,
             errors=errors,
             reason=reason,
             hotel_id=hotel_id,
+            warnings=warnings,
+            photos=photos,
         )
 
 

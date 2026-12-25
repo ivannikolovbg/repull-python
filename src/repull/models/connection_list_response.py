@@ -33,10 +33,11 @@ class ConnectionListResponse:
                 and 5xx) while the workspace is connected to more listings than its plan lets it use — so a developer reading
                 any payload, or an AI assistant relaying it, sees it. Connect keeps every listing it finds, but on a capped plan
                 only as many as the plan allows are active; the rest are held back inactive and keep syncing. The same responses
-                also carry the `X-Repull-Listings-Held-Back` and `X-Repull-Active-Listing-Limit` headers. Using a held-back
-                listing answers `403 listing_inactive` with `reason: "plan_limit"`. Tell the user: they can see the held-back
-                listings with `GET /v1/listings?status=all`, choose which are active with `POST /v1/listings/status`, or
-                upgrade.
+                also carry the `X-Repull-Listings-Held-Back` and `X-Repull-Active-Listing-Limit` headers. All data for a held-
+                back listing (reservations, messages, calendar, transactions, payouts, reviews) is hidden until it is activated.
+                Using a held-back listing answers `403 listing_inactive` with `reason: "plan_limit"`. Tell the user: they can
+                see the held-back listings with `GET /v1/listings?status=all`, choose which are active with `POST
+                /v1/listings/status`, or upgrade.
             billing_notice (BillingNotice | Unset): Added to the body of every successful (2xx) JSON object response while
                 the plan's last renewal payment failed (the subscription is past_due or unpaid). It never blocks a request: API
                 access keeps working while Stripe retries the card. Tell the user: pay the invoice at `payUrl`, or update the

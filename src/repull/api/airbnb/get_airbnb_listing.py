@@ -8,8 +8,8 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.airbnb_listing import AirbnbListing
 from ...models.error import Error
+from ...models.get_airbnb_listing_response_200 import GetAirbnbListingResponse200
 from ...types import UNSET, Unset
 from typing import cast
 
@@ -44,9 +44,9 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> AirbnbListing | Error | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | GetAirbnbListingResponse200 | None:
     if response.status_code == 200:
-        response_200 = AirbnbListing.from_dict(response.json())
+        response_200 = GetAirbnbListingResponse200.from_dict(response.json())
 
 
 
@@ -65,7 +65,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[AirbnbListing | Error]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | GetAirbnbListingResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -80,7 +80,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     include: str | Unset = UNSET,
 
-) -> Response[AirbnbListing | Error]:
+) -> Response[Error | GetAirbnbListingResponse200]:
     """ Get Airbnb listing
 
      Fetch all Airbnb connection rows for a single Repull listing id. A property may be linked from
@@ -105,7 +105,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AirbnbListing | Error]
+        Response[Error | GetAirbnbListingResponse200]
      """
 
 
@@ -127,7 +127,7 @@ def sync(
     client: AuthenticatedClient | Client,
     include: str | Unset = UNSET,
 
-) -> AirbnbListing | Error | None:
+) -> Error | GetAirbnbListingResponse200 | None:
     """ Get Airbnb listing
 
      Fetch all Airbnb connection rows for a single Repull listing id. A property may be linked from
@@ -152,7 +152,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AirbnbListing | Error
+        Error | GetAirbnbListingResponse200
      """
 
 
@@ -169,7 +169,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     include: str | Unset = UNSET,
 
-) -> Response[AirbnbListing | Error]:
+) -> Response[Error | GetAirbnbListingResponse200]:
     """ Get Airbnb listing
 
      Fetch all Airbnb connection rows for a single Repull listing id. A property may be linked from
@@ -194,7 +194,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AirbnbListing | Error]
+        Response[Error | GetAirbnbListingResponse200]
      """
 
 
@@ -216,7 +216,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     include: str | Unset = UNSET,
 
-) -> AirbnbListing | Error | None:
+) -> Error | GetAirbnbListingResponse200 | None:
     """ Get Airbnb listing
 
      Fetch all Airbnb connection rows for a single Repull listing id. A property may be linked from
@@ -241,7 +241,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AirbnbListing | Error
+        Error | GetAirbnbListingResponse200
      """
 
 

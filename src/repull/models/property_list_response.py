@@ -13,6 +13,7 @@ from typing import cast
 
 if TYPE_CHECKING:
   from ..models.billing_notice import BillingNotice
+  from ..models.import_notice import ImportNotice
   from ..models.pagination import Pagination
   from ..models.plan_notice import PlanNotice
   from ..models.property_ import Property
@@ -33,10 +34,11 @@ class PropertyListResponse:
                 and 5xx) while the workspace is connected to more listings than its plan lets it use — so a developer reading
                 any payload, or an AI assistant relaying it, sees it. Connect keeps every listing it finds, but on a capped plan
                 only as many as the plan allows are active; the rest are held back inactive and keep syncing. The same responses
-                also carry the `X-Repull-Listings-Held-Back` and `X-Repull-Active-Listing-Limit` headers. Using a held-back
-                listing answers `403 listing_inactive` with `reason: "plan_limit"`. Tell the user: they can see the held-back
-                listings with `GET /v1/listings?status=all`, choose which are active with `POST /v1/listings/status`, or
-                upgrade.
+                also carry the `X-Repull-Listings-Held-Back` and `X-Repull-Active-Listing-Limit` headers. All data for a held-
+                back listing (reservations, messages, calendar, transactions, payouts, reviews) is hidden until it is activated.
+                Using a held-back listing answers `403 listing_inactive` with `reason: "plan_limit"`. Tell the user: they can
+                see the held-back listings with `GET /v1/listings?status=all`, choose which are active with `POST
+                /v1/listings/status`, or upgrade.
             billing_notice (BillingNotice | Unset): Added to the body of every successful (2xx) JSON object response while
                 the plan's last renewal payment failed (the subscription is past_due or unpaid). It never blocks a request: API
                 access keeps working while Stripe retries the card. Tell the user: pay the invoice at `payUrl`, or update the
@@ -45,12 +47,21 @@ class PropertyListResponse:
             pagination (Pagination | Unset): Canonical cursor-based pagination envelope. Pass `nextCursor` back as
                 `?cursor=` to fetch the next page; stop when `hasMore` is `false`. The cursor is opaque base64 — do not parse or
                 construct it by hand.
+            import_notice (ImportNotice | Unset): Added to the body of every data read (reservations, conversations and
+                messages, listings and properties, calendar, transactions and payouts, reviews, guests, inquiries, summaries —
+                unified and per channel) while an import of a connected account in scope is still running: the first import
+                after connecting, a room mapping or a reconnect. Lists, totals and counts in that response are not final — an
+                item not imported yet is missing, not absent. A per-channel read is in scope of that channel's imports, and
+                `?account_id=` narrows it to that account. The same response's `dataFreshness` says `reason: "importing"`. It
+                disappears once the import completes (the `account.import.completed` webhook) or fails. Tell the user the import
+                is still running; never present missing items as empty or totals as final.
      """
 
     plan_notice: PlanNotice | Unset = UNSET
     billing_notice: BillingNotice | Unset = UNSET
     data: list[Property] | Unset = UNSET
     pagination: Pagination | Unset = UNSET
+    import_notice: ImportNotice | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -59,6 +70,7 @@ class PropertyListResponse:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.billing_notice import BillingNotice
+        from ..models.import_notice import ImportNotice
         from ..models.pagination import Pagination
         from ..models.plan_notice import PlanNotice
         from ..models.property_ import Property
@@ -83,6 +95,10 @@ class PropertyListResponse:
         if not isinstance(self.pagination, Unset):
             pagination = self.pagination.to_dict()
 
+        import_notice: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.import_notice, Unset):
+            import_notice = self.import_notice.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -96,6 +112,8 @@ class PropertyListResponse:
             field_dict["data"] = data
         if pagination is not UNSET:
             field_dict["pagination"] = pagination
+        if import_notice is not UNSET:
+            field_dict["importNotice"] = import_notice
 
         return field_dict
 
@@ -104,6 +122,7 @@ class PropertyListResponse:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.billing_notice import BillingNotice
+        from ..models.import_notice import ImportNotice
         from ..models.pagination import Pagination
         from ..models.plan_notice import PlanNotice
         from ..models.property_ import Property
@@ -150,11 +169,22 @@ class PropertyListResponse:
 
 
 
+        _import_notice = d.pop("importNotice", UNSET)
+        import_notice: ImportNotice | Unset
+        if isinstance(_import_notice,  Unset):
+            import_notice = UNSET
+        else:
+            import_notice = ImportNotice.from_dict(_import_notice)
+
+
+
+
         property_list_response = cls(
             plan_notice=plan_notice,
             billing_notice=billing_notice,
             data=data,
             pagination=pagination,
+            import_notice=import_notice,
         )
 
 

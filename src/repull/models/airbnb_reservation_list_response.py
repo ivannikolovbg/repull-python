@@ -15,6 +15,7 @@ if TYPE_CHECKING:
   from ..models.airbnb_data_freshness import AirbnbDataFreshness
   from ..models.airbnb_reservation import AirbnbReservation
   from ..models.cursor_pagination import CursorPagination
+  from ..models.import_notice import ImportNotice
 
 
 
@@ -42,11 +43,20 @@ class AirbnbReservationListResponse:
                 A workspace can connect several Airbnb accounts, so the answer has two levels. `accounts[]` carries the verdict
                 per account; the top-level fields aggregate it. Scope a request with `?account_id=` and `accounts[]` holds
                 exactly that account, with the top-level fields mirroring it.
+            import_notice (ImportNotice | Unset): Added to the body of every data read (reservations, conversations and
+                messages, listings and properties, calendar, transactions and payouts, reviews, guests, inquiries, summaries —
+                unified and per channel) while an import of a connected account in scope is still running: the first import
+                after connecting, a room mapping or a reconnect. Lists, totals and counts in that response are not final — an
+                item not imported yet is missing, not absent. A per-channel read is in scope of that channel's imports, and
+                `?account_id=` narrows it to that account. The same response's `dataFreshness` says `reason: "importing"`. It
+                disappears once the import completes (the `account.import.completed` webhook) or fails. Tell the user the import
+                is still running; never present missing items as empty or totals as final.
      """
 
     data: list[AirbnbReservation] | Unset = UNSET
     pagination: CursorPagination | Unset = UNSET
     data_freshness: AirbnbDataFreshness | Unset = UNSET
+    import_notice: ImportNotice | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -57,6 +67,7 @@ class AirbnbReservationListResponse:
         from ..models.airbnb_data_freshness import AirbnbDataFreshness
         from ..models.airbnb_reservation import AirbnbReservation
         from ..models.cursor_pagination import CursorPagination
+        from ..models.import_notice import ImportNotice
         data: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.data, Unset):
             data = []
@@ -74,6 +85,10 @@ class AirbnbReservationListResponse:
         if not isinstance(self.data_freshness, Unset):
             data_freshness = self.data_freshness.to_dict()
 
+        import_notice: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.import_notice, Unset):
+            import_notice = self.import_notice.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -85,6 +100,8 @@ class AirbnbReservationListResponse:
             field_dict["pagination"] = pagination
         if data_freshness is not UNSET:
             field_dict["dataFreshness"] = data_freshness
+        if import_notice is not UNSET:
+            field_dict["importNotice"] = import_notice
 
         return field_dict
 
@@ -95,6 +112,7 @@ class AirbnbReservationListResponse:
         from ..models.airbnb_data_freshness import AirbnbDataFreshness
         from ..models.airbnb_reservation import AirbnbReservation
         from ..models.cursor_pagination import CursorPagination
+        from ..models.import_notice import ImportNotice
         d = dict(src_dict)
         _data = d.pop("data", UNSET)
         data: list[AirbnbReservation] | Unset = UNSET
@@ -128,10 +146,21 @@ class AirbnbReservationListResponse:
 
 
 
+        _import_notice = d.pop("importNotice", UNSET)
+        import_notice: ImportNotice | Unset
+        if isinstance(_import_notice,  Unset):
+            import_notice = UNSET
+        else:
+            import_notice = ImportNotice.from_dict(_import_notice)
+
+
+
+
         airbnb_reservation_list_response = cls(
             data=data,
             pagination=pagination,
             data_freshness=data_freshness,
+            import_notice=import_notice,
         )
 
 

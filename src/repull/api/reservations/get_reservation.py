@@ -10,7 +10,7 @@ from ... import errors
 
 from ...models.error import Error
 from ...models.get_reservation_include import GetReservationInclude
-from ...models.reservation import Reservation
+from ...models.get_reservation_response_200 import GetReservationResponse200
 from ...types import UNSET, Unset
 from typing import cast
 
@@ -55,9 +55,9 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | Reservation | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | GetReservationResponse200 | None:
     if response.status_code == 200:
-        response_200 = Reservation.from_dict(response.json())
+        response_200 = GetReservationResponse200.from_dict(response.json())
 
 
 
@@ -104,7 +104,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | Reservation]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | GetReservationResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -120,7 +120,7 @@ def sync_detailed(
     include: GetReservationInclude | Unset = UNSET,
     x_schema: str | Unset = UNSET,
 
-) -> Response[Error | Reservation]:
+) -> Response[Error | GetReservationResponse200]:
     """ Get reservation details
 
      Returns the full record for a single reservation, scoped to the authenticated workspace. Response
@@ -143,7 +143,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | Reservation]
+        Response[Error | GetReservationResponse200]
      """
 
 
@@ -167,7 +167,7 @@ def sync(
     include: GetReservationInclude | Unset = UNSET,
     x_schema: str | Unset = UNSET,
 
-) -> Error | Reservation | None:
+) -> Error | GetReservationResponse200 | None:
     """ Get reservation details
 
      Returns the full record for a single reservation, scoped to the authenticated workspace. Response
@@ -190,7 +190,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | Reservation
+        Error | GetReservationResponse200
      """
 
 
@@ -209,7 +209,7 @@ async def asyncio_detailed(
     include: GetReservationInclude | Unset = UNSET,
     x_schema: str | Unset = UNSET,
 
-) -> Response[Error | Reservation]:
+) -> Response[Error | GetReservationResponse200]:
     """ Get reservation details
 
      Returns the full record for a single reservation, scoped to the authenticated workspace. Response
@@ -232,7 +232,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | Reservation]
+        Response[Error | GetReservationResponse200]
      """
 
 
@@ -256,7 +256,7 @@ async def asyncio(
     include: GetReservationInclude | Unset = UNSET,
     x_schema: str | Unset = UNSET,
 
-) -> Error | Reservation | None:
+) -> Error | GetReservationResponse200 | None:
     """ Get reservation details
 
      Returns the full record for a single reservation, scoped to the authenticated workspace. Response
@@ -279,7 +279,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | Reservation
+        Error | GetReservationResponse200
      """
 
 

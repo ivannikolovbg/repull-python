@@ -34,7 +34,7 @@ class GetVrboListingRoomsResponse200DataFreshness:
             stale (bool):
             reason (GetVrboListingRoomsResponse200DataFreshnessReason): `refreshing`: the copy is over 24 h old and is being
                 refreshed now — the next read has the new one. `reconnect_required`: Vrbo signed the account out; reconnect it
-                (`fixUrl`).
+                (`fixUrl`). `importing`: the account is still being imported (see `importNotice`).
             source (GetVrboListingRoomsResponse200DataFreshnessSource): `stored`: Repull's copy. `live`: read from Vrbo for
                 this request.
             accounts (list[GetVrboListingRoomsResponse200DataFreshnessAccountsItem]):

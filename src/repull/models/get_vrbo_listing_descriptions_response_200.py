@@ -15,6 +15,7 @@ if TYPE_CHECKING:
   from ..models.get_vrbo_listing_descriptions_response_200_data_freshness import GetVrboListingDescriptionsResponse200DataFreshness
   from ..models.get_vrbo_listing_descriptions_response_200_data_item import GetVrboListingDescriptionsResponse200DataItem
   from ..models.get_vrbo_listing_descriptions_response_200_languages_item import GetVrboListingDescriptionsResponse200LanguagesItem
+  from ..models.import_notice import ImportNotice
 
 
 
@@ -33,12 +34,21 @@ class GetVrboListingDescriptionsResponse200:
             vrbo_listing_number (str): The Vrbo listing number this is about.
             languages (list[GetVrboListingDescriptionsResponse200LanguagesItem] | Unset): The languages a translation can be
                 written in (`value` is the `locale`).
+            import_notice (ImportNotice | Unset): Added to the body of every data read (reservations, conversations and
+                messages, listings and properties, calendar, transactions and payouts, reviews, guests, inquiries, summaries —
+                unified and per channel) while an import of a connected account in scope is still running: the first import
+                after connecting, a room mapping or a reconnect. Lists, totals and counts in that response are not final — an
+                item not imported yet is missing, not absent. A per-channel read is in scope of that channel's imports, and
+                `?account_id=` narrows it to that account. The same response's `dataFreshness` says `reason: "importing"`. It
+                disappears once the import completes (the `account.import.completed` webhook) or fails. Tell the user the import
+                is still running; never present missing items as empty or totals as final.
      """
 
     data: list[GetVrboListingDescriptionsResponse200DataItem]
     data_freshness: GetVrboListingDescriptionsResponse200DataFreshness
     vrbo_listing_number: str
     languages: list[GetVrboListingDescriptionsResponse200LanguagesItem] | Unset = UNSET
+    import_notice: ImportNotice | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -49,6 +59,7 @@ class GetVrboListingDescriptionsResponse200:
         from ..models.get_vrbo_listing_descriptions_response_200_data_freshness import GetVrboListingDescriptionsResponse200DataFreshness
         from ..models.get_vrbo_listing_descriptions_response_200_data_item import GetVrboListingDescriptionsResponse200DataItem
         from ..models.get_vrbo_listing_descriptions_response_200_languages_item import GetVrboListingDescriptionsResponse200LanguagesItem
+        from ..models.import_notice import ImportNotice
         data = []
         for data_item_data in self.data:
             data_item = data_item_data.to_dict()
@@ -69,6 +80,10 @@ class GetVrboListingDescriptionsResponse200:
 
 
 
+        import_notice: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.import_notice, Unset):
+            import_notice = self.import_notice.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -79,6 +94,8 @@ class GetVrboListingDescriptionsResponse200:
         })
         if languages is not UNSET:
             field_dict["languages"] = languages
+        if import_notice is not UNSET:
+            field_dict["importNotice"] = import_notice
 
         return field_dict
 
@@ -89,6 +106,7 @@ class GetVrboListingDescriptionsResponse200:
         from ..models.get_vrbo_listing_descriptions_response_200_data_freshness import GetVrboListingDescriptionsResponse200DataFreshness
         from ..models.get_vrbo_listing_descriptions_response_200_data_item import GetVrboListingDescriptionsResponse200DataItem
         from ..models.get_vrbo_listing_descriptions_response_200_languages_item import GetVrboListingDescriptionsResponse200LanguagesItem
+        from ..models.import_notice import ImportNotice
         d = dict(src_dict)
         data = []
         _data = d.pop("data")
@@ -119,11 +137,22 @@ class GetVrboListingDescriptionsResponse200:
                 languages.append(languages_item)
 
 
+        _import_notice = d.pop("importNotice", UNSET)
+        import_notice: ImportNotice | Unset
+        if isinstance(_import_notice,  Unset):
+            import_notice = UNSET
+        else:
+            import_notice = ImportNotice.from_dict(_import_notice)
+
+
+
+
         get_vrbo_listing_descriptions_response_200 = cls(
             data=data,
             data_freshness=data_freshness,
             vrbo_listing_number=vrbo_listing_number,
             languages=languages,
+            import_notice=import_notice,
         )
 
 

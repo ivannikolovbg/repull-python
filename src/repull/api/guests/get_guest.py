@@ -9,7 +9,7 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.error import Error
-from ...models.guest_profile import GuestProfile
+from ...models.get_guest_response_200 import GetGuestResponse200
 from ...types import UNSET, Unset
 from typing import cast
 
@@ -42,9 +42,9 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | GuestProfile | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | GetGuestResponse200 | None:
     if response.status_code == 200:
-        response_200 = GuestProfile.from_dict(response.json())
+        response_200 = GetGuestResponse200.from_dict(response.json())
 
 
 
@@ -91,7 +91,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | GuestProfile]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | GetGuestResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -106,7 +106,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     x_schema: str | Unset = UNSET,
 
-) -> Response[Error | GuestProfile]:
+) -> Response[Error | GetGuestResponse200]:
     """ Get guest profile
 
      Returns the full guest profile — base list-row fields plus contacts, flags, notes, risk metadata,
@@ -126,7 +126,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | GuestProfile]
+        Response[Error | GetGuestResponse200]
      """
 
 
@@ -148,7 +148,7 @@ def sync(
     client: AuthenticatedClient | Client,
     x_schema: str | Unset = UNSET,
 
-) -> Error | GuestProfile | None:
+) -> Error | GetGuestResponse200 | None:
     """ Get guest profile
 
      Returns the full guest profile — base list-row fields plus contacts, flags, notes, risk metadata,
@@ -168,7 +168,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | GuestProfile
+        Error | GetGuestResponse200
      """
 
 
@@ -185,7 +185,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     x_schema: str | Unset = UNSET,
 
-) -> Response[Error | GuestProfile]:
+) -> Response[Error | GetGuestResponse200]:
     """ Get guest profile
 
      Returns the full guest profile — base list-row fields plus contacts, flags, notes, risk metadata,
@@ -205,7 +205,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | GuestProfile]
+        Response[Error | GetGuestResponse200]
      """
 
 
@@ -227,7 +227,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     x_schema: str | Unset = UNSET,
 
-) -> Error | GuestProfile | None:
+) -> Error | GetGuestResponse200 | None:
     """ Get guest profile
 
      Returns the full guest profile — base list-row fields plus contacts, flags, notes, risk metadata,
@@ -247,7 +247,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | GuestProfile
+        Error | GetGuestResponse200
      """
 
 

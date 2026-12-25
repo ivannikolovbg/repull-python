@@ -16,6 +16,7 @@ if TYPE_CHECKING:
   from ..models.get_listing_markups_response_200_booking_item import GetListingMarkupsResponse200BookingItem
   from ..models.get_listing_markups_response_200_expedia_item import GetListingMarkupsResponse200ExpediaItem
   from ..models.get_listing_markups_response_200_vrbo_item import GetListingMarkupsResponse200VrboItem
+  from ..models.import_notice import ImportNotice
 
 
 
@@ -36,6 +37,14 @@ class GetListingMarkupsResponse200:
             vrbo (list[GetListingMarkupsResponse200VrboItem] | Unset):
             expedia (list[GetListingMarkupsResponse200ExpediaItem] | Unset): Expedia markups (Beta) — one per Expedia
                 property, shared by every listing priced through it (like Booking.com).
+            import_notice (ImportNotice | Unset): Added to the body of every data read (reservations, conversations and
+                messages, listings and properties, calendar, transactions and payouts, reviews, guests, inquiries, summaries —
+                unified and per channel) while an import of a connected account in scope is still running: the first import
+                after connecting, a room mapping or a reconnect. Lists, totals and counts in that response are not final — an
+                item not imported yet is missing, not absent. A per-channel read is in scope of that channel's imports, and
+                `?account_id=` narrows it to that account. The same response's `dataFreshness` says `reason: "importing"`. It
+                disappears once the import completes (the `account.import.completed` webhook) or fails. Tell the user the import
+                is still running; never present missing items as empty or totals as final.
      """
 
     id: str | Unset = UNSET
@@ -44,6 +53,7 @@ class GetListingMarkupsResponse200:
     booking: list[GetListingMarkupsResponse200BookingItem] | Unset = UNSET
     vrbo: list[GetListingMarkupsResponse200VrboItem] | Unset = UNSET
     expedia: list[GetListingMarkupsResponse200ExpediaItem] | Unset = UNSET
+    import_notice: ImportNotice | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -55,6 +65,7 @@ class GetListingMarkupsResponse200:
         from ..models.get_listing_markups_response_200_booking_item import GetListingMarkupsResponse200BookingItem
         from ..models.get_listing_markups_response_200_expedia_item import GetListingMarkupsResponse200ExpediaItem
         from ..models.get_listing_markups_response_200_vrbo_item import GetListingMarkupsResponse200VrboItem
+        from ..models.import_notice import ImportNotice
         id = self.id
 
         currency: None | str | Unset
@@ -99,6 +110,10 @@ class GetListingMarkupsResponse200:
 
 
 
+        import_notice: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.import_notice, Unset):
+            import_notice = self.import_notice.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -116,6 +131,8 @@ class GetListingMarkupsResponse200:
             field_dict["vrbo"] = vrbo
         if expedia is not UNSET:
             field_dict["expedia"] = expedia
+        if import_notice is not UNSET:
+            field_dict["importNotice"] = import_notice
 
         return field_dict
 
@@ -127,6 +144,7 @@ class GetListingMarkupsResponse200:
         from ..models.get_listing_markups_response_200_booking_item import GetListingMarkupsResponse200BookingItem
         from ..models.get_listing_markups_response_200_expedia_item import GetListingMarkupsResponse200ExpediaItem
         from ..models.get_listing_markups_response_200_vrbo_item import GetListingMarkupsResponse200VrboItem
+        from ..models.import_notice import ImportNotice
         d = dict(src_dict)
         id = d.pop("id", UNSET)
 
@@ -188,6 +206,16 @@ class GetListingMarkupsResponse200:
                 expedia.append(expedia_item)
 
 
+        _import_notice = d.pop("importNotice", UNSET)
+        import_notice: ImportNotice | Unset
+        if isinstance(_import_notice,  Unset):
+            import_notice = UNSET
+        else:
+            import_notice = ImportNotice.from_dict(_import_notice)
+
+
+
+
         get_listing_markups_response_200 = cls(
             id=id,
             currency=currency,
@@ -195,6 +223,7 @@ class GetListingMarkupsResponse200:
             booking=booking,
             vrbo=vrbo,
             expedia=expedia,
+            import_notice=import_notice,
         )
 
 

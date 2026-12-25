@@ -9,7 +9,7 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.error import Error
-from ...models.expedia_property_detail import ExpediaPropertyDetail
+from ...models.get_expedia_property_response_200 import GetExpediaPropertyResponse200
 from typing import cast
 
 
@@ -34,9 +34,9 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | ExpediaPropertyDetail | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | GetExpediaPropertyResponse200 | None:
     if response.status_code == 200:
-        response_200 = ExpediaPropertyDetail.from_dict(response.json())
+        response_200 = GetExpediaPropertyResponse200.from_dict(response.json())
 
 
 
@@ -55,7 +55,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | ExpediaPropertyDetail]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | GetExpediaPropertyResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -69,7 +69,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[Error | ExpediaPropertyDetail]:
+) -> Response[Error | GetExpediaPropertyResponse200]:
     """ Get an Expedia property
 
      The property with its room types, rate plans, unit counts and the listings mapped to each room type.
@@ -82,7 +82,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | ExpediaPropertyDetail]
+        Response[Error | GetExpediaPropertyResponse200]
      """
 
 
@@ -102,7 +102,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Error | ExpediaPropertyDetail | None:
+) -> Error | GetExpediaPropertyResponse200 | None:
     """ Get an Expedia property
 
      The property with its room types, rate plans, unit counts and the listings mapped to each room type.
@@ -115,7 +115,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | ExpediaPropertyDetail
+        Error | GetExpediaPropertyResponse200
      """
 
 
@@ -130,7 +130,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[Error | ExpediaPropertyDetail]:
+) -> Response[Error | GetExpediaPropertyResponse200]:
     """ Get an Expedia property
 
      The property with its room types, rate plans, unit counts and the listings mapped to each room type.
@@ -143,7 +143,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | ExpediaPropertyDetail]
+        Response[Error | GetExpediaPropertyResponse200]
      """
 
 
@@ -163,7 +163,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Error | ExpediaPropertyDetail | None:
+) -> Error | GetExpediaPropertyResponse200 | None:
     """ Get an Expedia property
 
      The property with its room types, rate plans, unit counts and the listings mapped to each room type.
@@ -176,7 +176,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | ExpediaPropertyDetail
+        Error | GetExpediaPropertyResponse200
      """
 
 

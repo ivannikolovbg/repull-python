@@ -9,7 +9,7 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.error import Error
-from ...models.listing import Listing
+from ...models.get_listing_response_200 import GetListingResponse200
 from ...types import UNSET, Unset
 from typing import cast
 
@@ -50,9 +50,9 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | Listing | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | GetListingResponse200 | None:
     if response.status_code == 200:
-        response_200 = Listing.from_dict(response.json())
+        response_200 = GetListingResponse200.from_dict(response.json())
 
 
 
@@ -92,7 +92,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | Listing]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | GetListingResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -108,7 +108,7 @@ def sync_detailed(
     include: str | Unset = UNSET,
     x_schema: str | Unset = UNSET,
 
-) -> Response[Error | Listing]:
+) -> Response[Error | GetListingResponse200]:
     """ Get a listing
 
      Fetch a single listing by id. Returns the same shape as one element of the `GET /v1/listings`
@@ -140,7 +140,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | Listing]
+        Response[Error | GetListingResponse200]
      """
 
 
@@ -164,7 +164,7 @@ def sync(
     include: str | Unset = UNSET,
     x_schema: str | Unset = UNSET,
 
-) -> Error | Listing | None:
+) -> Error | GetListingResponse200 | None:
     """ Get a listing
 
      Fetch a single listing by id. Returns the same shape as one element of the `GET /v1/listings`
@@ -196,7 +196,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | Listing
+        Error | GetListingResponse200
      """
 
 
@@ -215,7 +215,7 @@ async def asyncio_detailed(
     include: str | Unset = UNSET,
     x_schema: str | Unset = UNSET,
 
-) -> Response[Error | Listing]:
+) -> Response[Error | GetListingResponse200]:
     """ Get a listing
 
      Fetch a single listing by id. Returns the same shape as one element of the `GET /v1/listings`
@@ -247,7 +247,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | Listing]
+        Response[Error | GetListingResponse200]
      """
 
 
@@ -271,7 +271,7 @@ async def asyncio(
     include: str | Unset = UNSET,
     x_schema: str | Unset = UNSET,
 
-) -> Error | Listing | None:
+) -> Error | GetListingResponse200 | None:
     """ Get a listing
 
      Fetch a single listing by id. Returns the same shape as one element of the `GET /v1/listings`
@@ -303,7 +303,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | Listing
+        Error | GetListingResponse200
      """
 
 

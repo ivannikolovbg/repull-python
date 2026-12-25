@@ -126,7 +126,11 @@ def sync_detailed(
 
     | `type` | What it is |
     |---|---|
-    | `photos` | The property's photos. Add `room_id` to read one room's gallery. |
+    | `photos` | The property's photos, across every page of Booking.com's photo list (if Repull has to
+    stop early the answer says `truncated: true` with `truncatedReason`). Add `room_id` to read one
+    room's gallery. To delete photos, set the order, the main photo or tags, use
+    `/v1/channels/booking/listings/{id}/photos` (and `/photos/order`, `/photos/cover`), the same photo
+    routes Airbnb and Vrbo have. |
     | `facilities` | Property facilities, or a room's with `room_id` (Booking.com's ids — `GET` returns
     them). |
     | `description` | The property description. Booking.com rewrites what you send into its own
@@ -197,7 +201,11 @@ def sync(
 
     | `type` | What it is |
     |---|---|
-    | `photos` | The property's photos. Add `room_id` to read one room's gallery. |
+    | `photos` | The property's photos, across every page of Booking.com's photo list (if Repull has to
+    stop early the answer says `truncated: true` with `truncatedReason`). Add `room_id` to read one
+    room's gallery. To delete photos, set the order, the main photo or tags, use
+    `/v1/channels/booking/listings/{id}/photos` (and `/photos/order`, `/photos/cover`), the same photo
+    routes Airbnb and Vrbo have. |
     | `facilities` | Property facilities, or a room's with `room_id` (Booking.com's ids — `GET` returns
     them). |
     | `description` | The property description. Booking.com rewrites what you send into its own
@@ -263,7 +271,11 @@ async def asyncio_detailed(
 
     | `type` | What it is |
     |---|---|
-    | `photos` | The property's photos. Add `room_id` to read one room's gallery. |
+    | `photos` | The property's photos, across every page of Booking.com's photo list (if Repull has to
+    stop early the answer says `truncated: true` with `truncatedReason`). Add `room_id` to read one
+    room's gallery. To delete photos, set the order, the main photo or tags, use
+    `/v1/channels/booking/listings/{id}/photos` (and `/photos/order`, `/photos/cover`), the same photo
+    routes Airbnb and Vrbo have. |
     | `facilities` | Property facilities, or a room's with `room_id` (Booking.com's ids — `GET` returns
     them). |
     | `description` | The property description. Booking.com rewrites what you send into its own
@@ -334,7 +346,11 @@ async def asyncio(
 
     | `type` | What it is |
     |---|---|
-    | `photos` | The property's photos. Add `room_id` to read one room's gallery. |
+    | `photos` | The property's photos, across every page of Booking.com's photo list (if Repull has to
+    stop early the answer says `truncated: true` with `truncatedReason`). Add `room_id` to read one
+    room's gallery. To delete photos, set the order, the main photo or tags, use
+    `/v1/channels/booking/listings/{id}/photos` (and `/photos/order`, `/photos/cover`), the same photo
+    routes Airbnb and Vrbo have. |
     | `facilities` | Property facilities, or a room's with `room_id` (Booking.com's ids — `GET` returns
     them). |
     | `description` | The property description. Booking.com rewrites what you send into its own

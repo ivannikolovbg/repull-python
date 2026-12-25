@@ -13,6 +13,7 @@ from typing import cast
 
 if TYPE_CHECKING:
   from ..models.cursor_pagination import CursorPagination
+  from ..models.import_notice import ImportNotice
   from ..models.list_vrbo_transactions_response_200_data_freshness import ListVrboTransactionsResponse200DataFreshness
   from ..models.list_vrbo_transactions_response_200_data_item import ListVrboTransactionsResponse200DataItem
 
@@ -33,11 +34,20 @@ class ListVrboTransactionsResponse200:
                 `?cursor=` to fetch the next page; stop when `hasMore` is `false`. The cursor is opaque base64 — do not parse or
                 construct it by hand.
             data_freshness (ListVrboTransactionsResponse200DataFreshness | Unset):
+            import_notice (ImportNotice | Unset): Added to the body of every data read (reservations, conversations and
+                messages, listings and properties, calendar, transactions and payouts, reviews, guests, inquiries, summaries —
+                unified and per channel) while an import of a connected account in scope is still running: the first import
+                after connecting, a room mapping or a reconnect. Lists, totals and counts in that response are not final — an
+                item not imported yet is missing, not absent. A per-channel read is in scope of that channel's imports, and
+                `?account_id=` narrows it to that account. The same response's `dataFreshness` says `reason: "importing"`. It
+                disappears once the import completes (the `account.import.completed` webhook) or fails. Tell the user the import
+                is still running; never present missing items as empty or totals as final.
      """
 
     data: list[ListVrboTransactionsResponse200DataItem] | Unset = UNSET
     pagination: CursorPagination | Unset = UNSET
     data_freshness: ListVrboTransactionsResponse200DataFreshness | Unset = UNSET
+    import_notice: ImportNotice | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -46,6 +56,7 @@ class ListVrboTransactionsResponse200:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.cursor_pagination import CursorPagination
+        from ..models.import_notice import ImportNotice
         from ..models.list_vrbo_transactions_response_200_data_freshness import ListVrboTransactionsResponse200DataFreshness
         from ..models.list_vrbo_transactions_response_200_data_item import ListVrboTransactionsResponse200DataItem
         data: list[dict[str, Any]] | Unset = UNSET
@@ -65,6 +76,10 @@ class ListVrboTransactionsResponse200:
         if not isinstance(self.data_freshness, Unset):
             data_freshness = self.data_freshness.to_dict()
 
+        import_notice: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.import_notice, Unset):
+            import_notice = self.import_notice.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -76,6 +91,8 @@ class ListVrboTransactionsResponse200:
             field_dict["pagination"] = pagination
         if data_freshness is not UNSET:
             field_dict["dataFreshness"] = data_freshness
+        if import_notice is not UNSET:
+            field_dict["importNotice"] = import_notice
 
         return field_dict
 
@@ -84,6 +101,7 @@ class ListVrboTransactionsResponse200:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.cursor_pagination import CursorPagination
+        from ..models.import_notice import ImportNotice
         from ..models.list_vrbo_transactions_response_200_data_freshness import ListVrboTransactionsResponse200DataFreshness
         from ..models.list_vrbo_transactions_response_200_data_item import ListVrboTransactionsResponse200DataItem
         d = dict(src_dict)
@@ -119,10 +137,21 @@ class ListVrboTransactionsResponse200:
 
 
 
+        _import_notice = d.pop("importNotice", UNSET)
+        import_notice: ImportNotice | Unset
+        if isinstance(_import_notice,  Unset):
+            import_notice = UNSET
+        else:
+            import_notice = ImportNotice.from_dict(_import_notice)
+
+
+
+
         list_vrbo_transactions_response_200 = cls(
             data=data,
             pagination=pagination,
             data_freshness=data_freshness,
+            import_notice=import_notice,
         )
 
 

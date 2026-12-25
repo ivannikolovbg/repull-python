@@ -16,6 +16,7 @@ import datetime
 
 if TYPE_CHECKING:
   from ..models.get_listing_calendar_settings_response_200_min_nights_by_weekday_type_0_item import GetListingCalendarSettingsResponse200MinNightsByWeekdayType0Item
+  from ..models.import_notice import ImportNotice
 
 
 
@@ -52,6 +53,14 @@ class GetListingCalendarSettingsResponse200:
                 Minimum stay for stays starting on a given weekday. Example: [{'day': 5, 'minNights': 2}, {'day': 6,
                 'minNights': 2}].
             updated_at (datetime.datetime | None | Unset): When Repull last stored these settings.
+            import_notice (ImportNotice | Unset): Added to the body of every data read (reservations, conversations and
+                messages, listings and properties, calendar, transactions and payouts, reviews, guests, inquiries, summaries —
+                unified and per channel) while an import of a connected account in scope is still running: the first import
+                after connecting, a room mapping or a reconnect. Lists, totals and counts in that response are not final — an
+                item not imported yet is missing, not absent. A per-channel read is in scope of that channel's imports, and
+                `?account_id=` narrows it to that account. The same response's `dataFreshness` says `reason: "importing"`. It
+                disappears once the import completes (the `account.import.completed` webhook) or fails. Tell the user the import
+                is still running; never present missing items as empty or totals as final.
      """
 
     listing_id: str | Unset = UNSET
@@ -69,6 +78,7 @@ class GetListingCalendarSettingsResponse200:
     check_out_days: list[int] | None | Unset = UNSET
     min_nights_by_weekday: list[GetListingCalendarSettingsResponse200MinNightsByWeekdayType0Item] | None | Unset = UNSET
     updated_at: datetime.datetime | None | Unset = UNSET
+    import_notice: ImportNotice | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -77,6 +87,7 @@ class GetListingCalendarSettingsResponse200:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.get_listing_calendar_settings_response_200_min_nights_by_weekday_type_0_item import GetListingCalendarSettingsResponse200MinNightsByWeekdayType0Item
+        from ..models.import_notice import ImportNotice
         listing_id = self.listing_id
 
         channel: str | Unset = UNSET
@@ -179,6 +190,10 @@ class GetListingCalendarSettingsResponse200:
         else:
             updated_at = self.updated_at
 
+        import_notice: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.import_notice, Unset):
+            import_notice = self.import_notice.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -214,6 +229,8 @@ class GetListingCalendarSettingsResponse200:
             field_dict["minNightsByWeekday"] = min_nights_by_weekday
         if updated_at is not UNSET:
             field_dict["updatedAt"] = updated_at
+        if import_notice is not UNSET:
+            field_dict["importNotice"] = import_notice
 
         return field_dict
 
@@ -222,6 +239,7 @@ class GetListingCalendarSettingsResponse200:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.get_listing_calendar_settings_response_200_min_nights_by_weekday_type_0_item import GetListingCalendarSettingsResponse200MinNightsByWeekdayType0Item
+        from ..models.import_notice import ImportNotice
         d = dict(src_dict)
         listing_id = d.pop("listingId", UNSET)
 
@@ -406,6 +424,16 @@ class GetListingCalendarSettingsResponse200:
         updated_at = _parse_updated_at(d.pop("updatedAt", UNSET))
 
 
+        _import_notice = d.pop("importNotice", UNSET)
+        import_notice: ImportNotice | Unset
+        if isinstance(_import_notice,  Unset):
+            import_notice = UNSET
+        else:
+            import_notice = ImportNotice.from_dict(_import_notice)
+
+
+
+
         get_listing_calendar_settings_response_200 = cls(
             listing_id=listing_id,
             channel=channel,
@@ -422,6 +450,7 @@ class GetListingCalendarSettingsResponse200:
             check_out_days=check_out_days,
             min_nights_by_weekday=min_nights_by_weekday,
             updated_at=updated_at,
+            import_notice=import_notice,
         )
 
 

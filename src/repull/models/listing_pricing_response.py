@@ -12,6 +12,7 @@ from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
+  from ..models.import_notice import ImportNotice
   from ..models.listing_pricing_recommendation import ListingPricingRecommendation
   from ..models.listing_pricing_response_comp_summary_type_0 import ListingPricingResponseCompSummaryType0
   from ..models.listing_pricing_response_date_range import ListingPricingResponseDateRange
@@ -34,6 +35,14 @@ class ListingPricingResponse:
             recommendations (list[ListingPricingRecommendation] | Unset):
             listing (ListingPricingResponseListingType0 | None | Unset): AI-derived base-price context for the listing.
             comp_summary (ListingPricingResponseCompSummaryType0 | None | Unset): 5km comp aggregate (Atlas comp_listings).
+            import_notice (ImportNotice | Unset): Added to the body of every data read (reservations, conversations and
+                messages, listings and properties, calendar, transactions and payouts, reviews, guests, inquiries, summaries —
+                unified and per channel) while an import of a connected account in scope is still running: the first import
+                after connecting, a room mapping or a reconnect. Lists, totals and counts in that response are not final — an
+                item not imported yet is missing, not absent. A per-channel read is in scope of that channel's imports, and
+                `?account_id=` narrows it to that account. The same response's `dataFreshness` says `reason: "importing"`. It
+                disappears once the import completes (the `account.import.completed` webhook) or fails. Tell the user the import
+                is still running; never present missing items as empty or totals as final.
      """
 
     listing_id: str | Unset = UNSET
@@ -41,6 +50,7 @@ class ListingPricingResponse:
     recommendations: list[ListingPricingRecommendation] | Unset = UNSET
     listing: ListingPricingResponseListingType0 | None | Unset = UNSET
     comp_summary: ListingPricingResponseCompSummaryType0 | None | Unset = UNSET
+    import_notice: ImportNotice | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -48,6 +58,7 @@ class ListingPricingResponse:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.import_notice import ImportNotice
         from ..models.listing_pricing_recommendation import ListingPricingRecommendation
         from ..models.listing_pricing_response_comp_summary_type_0 import ListingPricingResponseCompSummaryType0
         from ..models.listing_pricing_response_date_range import ListingPricingResponseDateRange
@@ -83,6 +94,10 @@ class ListingPricingResponse:
         else:
             comp_summary = self.comp_summary
 
+        import_notice: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.import_notice, Unset):
+            import_notice = self.import_notice.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -98,6 +113,8 @@ class ListingPricingResponse:
             field_dict["listing"] = listing
         if comp_summary is not UNSET:
             field_dict["compSummary"] = comp_summary
+        if import_notice is not UNSET:
+            field_dict["importNotice"] = import_notice
 
         return field_dict
 
@@ -105,6 +122,7 @@ class ListingPricingResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.import_notice import ImportNotice
         from ..models.listing_pricing_recommendation import ListingPricingRecommendation
         from ..models.listing_pricing_response_comp_summary_type_0 import ListingPricingResponseCompSummaryType0
         from ..models.listing_pricing_response_date_range import ListingPricingResponseDateRange
@@ -174,12 +192,23 @@ class ListingPricingResponse:
         comp_summary = _parse_comp_summary(d.pop("compSummary", UNSET))
 
 
+        _import_notice = d.pop("importNotice", UNSET)
+        import_notice: ImportNotice | Unset
+        if isinstance(_import_notice,  Unset):
+            import_notice = UNSET
+        else:
+            import_notice = ImportNotice.from_dict(_import_notice)
+
+
+
+
         listing_pricing_response = cls(
             listing_id=listing_id,
             date_range=date_range,
             recommendations=recommendations,
             listing=listing,
             comp_summary=comp_summary,
+            import_notice=import_notice,
         )
 
 

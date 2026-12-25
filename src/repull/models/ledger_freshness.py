@@ -32,8 +32,9 @@ class LedgerFreshness:
         Attributes:
             last_synced_at (datetime.datetime | None | Unset):
             stale (bool | Unset):
-            reason (str | Unset): `ok`, `partial_account_staleness`, `no_accounts`, or the reason of the stale accounts
-                (`never_synced`, `refreshing`, `reconnect_required`, `sync_lag_>_24h`, …).
+            reason (str | Unset): `ok`, `partial_account_staleness`, `no_accounts`, `importing` (an account is still being
+                imported; see `importNotice`), or the reason of the stale accounts (`never_synced`, `refreshing`,
+                `reconnect_required`, `sync_lag_>_24h`, …).
             accounts (list[LedgerFreshnessAccountsItem] | Unset):
      """
 

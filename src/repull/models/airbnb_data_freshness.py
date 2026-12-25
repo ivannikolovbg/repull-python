@@ -46,10 +46,12 @@ class AirbnbDataFreshness:
                 disconnected host no longer condemns the other's rows: `stale` stays `false` and `reason` becomes
                 `partial_account_staleness`. Read `accounts[]` for which is which.
             reason (None | str | Unset): Why the data is stale. One of `host_disconnected_since_<iso>`,
-                `host_not_activated`, `sync_lag_>_24h`, `never_synced`, `host_disconnected`, or `partial_account_staleness`. The
-                last one appears WITH `stale: false`: the response is usable, but at least one connected account needs attention
-                — deliberately surfaced so a consumer reading only the aggregate is never told everything is fine while an
-                account is down.
+                `host_not_activated`, `sync_lag_>_24h`, `never_synced`, `host_disconnected`, `partial_account_staleness`, or
+                `importing`. `partial_account_staleness` appears WITH `stale: false`: the response is usable, but at least one
+                connected account needs attention — deliberately surfaced so a consumer reading only the aggregate is never told
+                everything is fine while an account is down. `importing`: an account in scope is still being imported (the
+                response also carries `importNotice`), so counts are not final; `stale` is `true` unless other accounts in scope
+                are current, and there is no `fixUrl` — wait for the import to finish.
             fix_url (None | str | Unset): Dashboard URL the consumer can open to resolve the staleness (the Airbnb
                 connections screen). Present whenever `reason` is, including on `partial_account_staleness`.
             accounts (list[AirbnbAccountFreshness] | Unset): Per-account freshness, sorted by `accountId`. Omitted on

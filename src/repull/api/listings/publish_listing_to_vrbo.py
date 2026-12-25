@@ -179,13 +179,20 @@ def sync_detailed(
     `additional-info`, `location` and the welcome guide (`checkin-guide`); the security deposit goes as
     `protection`. **Rooms** are pushed only when named (`sections: [\"rooms\"]`): the bedrooms and their
     beds, the bathroom types (full / half), and living rooms or offices with beds (a sofa bed) are made
-    to match the listing's rooms. Photos and permits are not replaced on an existing listing (`skipped`
-    says so): edit them with `/v1/channels/vrbo/listings/{id}/photos` and `…/permits`. It is a job too
-    (a few minutes: Vrbo calls are spaced ~3 s apart per account): poll `GET ?jobId=` — each entry of
-    `job.sections` has its `status`, Vrbo's refusals and what Vrbo stored. Limit it with `sections`
-    (e.g. `[\"descriptions\", \"fees\"]`); name the Vrbo listing with `vrboListingNumber` when the
-    listing is linked to several. One push per listing at a time (`409 vrbo_push_running`). Needs full
-    access (`403 vrbo_messaging_access` otherwise).
+    to match the listing's rooms. **Photos** follow the listing on every push (`photos` section): the
+    listing's new photos are added, the ones it no longer has are deleted, and the listing's order is
+    applied with its cover first. Only photos Repull added to Vrbo, or matched to one of the listing's
+    photos, are ever deleted — a photo the host added on Vrbo is never deleted, and stays after the
+    listing's. On a Vrbo listing Repull has no photo record for yet (linked from Vrbo, or created before
+    Dec 2026) a default push leaves Vrbo's photos as they are and its `photos` step says so; publish
+    once with `sections: [\"photos\"]` to replace Vrbo's photos with the listing's (added first; Vrbo's
+    earlier photos are removed only when every add succeeded), and later pushes keep them in step.
+    Permits are not replaced on an existing listing (`skipped` says so): edit them with `…/permits`. It
+    is a job too (a few minutes: Vrbo calls are spaced ~3 s apart per account): poll `GET ?jobId=` —
+    each entry of `job.sections` has its `status`, Vrbo's refusals and what Vrbo stored. Limit it with
+    `sections` (e.g. `[\"descriptions\", \"fees\"]`); name the Vrbo listing with `vrboListingNumber`
+    when the listing is linked to several. One push per listing at a time (`409 vrbo_push_running`).
+    Needs full access (`403 vrbo_messaging_access` otherwise).
 
     Prices, availability and minimum stay per night always go through the calendar: `PUT
     /v1/availability/{propertyId}`.
@@ -269,13 +276,20 @@ def sync(
     `additional-info`, `location` and the welcome guide (`checkin-guide`); the security deposit goes as
     `protection`. **Rooms** are pushed only when named (`sections: [\"rooms\"]`): the bedrooms and their
     beds, the bathroom types (full / half), and living rooms or offices with beds (a sofa bed) are made
-    to match the listing's rooms. Photos and permits are not replaced on an existing listing (`skipped`
-    says so): edit them with `/v1/channels/vrbo/listings/{id}/photos` and `…/permits`. It is a job too
-    (a few minutes: Vrbo calls are spaced ~3 s apart per account): poll `GET ?jobId=` — each entry of
-    `job.sections` has its `status`, Vrbo's refusals and what Vrbo stored. Limit it with `sections`
-    (e.g. `[\"descriptions\", \"fees\"]`); name the Vrbo listing with `vrboListingNumber` when the
-    listing is linked to several. One push per listing at a time (`409 vrbo_push_running`). Needs full
-    access (`403 vrbo_messaging_access` otherwise).
+    to match the listing's rooms. **Photos** follow the listing on every push (`photos` section): the
+    listing's new photos are added, the ones it no longer has are deleted, and the listing's order is
+    applied with its cover first. Only photos Repull added to Vrbo, or matched to one of the listing's
+    photos, are ever deleted — a photo the host added on Vrbo is never deleted, and stays after the
+    listing's. On a Vrbo listing Repull has no photo record for yet (linked from Vrbo, or created before
+    Dec 2026) a default push leaves Vrbo's photos as they are and its `photos` step says so; publish
+    once with `sections: [\"photos\"]` to replace Vrbo's photos with the listing's (added first; Vrbo's
+    earlier photos are removed only when every add succeeded), and later pushes keep them in step.
+    Permits are not replaced on an existing listing (`skipped` says so): edit them with `…/permits`. It
+    is a job too (a few minutes: Vrbo calls are spaced ~3 s apart per account): poll `GET ?jobId=` —
+    each entry of `job.sections` has its `status`, Vrbo's refusals and what Vrbo stored. Limit it with
+    `sections` (e.g. `[\"descriptions\", \"fees\"]`); name the Vrbo listing with `vrboListingNumber`
+    when the listing is linked to several. One push per listing at a time (`409 vrbo_push_running`).
+    Needs full access (`403 vrbo_messaging_access` otherwise).
 
     Prices, availability and minimum stay per night always go through the calendar: `PUT
     /v1/availability/{propertyId}`.
@@ -354,13 +368,20 @@ async def asyncio_detailed(
     `additional-info`, `location` and the welcome guide (`checkin-guide`); the security deposit goes as
     `protection`. **Rooms** are pushed only when named (`sections: [\"rooms\"]`): the bedrooms and their
     beds, the bathroom types (full / half), and living rooms or offices with beds (a sofa bed) are made
-    to match the listing's rooms. Photos and permits are not replaced on an existing listing (`skipped`
-    says so): edit them with `/v1/channels/vrbo/listings/{id}/photos` and `…/permits`. It is a job too
-    (a few minutes: Vrbo calls are spaced ~3 s apart per account): poll `GET ?jobId=` — each entry of
-    `job.sections` has its `status`, Vrbo's refusals and what Vrbo stored. Limit it with `sections`
-    (e.g. `[\"descriptions\", \"fees\"]`); name the Vrbo listing with `vrboListingNumber` when the
-    listing is linked to several. One push per listing at a time (`409 vrbo_push_running`). Needs full
-    access (`403 vrbo_messaging_access` otherwise).
+    to match the listing's rooms. **Photos** follow the listing on every push (`photos` section): the
+    listing's new photos are added, the ones it no longer has are deleted, and the listing's order is
+    applied with its cover first. Only photos Repull added to Vrbo, or matched to one of the listing's
+    photos, are ever deleted — a photo the host added on Vrbo is never deleted, and stays after the
+    listing's. On a Vrbo listing Repull has no photo record for yet (linked from Vrbo, or created before
+    Dec 2026) a default push leaves Vrbo's photos as they are and its `photos` step says so; publish
+    once with `sections: [\"photos\"]` to replace Vrbo's photos with the listing's (added first; Vrbo's
+    earlier photos are removed only when every add succeeded), and later pushes keep them in step.
+    Permits are not replaced on an existing listing (`skipped` says so): edit them with `…/permits`. It
+    is a job too (a few minutes: Vrbo calls are spaced ~3 s apart per account): poll `GET ?jobId=` —
+    each entry of `job.sections` has its `status`, Vrbo's refusals and what Vrbo stored. Limit it with
+    `sections` (e.g. `[\"descriptions\", \"fees\"]`); name the Vrbo listing with `vrboListingNumber`
+    when the listing is linked to several. One push per listing at a time (`409 vrbo_push_running`).
+    Needs full access (`403 vrbo_messaging_access` otherwise).
 
     Prices, availability and minimum stay per night always go through the calendar: `PUT
     /v1/availability/{propertyId}`.
@@ -444,13 +465,20 @@ async def asyncio(
     `additional-info`, `location` and the welcome guide (`checkin-guide`); the security deposit goes as
     `protection`. **Rooms** are pushed only when named (`sections: [\"rooms\"]`): the bedrooms and their
     beds, the bathroom types (full / half), and living rooms or offices with beds (a sofa bed) are made
-    to match the listing's rooms. Photos and permits are not replaced on an existing listing (`skipped`
-    says so): edit them with `/v1/channels/vrbo/listings/{id}/photos` and `…/permits`. It is a job too
-    (a few minutes: Vrbo calls are spaced ~3 s apart per account): poll `GET ?jobId=` — each entry of
-    `job.sections` has its `status`, Vrbo's refusals and what Vrbo stored. Limit it with `sections`
-    (e.g. `[\"descriptions\", \"fees\"]`); name the Vrbo listing with `vrboListingNumber` when the
-    listing is linked to several. One push per listing at a time (`409 vrbo_push_running`). Needs full
-    access (`403 vrbo_messaging_access` otherwise).
+    to match the listing's rooms. **Photos** follow the listing on every push (`photos` section): the
+    listing's new photos are added, the ones it no longer has are deleted, and the listing's order is
+    applied with its cover first. Only photos Repull added to Vrbo, or matched to one of the listing's
+    photos, are ever deleted — a photo the host added on Vrbo is never deleted, and stays after the
+    listing's. On a Vrbo listing Repull has no photo record for yet (linked from Vrbo, or created before
+    Dec 2026) a default push leaves Vrbo's photos as they are and its `photos` step says so; publish
+    once with `sections: [\"photos\"]` to replace Vrbo's photos with the listing's (added first; Vrbo's
+    earlier photos are removed only when every add succeeded), and later pushes keep them in step.
+    Permits are not replaced on an existing listing (`skipped` says so): edit them with `…/permits`. It
+    is a job too (a few minutes: Vrbo calls are spaced ~3 s apart per account): poll `GET ?jobId=` —
+    each entry of `job.sections` has its `status`, Vrbo's refusals and what Vrbo stored. Limit it with
+    `sections` (e.g. `[\"descriptions\", \"fees\"]`); name the Vrbo listing with `vrboListingNumber`
+    when the listing is linked to several. One push per listing at a time (`409 vrbo_push_running`).
+    Needs full access (`403 vrbo_messaging_access` otherwise).
 
     Prices, availability and minimum stay per night always go through the calendar: `PUT
     /v1/availability/{propertyId}`.

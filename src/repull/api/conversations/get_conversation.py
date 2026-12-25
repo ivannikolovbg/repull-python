@@ -8,8 +8,8 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.conversation_detail import ConversationDetail
 from ...models.error import Error
+from ...models.get_conversation_response_200 import GetConversationResponse200
 from ...types import UNSET, Unset
 from typing import cast
 
@@ -42,9 +42,9 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> ConversationDetail | Error | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | GetConversationResponse200 | None:
     if response.status_code == 200:
-        response_200 = ConversationDetail.from_dict(response.json())
+        response_200 = GetConversationResponse200.from_dict(response.json())
 
 
 
@@ -91,7 +91,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[ConversationDetail | Error]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | GetConversationResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -106,7 +106,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     x_schema: str | Unset = UNSET,
 
-) -> Response[ConversationDetail | Error]:
+) -> Response[Error | GetConversationResponse200]:
     """ Get conversation detail
 
      Returns one thread (the same shape as the list-row `Conversation`) plus expanded `host` (from
@@ -127,7 +127,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ConversationDetail | Error]
+        Response[Error | GetConversationResponse200]
      """
 
 
@@ -149,7 +149,7 @@ def sync(
     client: AuthenticatedClient | Client,
     x_schema: str | Unset = UNSET,
 
-) -> ConversationDetail | Error | None:
+) -> Error | GetConversationResponse200 | None:
     """ Get conversation detail
 
      Returns one thread (the same shape as the list-row `Conversation`) plus expanded `host` (from
@@ -170,7 +170,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ConversationDetail | Error
+        Error | GetConversationResponse200
      """
 
 
@@ -187,7 +187,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     x_schema: str | Unset = UNSET,
 
-) -> Response[ConversationDetail | Error]:
+) -> Response[Error | GetConversationResponse200]:
     """ Get conversation detail
 
      Returns one thread (the same shape as the list-row `Conversation`) plus expanded `host` (from
@@ -208,7 +208,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ConversationDetail | Error]
+        Response[Error | GetConversationResponse200]
      """
 
 
@@ -230,7 +230,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     x_schema: str | Unset = UNSET,
 
-) -> ConversationDetail | Error | None:
+) -> Error | GetConversationResponse200 | None:
     """ Get conversation detail
 
      Returns one thread (the same shape as the list-row `Conversation`) plus expanded `host` (from
@@ -251,7 +251,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ConversationDetail | Error
+        Error | GetConversationResponse200
      """
 
 

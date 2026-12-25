@@ -16,6 +16,7 @@ if TYPE_CHECKING:
   from ..models.get_expedia_listing_availability_response_200_days_item import GetExpediaListingAvailabilityResponse200DaysItem
   from ..models.get_expedia_listing_availability_response_200_expedia import GetExpediaListingAvailabilityResponse200Expedia
   from ..models.get_expedia_listing_availability_response_200_range import GetExpediaListingAvailabilityResponse200Range
+  from ..models.import_notice import ImportNotice
 
 
 
@@ -38,6 +39,14 @@ class GetExpediaListingAvailabilityResponse200:
             days (list[GetExpediaListingAvailabilityResponse200DaysItem] | Unset):
             coverage (GetExpediaListingAvailabilityResponse200Coverage | Unset):
             warning (str | Unset):
+            import_notice (ImportNotice | Unset): Added to the body of every data read (reservations, conversations and
+                messages, listings and properties, calendar, transactions and payouts, reviews, guests, inquiries, summaries —
+                unified and per channel) while an import of a connected account in scope is still running: the first import
+                after connecting, a room mapping or a reconnect. Lists, totals and counts in that response are not final — an
+                item not imported yet is missing, not absent. A per-channel read is in scope of that channel's imports, and
+                `?account_id=` narrows it to that account. The same response's `dataFreshness` says `reason: "importing"`. It
+                disappears once the import completes (the `account.import.completed` webhook) or fails. Tell the user the import
+                is still running; never present missing items as empty or totals as final.
      """
 
     listing_id: str | Unset = UNSET
@@ -48,6 +57,7 @@ class GetExpediaListingAvailabilityResponse200:
     days: list[GetExpediaListingAvailabilityResponse200DaysItem] | Unset = UNSET
     coverage: GetExpediaListingAvailabilityResponse200Coverage | Unset = UNSET
     warning: str | Unset = UNSET
+    import_notice: ImportNotice | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -59,6 +69,7 @@ class GetExpediaListingAvailabilityResponse200:
         from ..models.get_expedia_listing_availability_response_200_days_item import GetExpediaListingAvailabilityResponse200DaysItem
         from ..models.get_expedia_listing_availability_response_200_expedia import GetExpediaListingAvailabilityResponse200Expedia
         from ..models.get_expedia_listing_availability_response_200_range import GetExpediaListingAvailabilityResponse200Range
+        from ..models.import_notice import ImportNotice
         listing_id = self.listing_id
 
         channel = self.channel
@@ -92,6 +103,10 @@ class GetExpediaListingAvailabilityResponse200:
 
         warning = self.warning
 
+        import_notice: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.import_notice, Unset):
+            import_notice = self.import_notice.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -113,6 +128,8 @@ class GetExpediaListingAvailabilityResponse200:
             field_dict["coverage"] = coverage
         if warning is not UNSET:
             field_dict["warning"] = warning
+        if import_notice is not UNSET:
+            field_dict["importNotice"] = import_notice
 
         return field_dict
 
@@ -124,6 +141,7 @@ class GetExpediaListingAvailabilityResponse200:
         from ..models.get_expedia_listing_availability_response_200_days_item import GetExpediaListingAvailabilityResponse200DaysItem
         from ..models.get_expedia_listing_availability_response_200_expedia import GetExpediaListingAvailabilityResponse200Expedia
         from ..models.get_expedia_listing_availability_response_200_range import GetExpediaListingAvailabilityResponse200Range
+        from ..models.import_notice import ImportNotice
         d = dict(src_dict)
         listing_id = d.pop("listingId", UNSET)
 
@@ -183,6 +201,16 @@ class GetExpediaListingAvailabilityResponse200:
 
         warning = d.pop("warning", UNSET)
 
+        _import_notice = d.pop("importNotice", UNSET)
+        import_notice: ImportNotice | Unset
+        if isinstance(_import_notice,  Unset):
+            import_notice = UNSET
+        else:
+            import_notice = ImportNotice.from_dict(_import_notice)
+
+
+
+
         get_expedia_listing_availability_response_200 = cls(
             listing_id=listing_id,
             channel=channel,
@@ -192,6 +220,7 @@ class GetExpediaListingAvailabilityResponse200:
             days=days,
             coverage=coverage,
             warning=warning,
+            import_notice=import_notice,
         )
 
 

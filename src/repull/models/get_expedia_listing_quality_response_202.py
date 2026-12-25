@@ -14,6 +14,7 @@ from typing import cast
 
 if TYPE_CHECKING:
   from ..models.get_expedia_listing_quality_response_202_expedia import GetExpediaListingQualityResponse202Expedia
+  from ..models.import_notice import ImportNotice
 
 
 
@@ -33,6 +34,14 @@ class GetExpediaListingQualityResponse202:
             expedia (GetExpediaListingQualityResponse202Expedia | Unset): The Expedia property and room type the listing is
                 a unit of.
             message (str | Unset):
+            import_notice (ImportNotice | Unset): Added to the body of every data read (reservations, conversations and
+                messages, listings and properties, calendar, transactions and payouts, reviews, guests, inquiries, summaries —
+                unified and per channel) while an import of a connected account in scope is still running: the first import
+                after connecting, a room mapping or a reconnect. Lists, totals and counts in that response are not final — an
+                item not imported yet is missing, not absent. A per-channel read is in scope of that channel's imports, and
+                `?account_id=` narrows it to that account. The same response's `dataFreshness` says `reason: "importing"`. It
+                disappears once the import completes (the `account.import.completed` webhook) or fails. Tell the user the import
+                is still running; never present missing items as empty or totals as final.
      """
 
     status: GetExpediaListingQualityResponse202Status | Unset = UNSET
@@ -40,6 +49,7 @@ class GetExpediaListingQualityResponse202:
     poll: str | Unset = UNSET
     expedia: GetExpediaListingQualityResponse202Expedia | Unset = UNSET
     message: str | Unset = UNSET
+    import_notice: ImportNotice | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -48,6 +58,7 @@ class GetExpediaListingQualityResponse202:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.get_expedia_listing_quality_response_202_expedia import GetExpediaListingQualityResponse202Expedia
+        from ..models.import_notice import ImportNotice
         status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
@@ -62,6 +73,10 @@ class GetExpediaListingQualityResponse202:
             expedia = self.expedia.to_dict()
 
         message = self.message
+
+        import_notice: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.import_notice, Unset):
+            import_notice = self.import_notice.to_dict()
 
 
         field_dict: dict[str, Any] = {}
@@ -78,6 +93,8 @@ class GetExpediaListingQualityResponse202:
             field_dict["expedia"] = expedia
         if message is not UNSET:
             field_dict["message"] = message
+        if import_notice is not UNSET:
+            field_dict["importNotice"] = import_notice
 
         return field_dict
 
@@ -86,6 +103,7 @@ class GetExpediaListingQualityResponse202:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.get_expedia_listing_quality_response_202_expedia import GetExpediaListingQualityResponse202Expedia
+        from ..models.import_notice import ImportNotice
         d = dict(src_dict)
         _status = d.pop("status", UNSET)
         status: GetExpediaListingQualityResponse202Status | Unset
@@ -113,12 +131,23 @@ class GetExpediaListingQualityResponse202:
 
         message = d.pop("message", UNSET)
 
+        _import_notice = d.pop("importNotice", UNSET)
+        import_notice: ImportNotice | Unset
+        if isinstance(_import_notice,  Unset):
+            import_notice = UNSET
+        else:
+            import_notice = ImportNotice.from_dict(_import_notice)
+
+
+
+
         get_expedia_listing_quality_response_202 = cls(
             status=status,
             job_id=job_id,
             poll=poll,
             expedia=expedia,
             message=message,
+            import_notice=import_notice,
         )
 
 

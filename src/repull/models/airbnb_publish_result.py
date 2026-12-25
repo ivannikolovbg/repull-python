@@ -12,6 +12,7 @@ from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
+  from ..models.publish_photo_sync import PublishPhotoSync
   from ..models.publish_section_error import PublishSectionError
 
 
@@ -57,6 +58,17 @@ class AirbnbPublishResult:
                 report. Only treat the listing as not-live when `live` is present and false.
             reason (str | Unset): Set when the publish never started at all (no connection, address missing, subscription
                 gate).
+            photos (PublishPhotoSync | Unset): What the publish did to the channel's photos. Present only when the publish
+                pushed photos.
+
+                The channel is brought in line with the listing's own photos (`PUT /v1/listings/{id}/content`): new photos are
+                uploaded, photos the listing no longer has are deleted, and the listing's order is applied with its cover first
+                (the cover is the listing's thumbnail, else its first photo).
+
+                **Deletion rule:** only photos Repull put on the channel, or matched to one of the listing's photos in a
+                publish, are ever deleted. A photo the host added directly on the channel and that matches no listing photo is
+                never deleted — it stays, after the listing's photos (`keptChannelPhotos`). Nothing is deleted when the listing
+                has no photos, or when an upload of the same publish failed.
      """
 
     published: bool
@@ -66,6 +78,7 @@ class AirbnbPublishResult:
     locked_fields: list[str]
     live: bool | Unset = UNSET
     reason: str | Unset = UNSET
+    photos: PublishPhotoSync | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -73,6 +86,7 @@ class AirbnbPublishResult:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.publish_photo_sync import PublishPhotoSync
         from ..models.publish_section_error import PublishSectionError
         published = self.published
 
@@ -99,6 +113,10 @@ class AirbnbPublishResult:
 
         reason = self.reason
 
+        photos: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.photos, Unset):
+            photos = self.photos.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -113,6 +131,8 @@ class AirbnbPublishResult:
             field_dict["live"] = live
         if reason is not UNSET:
             field_dict["reason"] = reason
+        if photos is not UNSET:
+            field_dict["photos"] = photos
 
         return field_dict
 
@@ -120,6 +140,7 @@ class AirbnbPublishResult:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.publish_photo_sync import PublishPhotoSync
         from ..models.publish_section_error import PublishSectionError
         d = dict(src_dict)
         published = d.pop("published")
@@ -147,6 +168,16 @@ class AirbnbPublishResult:
 
         reason = d.pop("reason", UNSET)
 
+        _photos = d.pop("photos", UNSET)
+        photos: PublishPhotoSync | Unset
+        if isinstance(_photos,  Unset):
+            photos = UNSET
+        else:
+            photos = PublishPhotoSync.from_dict(_photos)
+
+
+
+
         airbnb_publish_result = cls(
             published=published,
             sections=sections,
@@ -155,6 +186,7 @@ class AirbnbPublishResult:
             locked_fields=locked_fields,
             live=live,
             reason=reason,
+            photos=photos,
         )
 
 

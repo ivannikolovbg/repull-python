@@ -14,6 +14,7 @@ from typing import cast
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.import_notice import ImportNotice
   from ..models.tiket_ari_day import TiketAriDay
 
 
@@ -39,6 +40,14 @@ class TiketListingPricingResponse:
             price_model (None | str | Unset): `Room Based` (one `price` per night) or `Occupancy Based` (`occupancyPrices`
                 per number of guests). Set per property in the tiket.com extranet. Example: Room Based.
             currency (None | str | Unset):  Example: IDR.
+            import_notice (ImportNotice | Unset): Added to the body of every data read (reservations, conversations and
+                messages, listings and properties, calendar, transactions and payouts, reviews, guests, inquiries, summaries —
+                unified and per channel) while an import of a connected account in scope is still running: the first import
+                after connecting, a room mapping or a reconnect. Lists, totals and counts in that response are not final — an
+                item not imported yet is missing, not absent. A per-channel read is in scope of that channel's imports, and
+                `?account_id=` narrows it to that account. The same response's `dataFreshness` says `reason: "importing"`. It
+                disappears once the import completes (the `account.import.completed` webhook) or fails. Tell the user the import
+                is still running; never present missing items as empty or totals as final.
      """
 
     listing_id: str
@@ -49,6 +58,7 @@ class TiketListingPricingResponse:
     days: list[TiketAriDay]
     price_model: None | str | Unset = UNSET
     currency: None | str | Unset = UNSET
+    import_notice: ImportNotice | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -56,6 +66,7 @@ class TiketListingPricingResponse:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.import_notice import ImportNotice
         from ..models.tiket_ari_day import TiketAriDay
         listing_id = self.listing_id
 
@@ -86,6 +97,10 @@ class TiketListingPricingResponse:
         else:
             currency = self.currency
 
+        import_notice: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.import_notice, Unset):
+            import_notice = self.import_notice.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -101,6 +116,8 @@ class TiketListingPricingResponse:
             field_dict["priceModel"] = price_model
         if currency is not UNSET:
             field_dict["currency"] = currency
+        if import_notice is not UNSET:
+            field_dict["importNotice"] = import_notice
 
         return field_dict
 
@@ -108,6 +125,7 @@ class TiketListingPricingResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.import_notice import ImportNotice
         from ..models.tiket_ari_day import TiketAriDay
         d = dict(src_dict)
         listing_id = d.pop("listingId")
@@ -156,6 +174,16 @@ class TiketListingPricingResponse:
         currency = _parse_currency(d.pop("currency", UNSET))
 
 
+        _import_notice = d.pop("importNotice", UNSET)
+        import_notice: ImportNotice | Unset
+        if isinstance(_import_notice,  Unset):
+            import_notice = UNSET
+        else:
+            import_notice = ImportNotice.from_dict(_import_notice)
+
+
+
+
         tiket_listing_pricing_response = cls(
             listing_id=listing_id,
             property_id=property_id,
@@ -165,6 +193,7 @@ class TiketListingPricingResponse:
             days=days,
             price_model=price_model,
             currency=currency,
+            import_notice=import_notice,
         )
 
 

@@ -146,6 +146,16 @@ def sync_detailed(
     **A partial publish is normal and is not rolled back**: what succeeded stays applied. Fix the
     failing sections and publish again — re-publishing an unchanged section is harmless.
 
+    **Photos follow the listing's own.** New photos are uploaded; photos the listing no longer has are
+    deleted (only photos Repull uploaded or matched to one of the listing's photos — never a photo the
+    host added on Booking.com, and never one another listing on the property uses); the listing's photos
+    are put in this listing's room gallery in the listing's order. When no other listing shares the
+    property, the listing's cover becomes the property's main photo and the property gallery follows the
+    listing's order (smart ordering is turned off for that); on a shared property those are left alone
+    and `result.photos.skipped` says so. Booking.com gives an uploaded photo its id only after
+    processing it (seconds to minutes), so new photos get their position on the **next** publish:
+    `result.photos.pending` counts them and `result.warnings` says so.
+
     A listing with no Booking.com property mapped at all is not an error: the call returns
     `result.published: false` with `result.reason` and `result.hotelId: null`, and nothing is pushed.
 
@@ -217,6 +227,16 @@ def sync(
     **A partial publish is normal and is not rolled back**: what succeeded stays applied. Fix the
     failing sections and publish again — re-publishing an unchanged section is harmless.
 
+    **Photos follow the listing's own.** New photos are uploaded; photos the listing no longer has are
+    deleted (only photos Repull uploaded or matched to one of the listing's photos — never a photo the
+    host added on Booking.com, and never one another listing on the property uses); the listing's photos
+    are put in this listing's room gallery in the listing's order. When no other listing shares the
+    property, the listing's cover becomes the property's main photo and the property gallery follows the
+    listing's order (smart ordering is turned off for that); on a shared property those are left alone
+    and `result.photos.skipped` says so. Booking.com gives an uploaded photo its id only after
+    processing it (seconds to minutes), so new photos get their position on the **next** publish:
+    `result.photos.pending` counts them and `result.warnings` says so.
+
     A listing with no Booking.com property mapped at all is not an error: the call returns
     `result.published: false` with `result.reason` and `result.hotelId: null`, and nothing is pushed.
 
@@ -282,6 +302,16 @@ async def asyncio_detailed(
     property whose Content API credentials do not cover a section answers 403 for that section alone.
     **A partial publish is normal and is not rolled back**: what succeeded stays applied. Fix the
     failing sections and publish again — re-publishing an unchanged section is harmless.
+
+    **Photos follow the listing's own.** New photos are uploaded; photos the listing no longer has are
+    deleted (only photos Repull uploaded or matched to one of the listing's photos — never a photo the
+    host added on Booking.com, and never one another listing on the property uses); the listing's photos
+    are put in this listing's room gallery in the listing's order. When no other listing shares the
+    property, the listing's cover becomes the property's main photo and the property gallery follows the
+    listing's order (smart ordering is turned off for that); on a shared property those are left alone
+    and `result.photos.skipped` says so. Booking.com gives an uploaded photo its id only after
+    processing it (seconds to minutes), so new photos get their position on the **next** publish:
+    `result.photos.pending` counts them and `result.warnings` says so.
 
     A listing with no Booking.com property mapped at all is not an error: the call returns
     `result.published: false` with `result.reason` and `result.hotelId: null`, and nothing is pushed.
@@ -353,6 +383,16 @@ async def asyncio(
     property whose Content API credentials do not cover a section answers 403 for that section alone.
     **A partial publish is normal and is not rolled back**: what succeeded stays applied. Fix the
     failing sections and publish again — re-publishing an unchanged section is harmless.
+
+    **Photos follow the listing's own.** New photos are uploaded; photos the listing no longer has are
+    deleted (only photos Repull uploaded or matched to one of the listing's photos — never a photo the
+    host added on Booking.com, and never one another listing on the property uses); the listing's photos
+    are put in this listing's room gallery in the listing's order. When no other listing shares the
+    property, the listing's cover becomes the property's main photo and the property gallery follows the
+    listing's order (smart ordering is turned off for that); on a shared property those are left alone
+    and `result.photos.skipped` says so. Booking.com gives an uploaded photo its id only after
+    processing it (seconds to minutes), so new photos get their position on the **next** publish:
+    `result.photos.pending` counts them and `result.warnings` says so.
 
     A listing with no Booking.com property mapped at all is not an error: the call returns
     `result.published: false` with `result.reason` and `result.hotelId: null`, and nothing is pushed.

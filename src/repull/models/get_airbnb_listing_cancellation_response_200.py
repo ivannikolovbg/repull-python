@@ -8,11 +8,13 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
   from ..models.airbnb_data_freshness import AirbnbDataFreshness
   from ..models.get_airbnb_listing_cancellation_response_200_data import GetAirbnbListingCancellationResponse200Data
+  from ..models.import_notice import ImportNotice
 
 
 
@@ -35,10 +37,19 @@ class GetAirbnbListingCancellationResponse200:
                 A workspace can connect several Airbnb accounts, so the answer has two levels. `accounts[]` carries the verdict
                 per account; the top-level fields aggregate it. Scope a request with `?account_id=` and `accounts[]` holds
                 exactly that account, with the top-level fields mirroring it.
+            import_notice (ImportNotice | Unset): Added to the body of every data read (reservations, conversations and
+                messages, listings and properties, calendar, transactions and payouts, reviews, guests, inquiries, summaries —
+                unified and per channel) while an import of a connected account in scope is still running: the first import
+                after connecting, a room mapping or a reconnect. Lists, totals and counts in that response are not final — an
+                item not imported yet is missing, not absent. A per-channel read is in scope of that channel's imports, and
+                `?account_id=` narrows it to that account. The same response's `dataFreshness` says `reason: "importing"`. It
+                disappears once the import completes (the `account.import.completed` webhook) or fails. Tell the user the import
+                is still running; never present missing items as empty or totals as final.
      """
 
     data: GetAirbnbListingCancellationResponse200Data
     data_freshness: AirbnbDataFreshness
+    import_notice: ImportNotice | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -48,9 +59,14 @@ class GetAirbnbListingCancellationResponse200:
     def to_dict(self) -> dict[str, Any]:
         from ..models.airbnb_data_freshness import AirbnbDataFreshness
         from ..models.get_airbnb_listing_cancellation_response_200_data import GetAirbnbListingCancellationResponse200Data
+        from ..models.import_notice import ImportNotice
         data = self.data.to_dict()
 
         data_freshness = self.data_freshness.to_dict()
+
+        import_notice: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.import_notice, Unset):
+            import_notice = self.import_notice.to_dict()
 
 
         field_dict: dict[str, Any] = {}
@@ -59,6 +75,8 @@ class GetAirbnbListingCancellationResponse200:
             "data": data,
             "dataFreshness": data_freshness,
         })
+        if import_notice is not UNSET:
+            field_dict["importNotice"] = import_notice
 
         return field_dict
 
@@ -68,6 +86,7 @@ class GetAirbnbListingCancellationResponse200:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.airbnb_data_freshness import AirbnbDataFreshness
         from ..models.get_airbnb_listing_cancellation_response_200_data import GetAirbnbListingCancellationResponse200Data
+        from ..models.import_notice import ImportNotice
         d = dict(src_dict)
         data = GetAirbnbListingCancellationResponse200Data.from_dict(d.pop("data"))
 
@@ -79,9 +98,20 @@ class GetAirbnbListingCancellationResponse200:
 
 
 
+        _import_notice = d.pop("importNotice", UNSET)
+        import_notice: ImportNotice | Unset
+        if isinstance(_import_notice,  Unset):
+            import_notice = UNSET
+        else:
+            import_notice = ImportNotice.from_dict(_import_notice)
+
+
+
+
         get_airbnb_listing_cancellation_response_200 = cls(
             data=data,
             data_freshness=data_freshness,
+            import_notice=import_notice,
         )
 
 

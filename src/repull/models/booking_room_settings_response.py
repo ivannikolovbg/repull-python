@@ -17,6 +17,7 @@ if TYPE_CHECKING:
   from ..models.booking_room_settings_response_errors_type_0 import BookingRoomSettingsResponseErrorsType0
   from ..models.booking_room_settings_response_occupancy import BookingRoomSettingsResponseOccupancy
   from ..models.booking_room_settings_response_previous import BookingRoomSettingsResponsePrevious
+  from ..models.import_notice import ImportNotice
 
 
 
@@ -45,6 +46,14 @@ class BookingRoomSettingsResponse:
                 room.
             previous (BookingRoomSettingsResponsePrevious | Unset): PATCH only: the occupancy and bathrooms before the
                 change.
+            import_notice (ImportNotice | Unset): Added to the body of every data read (reservations, conversations and
+                messages, listings and properties, calendar, transactions and payouts, reviews, guests, inquiries, summaries —
+                unified and per channel) while an import of a connected account in scope is still running: the first import
+                after connecting, a room mapping or a reconnect. Lists, totals and counts in that response are not final — an
+                item not imported yet is missing, not absent. A per-channel read is in scope of that channel's imports, and
+                `?account_id=` narrows it to that account. The same response's `dataFreshness` says `reason: "importing"`. It
+                disappears once the import completes (the `account.import.completed` webhook) or fails. Tell the user the import
+                is still running; never present missing items as empty or totals as final.
      """
 
     hotel_id: str | Unset = UNSET
@@ -56,6 +65,7 @@ class BookingRoomSettingsResponse:
     errors: BookingRoomSettingsResponseErrorsType0 | None | Unset = UNSET
     stored_on_listing_id: None | str | Unset = UNSET
     previous: BookingRoomSettingsResponsePrevious | Unset = UNSET
+    import_notice: ImportNotice | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -67,6 +77,7 @@ class BookingRoomSettingsResponse:
         from ..models.booking_room_settings_response_errors_type_0 import BookingRoomSettingsResponseErrorsType0
         from ..models.booking_room_settings_response_occupancy import BookingRoomSettingsResponseOccupancy
         from ..models.booking_room_settings_response_previous import BookingRoomSettingsResponsePrevious
+        from ..models.import_notice import ImportNotice
         hotel_id = self.hotel_id
 
         listing_id = self.listing_id
@@ -113,6 +124,10 @@ class BookingRoomSettingsResponse:
         if not isinstance(self.previous, Unset):
             previous = self.previous.to_dict()
 
+        import_notice: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.import_notice, Unset):
+            import_notice = self.import_notice.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -136,6 +151,8 @@ class BookingRoomSettingsResponse:
             field_dict["storedOnListingId"] = stored_on_listing_id
         if previous is not UNSET:
             field_dict["previous"] = previous
+        if import_notice is not UNSET:
+            field_dict["importNotice"] = import_notice
 
         return field_dict
 
@@ -147,6 +164,7 @@ class BookingRoomSettingsResponse:
         from ..models.booking_room_settings_response_errors_type_0 import BookingRoomSettingsResponseErrorsType0
         from ..models.booking_room_settings_response_occupancy import BookingRoomSettingsResponseOccupancy
         from ..models.booking_room_settings_response_previous import BookingRoomSettingsResponsePrevious
+        from ..models.import_notice import ImportNotice
         d = dict(src_dict)
         hotel_id = d.pop("hotelId", UNSET)
 
@@ -228,6 +246,16 @@ class BookingRoomSettingsResponse:
 
 
 
+        _import_notice = d.pop("importNotice", UNSET)
+        import_notice: ImportNotice | Unset
+        if isinstance(_import_notice,  Unset):
+            import_notice = UNSET
+        else:
+            import_notice = ImportNotice.from_dict(_import_notice)
+
+
+
+
         booking_room_settings_response = cls(
             hotel_id=hotel_id,
             listing_id=listing_id,
@@ -238,6 +266,7 @@ class BookingRoomSettingsResponse:
             errors=errors,
             stored_on_listing_id=stored_on_listing_id,
             previous=previous,
+            import_notice=import_notice,
         )
 
 

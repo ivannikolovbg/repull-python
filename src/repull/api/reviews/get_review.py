@@ -9,7 +9,7 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.error import Error
-from ...models.review import Review
+from ...models.get_review_response_200 import GetReviewResponse200
 from ...types import UNSET, Unset
 from typing import cast
 
@@ -42,9 +42,9 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | Review | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | GetReviewResponse200 | None:
     if response.status_code == 200:
-        response_200 = Review.from_dict(response.json())
+        response_200 = GetReviewResponse200.from_dict(response.json())
 
 
 
@@ -91,7 +91,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | Review]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | GetReviewResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -106,7 +106,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     x_schema: str | Unset = UNSET,
 
-) -> Response[Error | Review]:
+) -> Response[Error | GetReviewResponse200]:
     """ Get review
 
      Returns one review (the bare `Review` object — NOT wrapped in `{ data: ... }`). Scoped to the
@@ -125,7 +125,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | Review]
+        Response[Error | GetReviewResponse200]
      """
 
 
@@ -147,7 +147,7 @@ def sync(
     client: AuthenticatedClient | Client,
     x_schema: str | Unset = UNSET,
 
-) -> Error | Review | None:
+) -> Error | GetReviewResponse200 | None:
     """ Get review
 
      Returns one review (the bare `Review` object — NOT wrapped in `{ data: ... }`). Scoped to the
@@ -166,7 +166,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | Review
+        Error | GetReviewResponse200
      """
 
 
@@ -183,7 +183,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     x_schema: str | Unset = UNSET,
 
-) -> Response[Error | Review]:
+) -> Response[Error | GetReviewResponse200]:
     """ Get review
 
      Returns one review (the bare `Review` object — NOT wrapped in `{ data: ... }`). Scoped to the
@@ -202,7 +202,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | Review]
+        Response[Error | GetReviewResponse200]
      """
 
 
@@ -224,7 +224,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     x_schema: str | Unset = UNSET,
 
-) -> Error | Review | None:
+) -> Error | GetReviewResponse200 | None:
     """ Get review
 
      Returns one review (the bare `Review` object — NOT wrapped in `{ data: ... }`). Scoped to the
@@ -243,7 +243,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | Review
+        Error | GetReviewResponse200
      """
 
 

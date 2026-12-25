@@ -10,7 +10,7 @@ from ... import errors
 
 from ...models.error import Error
 from ...models.get_property_include import GetPropertyInclude
-from ...models.property_ import Property
+from ...models.get_property_response_200 import GetPropertyResponse200
 from ...types import UNSET, Unset
 from typing import cast
 
@@ -49,9 +49,9 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | Property | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | GetPropertyResponse200 | None:
     if response.status_code == 200:
-        response_200 = Property.from_dict(response.json())
+        response_200 = GetPropertyResponse200.from_dict(response.json())
 
 
 
@@ -84,7 +84,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | Property]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | GetPropertyResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -99,7 +99,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     include: GetPropertyInclude | Unset = UNSET,
 
-) -> Response[Error | Property]:
+) -> Response[Error | GetPropertyResponse200]:
     """ Get property details (older name for /v1/listings/{id})
 
      **`/v1/properties` is the older name for `/v1/listings`** — the same listings, the same ids. It
@@ -125,7 +125,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | Property]
+        Response[Error | GetPropertyResponse200]
      """
 
 
@@ -147,7 +147,7 @@ def sync(
     client: AuthenticatedClient | Client,
     include: GetPropertyInclude | Unset = UNSET,
 
-) -> Error | Property | None:
+) -> Error | GetPropertyResponse200 | None:
     """ Get property details (older name for /v1/listings/{id})
 
      **`/v1/properties` is the older name for `/v1/listings`** — the same listings, the same ids. It
@@ -173,7 +173,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | Property
+        Error | GetPropertyResponse200
      """
 
 
@@ -190,7 +190,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     include: GetPropertyInclude | Unset = UNSET,
 
-) -> Response[Error | Property]:
+) -> Response[Error | GetPropertyResponse200]:
     """ Get property details (older name for /v1/listings/{id})
 
      **`/v1/properties` is the older name for `/v1/listings`** — the same listings, the same ids. It
@@ -216,7 +216,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | Property]
+        Response[Error | GetPropertyResponse200]
      """
 
 
@@ -238,7 +238,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     include: GetPropertyInclude | Unset = UNSET,
 
-) -> Error | Property | None:
+) -> Error | GetPropertyResponse200 | None:
     """ Get property details (older name for /v1/listings/{id})
 
      **`/v1/properties` is the older name for `/v1/listings`** — the same listings, the same ids. It
@@ -264,7 +264,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | Property
+        Error | GetPropertyResponse200
      """
 
 

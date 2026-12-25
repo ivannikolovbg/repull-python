@@ -160,6 +160,13 @@ def sync_detailed(
     disclosures`), check-in method (`PUT …/details`), permits (`PUT …/permits`), and the calendar (`PUT
     …/availability`).
 
+    **Photos on a listing already on Airbnb follow the listing's own** (`PUT
+    /v1/listings/{id}/content`): new photos are uploaded, photos the listing no longer has are deleted,
+    and the listing's order is applied with its cover (the listing's thumbnail, else its first photo)
+    first. Only photos Repull uploaded, or matched to one of the listing's photos, are ever deleted; a
+    photo the host added on Airbnb is never deleted and stays after the listing's. `result.photos`
+    reports uploads, deletions, order, cover and every photo step that failed.
+
     `force: true` re-pushes every section, ignoring dirty-field tracking. Without it only the sections
     changed since the last successful publish are sent.
 
@@ -250,6 +257,13 @@ def sync(
     disclosures`), check-in method (`PUT …/details`), permits (`PUT …/permits`), and the calendar (`PUT
     …/availability`).
 
+    **Photos on a listing already on Airbnb follow the listing's own** (`PUT
+    /v1/listings/{id}/content`): new photos are uploaded, photos the listing no longer has are deleted,
+    and the listing's order is applied with its cover (the listing's thumbnail, else its first photo)
+    first. Only photos Repull uploaded, or matched to one of the listing's photos, are ever deleted; a
+    photo the host added on Airbnb is never deleted and stays after the listing's. `result.photos`
+    reports uploads, deletions, order, cover and every photo step that failed.
+
     `force: true` re-pushes every section, ignoring dirty-field tracking. Without it only the sections
     changed since the last successful publish are sent.
 
@@ -334,6 +348,13 @@ async def asyncio_detailed(
     /v1/channels/airbnb/listings/{id}/descriptions`), guest-safety disclosures (`PUT …/safety-
     disclosures`), check-in method (`PUT …/details`), permits (`PUT …/permits`), and the calendar (`PUT
     …/availability`).
+
+    **Photos on a listing already on Airbnb follow the listing's own** (`PUT
+    /v1/listings/{id}/content`): new photos are uploaded, photos the listing no longer has are deleted,
+    and the listing's order is applied with its cover (the listing's thumbnail, else its first photo)
+    first. Only photos Repull uploaded, or matched to one of the listing's photos, are ever deleted; a
+    photo the host added on Airbnb is never deleted and stays after the listing's. `result.photos`
+    reports uploads, deletions, order, cover and every photo step that failed.
 
     `force: true` re-pushes every section, ignoring dirty-field tracking. Without it only the sections
     changed since the last successful publish are sent.
@@ -424,6 +445,13 @@ async def asyncio(
     /v1/channels/airbnb/listings/{id}/descriptions`), guest-safety disclosures (`PUT …/safety-
     disclosures`), check-in method (`PUT …/details`), permits (`PUT …/permits`), and the calendar (`PUT
     …/availability`).
+
+    **Photos on a listing already on Airbnb follow the listing's own** (`PUT
+    /v1/listings/{id}/content`): new photos are uploaded, photos the listing no longer has are deleted,
+    and the listing's order is applied with its cover (the listing's thumbnail, else its first photo)
+    first. Only photos Repull uploaded, or matched to one of the listing's photos, are ever deleted; a
+    photo the host added on Airbnb is never deleted and stays after the listing's. `result.photos`
+    reports uploads, deletions, order, cover and every photo step that failed.
 
     `force: true` re-pushes every section, ignoring dirty-field tracking. Without it only the sections
     changed since the last successful publish are sent.

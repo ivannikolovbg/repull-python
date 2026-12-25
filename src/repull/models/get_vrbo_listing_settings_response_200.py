@@ -8,12 +8,14 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
   from ..models.get_vrbo_listing_settings_response_200_data_freshness import GetVrboListingSettingsResponse200DataFreshness
   from ..models.get_vrbo_listing_settings_response_200_data_type_0 import GetVrboListingSettingsResponse200DataType0
   from ..models.get_vrbo_listing_settings_response_200_data_type_2 import GetVrboListingSettingsResponse200DataType2
+  from ..models.import_notice import ImportNotice
 
 
 
@@ -31,11 +33,20 @@ class GetVrboListingSettingsResponse200:
                 section as Vrbo has it.
             data_freshness (GetVrboListingSettingsResponse200DataFreshness):
             vrbo_listing_number (str): The Vrbo listing number this is about.
+            import_notice (ImportNotice | Unset): Added to the body of every data read (reservations, conversations and
+                messages, listings and properties, calendar, transactions and payouts, reviews, guests, inquiries, summaries —
+                unified and per channel) while an import of a connected account in scope is still running: the first import
+                after connecting, a room mapping or a reconnect. Lists, totals and counts in that response are not final — an
+                item not imported yet is missing, not absent. A per-channel read is in scope of that channel's imports, and
+                `?account_id=` narrows it to that account. The same response's `dataFreshness` says `reason: "importing"`. It
+                disappears once the import completes (the `account.import.completed` webhook) or fails. Tell the user the import
+                is still running; never present missing items as empty or totals as final.
      """
 
     data: GetVrboListingSettingsResponse200DataType0 | GetVrboListingSettingsResponse200DataType2 | list[str]
     data_freshness: GetVrboListingSettingsResponse200DataFreshness
     vrbo_listing_number: str
+    import_notice: ImportNotice | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -46,6 +57,7 @@ class GetVrboListingSettingsResponse200:
         from ..models.get_vrbo_listing_settings_response_200_data_freshness import GetVrboListingSettingsResponse200DataFreshness
         from ..models.get_vrbo_listing_settings_response_200_data_type_0 import GetVrboListingSettingsResponse200DataType0
         from ..models.get_vrbo_listing_settings_response_200_data_type_2 import GetVrboListingSettingsResponse200DataType2
+        from ..models.import_notice import ImportNotice
         data: dict[str, Any] | list[str]
         if isinstance(self.data, GetVrboListingSettingsResponse200DataType0):
             data = self.data.to_dict()
@@ -61,6 +73,10 @@ class GetVrboListingSettingsResponse200:
 
         vrbo_listing_number = self.vrbo_listing_number
 
+        import_notice: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.import_notice, Unset):
+            import_notice = self.import_notice.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -69,6 +85,8 @@ class GetVrboListingSettingsResponse200:
             "dataFreshness": data_freshness,
             "vrboListingNumber": vrbo_listing_number,
         })
+        if import_notice is not UNSET:
+            field_dict["importNotice"] = import_notice
 
         return field_dict
 
@@ -79,6 +97,7 @@ class GetVrboListingSettingsResponse200:
         from ..models.get_vrbo_listing_settings_response_200_data_freshness import GetVrboListingSettingsResponse200DataFreshness
         from ..models.get_vrbo_listing_settings_response_200_data_type_0 import GetVrboListingSettingsResponse200DataType0
         from ..models.get_vrbo_listing_settings_response_200_data_type_2 import GetVrboListingSettingsResponse200DataType2
+        from ..models.import_notice import ImportNotice
         d = dict(src_dict)
         def _parse_data(data: object) -> GetVrboListingSettingsResponse200DataType0 | GetVrboListingSettingsResponse200DataType2 | list[str]:
             try:
@@ -117,10 +136,21 @@ class GetVrboListingSettingsResponse200:
 
         vrbo_listing_number = d.pop("vrboListingNumber")
 
+        _import_notice = d.pop("importNotice", UNSET)
+        import_notice: ImportNotice | Unset
+        if isinstance(_import_notice,  Unset):
+            import_notice = UNSET
+        else:
+            import_notice = ImportNotice.from_dict(_import_notice)
+
+
+
+
         get_vrbo_listing_settings_response_200 = cls(
             data=data,
             data_freshness=data_freshness,
             vrbo_listing_number=vrbo_listing_number,
+            import_notice=import_notice,
         )
 
 

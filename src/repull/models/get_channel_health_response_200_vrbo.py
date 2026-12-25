@@ -26,7 +26,8 @@ class GetChannelHealthResponse200Vrbo:
         Attributes:
             accounts_connected (int | Unset):
             accounts_signed_out (int | Unset): Accounts VRBO signed out; `status` is `down` while any is.
-            inbox_sync_late (int | Unset): Accounts whose last full inbox sync is older than 30 minutes (it runs every 5).
+            inbox_sync_late (int | Unset): Accounts whose last full inbox sync is older than 7 hours (it runs every 6; new
+                messages arrive in between).
             calendar_queue_backlog (int | Unset): Listings with a calendar push waiting.
             connector_errors (int | Unset): Failed pushes in the window caused by Repull's own VRBO connector (a timeout, a
                 browser session in use), not by VRBO. They are retried and never set `status`.

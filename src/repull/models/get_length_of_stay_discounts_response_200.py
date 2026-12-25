@@ -13,6 +13,7 @@ from typing import cast
 
 if TYPE_CHECKING:
   from ..models.get_length_of_stay_discounts_response_200_data import GetLengthOfStayDiscountsResponse200Data
+  from ..models.import_notice import ImportNotice
 
 
 
@@ -27,9 +28,18 @@ class GetLengthOfStayDiscountsResponse200:
     """ 
         Attributes:
             data (GetLengthOfStayDiscountsResponse200Data | Unset):
+            import_notice (ImportNotice | Unset): Added to the body of every data read (reservations, conversations and
+                messages, listings and properties, calendar, transactions and payouts, reviews, guests, inquiries, summaries —
+                unified and per channel) while an import of a connected account in scope is still running: the first import
+                after connecting, a room mapping or a reconnect. Lists, totals and counts in that response are not final — an
+                item not imported yet is missing, not absent. A per-channel read is in scope of that channel's imports, and
+                `?account_id=` narrows it to that account. The same response's `dataFreshness` says `reason: "importing"`. It
+                disappears once the import completes (the `account.import.completed` webhook) or fails. Tell the user the import
+                is still running; never present missing items as empty or totals as final.
      """
 
     data: GetLengthOfStayDiscountsResponse200Data | Unset = UNSET
+    import_notice: ImportNotice | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -38,9 +48,14 @@ class GetLengthOfStayDiscountsResponse200:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.get_length_of_stay_discounts_response_200_data import GetLengthOfStayDiscountsResponse200Data
+        from ..models.import_notice import ImportNotice
         data: dict[str, Any] | Unset = UNSET
         if not isinstance(self.data, Unset):
             data = self.data.to_dict()
+
+        import_notice: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.import_notice, Unset):
+            import_notice = self.import_notice.to_dict()
 
 
         field_dict: dict[str, Any] = {}
@@ -49,6 +64,8 @@ class GetLengthOfStayDiscountsResponse200:
         })
         if data is not UNSET:
             field_dict["data"] = data
+        if import_notice is not UNSET:
+            field_dict["importNotice"] = import_notice
 
         return field_dict
 
@@ -57,6 +74,7 @@ class GetLengthOfStayDiscountsResponse200:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.get_length_of_stay_discounts_response_200_data import GetLengthOfStayDiscountsResponse200Data
+        from ..models.import_notice import ImportNotice
         d = dict(src_dict)
         _data = d.pop("data", UNSET)
         data: GetLengthOfStayDiscountsResponse200Data | Unset
@@ -68,8 +86,19 @@ class GetLengthOfStayDiscountsResponse200:
 
 
 
+        _import_notice = d.pop("importNotice", UNSET)
+        import_notice: ImportNotice | Unset
+        if isinstance(_import_notice,  Unset):
+            import_notice = UNSET
+        else:
+            import_notice = ImportNotice.from_dict(_import_notice)
+
+
+
+
         get_length_of_stay_discounts_response_200 = cls(
             data=data,
+            import_notice=import_notice,
         )
 
 
