@@ -5,6 +5,15 @@ All notable changes to the `repull` Python SDK are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.2.111 — 2026-12-25
+
+- New: `DELETE /v1/channels/airbnb/listings/{id}/seamless-entry`
+- New: `GET /v1/channels/airbnb/listings/{id}/seamless-entry`
+- New: `PUT /v1/channels/airbnb/listings/{id}/seamless-entry`
+- Seamless Entry: `get_airbnb_listing_seamless_entry`, `update_airbnb_listing_seamless_entry`, `disable_airbnb_listing_seamless_entry` and the `AirbnbSeamlessEntry*` models; `channelDetails.airbnb.seamlessEntry` on reservations; webhook event `airbnb.seamless_entry.disconnected`.
+- Typed responses are back for `list_booking_properties`, `list_booking_conversations` and `list_vrbo_listings` (plain arrays in the spec again).
+- Regenerated from the live spec.
+
 ## 0.2.110 — 2026-12-25
 
 - New: `DELETE /v1/channels/booking/listings/{id}/photos`
