@@ -9,6 +9,7 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.error import Error
+from ...models.listing_publish_booking_accepted import ListingPublishBookingAccepted
 from ...models.listing_publish_booking_request import ListingPublishBookingRequest
 from ...models.listing_publish_booking_response import ListingPublishBookingResponse
 from ...types import UNSET, Unset
@@ -21,6 +22,7 @@ def _get_kwargs(
     *,
     body: ListingPublishBookingRequest | Unset = UNSET,
     hotel_id: str | Unset = UNSET,
+    wait: bool | Unset = True,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
@@ -31,6 +33,8 @@ def _get_kwargs(
     params: dict[str, Any] = {}
 
     params["hotel_id"] = hotel_id
+
+    params["wait"] = wait
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -54,13 +58,20 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | ListingPublishBookingResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | ListingPublishBookingAccepted | ListingPublishBookingResponse | None:
     if response.status_code == 200:
         response_200 = ListingPublishBookingResponse.from_dict(response.json())
 
 
 
         return response_200
+
+    if response.status_code == 202:
+        response_202 = ListingPublishBookingAccepted.from_dict(response.json())
+
+
+
+        return response_202
 
     if response.status_code == 400:
         response_400 = Error.from_dict(response.json())
@@ -103,7 +114,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | ListingPublishBookingResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | ListingPublishBookingAccepted | ListingPublishBookingResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -118,9 +129,10 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: ListingPublishBookingRequest | Unset = UNSET,
     hotel_id: str | Unset = UNSET,
+    wait: bool | Unset = True,
 
-) -> Response[Error | ListingPublishBookingResponse]:
-    """ Publish a listing to Booking.com
+) -> Response[Error | ListingPublishBookingAccepted | ListingPublishBookingResponse]:
+    r""" Publish a listing to Booking.com
 
      Push a Repull listing's content to Booking.com. The listing must already be mapped to a Booking.com
     property + room — claim the hotel through the Connect Booking flow, then map its rooms with `POST
@@ -166,9 +178,30 @@ def sync_detailed(
     A listing with no Booking.com room linked is refused with `409 listing_not_on_booking` and the next
     step, rather than answered with `published: false`.
 
+    **Long publishes answer 202.** The publish runs in the background, one at a time per listing, with a
+    time limit. This call waits up to about 12 seconds: a publish that finishes in that time answers
+    `200` with the full result, exactly as before (plus `publishId`). One that is still running answers
+    **`202`** with `publishId`, `status: \"running\"` and `statusUrl` — the publish carries on, and its
+    result appears on `GET /v1/listings/{id}/publish-status` as the booking channel's `lastPublish`
+    (match it by `publishId`; `pushStatus` stays `pushing` until it is there). Send `wait: false` (or
+    `?wait=false`) to get the `202` at once. Calling again while a publish runs does not start a second
+    one: it answers with the running publish's `publishId` and `alreadyRunning: true`. A section the
+    publish did not reach before its time limit is listed in `errors` — publish again to send it.
+
+    **What a publish will not overwrite.** A publish fills what Booking.com is missing and sends what
+    you changed since the last publish (through `PUT /v1/listings/{id}/content`); it does not replace
+    what the host set in the Extranet with an older copy. A property description Booking.com already
+    holds is kept unless you changed the listing's description; the short summary is never sent in place
+    of the description. Facilities Booking.com already holds are kept (none are unticked) unless you
+    changed the listing's amenities; parking is only sent then. Photos already on the property are
+    recognised and never uploaded again. A derived rate plan keeps its own cancellation policy, and a
+    rate plan's open or closed nights are never changed. Each section left alone is listed in
+    `result.skipped` with the reason.
+
     Args:
         id (int):
         hotel_id (str | Unset):
+        wait (bool | Unset):  Default: True.
         body (ListingPublishBookingRequest | Unset): Optional. Omit the body entirely when the
             listing is mapped to exactly one Booking.com property.
 
@@ -177,7 +210,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | ListingPublishBookingResponse]
+        Response[Error | ListingPublishBookingAccepted | ListingPublishBookingResponse]
      """
 
 
@@ -185,6 +218,7 @@ def sync_detailed(
         id=id,
 body=body,
 hotel_id=hotel_id,
+wait=wait,
 
     )
 
@@ -200,9 +234,10 @@ def sync(
     client: AuthenticatedClient | Client,
     body: ListingPublishBookingRequest | Unset = UNSET,
     hotel_id: str | Unset = UNSET,
+    wait: bool | Unset = True,
 
-) -> Error | ListingPublishBookingResponse | None:
-    """ Publish a listing to Booking.com
+) -> Error | ListingPublishBookingAccepted | ListingPublishBookingResponse | None:
+    r""" Publish a listing to Booking.com
 
      Push a Repull listing's content to Booking.com. The listing must already be mapped to a Booking.com
     property + room — claim the hotel through the Connect Booking flow, then map its rooms with `POST
@@ -248,9 +283,30 @@ def sync(
     A listing with no Booking.com room linked is refused with `409 listing_not_on_booking` and the next
     step, rather than answered with `published: false`.
 
+    **Long publishes answer 202.** The publish runs in the background, one at a time per listing, with a
+    time limit. This call waits up to about 12 seconds: a publish that finishes in that time answers
+    `200` with the full result, exactly as before (plus `publishId`). One that is still running answers
+    **`202`** with `publishId`, `status: \"running\"` and `statusUrl` — the publish carries on, and its
+    result appears on `GET /v1/listings/{id}/publish-status` as the booking channel's `lastPublish`
+    (match it by `publishId`; `pushStatus` stays `pushing` until it is there). Send `wait: false` (or
+    `?wait=false`) to get the `202` at once. Calling again while a publish runs does not start a second
+    one: it answers with the running publish's `publishId` and `alreadyRunning: true`. A section the
+    publish did not reach before its time limit is listed in `errors` — publish again to send it.
+
+    **What a publish will not overwrite.** A publish fills what Booking.com is missing and sends what
+    you changed since the last publish (through `PUT /v1/listings/{id}/content`); it does not replace
+    what the host set in the Extranet with an older copy. A property description Booking.com already
+    holds is kept unless you changed the listing's description; the short summary is never sent in place
+    of the description. Facilities Booking.com already holds are kept (none are unticked) unless you
+    changed the listing's amenities; parking is only sent then. Photos already on the property are
+    recognised and never uploaded again. A derived rate plan keeps its own cancellation policy, and a
+    rate plan's open or closed nights are never changed. Each section left alone is listed in
+    `result.skipped` with the reason.
+
     Args:
         id (int):
         hotel_id (str | Unset):
+        wait (bool | Unset):  Default: True.
         body (ListingPublishBookingRequest | Unset): Optional. Omit the body entirely when the
             listing is mapped to exactly one Booking.com property.
 
@@ -259,7 +315,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | ListingPublishBookingResponse
+        Error | ListingPublishBookingAccepted | ListingPublishBookingResponse
      """
 
 
@@ -268,6 +324,7 @@ def sync(
 client=client,
 body=body,
 hotel_id=hotel_id,
+wait=wait,
 
     ).parsed
 
@@ -277,9 +334,10 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: ListingPublishBookingRequest | Unset = UNSET,
     hotel_id: str | Unset = UNSET,
+    wait: bool | Unset = True,
 
-) -> Response[Error | ListingPublishBookingResponse]:
-    """ Publish a listing to Booking.com
+) -> Response[Error | ListingPublishBookingAccepted | ListingPublishBookingResponse]:
+    r""" Publish a listing to Booking.com
 
      Push a Repull listing's content to Booking.com. The listing must already be mapped to a Booking.com
     property + room — claim the hotel through the Connect Booking flow, then map its rooms with `POST
@@ -325,9 +383,30 @@ async def asyncio_detailed(
     A listing with no Booking.com room linked is refused with `409 listing_not_on_booking` and the next
     step, rather than answered with `published: false`.
 
+    **Long publishes answer 202.** The publish runs in the background, one at a time per listing, with a
+    time limit. This call waits up to about 12 seconds: a publish that finishes in that time answers
+    `200` with the full result, exactly as before (plus `publishId`). One that is still running answers
+    **`202`** with `publishId`, `status: \"running\"` and `statusUrl` — the publish carries on, and its
+    result appears on `GET /v1/listings/{id}/publish-status` as the booking channel's `lastPublish`
+    (match it by `publishId`; `pushStatus` stays `pushing` until it is there). Send `wait: false` (or
+    `?wait=false`) to get the `202` at once. Calling again while a publish runs does not start a second
+    one: it answers with the running publish's `publishId` and `alreadyRunning: true`. A section the
+    publish did not reach before its time limit is listed in `errors` — publish again to send it.
+
+    **What a publish will not overwrite.** A publish fills what Booking.com is missing and sends what
+    you changed since the last publish (through `PUT /v1/listings/{id}/content`); it does not replace
+    what the host set in the Extranet with an older copy. A property description Booking.com already
+    holds is kept unless you changed the listing's description; the short summary is never sent in place
+    of the description. Facilities Booking.com already holds are kept (none are unticked) unless you
+    changed the listing's amenities; parking is only sent then. Photos already on the property are
+    recognised and never uploaded again. A derived rate plan keeps its own cancellation policy, and a
+    rate plan's open or closed nights are never changed. Each section left alone is listed in
+    `result.skipped` with the reason.
+
     Args:
         id (int):
         hotel_id (str | Unset):
+        wait (bool | Unset):  Default: True.
         body (ListingPublishBookingRequest | Unset): Optional. Omit the body entirely when the
             listing is mapped to exactly one Booking.com property.
 
@@ -336,7 +415,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | ListingPublishBookingResponse]
+        Response[Error | ListingPublishBookingAccepted | ListingPublishBookingResponse]
      """
 
 
@@ -344,6 +423,7 @@ async def asyncio_detailed(
         id=id,
 body=body,
 hotel_id=hotel_id,
+wait=wait,
 
     )
 
@@ -359,9 +439,10 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: ListingPublishBookingRequest | Unset = UNSET,
     hotel_id: str | Unset = UNSET,
+    wait: bool | Unset = True,
 
-) -> Error | ListingPublishBookingResponse | None:
-    """ Publish a listing to Booking.com
+) -> Error | ListingPublishBookingAccepted | ListingPublishBookingResponse | None:
+    r""" Publish a listing to Booking.com
 
      Push a Repull listing's content to Booking.com. The listing must already be mapped to a Booking.com
     property + room — claim the hotel through the Connect Booking flow, then map its rooms with `POST
@@ -407,9 +488,30 @@ async def asyncio(
     A listing with no Booking.com room linked is refused with `409 listing_not_on_booking` and the next
     step, rather than answered with `published: false`.
 
+    **Long publishes answer 202.** The publish runs in the background, one at a time per listing, with a
+    time limit. This call waits up to about 12 seconds: a publish that finishes in that time answers
+    `200` with the full result, exactly as before (plus `publishId`). One that is still running answers
+    **`202`** with `publishId`, `status: \"running\"` and `statusUrl` — the publish carries on, and its
+    result appears on `GET /v1/listings/{id}/publish-status` as the booking channel's `lastPublish`
+    (match it by `publishId`; `pushStatus` stays `pushing` until it is there). Send `wait: false` (or
+    `?wait=false`) to get the `202` at once. Calling again while a publish runs does not start a second
+    one: it answers with the running publish's `publishId` and `alreadyRunning: true`. A section the
+    publish did not reach before its time limit is listed in `errors` — publish again to send it.
+
+    **What a publish will not overwrite.** A publish fills what Booking.com is missing and sends what
+    you changed since the last publish (through `PUT /v1/listings/{id}/content`); it does not replace
+    what the host set in the Extranet with an older copy. A property description Booking.com already
+    holds is kept unless you changed the listing's description; the short summary is never sent in place
+    of the description. Facilities Booking.com already holds are kept (none are unticked) unless you
+    changed the listing's amenities; parking is only sent then. Photos already on the property are
+    recognised and never uploaded again. A derived rate plan keeps its own cancellation policy, and a
+    rate plan's open or closed nights are never changed. Each section left alone is listed in
+    `result.skipped` with the reason.
+
     Args:
         id (int):
         hotel_id (str | Unset):
+        wait (bool | Unset):  Default: True.
         body (ListingPublishBookingRequest | Unset): Optional. Omit the body entirely when the
             listing is mapped to exactly one Booking.com property.
 
@@ -418,7 +520,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | ListingPublishBookingResponse
+        Error | ListingPublishBookingAccepted | ListingPublishBookingResponse
      """
 
 
@@ -427,5 +529,6 @@ async def asyncio(
 client=client,
 body=body,
 hotel_id=hotel_id,
+wait=wait,
 
     )).parsed

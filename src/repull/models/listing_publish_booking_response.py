@@ -29,6 +29,8 @@ class ListingPublishBookingResponse:
         Attributes:
             listing_id (str | Unset):
             channel (ListingPublishBookingResponseChannel | Unset):
+            publish_id (str | Unset): This publish's id — the same id `GET /v1/listings/{id}/publish-status` shows on the
+                booking channel's `lastPublish`. Example: bp_3f2a9c0e1b7d4a6f8e5c2b1a0d9f8e7c.
             result (BookingPublishResult | Unset): A publish is not one call to Booking.com: it is several independent
                 Content API calls (details, description, amenities, rooms, photos, pricing), each of which can fail on its own.
                 A PARTIAL publish is normal — what succeeded stays applied; there is no rollback. Fix the failing sections and
@@ -40,6 +42,7 @@ class ListingPublishBookingResponse:
 
     listing_id: str | Unset = UNSET
     channel: ListingPublishBookingResponseChannel | Unset = UNSET
+    publish_id: str | Unset = UNSET
     result: BookingPublishResult | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -56,6 +59,8 @@ class ListingPublishBookingResponse:
             channel = self.channel.value
 
 
+        publish_id = self.publish_id
+
         result: dict[str, Any] | Unset = UNSET
         if not isinstance(self.result, Unset):
             result = self.result.to_dict()
@@ -69,6 +74,8 @@ class ListingPublishBookingResponse:
             field_dict["listingId"] = listing_id
         if channel is not UNSET:
             field_dict["channel"] = channel
+        if publish_id is not UNSET:
+            field_dict["publishId"] = publish_id
         if result is not UNSET:
             field_dict["result"] = result
 
@@ -92,6 +99,8 @@ class ListingPublishBookingResponse:
 
 
 
+        publish_id = d.pop("publishId", UNSET)
+
         _result = d.pop("result", UNSET)
         result: BookingPublishResult | Unset
         if isinstance(_result,  Unset):
@@ -105,6 +114,7 @@ class ListingPublishBookingResponse:
         listing_publish_booking_response = cls(
             listing_id=listing_id,
             channel=channel,
+            publish_id=publish_id,
             result=result,
         )
 

@@ -14,6 +14,8 @@ from dateutil.parser import isoparse
 from typing import cast
 import datetime
 
+if TYPE_CHECKING:
+  from ..models.booking_last_publish import BookingLastPublish
 
 
 
@@ -48,6 +50,12 @@ class ListingPublishStatusChannel:
             last_pulled_at (datetime.datetime | None | Unset):
             dirty_fields (list[str] | Unset):
             platform_has_changes (bool | Unset):
+            publish_id (None | str | Unset): Booking.com only: the publish running now (while `pushStatus` is `pushing`) or
+                run last.
+            publish_started_at (datetime.datetime | None | Unset): Booking.com only: when that publish started.
+            last_publish (BookingLastPublish | None | Unset): Booking.com only: the last publish section by section. Null
+                before the first publish that recorded one. A publish that did not finish within its time limit shows
+                `pushStatus: "error"` with a `pushError` saying so.
      """
 
     platform: str
@@ -57,6 +65,9 @@ class ListingPublishStatusChannel:
     last_pulled_at: datetime.datetime | None | Unset = UNSET
     dirty_fields: list[str] | Unset = UNSET
     platform_has_changes: bool | Unset = UNSET
+    publish_id: None | str | Unset = UNSET
+    publish_started_at: datetime.datetime | None | Unset = UNSET
+    last_publish: BookingLastPublish | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -64,6 +75,7 @@ class ListingPublishStatusChannel:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.booking_last_publish import BookingLastPublish
         platform = self.platform
 
         push_error: None | str
@@ -98,6 +110,28 @@ class ListingPublishStatusChannel:
 
         platform_has_changes = self.platform_has_changes
 
+        publish_id: None | str | Unset
+        if isinstance(self.publish_id, Unset):
+            publish_id = UNSET
+        else:
+            publish_id = self.publish_id
+
+        publish_started_at: None | str | Unset
+        if isinstance(self.publish_started_at, Unset):
+            publish_started_at = UNSET
+        elif isinstance(self.publish_started_at, datetime.datetime):
+            publish_started_at = self.publish_started_at.isoformat()
+        else:
+            publish_started_at = self.publish_started_at
+
+        last_publish: dict[str, Any] | None | Unset
+        if isinstance(self.last_publish, Unset):
+            last_publish = UNSET
+        elif isinstance(self.last_publish, BookingLastPublish):
+            last_publish = self.last_publish.to_dict()
+        else:
+            last_publish = self.last_publish
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -115,6 +149,12 @@ class ListingPublishStatusChannel:
             field_dict["dirtyFields"] = dirty_fields
         if platform_has_changes is not UNSET:
             field_dict["platformHasChanges"] = platform_has_changes
+        if publish_id is not UNSET:
+            field_dict["publishId"] = publish_id
+        if publish_started_at is not UNSET:
+            field_dict["publishStartedAt"] = publish_started_at
+        if last_publish is not UNSET:
+            field_dict["lastPublish"] = last_publish
 
         return field_dict
 
@@ -122,6 +162,7 @@ class ListingPublishStatusChannel:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.booking_last_publish import BookingLastPublish
         d = dict(src_dict)
         platform = d.pop("platform")
 
@@ -188,6 +229,56 @@ class ListingPublishStatusChannel:
 
         platform_has_changes = d.pop("platformHasChanges", UNSET)
 
+        def _parse_publish_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        publish_id = _parse_publish_id(d.pop("publishId", UNSET))
+
+
+        def _parse_publish_started_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                publish_started_at_type_0 = isoparse(data)
+
+
+
+                return publish_started_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        publish_started_at = _parse_publish_started_at(d.pop("publishStartedAt", UNSET))
+
+
+        def _parse_last_publish(data: object) -> BookingLastPublish | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                last_publish_type_1 = BookingLastPublish.from_dict(data)
+
+
+
+                return last_publish_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(BookingLastPublish | None | Unset, data)
+
+        last_publish = _parse_last_publish(d.pop("lastPublish", UNSET))
+
+
         listing_publish_status_channel = cls(
             platform=platform,
             push_error=push_error,
@@ -196,6 +287,9 @@ class ListingPublishStatusChannel:
             last_pulled_at=last_pulled_at,
             dirty_fields=dirty_fields,
             platform_has_changes=platform_has_changes,
+            publish_id=publish_id,
+            publish_started_at=publish_started_at,
+            last_publish=last_publish,
         )
 
 

@@ -29,9 +29,13 @@ class ListingPublishBookingRequest:
                 chosen for you. `GET /v1/channels/booking/properties` lists every property in the workspace with the listings
                 mapped under it. `?hotel_id=` in the query string is accepted as well and means the same thing; the body wins if
                 you send both.
+            wait (bool | Unset): `false` answers `202` with `publishId` as soon as the publish has started. By default the
+                call waits about 12 seconds and answers `200` with the result when the publish finished by then, `202`
+                otherwise. Default: True.
      """
 
     hotel_id: str | Unset = UNSET
+    wait: bool | Unset = True
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -41,6 +45,8 @@ class ListingPublishBookingRequest:
     def to_dict(self) -> dict[str, Any]:
         hotel_id = self.hotel_id
 
+        wait = self.wait
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -48,6 +54,8 @@ class ListingPublishBookingRequest:
         })
         if hotel_id is not UNSET:
             field_dict["hotelId"] = hotel_id
+        if wait is not UNSET:
+            field_dict["wait"] = wait
 
         return field_dict
 
@@ -58,8 +66,11 @@ class ListingPublishBookingRequest:
         d = dict(src_dict)
         hotel_id = d.pop("hotelId", UNSET)
 
+        wait = d.pop("wait", UNSET)
+
         listing_publish_booking_request = cls(
             hotel_id=hotel_id,
+            wait=wait,
         )
 
 

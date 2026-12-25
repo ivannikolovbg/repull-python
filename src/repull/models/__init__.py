@@ -386,6 +386,7 @@ from .booking_host_profile_update_messages_family_tips_type_0 import BookingHost
 from .booking_host_profile_update_messages_neighbourhood_type_0 import BookingHostProfileUpdateMessagesNeighbourhoodType0
 from .booking_host_profile_update_messages_welcome_type_0 import BookingHostProfileUpdateMessagesWelcomeType0
 from .booking_host_profile_write_response import BookingHostProfileWriteResponse
+from .booking_last_publish import BookingLastPublish
 from .booking_occupancy_rule import BookingOccupancyRule
 from .booking_pricing_rate_update import BookingPricingRateUpdate
 from .booking_pricing_rate_update_date_range import BookingPricingRateUpdateDateRange
@@ -415,6 +416,7 @@ from .booking_property_rename_request import BookingPropertyRenameRequest
 from .booking_property_rename_response import BookingPropertyRenameResponse
 from .booking_property_rename_response_previous import BookingPropertyRenameResponsePrevious
 from .booking_publish_result import BookingPublishResult
+from .booking_publish_result_skipped_item import BookingPublishResultSkippedItem
 from .booking_publish_section_error import BookingPublishSectionError
 from .booking_publish_section_error_code import BookingPublishSectionErrorCode
 from .booking_rate_write_occupancy import BookingRateWriteOccupancy
@@ -2127,6 +2129,9 @@ from .listing_pricing_strategy_mode import ListingPricingStrategyMode
 from .listing_publish_airbnb_request import ListingPublishAirbnbRequest
 from .listing_publish_airbnb_response import ListingPublishAirbnbResponse
 from .listing_publish_airbnb_response_channel import ListingPublishAirbnbResponseChannel
+from .listing_publish_booking_accepted import ListingPublishBookingAccepted
+from .listing_publish_booking_accepted_channel import ListingPublishBookingAcceptedChannel
+from .listing_publish_booking_accepted_status import ListingPublishBookingAcceptedStatus
 from .listing_publish_booking_request import ListingPublishBookingRequest
 from .listing_publish_booking_response import ListingPublishBookingResponse
 from .listing_publish_booking_response_channel import ListingPublishBookingResponseChannel
@@ -4311,6 +4316,7 @@ __all__ = (
     "BookingHostProfileUpdateMessagesNeighbourhoodType0",
     "BookingHostProfileUpdateMessagesWelcomeType0",
     "BookingHostProfileWriteResponse",
+    "BookingLastPublish",
     "BookingOccupancyRule",
     "BookingPricingRateUpdate",
     "BookingPricingRateUpdateDateRange",
@@ -4340,6 +4346,7 @@ __all__ = (
     "BookingPropertyRenameResponse",
     "BookingPropertyRenameResponsePrevious",
     "BookingPublishResult",
+    "BookingPublishResultSkippedItem",
     "BookingPublishSectionError",
     "BookingPublishSectionErrorCode",
     "BookingRateWriteOccupancy",
@@ -5997,6 +6004,9 @@ __all__ = (
     "ListingPublishAirbnbRequest",
     "ListingPublishAirbnbResponse",
     "ListingPublishAirbnbResponseChannel",
+    "ListingPublishBookingAccepted",
+    "ListingPublishBookingAcceptedChannel",
+    "ListingPublishBookingAcceptedStatus",
     "ListingPublishBookingRequest",
     "ListingPublishBookingResponse",
     "ListingPublishBookingResponseChannel",

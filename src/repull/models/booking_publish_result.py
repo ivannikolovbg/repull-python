@@ -12,6 +12,7 @@ from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
+  from ..models.booking_publish_result_skipped_item import BookingPublishResultSkippedItem
   from ..models.booking_publish_section_error import BookingPublishSectionError
   from ..models.publish_photo_sync import PublishPhotoSync
 
@@ -57,6 +58,11 @@ class BookingPublishResult:
                 publish, are ever deleted. A photo the host added directly on the channel and that matches no listing photo is
                 never deleted — it stays, after the listing's photos (`keptChannelPhotos`). Nothing is deleted when the listing
                 has no photos, or when an upload of the same publish failed.
+            skipped (list[BookingPublishResultSkippedItem] | Unset): Sections the publish deliberately left as Booking.com
+                has them, with the reason — neither landed nor failed. E.g. a property description the host set in the Extranet,
+                kept because the listing's description was not changed since the last publish; the facilities Booking.com holds,
+                kept because the listing's amenities were not changed; a derived rate plan's cancellation policy. Change the
+                content through `PUT /v1/listings/{id}/content` and publish again to send it. Empty when nothing was left alone.
      """
 
     published: bool
@@ -66,6 +72,7 @@ class BookingPublishResult:
     hotel_id: None | str | Unset = UNSET
     warnings: list[str] | Unset = UNSET
     photos: PublishPhotoSync | Unset = UNSET
+    skipped: list[BookingPublishResultSkippedItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -73,6 +80,7 @@ class BookingPublishResult:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.booking_publish_result_skipped_item import BookingPublishResultSkippedItem
         from ..models.booking_publish_section_error import BookingPublishSectionError
         from ..models.publish_photo_sync import PublishPhotoSync
         published = self.published
@@ -106,6 +114,15 @@ class BookingPublishResult:
         if not isinstance(self.photos, Unset):
             photos = self.photos.to_dict()
 
+        skipped: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.skipped, Unset):
+            skipped = []
+            for skipped_item_data in self.skipped:
+                skipped_item = skipped_item_data.to_dict()
+                skipped.append(skipped_item)
+
+
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -122,6 +139,8 @@ class BookingPublishResult:
             field_dict["warnings"] = warnings
         if photos is not UNSET:
             field_dict["photos"] = photos
+        if skipped is not UNSET:
+            field_dict["skipped"] = skipped
 
         return field_dict
 
@@ -129,6 +148,7 @@ class BookingPublishResult:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.booking_publish_result_skipped_item import BookingPublishResultSkippedItem
         from ..models.booking_publish_section_error import BookingPublishSectionError
         from ..models.publish_photo_sync import PublishPhotoSync
         d = dict(src_dict)
@@ -172,6 +192,18 @@ class BookingPublishResult:
 
 
 
+        _skipped = d.pop("skipped", UNSET)
+        skipped: list[BookingPublishResultSkippedItem] | Unset = UNSET
+        if _skipped is not UNSET:
+            skipped = []
+            for skipped_item_data in _skipped:
+                skipped_item = BookingPublishResultSkippedItem.from_dict(skipped_item_data)
+
+
+
+                skipped.append(skipped_item)
+
+
         booking_publish_result = cls(
             published=published,
             sections=sections,
@@ -180,6 +212,7 @@ class BookingPublishResult:
             hotel_id=hotel_id,
             warnings=warnings,
             photos=photos,
+            skipped=skipped,
         )
 
 
