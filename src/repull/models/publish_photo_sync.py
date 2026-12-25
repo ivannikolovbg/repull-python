@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
 from typing import cast
 
 
@@ -46,6 +47,9 @@ class PublishPhotoSync:
                 entry and `published` is false.
             skipped (list[str]): Photo steps deliberately not taken, and why — e.g. a Booking.com property shared with other
                 listings keeps its own main photo and gallery order.
+            updated (int | Unset): Photos already on the channel whose room (Airbnb), tags (Booking.com) or caption (Airbnb)
+                were changed in place to follow the listing — not uploaded again. A photo's room or tags a channel cannot take
+                are listed in the publish result's `warnings`.
      """
 
     uploaded: int
@@ -56,6 +60,7 @@ class PublishPhotoSync:
     kept_channel_photos: int
     failures: list[str]
     skipped: list[str]
+    updated: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -86,6 +91,8 @@ class PublishPhotoSync:
 
 
 
+        updated = self.updated
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -99,6 +106,8 @@ class PublishPhotoSync:
             "failures": failures,
             "skipped": skipped,
         })
+        if updated is not UNSET:
+            field_dict["updated"] = updated
 
         return field_dict
 
@@ -132,6 +141,8 @@ class PublishPhotoSync:
         skipped = cast(list[str], d.pop("skipped"))
 
 
+        updated = d.pop("updated", UNSET)
+
         publish_photo_sync = cls(
             uploaded=uploaded,
             deleted=deleted,
@@ -141,6 +152,7 @@ class PublishPhotoSync:
             kept_channel_photos=kept_channel_photos,
             failures=failures,
             skipped=skipped,
+            updated=updated,
         )
 
 

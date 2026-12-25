@@ -28,6 +28,7 @@ if TYPE_CHECKING:
   from ..models.reservation_action_capabilities import ReservationActionCapabilities
   from ..models.reservation_booking_rate_plan import ReservationBookingRatePlan
   from ..models.reservation_channel_data_error import ReservationChannelDataError
+  from ..models.reservation_channel_details import ReservationChannelDetails
   from ..models.reservation_extra_beds import ReservationExtraBeds
   from ..models.reservation_financials import ReservationFinancials
   from ..models.reservation_guest_details import ReservationGuestDetails
@@ -151,6 +152,8 @@ class Reservation:
                 — the last 4 digits of the booker's verified phone number, or random digits when there is none. Use it instead
                 of deriving a code from the guest's phone, which Airbnb no longer shares. Omitted on every other reservation.
                 Example: 5446.
+            channel_details (ReservationChannelDetails | Unset): Airbnb reservations only: what Airbnb-specific programs
+                applied to the booking. Omitted on every other reservation.
             primary_guest (ReservationPrimaryGuest | Unset): Inline guest summary resolved by JOIN-ing the `guests` table.
                 Populated for every reservation that has a linked guest row; OMITTED entirely (not null) for owner-blocks / pre-
                 arrival rows / partial-sync gaps. Always optional-chain in SDK consumers.
@@ -241,6 +244,7 @@ class Reservation:
     pms_reservation_id: None | str | Unset = UNSET
     access_codes: list[ReservationAccessCode] | None | Unset = UNSET
     suggested_door_code: str | Unset = UNSET
+    channel_details: ReservationChannelDetails | Unset = UNSET
     primary_guest: ReservationPrimaryGuest | Unset = UNSET
     occupancy: ReservationOccupancy | Unset = UNSET
     financials: ReservationFinancials | Unset = UNSET
@@ -268,6 +272,7 @@ class Reservation:
         from ..models.reservation_action_capabilities import ReservationActionCapabilities
         from ..models.reservation_booking_rate_plan import ReservationBookingRatePlan
         from ..models.reservation_channel_data_error import ReservationChannelDataError
+        from ..models.reservation_channel_details import ReservationChannelDetails
         from ..models.reservation_extra_beds import ReservationExtraBeds
         from ..models.reservation_financials import ReservationFinancials
         from ..models.reservation_guest_details import ReservationGuestDetails
@@ -418,6 +423,10 @@ class Reservation:
 
         suggested_door_code = self.suggested_door_code
 
+        channel_details: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.channel_details, Unset):
+            channel_details = self.channel_details.to_dict()
+
         primary_guest: dict[str, Any] | Unset = UNSET
         if not isinstance(self.primary_guest, Unset):
             primary_guest = self.primary_guest.to_dict()
@@ -556,6 +565,8 @@ class Reservation:
             field_dict["accessCodes"] = access_codes
         if suggested_door_code is not UNSET:
             field_dict["suggestedDoorCode"] = suggested_door_code
+        if channel_details is not UNSET:
+            field_dict["channelDetails"] = channel_details
         if primary_guest is not UNSET:
             field_dict["primaryGuest"] = primary_guest
         if occupancy is not UNSET:
@@ -598,6 +609,7 @@ class Reservation:
         from ..models.reservation_action_capabilities import ReservationActionCapabilities
         from ..models.reservation_booking_rate_plan import ReservationBookingRatePlan
         from ..models.reservation_channel_data_error import ReservationChannelDataError
+        from ..models.reservation_channel_details import ReservationChannelDetails
         from ..models.reservation_extra_beds import ReservationExtraBeds
         from ..models.reservation_financials import ReservationFinancials
         from ..models.reservation_guest_details import ReservationGuestDetails
@@ -910,6 +922,16 @@ class Reservation:
 
         suggested_door_code = d.pop("suggestedDoorCode", UNSET)
 
+        _channel_details = d.pop("channelDetails", UNSET)
+        channel_details: ReservationChannelDetails | Unset
+        if isinstance(_channel_details,  Unset):
+            channel_details = UNSET
+        else:
+            channel_details = ReservationChannelDetails.from_dict(_channel_details)
+
+
+
+
         _primary_guest = d.pop("primaryGuest", UNSET)
         primary_guest: ReservationPrimaryGuest | Unset
         if isinstance(_primary_guest,  Unset):
@@ -1118,6 +1140,7 @@ class Reservation:
             pms_reservation_id=pms_reservation_id,
             access_codes=access_codes,
             suggested_door_code=suggested_door_code,
+            channel_details=channel_details,
             primary_guest=primary_guest,
             occupancy=occupancy,
             financials=financials,

@@ -118,8 +118,10 @@ def sync_detailed(
 
      Return an Airbnb listing's quality signals — standards, reservation issues, and monthly quality
     stats. **Pure DB read** from the local quality mirrors. Scope the response with
-    `?type=all|standards|issues|stats` (default `all`, which returns `{ standards, issues }`). Returns
-    `404` when the listing has no Airbnb connection in this workspace.
+    `?type=all|standards|issues|stats` (default `all`, which returns `{ standards, issues }`). With
+    `type=stats` and `type=all` the answer also carries `host`: Airbnb's monthly quality statistics for
+    the host account the listing is connected through (`airbnbHostId` + `monthly`). Returns `404` when
+    the listing has no Airbnb connection in this workspace.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything
@@ -161,8 +163,10 @@ def sync(
 
      Return an Airbnb listing's quality signals — standards, reservation issues, and monthly quality
     stats. **Pure DB read** from the local quality mirrors. Scope the response with
-    `?type=all|standards|issues|stats` (default `all`, which returns `{ standards, issues }`). Returns
-    `404` when the listing has no Airbnb connection in this workspace.
+    `?type=all|standards|issues|stats` (default `all`, which returns `{ standards, issues }`). With
+    `type=stats` and `type=all` the answer also carries `host`: Airbnb's monthly quality statistics for
+    the host account the listing is connected through (`airbnbHostId` + `monthly`). Returns `404` when
+    the listing has no Airbnb connection in this workspace.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything
@@ -199,8 +203,10 @@ async def asyncio_detailed(
 
      Return an Airbnb listing's quality signals — standards, reservation issues, and monthly quality
     stats. **Pure DB read** from the local quality mirrors. Scope the response with
-    `?type=all|standards|issues|stats` (default `all`, which returns `{ standards, issues }`). Returns
-    `404` when the listing has no Airbnb connection in this workspace.
+    `?type=all|standards|issues|stats` (default `all`, which returns `{ standards, issues }`). With
+    `type=stats` and `type=all` the answer also carries `host`: Airbnb's monthly quality statistics for
+    the host account the listing is connected through (`airbnbHostId` + `monthly`). Returns `404` when
+    the listing has no Airbnb connection in this workspace.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything
@@ -242,8 +248,10 @@ async def asyncio(
 
      Return an Airbnb listing's quality signals — standards, reservation issues, and monthly quality
     stats. **Pure DB read** from the local quality mirrors. Scope the response with
-    `?type=all|standards|issues|stats` (default `all`, which returns `{ standards, issues }`). Returns
-    `404` when the listing has no Airbnb connection in this workspace.
+    `?type=all|standards|issues|stats` (default `all`, which returns `{ standards, issues }`). With
+    `type=stats` and `type=all` the answer also carries `host`: Airbnb's monthly quality statistics for
+    the host account the listing is connected through (`airbnbHostId` + `monthly`). Returns `404` when
+    the listing has no Airbnb connection in this workspace.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything

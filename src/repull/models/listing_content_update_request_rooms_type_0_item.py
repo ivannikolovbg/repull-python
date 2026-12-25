@@ -28,6 +28,10 @@ class ListingContentUpdateRequestRoomsType0Item:
         Attributes:
             room_type (str): e.g. `bedroom`, `full_bathroom`, `half_bathroom`, `living_room`, `kitchen`. Not a closed list —
                 Airbnb validates it at publish and its refusal comes back in the publish result. Example: bedroom.
+            id (int | None | Unset): Keep this existing room (`rooms[].id` from a read) and the photos assigned to it. A
+                room sent without `id` keeps the id of an existing room with the same `roomType` and `roomNumber`; any other
+                room is new. A room left out is deleted and its photos lose their `roomId`. An id that is not one of the
+                listing's rooms is refused with `422 invalid_params` naming `rooms[i].id`. Example: 7101.
             room_name (None | str | Unset): Your own label, e.g. "Primary bedroom".
             room_number (int | None | Unset): Order among rooms of the same type, from 1.
             is_private (bool | None | Unset): Whether the room is private to the guest.
@@ -35,6 +39,7 @@ class ListingContentUpdateRequestRoomsType0Item:
      """
 
     room_type: str
+    id: int | None | Unset = UNSET
     room_name: None | str | Unset = UNSET
     room_number: int | None | Unset = UNSET
     is_private: bool | None | Unset = UNSET
@@ -48,6 +53,12 @@ class ListingContentUpdateRequestRoomsType0Item:
     def to_dict(self) -> dict[str, Any]:
         from ..models.listing_content_update_request_rooms_type_0_item_beds_type_0_item import ListingContentUpdateRequestRoomsType0ItemBedsType0Item
         room_type = self.room_type
+
+        id: int | None | Unset
+        if isinstance(self.id, Unset):
+            id = UNSET
+        else:
+            id = self.id
 
         room_name: None | str | Unset
         if isinstance(self.room_name, Unset):
@@ -86,6 +97,8 @@ class ListingContentUpdateRequestRoomsType0Item:
         field_dict.update({
             "roomType": room_type,
         })
+        if id is not UNSET:
+            field_dict["id"] = id
         if room_name is not UNSET:
             field_dict["roomName"] = room_name
         if room_number is not UNSET:
@@ -104,6 +117,16 @@ class ListingContentUpdateRequestRoomsType0Item:
         from ..models.listing_content_update_request_rooms_type_0_item_beds_type_0_item import ListingContentUpdateRequestRoomsType0ItemBedsType0Item
         d = dict(src_dict)
         room_type = d.pop("roomType")
+
+        def _parse_id(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        id = _parse_id(d.pop("id", UNSET))
+
 
         def _parse_room_name(data: object) -> None | str | Unset:
             if data is None:
@@ -162,6 +185,7 @@ class ListingContentUpdateRequestRoomsType0Item:
 
         listing_content_update_request_rooms_type_0_item = cls(
             room_type=room_type,
+            id=id,
             room_name=room_name,
             room_number=room_number,
             is_private=is_private,

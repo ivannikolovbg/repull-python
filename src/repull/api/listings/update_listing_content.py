@@ -152,7 +152,11 @@ def sync_detailed(
     **Photos:** `photos` is a list of hosted image URLs (or structured refs) saved to the listing in
     order: a full replacement by default, or added after the existing ones with `photosMode:
     \"append\"`. A publish sends them to the channels. An array with no valid http(s) URL is reported in
-    `deferred` and the existing photos are left alone.
+    `deferred` and the existing photos are left alone. A photo ref can put the photo in one of the
+    listing's rooms (`roomId`, a `rooms[].id`) and tag it (`tags`, channel-neutral: `exterior`,
+    `bedroom`, `view`, …); a publish maps both to each channel — the Airbnb photo tour, Booking.com
+    photo tags, Expedia property vs room type — and lists what a channel cannot take in its `warnings`.
+    See https://repull.dev/docs/create-a-listing#photo-rooms-tags.
 
     Cross-tenant access (a listing that belongs to a different workspace) returns 404 — never 403. This
     endpoint is served even when the account is over the plan-listings cap, since editing content on a
@@ -251,7 +255,11 @@ def sync(
     **Photos:** `photos` is a list of hosted image URLs (or structured refs) saved to the listing in
     order: a full replacement by default, or added after the existing ones with `photosMode:
     \"append\"`. A publish sends them to the channels. An array with no valid http(s) URL is reported in
-    `deferred` and the existing photos are left alone.
+    `deferred` and the existing photos are left alone. A photo ref can put the photo in one of the
+    listing's rooms (`roomId`, a `rooms[].id`) and tag it (`tags`, channel-neutral: `exterior`,
+    `bedroom`, `view`, …); a publish maps both to each channel — the Airbnb photo tour, Booking.com
+    photo tags, Expedia property vs room type — and lists what a channel cannot take in its `warnings`.
+    See https://repull.dev/docs/create-a-listing#photo-rooms-tags.
 
     Cross-tenant access (a listing that belongs to a different workspace) returns 404 — never 403. This
     endpoint is served even when the account is over the plan-listings cap, since editing content on a
@@ -345,7 +353,11 @@ async def asyncio_detailed(
     **Photos:** `photos` is a list of hosted image URLs (or structured refs) saved to the listing in
     order: a full replacement by default, or added after the existing ones with `photosMode:
     \"append\"`. A publish sends them to the channels. An array with no valid http(s) URL is reported in
-    `deferred` and the existing photos are left alone.
+    `deferred` and the existing photos are left alone. A photo ref can put the photo in one of the
+    listing's rooms (`roomId`, a `rooms[].id`) and tag it (`tags`, channel-neutral: `exterior`,
+    `bedroom`, `view`, …); a publish maps both to each channel — the Airbnb photo tour, Booking.com
+    photo tags, Expedia property vs room type — and lists what a channel cannot take in its `warnings`.
+    See https://repull.dev/docs/create-a-listing#photo-rooms-tags.
 
     Cross-tenant access (a listing that belongs to a different workspace) returns 404 — never 403. This
     endpoint is served even when the account is over the plan-listings cap, since editing content on a
@@ -444,7 +456,11 @@ async def asyncio(
     **Photos:** `photos` is a list of hosted image URLs (or structured refs) saved to the listing in
     order: a full replacement by default, or added after the existing ones with `photosMode:
     \"append\"`. A publish sends them to the channels. An array with no valid http(s) URL is reported in
-    `deferred` and the existing photos are left alone.
+    `deferred` and the existing photos are left alone. A photo ref can put the photo in one of the
+    listing's rooms (`roomId`, a `rooms[].id`) and tag it (`tags`, channel-neutral: `exterior`,
+    `bedroom`, `view`, …); a publish maps both to each channel — the Airbnb photo tour, Booking.com
+    photo tags, Expedia property vs room type — and lists what a channel cannot take in its `warnings`.
+    See https://repull.dev/docs/create-a-listing#photo-rooms-tags.
 
     Cross-tenant access (a listing that belongs to a different workspace) returns 404 — never 403. This
     endpoint is served even when the account is over the plan-listings cap, since editing content on a

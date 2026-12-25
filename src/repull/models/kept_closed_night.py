@@ -9,6 +9,7 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..models.kept_closed_night_reason import KeptClosedNightReason
+from ..types import UNSET, Unset
 from dateutil.parser import isoparse
 from typing import cast
 import datetime
@@ -26,22 +27,29 @@ T = TypeVar("T", bound="KeptClosedNight")
 
 @_attrs_define
 class KeptClosedNight:
-    """ A night an availability write asked to open that Repull's calendar keeps closed, because a reservation holds it —
-    opening it could let a second guest book the same night. To release a booked night, cancel the reservation: `POST
-    /v1/reservations/{id}/cancel` (with `scope: "repull"` for a channel booking).
+    """ A night a write asked to open that stays closed. `reservation_holds_night`: Repull's calendar keeps it closed
+    because a reservation holds it — opening it could let a second guest book the same night. To release a booked night,
+    cancel the reservation: `POST /v1/reservations/{id}/cancel` (with `scope: "repull"` for a channel booking).
+    `airbnb_exclusive`: the night opened in Repull's calendar and on Airbnb, but it is held for Airbnb by Optimize for
+    Airbnb, so it was sent closed to `channel` until the booking period ends (https://repull.dev/docs/channels/airbnb-
+    optimize). `channel_close_out`: the night opened, but `channel` keeps it closed by a close-out set for that channel.
 
         Attributes:
             listing_id (str): The listing (property) the night belongs to.
             date (datetime.date):
             reason (KeptClosedNightReason): `reservation_holds_night`: a reservation sits on this night (its check-out day
-                is not held).
+                is not held). `airbnb_exclusive`: held for Airbnb by Optimize for Airbnb, so closed on `channel`.
+                `channel_close_out`: closed on `channel` by a close-out for that channel.
             reservation (KeptClosedNightReservationType0 | None): The reservation holding the night.
+            channel (str | Unset): On `airbnb_exclusive` and `channel_close_out`: the channel the night was sent closed to.
+                Absent on `reservation_holds_night` (closed everywhere). Example: booking.
      """
 
     listing_id: str
     date: datetime.date
     reason: KeptClosedNightReason
     reservation: KeptClosedNightReservationType0 | None
+    channel: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -62,6 +70,8 @@ class KeptClosedNight:
         else:
             reservation = self.reservation
 
+        channel = self.channel
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -71,6 +81,8 @@ class KeptClosedNight:
             "reason": reason,
             "reservation": reservation,
         })
+        if channel is not UNSET:
+            field_dict["channel"] = channel
 
         return field_dict
 
@@ -110,11 +122,14 @@ class KeptClosedNight:
         reservation = _parse_reservation(d.pop("reservation"))
 
 
+        channel = d.pop("channel", UNSET)
+
         kept_closed_night = cls(
             listing_id=listing_id,
             date=date,
             reason=reason,
             reservation=reservation,
+            channel=channel,
         )
 
 

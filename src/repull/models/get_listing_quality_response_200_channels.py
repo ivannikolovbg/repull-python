@@ -30,7 +30,8 @@ class GetListingQualityResponse200Channels:
 
         Attributes:
             airbnb (GetListingQualityResponse200ChannelsAirbnb | Unset): Airbnb: the answer of `GET
-                /v1/channels/airbnb/listings/{id}/quality` (quality standards and reservation issues, from Repull's copy).
+                /v1/channels/airbnb/listings/{id}/quality` (quality standards, reservation issues and monthly quality stats,
+                from Repull's copy). With `type=stats|all` it carries `host`, the host account's monthly quality stats.
             booking (GetListingQualityResponse200ChannelsBooking | Unset): Booking.com: the answer of `GET
                 /v1/channels/booking/listings/{id}/quality`.
             expedia (GetListingQualityResponse200ChannelsExpedia | Unset): Expedia: the answer of `GET

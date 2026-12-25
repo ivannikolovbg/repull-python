@@ -182,6 +182,58 @@ from .airbnb_listing_lifecycle_response import AirbnbListingLifecycleResponse
 from .airbnb_listing_lifecycle_response_action import AirbnbListingLifecycleResponseAction
 from .airbnb_listing_lifecycle_response_channel import AirbnbListingLifecycleResponseChannel
 from .airbnb_listing_list_response import AirbnbListingListResponse
+from .airbnb_optimize_bulk_request import AirbnbOptimizeBulkRequest
+from .airbnb_optimize_bulk_request_items_item import AirbnbOptimizeBulkRequestItemsItem
+from .airbnb_optimize_bulk_response import AirbnbOptimizeBulkResponse
+from .airbnb_optimize_bulk_response_data_item import AirbnbOptimizeBulkResponseDataItem
+from .airbnb_optimize_bulk_response_data_item_airbnb_status_type_1 import AirbnbOptimizeBulkResponseDataItemAirbnbStatusType1
+from .airbnb_optimize_bulk_response_data_item_airbnb_status_type_2_type_1 import AirbnbOptimizeBulkResponseDataItemAirbnbStatusType2Type1
+from .airbnb_optimize_bulk_response_data_item_airbnb_status_type_3_type_1 import AirbnbOptimizeBulkResponseDataItemAirbnbStatusType3Type1
+from .airbnb_optimize_bulk_response_data_item_error_type_0 import AirbnbOptimizeBulkResponseDataItemErrorType0
+from .airbnb_optimize_bulk_response_deferred_item import AirbnbOptimizeBulkResponseDeferredItem
+from .airbnb_optimize_decision import AirbnbOptimizeDecision
+from .airbnb_optimize_decision_airbnb_status import AirbnbOptimizeDecisionAirbnbStatus
+from .airbnb_optimize_decision_request import AirbnbOptimizeDecisionRequest
+from .airbnb_optimize_decision_response import AirbnbOptimizeDecisionResponse
+from .airbnb_optimize_decision_result import AirbnbOptimizeDecisionResult
+from .airbnb_optimize_decision_result_airbnb_status_type_1 import AirbnbOptimizeDecisionResultAirbnbStatusType1
+from .airbnb_optimize_decision_result_airbnb_status_type_2_type_1 import AirbnbOptimizeDecisionResultAirbnbStatusType2Type1
+from .airbnb_optimize_decision_result_airbnb_status_type_3_type_1 import AirbnbOptimizeDecisionResultAirbnbStatusType3Type1
+from .airbnb_optimize_declined_night import AirbnbOptimizeDeclinedNight
+from .airbnb_optimize_declined_night_status import AirbnbOptimizeDeclinedNightStatus
+from .airbnb_optimize_feature import AirbnbOptimizeFeature
+from .airbnb_optimize_feature_state import AirbnbOptimizeFeatureState
+from .airbnb_optimize_hold import AirbnbOptimizeHold
+from .airbnb_optimize_hold_channel import AirbnbOptimizeHoldChannel
+from .airbnb_optimize_hold_channel_state import AirbnbOptimizeHoldChannelState
+from .airbnb_optimize_hold_exclusive_channel import AirbnbOptimizeHoldExclusiveChannel
+from .airbnb_optimize_hold_release_reason_type_1 import AirbnbOptimizeHoldReleaseReasonType1
+from .airbnb_optimize_hold_release_reason_type_2_type_1 import AirbnbOptimizeHoldReleaseReasonType2Type1
+from .airbnb_optimize_hold_release_reason_type_3_type_1 import AirbnbOptimizeHoldReleaseReasonType3Type1
+from .airbnb_optimize_hold_status import AirbnbOptimizeHoldStatus
+from .airbnb_optimize_listing_response import AirbnbOptimizeListingResponse
+from .airbnb_optimize_listing_response_data import AirbnbOptimizeListingResponseData
+from .airbnb_optimize_opportunities_refreshed_event import AirbnbOptimizeOpportunitiesRefreshedEvent
+from .airbnb_optimize_opportunities_refreshed_event_event import AirbnbOptimizeOpportunitiesRefreshedEventEvent
+from .airbnb_optimize_opportunities_refreshed_payload import AirbnbOptimizeOpportunitiesRefreshedPayload
+from .airbnb_optimize_opportunities_refreshed_payload_counts import AirbnbOptimizeOpportunitiesRefreshedPayloadCounts
+from .airbnb_optimize_opportunities_refreshed_payload_opportunities_item import AirbnbOptimizeOpportunitiesRefreshedPayloadOpportunitiesItem
+from .airbnb_optimize_opportunity import AirbnbOptimizeOpportunity
+from .airbnb_optimize_opportunity_state import AirbnbOptimizeOpportunityState
+from .airbnb_optimize_period import AirbnbOptimizePeriod
+from .airbnb_optimize_window_ended_event import AirbnbOptimizeWindowEndedEvent
+from .airbnb_optimize_window_ended_event_event import AirbnbOptimizeWindowEndedEventEvent
+from .airbnb_optimize_window_ended_payload import AirbnbOptimizeWindowEndedPayload
+from .airbnb_optimize_window_ended_payload_reason import AirbnbOptimizeWindowEndedPayloadReason
+from .airbnb_optimize_window_object import AirbnbOptimizeWindowObject
+from .airbnb_optimize_window_object_channel import AirbnbOptimizeWindowObjectChannel
+from .airbnb_optimize_window_started_event import AirbnbOptimizeWindowStartedEvent
+from .airbnb_optimize_window_started_event_event import AirbnbOptimizeWindowStartedEventEvent
+from .airbnb_optimize_window_started_payload import AirbnbOptimizeWindowStartedPayload
+from .airbnb_optimize_window_started_payload_channels_item import AirbnbOptimizeWindowStartedPayloadChannelsItem
+from .airbnb_optimize_window_started_payload_channels_item_state import AirbnbOptimizeWindowStartedPayloadChannelsItemState
+from .airbnb_optimize_workspace_response import AirbnbOptimizeWorkspaceResponse
+from .airbnb_optimize_workspace_response_data_item import AirbnbOptimizeWorkspaceResponseDataItem
 from .airbnb_permits_response import AirbnbPermitsResponse
 from .airbnb_permits_response_cached_item import AirbnbPermitsResponseCachedItem
 from .airbnb_permits_response_cached_item_permit_data_type_0 import AirbnbPermitsResponseCachedItemPermitDataType0
@@ -444,6 +496,8 @@ from .channel_availability_channel import ChannelAvailabilityChannel
 from .channel_availability_channel_data import ChannelAvailabilityChannelData
 from .channel_availability_day import ChannelAvailabilityDay
 from .channel_availability_source import ChannelAvailabilitySource
+from .channel_closure import ChannelClosure
+from .channel_closure_reason import ChannelClosureReason
 from .channel_degraded_event import ChannelDegradedEvent
 from .channel_degraded_event_event import ChannelDegradedEventEvent
 from .channel_degraded_payload import ChannelDegradedPayload
@@ -840,6 +894,8 @@ from .get_airbnb_listing_fees_response_200_data_item_amount_type import GetAirbn
 from .get_airbnb_listing_fees_response_200_data_item_charge_period import GetAirbnbListingFeesResponse200DataItemChargePeriod
 from .get_airbnb_listing_fees_response_200_data_item_charge_type import GetAirbnbListingFeesResponse200DataItemChargeType
 from .get_airbnb_listing_quality_response_200 import GetAirbnbListingQualityResponse200
+from .get_airbnb_listing_quality_response_200_host_type_0 import GetAirbnbListingQualityResponse200HostType0
+from .get_airbnb_listing_quality_response_200_host_type_0_monthly_item import GetAirbnbListingQualityResponse200HostType0MonthlyItem
 from .get_airbnb_listing_quality_type import GetAirbnbListingQualityType
 from .get_airbnb_listing_response_200 import GetAirbnbListingResponse200
 from .get_airbnb_listing_settings_response_200 import GetAirbnbListingSettingsResponse200
@@ -1146,6 +1202,8 @@ from .get_listing_quality_response_200 import GetListingQualityResponse200
 from .get_listing_quality_response_200_channels import GetListingQualityResponse200Channels
 from .get_listing_quality_response_200_channels_airbnb import GetListingQualityResponse200ChannelsAirbnb
 from .get_listing_quality_response_200_channels_airbnb_error import GetListingQualityResponse200ChannelsAirbnbError
+from .get_listing_quality_response_200_channels_airbnb_host_type_0 import GetListingQualityResponse200ChannelsAirbnbHostType0
+from .get_listing_quality_response_200_channels_airbnb_host_type_0_monthly_item import GetListingQualityResponse200ChannelsAirbnbHostType0MonthlyItem
 from .get_listing_quality_response_200_channels_airbnb_status import GetListingQualityResponse200ChannelsAirbnbStatus
 from .get_listing_quality_response_200_channels_booking import GetListingQualityResponse200ChannelsBooking
 from .get_listing_quality_response_200_channels_booking_booking import GetListingQualityResponse200ChannelsBookingBooking
@@ -1674,6 +1732,7 @@ from .list_airbnb_listing_rooms_response_200 import ListAirbnbListingRoomsRespon
 from .list_airbnb_listing_rooms_response_200_data_item import ListAirbnbListingRoomsResponse200DataItem
 from .list_airbnb_listing_safety_disclosures_response_200 import ListAirbnbListingSafetyDisclosuresResponse200
 from .list_airbnb_listings_status import ListAirbnbListingsStatus
+from .list_airbnb_optimize_opportunities_state import ListAirbnbOptimizeOpportunitiesState
 from .list_airbnb_property_photos_response_200 import ListAirbnbPropertyPhotosResponse200
 from .list_airbnb_property_photos_response_200_photos_item import ListAirbnbPropertyPhotosResponse200PhotosItem
 from .list_airbnb_property_photos_response_200_photos_item_collection import ListAirbnbPropertyPhotosResponse200PhotosItemCollection
@@ -1836,6 +1895,7 @@ from .listing_comps_response import ListingCompsResponse
 from .listing_comps_response_date_range import ListingCompsResponseDateRange
 from .listing_content import ListingContent
 from .listing_content_photo import ListingContentPhoto
+from .listing_content_photo_tags_type_0_item import ListingContentPhotoTagsType0Item
 from .listing_content_review_status_changed_event import ListingContentReviewStatusChangedEvent
 from .listing_content_review_status_changed_event_event import ListingContentReviewStatusChangedEventEvent
 from .listing_content_review_status_changed_payload import ListingContentReviewStatusChangedPayload
@@ -1861,6 +1921,7 @@ from .listing_content_update_request_occupancy_bathroom_details_type_0_item_loca
 from .listing_content_update_request_occupancy_bathroom_details_type_0_item_type import ListingContentUpdateRequestOccupancyBathroomDetailsType0ItemType
 from .listing_content_update_request_permits_item import ListingContentUpdateRequestPermitsItem
 from .listing_content_update_request_photos_item_type_1 import ListingContentUpdateRequestPhotosItemType1
+from .listing_content_update_request_photos_item_type_1_tags_type_0_item import ListingContentUpdateRequestPhotosItemType1TagsType0Item
 from .listing_content_update_request_photos_mode import ListingContentUpdateRequestPhotosMode
 from .listing_content_update_request_policies import ListingContentUpdateRequestPolicies
 from .listing_content_update_request_policies_booking_type_0 import ListingContentUpdateRequestPoliciesBookingType0
@@ -1923,6 +1984,7 @@ from .listing_parent_type_0 import ListingParentType0
 from .listing_photo import ListingPhoto
 from .listing_photo_delete_request import ListingPhotoDeleteRequest
 from .listing_photo_delete_response import ListingPhotoDeleteResponse
+from .listing_photo_tags_type_0_item import ListingPhotoTagsType0Item
 from .listing_photo_upload_url_request import ListingPhotoUploadUrlRequest
 from .listing_photo_upload_url_response import ListingPhotoUploadUrlResponse
 from .listing_photos_response import ListingPhotosResponse
@@ -2413,6 +2475,8 @@ from .reservation_card_status_changed_payload import ReservationCardStatusChange
 from .reservation_card_status_changed_payload_card_status import ReservationCardStatusChangedPayloadCardStatus
 from .reservation_card_status_changed_payload_previous_attributes import ReservationCardStatusChangedPayloadPreviousAttributes
 from .reservation_channel_data_error import ReservationChannelDataError
+from .reservation_channel_details import ReservationChannelDetails
+from .reservation_channel_details_airbnb import ReservationChannelDetailsAirbnb
 from .reservation_create_request import ReservationCreateRequest
 from .reservation_create_request_platform import ReservationCreateRequestPlatform
 from .reservation_create_request_status import ReservationCreateRequestStatus
@@ -3753,6 +3817,58 @@ __all__ = (
     "AirbnbListingLifecycleResponseAction",
     "AirbnbListingLifecycleResponseChannel",
     "AirbnbListingListResponse",
+    "AirbnbOptimizeBulkRequest",
+    "AirbnbOptimizeBulkRequestItemsItem",
+    "AirbnbOptimizeBulkResponse",
+    "AirbnbOptimizeBulkResponseDataItem",
+    "AirbnbOptimizeBulkResponseDataItemAirbnbStatusType1",
+    "AirbnbOptimizeBulkResponseDataItemAirbnbStatusType2Type1",
+    "AirbnbOptimizeBulkResponseDataItemAirbnbStatusType3Type1",
+    "AirbnbOptimizeBulkResponseDataItemErrorType0",
+    "AirbnbOptimizeBulkResponseDeferredItem",
+    "AirbnbOptimizeDecision",
+    "AirbnbOptimizeDecisionAirbnbStatus",
+    "AirbnbOptimizeDecisionRequest",
+    "AirbnbOptimizeDecisionResponse",
+    "AirbnbOptimizeDecisionResult",
+    "AirbnbOptimizeDecisionResultAirbnbStatusType1",
+    "AirbnbOptimizeDecisionResultAirbnbStatusType2Type1",
+    "AirbnbOptimizeDecisionResultAirbnbStatusType3Type1",
+    "AirbnbOptimizeDeclinedNight",
+    "AirbnbOptimizeDeclinedNightStatus",
+    "AirbnbOptimizeFeature",
+    "AirbnbOptimizeFeatureState",
+    "AirbnbOptimizeHold",
+    "AirbnbOptimizeHoldChannel",
+    "AirbnbOptimizeHoldChannelState",
+    "AirbnbOptimizeHoldExclusiveChannel",
+    "AirbnbOptimizeHoldReleaseReasonType1",
+    "AirbnbOptimizeHoldReleaseReasonType2Type1",
+    "AirbnbOptimizeHoldReleaseReasonType3Type1",
+    "AirbnbOptimizeHoldStatus",
+    "AirbnbOptimizeListingResponse",
+    "AirbnbOptimizeListingResponseData",
+    "AirbnbOptimizeOpportunitiesRefreshedEvent",
+    "AirbnbOptimizeOpportunitiesRefreshedEventEvent",
+    "AirbnbOptimizeOpportunitiesRefreshedPayload",
+    "AirbnbOptimizeOpportunitiesRefreshedPayloadCounts",
+    "AirbnbOptimizeOpportunitiesRefreshedPayloadOpportunitiesItem",
+    "AirbnbOptimizeOpportunity",
+    "AirbnbOptimizeOpportunityState",
+    "AirbnbOptimizePeriod",
+    "AirbnbOptimizeWindowEndedEvent",
+    "AirbnbOptimizeWindowEndedEventEvent",
+    "AirbnbOptimizeWindowEndedPayload",
+    "AirbnbOptimizeWindowEndedPayloadReason",
+    "AirbnbOptimizeWindowObject",
+    "AirbnbOptimizeWindowObjectChannel",
+    "AirbnbOptimizeWindowStartedEvent",
+    "AirbnbOptimizeWindowStartedEventEvent",
+    "AirbnbOptimizeWindowStartedPayload",
+    "AirbnbOptimizeWindowStartedPayloadChannelsItem",
+    "AirbnbOptimizeWindowStartedPayloadChannelsItemState",
+    "AirbnbOptimizeWorkspaceResponse",
+    "AirbnbOptimizeWorkspaceResponseDataItem",
     "AirbnbPermitsResponse",
     "AirbnbPermitsResponseCachedItem",
     "AirbnbPermitsResponseCachedItemPermitDataType0",
@@ -4015,6 +4131,8 @@ __all__ = (
     "ChannelAvailabilityChannelData",
     "ChannelAvailabilityDay",
     "ChannelAvailabilitySource",
+    "ChannelClosure",
+    "ChannelClosureReason",
     "ChannelDegradedEvent",
     "ChannelDegradedEventEvent",
     "ChannelDegradedPayload",
@@ -4411,6 +4529,8 @@ __all__ = (
     "GetAirbnbListingFeesResponse200DataItemChargePeriod",
     "GetAirbnbListingFeesResponse200DataItemChargeType",
     "GetAirbnbListingQualityResponse200",
+    "GetAirbnbListingQualityResponse200HostType0",
+    "GetAirbnbListingQualityResponse200HostType0MonthlyItem",
     "GetAirbnbListingQualityType",
     "GetAirbnbListingResponse200",
     "GetAirbnbListingSettingsResponse200",
@@ -4717,6 +4837,8 @@ __all__ = (
     "GetListingQualityResponse200Channels",
     "GetListingQualityResponse200ChannelsAirbnb",
     "GetListingQualityResponse200ChannelsAirbnbError",
+    "GetListingQualityResponse200ChannelsAirbnbHostType0",
+    "GetListingQualityResponse200ChannelsAirbnbHostType0MonthlyItem",
     "GetListingQualityResponse200ChannelsAirbnbStatus",
     "GetListingQualityResponse200ChannelsBooking",
     "GetListingQualityResponse200ChannelsBookingBooking",
@@ -5245,6 +5367,7 @@ __all__ = (
     "ListAirbnbListingRoomsResponse200DataItem",
     "ListAirbnbListingSafetyDisclosuresResponse200",
     "ListAirbnbListingsStatus",
+    "ListAirbnbOptimizeOpportunitiesState",
     "ListAirbnbPropertyPhotosResponse200",
     "ListAirbnbPropertyPhotosResponse200PhotosItem",
     "ListAirbnbPropertyPhotosResponse200PhotosItemCollection",
@@ -5352,6 +5475,7 @@ __all__ = (
     "ListingCompsResponseDateRange",
     "ListingContent",
     "ListingContentPhoto",
+    "ListingContentPhotoTagsType0Item",
     "ListingContentReviewStatusChangedEvent",
     "ListingContentReviewStatusChangedEventEvent",
     "ListingContentReviewStatusChangedPayload",
@@ -5377,6 +5501,7 @@ __all__ = (
     "ListingContentUpdateRequestOccupancyBathroomDetailsType0ItemType",
     "ListingContentUpdateRequestPermitsItem",
     "ListingContentUpdateRequestPhotosItemType1",
+    "ListingContentUpdateRequestPhotosItemType1TagsType0Item",
     "ListingContentUpdateRequestPhotosMode",
     "ListingContentUpdateRequestPolicies",
     "ListingContentUpdateRequestPoliciesBookingType0",
@@ -5440,6 +5565,7 @@ __all__ = (
     "ListingPhotoDeleteRequest",
     "ListingPhotoDeleteResponse",
     "ListingPhotosResponse",
+    "ListingPhotoTagsType0Item",
     "ListingPhotoUploadUrlRequest",
     "ListingPhotoUploadUrlResponse",
     "ListingPolicies",
@@ -5984,6 +6110,8 @@ __all__ = (
     "ReservationCardStatusChangedPayloadCardStatus",
     "ReservationCardStatusChangedPayloadPreviousAttributes",
     "ReservationChannelDataError",
+    "ReservationChannelDetails",
+    "ReservationChannelDetailsAirbnb",
     "ReservationCreatedEvent",
     "ReservationCreatedEventEvent",
     "ReservationCreatedPayload",

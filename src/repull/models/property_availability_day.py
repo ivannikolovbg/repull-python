@@ -14,6 +14,7 @@ from typing import cast
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.channel_closure import ChannelClosure
   from ..models.property_availability_unit import PropertyAvailabilityUnit
 
 
@@ -53,6 +54,12 @@ class PropertyAvailabilityDay:
                 on it, a room block covers it, or (for a unit that is a listing of its own) its own calendar is closed. Ids are
                 the listing's `units[].id` and a reservation's `unit.id`. Example: [{'id': 'unit_a', 'available': True}, {'id':
                 'unit_b', 'available': False}].
+            channel_closures (list[ChannelClosure] | Unset): Only on nights closed on some channels while staying open on
+                others: one entry per channel the night is closed on. Today: the night is held for Airbnb by Optimize for Airbnb
+                (`reason: airbnb_exclusive`) — it sells on Airbnb only, and is closed on every other connected channel until
+                `until`, the last day of the booking period. After that the night reopens there if it is still free. Absent on
+                every other night. See https://repull.dev/docs/channels/airbnb-optimize. Example: [{'channel': 'booking',
+                'reason': 'airbnb_exclusive', 'until': '2026-09-30'}].
      """
 
     date: datetime.date
@@ -67,6 +74,7 @@ class PropertyAvailabilityDay:
     notes: None | str | Unset = UNSET
     full_stay_required: bool | Unset = UNSET
     units: list[PropertyAvailabilityUnit] | Unset = UNSET
+    channel_closures: list[ChannelClosure] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -74,6 +82,7 @@ class PropertyAvailabilityDay:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.channel_closure import ChannelClosure
         from ..models.property_availability_unit import PropertyAvailabilityUnit
         date = self.date.isoformat()
 
@@ -118,6 +127,15 @@ class PropertyAvailabilityDay:
 
 
 
+        channel_closures: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.channel_closures, Unset):
+            channel_closures = []
+            for channel_closures_item_data in self.channel_closures:
+                channel_closures_item = channel_closures_item_data.to_dict()
+                channel_closures.append(channel_closures_item)
+
+
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -142,6 +160,8 @@ class PropertyAvailabilityDay:
             field_dict["fullStayRequired"] = full_stay_required
         if units is not UNSET:
             field_dict["units"] = units
+        if channel_closures is not UNSET:
+            field_dict["channelClosures"] = channel_closures
 
         return field_dict
 
@@ -149,6 +169,7 @@ class PropertyAvailabilityDay:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.channel_closure import ChannelClosure
         from ..models.property_availability_unit import PropertyAvailabilityUnit
         d = dict(src_dict)
         date = isoparse(d.pop("date")).date()
@@ -212,6 +233,18 @@ class PropertyAvailabilityDay:
                 units.append(units_item)
 
 
+        _channel_closures = d.pop("channelClosures", UNSET)
+        channel_closures: list[ChannelClosure] | Unset = UNSET
+        if _channel_closures is not UNSET:
+            channel_closures = []
+            for channel_closures_item_data in _channel_closures:
+                channel_closures_item = ChannelClosure.from_dict(channel_closures_item_data)
+
+
+
+                channel_closures.append(channel_closures_item)
+
+
         property_availability_day = cls(
             date=date,
             available=available,
@@ -225,6 +258,7 @@ class PropertyAvailabilityDay:
             notes=notes,
             full_stay_required=full_stay_required,
             units=units,
+            channel_closures=channel_closures,
         )
 
 

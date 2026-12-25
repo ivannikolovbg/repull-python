@@ -15,6 +15,7 @@ from typing import cast
 if TYPE_CHECKING:
   from ..models.airbnb_data_freshness import AirbnbDataFreshness
   from ..models.get_listing_quality_response_200_channels_airbnb_error import GetListingQualityResponse200ChannelsAirbnbError
+  from ..models.get_listing_quality_response_200_channels_airbnb_host_type_0 import GetListingQualityResponse200ChannelsAirbnbHostType0
 
 
 
@@ -26,14 +27,19 @@ T = TypeVar("T", bound="GetListingQualityResponse200ChannelsAirbnb")
 
 @_attrs_define
 class GetListingQualityResponse200ChannelsAirbnb:
-    """ Airbnb: the answer of `GET /v1/channels/airbnb/listings/{id}/quality` (quality standards and reservation issues,
-    from Repull's copy).
+    """ Airbnb: the answer of `GET /v1/channels/airbnb/listings/{id}/quality` (quality standards, reservation issues and
+    monthly quality stats, from Repull's copy). With `type=stats|all` it carries `host`, the host account's monthly
+    quality stats.
 
         Attributes:
             status (GetListingQualityResponse200ChannelsAirbnbStatus): `ok`: the rest of the entry is the channel's answer.
                 `pending`: the channel's read is still running (`jobId`, `poll`). `unavailable`: the channel could not be read;
                 `error` says why.
             data (Any | Unset): Shape depends on `type`, as on the Airbnb route.
+            host (GetListingQualityResponse200ChannelsAirbnbHostType0 | None | Unset): Airbnb's quality statistics for the
+                HOST ACCOUNT the listing is connected through (across all of that host's listings), month by month for up to the
+                last 12 months, newest first. Returned with `type=stats` and `type=all`. `monthly` is empty until Repull's
+                monthly sync has read the host; `host` is `null` when the listing's Airbnb connection has no host account.
             data_freshness (AirbnbDataFreshness | Unset): Top-level freshness indicator for any DB-backed Airbnb read. Tells
                 consumers WHY a column may be `null` or stale without sprinkling per-row error envelopes through the response.
                 The endpoint always returns 200 + DB data; this field is the single signal for "should I prompt the user to
@@ -49,6 +55,7 @@ class GetListingQualityResponse200ChannelsAirbnb:
 
     status: GetListingQualityResponse200ChannelsAirbnbStatus
     data: Any | Unset = UNSET
+    host: GetListingQualityResponse200ChannelsAirbnbHostType0 | None | Unset = UNSET
     data_freshness: AirbnbDataFreshness | Unset = UNSET
     http_status: int | Unset = UNSET
     error: GetListingQualityResponse200ChannelsAirbnbError | Unset = UNSET
@@ -61,9 +68,18 @@ class GetListingQualityResponse200ChannelsAirbnb:
     def to_dict(self) -> dict[str, Any]:
         from ..models.airbnb_data_freshness import AirbnbDataFreshness
         from ..models.get_listing_quality_response_200_channels_airbnb_error import GetListingQualityResponse200ChannelsAirbnbError
+        from ..models.get_listing_quality_response_200_channels_airbnb_host_type_0 import GetListingQualityResponse200ChannelsAirbnbHostType0
         status = self.status.value
 
         data = self.data
+
+        host: dict[str, Any] | None | Unset
+        if isinstance(self.host, Unset):
+            host = UNSET
+        elif isinstance(self.host, GetListingQualityResponse200ChannelsAirbnbHostType0):
+            host = self.host.to_dict()
+        else:
+            host = self.host
 
         data_freshness: dict[str, Any] | Unset = UNSET
         if not isinstance(self.data_freshness, Unset):
@@ -83,6 +99,8 @@ class GetListingQualityResponse200ChannelsAirbnb:
         })
         if data is not UNSET:
             field_dict["data"] = data
+        if host is not UNSET:
+            field_dict["host"] = host
         if data_freshness is not UNSET:
             field_dict["dataFreshness"] = data_freshness
         if http_status is not UNSET:
@@ -98,6 +116,7 @@ class GetListingQualityResponse200ChannelsAirbnb:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.airbnb_data_freshness import AirbnbDataFreshness
         from ..models.get_listing_quality_response_200_channels_airbnb_error import GetListingQualityResponse200ChannelsAirbnbError
+        from ..models.get_listing_quality_response_200_channels_airbnb_host_type_0 import GetListingQualityResponse200ChannelsAirbnbHostType0
         d = dict(src_dict)
         status = GetListingQualityResponse200ChannelsAirbnbStatus(d.pop("status"))
 
@@ -105,6 +124,26 @@ class GetListingQualityResponse200ChannelsAirbnb:
 
 
         data = d.pop("data", UNSET)
+
+        def _parse_host(data: object) -> GetListingQualityResponse200ChannelsAirbnbHostType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                host_type_0 = GetListingQualityResponse200ChannelsAirbnbHostType0.from_dict(data)
+
+
+
+                return host_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(GetListingQualityResponse200ChannelsAirbnbHostType0 | None | Unset, data)
+
+        host = _parse_host(d.pop("host", UNSET))
+
 
         _data_freshness = d.pop("dataFreshness", UNSET)
         data_freshness: AirbnbDataFreshness | Unset
@@ -131,6 +170,7 @@ class GetListingQualityResponse200ChannelsAirbnb:
         get_listing_quality_response_200_channels_airbnb = cls(
             status=status,
             data=data,
+            host=host,
             data_freshness=data_freshness,
             http_status=http_status,
             error=error,

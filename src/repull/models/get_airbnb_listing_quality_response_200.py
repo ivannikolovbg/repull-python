@@ -13,6 +13,7 @@ from typing import cast
 
 if TYPE_CHECKING:
   from ..models.airbnb_data_freshness import AirbnbDataFreshness
+  from ..models.get_airbnb_listing_quality_response_200_host_type_0 import GetAirbnbListingQualityResponse200HostType0
   from ..models.import_notice import ImportNotice
 
 
@@ -37,6 +38,10 @@ class GetAirbnbListingQualityResponse200:
                 A workspace can connect several Airbnb accounts, so the answer has two levels. `accounts[]` carries the verdict
                 per account; the top-level fields aggregate it. Scope a request with `?account_id=` and `accounts[]` holds
                 exactly that account, with the top-level fields mirroring it.
+            host (GetAirbnbListingQualityResponse200HostType0 | None | Unset): Airbnb's quality statistics for the HOST
+                ACCOUNT the listing is connected through (across all of that host's listings), month by month for up to the last
+                12 months, newest first. Returned with `type=stats` and `type=all`. `monthly` is empty until Repull's monthly
+                sync has read the host; `host` is `null` when the listing's Airbnb connection has no host account.
             import_notice (ImportNotice | Unset): Added to the body of every data read (reservations, conversations and
                 messages, listings and properties, calendar, transactions and payouts, reviews, guests, inquiries, summaries —
                 unified and per channel) while an import of a connected account in scope is still running: the first import
@@ -49,6 +54,7 @@ class GetAirbnbListingQualityResponse200:
 
     data: Any
     data_freshness: AirbnbDataFreshness
+    host: GetAirbnbListingQualityResponse200HostType0 | None | Unset = UNSET
     import_notice: ImportNotice | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -58,10 +64,19 @@ class GetAirbnbListingQualityResponse200:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.airbnb_data_freshness import AirbnbDataFreshness
+        from ..models.get_airbnb_listing_quality_response_200_host_type_0 import GetAirbnbListingQualityResponse200HostType0
         from ..models.import_notice import ImportNotice
         data = self.data
 
         data_freshness = self.data_freshness.to_dict()
+
+        host: dict[str, Any] | None | Unset
+        if isinstance(self.host, Unset):
+            host = UNSET
+        elif isinstance(self.host, GetAirbnbListingQualityResponse200HostType0):
+            host = self.host.to_dict()
+        else:
+            host = self.host
 
         import_notice: dict[str, Any] | Unset = UNSET
         if not isinstance(self.import_notice, Unset):
@@ -74,6 +89,8 @@ class GetAirbnbListingQualityResponse200:
             "data": data,
             "dataFreshness": data_freshness,
         })
+        if host is not UNSET:
+            field_dict["host"] = host
         if import_notice is not UNSET:
             field_dict["importNotice"] = import_notice
 
@@ -84,6 +101,7 @@ class GetAirbnbListingQualityResponse200:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.airbnb_data_freshness import AirbnbDataFreshness
+        from ..models.get_airbnb_listing_quality_response_200_host_type_0 import GetAirbnbListingQualityResponse200HostType0
         from ..models.import_notice import ImportNotice
         d = dict(src_dict)
         data = d.pop("data")
@@ -91,6 +109,26 @@ class GetAirbnbListingQualityResponse200:
         data_freshness = AirbnbDataFreshness.from_dict(d.pop("dataFreshness"))
 
 
+
+
+        def _parse_host(data: object) -> GetAirbnbListingQualityResponse200HostType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                host_type_0 = GetAirbnbListingQualityResponse200HostType0.from_dict(data)
+
+
+
+                return host_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(GetAirbnbListingQualityResponse200HostType0 | None | Unset, data)
+
+        host = _parse_host(d.pop("host", UNSET))
 
 
         _import_notice = d.pop("importNotice", UNSET)
@@ -106,6 +144,7 @@ class GetAirbnbListingQualityResponse200:
         get_airbnb_listing_quality_response_200 = cls(
             data=data,
             data_freshness=data_freshness,
+            host=host,
             import_notice=import_notice,
         )
 

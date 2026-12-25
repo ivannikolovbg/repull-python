@@ -29,6 +29,7 @@ class ListingRoom:
             type_ (str | Unset): Room kind, Airbnb spelling: `bedroom`, `living_room`, `full_bathroom`, `kitchen`, …
                 Example: bedroom.
             name (None | str | Unset):
+            id (int | Unset): The room's id: what a photo's `roomId` refers to. Example: 7101.
             number (int | None | Unset): Position among rooms of the same type (bedroom 1, 2, …).
             is_private (bool | None | Unset):
             beds (list[ListingRoomBedsItem] | Unset):
@@ -36,6 +37,7 @@ class ListingRoom:
 
     type_: str | Unset = UNSET
     name: None | str | Unset = UNSET
+    id: int | Unset = UNSET
     number: int | None | Unset = UNSET
     is_private: bool | None | Unset = UNSET
     beds: list[ListingRoomBedsItem] | Unset = UNSET
@@ -54,6 +56,8 @@ class ListingRoom:
             name = UNSET
         else:
             name = self.name
+
+        id = self.id
 
         number: int | None | Unset
         if isinstance(self.number, Unset):
@@ -85,6 +89,8 @@ class ListingRoom:
             field_dict["type"] = type_
         if name is not UNSET:
             field_dict["name"] = name
+        if id is not UNSET:
+            field_dict["id"] = id
         if number is not UNSET:
             field_dict["number"] = number
         if is_private is not UNSET:
@@ -111,6 +117,8 @@ class ListingRoom:
 
         name = _parse_name(d.pop("name", UNSET))
 
+
+        id = d.pop("id", UNSET)
 
         def _parse_number(data: object) -> int | None | Unset:
             if data is None:
@@ -147,6 +155,7 @@ class ListingRoom:
         listing_room = cls(
             type_=type_,
             name=name,
+            id=id,
             number=number,
             is_private=is_private,
             beds=beds,

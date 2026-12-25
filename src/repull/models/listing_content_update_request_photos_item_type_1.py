@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.listing_content_update_request_photos_item_type_1_tags_type_0_item import ListingContentUpdateRequestPhotosItemType1TagsType0Item
 from ..types import UNSET, Unset
 from typing import cast
 
@@ -32,6 +33,19 @@ class ListingContentUpdateRequestPhotosItemType1:
             height (int | None | Unset):
             sort_order (int | None | Unset): Explicit position; defaults to the array index.
             source_url (None | str | Unset): Provenance URL; defaults to `url`.
+            room_id (int | None | Unset): One of the listing's rooms (`rooms[].id` of `GET
+                /v1/listings/{id}?include=rooms`); `null` or omitted = no room. A room this same request adds has no id yet: add
+                it first, then assign photos. An id that is not one of the listing's rooms is refused with `422 invalid_params`
+                naming `photos[i].roomId`. On publish: Airbnb puts the photo in that room (the photo tour); Booking.com puts it
+                in the listing's room gallery and adds the room type's tag; Expedia puts it on the room type. See
+                https://repull.dev/docs/create-a-listing#photo-rooms-tags. Example: 7101.
+            tags (list[ListingContentUpdateRequestPhotosItemType1TagsType0Item] | None | Unset): What the photo shows, in
+                channel-neutral tags. `null` or omitted = none set (each channel keeps its own tags); `[]` = none. An unknown
+                tag is refused with `422 invalid_params` naming `photos[i].tags[j]`. On publish: Booking.com gets the matching
+                photo tag ids (sending `tags` replaces the photo's Booking.com tags); Expedia puts property-level tags
+                (exterior, pool, view…) on the property; tiket.com picks the image category; Airbnb and Vrbo have no photo tags,
+                which the publish result says in `warnings`. See https://repull.dev/docs/create-a-listing#photo-rooms-tags.
+                Example: ['exterior'].
      """
 
     url: str
@@ -42,6 +56,8 @@ class ListingContentUpdateRequestPhotosItemType1:
     height: int | None | Unset = UNSET
     sort_order: int | None | Unset = UNSET
     source_url: None | str | Unset = UNSET
+    room_id: int | None | Unset = UNSET
+    tags: list[ListingContentUpdateRequestPhotosItemType1TagsType0Item] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -93,6 +109,25 @@ class ListingContentUpdateRequestPhotosItemType1:
         else:
             source_url = self.source_url
 
+        room_id: int | None | Unset
+        if isinstance(self.room_id, Unset):
+            room_id = UNSET
+        else:
+            room_id = self.room_id
+
+        tags: list[str] | None | Unset
+        if isinstance(self.tags, Unset):
+            tags = UNSET
+        elif isinstance(self.tags, list):
+            tags = []
+            for tags_type_0_item_data in self.tags:
+                tags_type_0_item = tags_type_0_item_data.value
+                tags.append(tags_type_0_item)
+
+
+        else:
+            tags = self.tags
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -113,6 +148,10 @@ class ListingContentUpdateRequestPhotosItemType1:
             field_dict["sortOrder"] = sort_order
         if source_url is not UNSET:
             field_dict["sourceUrl"] = source_url
+        if room_id is not UNSET:
+            field_dict["roomId"] = room_id
+        if tags is not UNSET:
+            field_dict["tags"] = tags
 
         return field_dict
 
@@ -193,6 +232,41 @@ class ListingContentUpdateRequestPhotosItemType1:
         source_url = _parse_source_url(d.pop("sourceUrl", UNSET))
 
 
+        def _parse_room_id(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        room_id = _parse_room_id(d.pop("roomId", UNSET))
+
+
+        def _parse_tags(data: object) -> list[ListingContentUpdateRequestPhotosItemType1TagsType0Item] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                tags_type_0 = []
+                _tags_type_0 = data
+                for tags_type_0_item_data in (_tags_type_0):
+                    tags_type_0_item = ListingContentUpdateRequestPhotosItemType1TagsType0Item(tags_type_0_item_data)
+
+
+
+                    tags_type_0.append(tags_type_0_item)
+
+                return tags_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[ListingContentUpdateRequestPhotosItemType1TagsType0Item] | None | Unset, data)
+
+        tags = _parse_tags(d.pop("tags", UNSET))
+
+
         listing_content_update_request_photos_item_type_1 = cls(
             url=url,
             thumbnail_url=thumbnail_url,
@@ -202,6 +276,8 @@ class ListingContentUpdateRequestPhotosItemType1:
             height=height,
             sort_order=sort_order,
             source_url=source_url,
+            room_id=room_id,
+            tags=tags,
         )
 
 
