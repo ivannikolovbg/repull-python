@@ -908,6 +908,7 @@ from .get_airbnb_listing_fees_response_200_data_item_charge_type import GetAirbn
 from .get_airbnb_listing_quality_response_200 import GetAirbnbListingQualityResponse200
 from .get_airbnb_listing_quality_response_200_host_type_0 import GetAirbnbListingQualityResponse200HostType0
 from .get_airbnb_listing_quality_response_200_host_type_0_monthly_item import GetAirbnbListingQualityResponse200HostType0MonthlyItem
+from .get_airbnb_listing_quality_response_200_host_type_0_source import GetAirbnbListingQualityResponse200HostType0Source
 from .get_airbnb_listing_quality_type import GetAirbnbListingQualityType
 from .get_airbnb_listing_response_200 import GetAirbnbListingResponse200
 from .get_airbnb_listing_settings_response_200 import GetAirbnbListingSettingsResponse200
@@ -1216,6 +1217,7 @@ from .get_listing_quality_response_200_channels_airbnb import GetListingQualityR
 from .get_listing_quality_response_200_channels_airbnb_error import GetListingQualityResponse200ChannelsAirbnbError
 from .get_listing_quality_response_200_channels_airbnb_host_type_0 import GetListingQualityResponse200ChannelsAirbnbHostType0
 from .get_listing_quality_response_200_channels_airbnb_host_type_0_monthly_item import GetListingQualityResponse200ChannelsAirbnbHostType0MonthlyItem
+from .get_listing_quality_response_200_channels_airbnb_host_type_0_source import GetListingQualityResponse200ChannelsAirbnbHostType0Source
 from .get_listing_quality_response_200_channels_airbnb_status import GetListingQualityResponse200ChannelsAirbnbStatus
 from .get_listing_quality_response_200_channels_booking import GetListingQualityResponse200ChannelsBooking
 from .get_listing_quality_response_200_channels_booking_booking import GetListingQualityResponse200ChannelsBookingBooking
@@ -4557,6 +4559,7 @@ __all__ = (
     "GetAirbnbListingQualityResponse200",
     "GetAirbnbListingQualityResponse200HostType0",
     "GetAirbnbListingQualityResponse200HostType0MonthlyItem",
+    "GetAirbnbListingQualityResponse200HostType0Source",
     "GetAirbnbListingQualityType",
     "GetAirbnbListingResponse200",
     "GetAirbnbListingSettingsResponse200",
@@ -4865,6 +4868,7 @@ __all__ = (
     "GetListingQualityResponse200ChannelsAirbnbError",
     "GetListingQualityResponse200ChannelsAirbnbHostType0",
     "GetListingQualityResponse200ChannelsAirbnbHostType0MonthlyItem",
+    "GetListingQualityResponse200ChannelsAirbnbHostType0Source",
     "GetListingQualityResponse200ChannelsAirbnbStatus",
     "GetListingQualityResponse200ChannelsBooking",
     "GetListingQualityResponse200ChannelsBookingBooking",

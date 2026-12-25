@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.get_airbnb_listing_quality_response_200_host_type_0_source import GetAirbnbListingQualityResponse200HostType0Source
 from typing import cast
 
 if TYPE_CHECKING:
@@ -23,17 +24,25 @@ T = TypeVar("T", bound="GetAirbnbListingQualityResponse200HostType0")
 
 @_attrs_define
 class GetAirbnbListingQualityResponse200HostType0:
-    """ Airbnb's quality statistics for the HOST ACCOUNT the listing is connected through (across all of that host's
-    listings), month by month for up to the last 12 months, newest first. Returned with `type=stats` and `type=all`.
-    `monthly` is empty until Repull's monthly sync has read the host; `host` is `null` when the listing's Airbnb
-    connection has no host account.
+    """ Quality statistics for the Airbnb HOST ACCOUNT the listing is connected through, month by month, newest first.
+    Returned with `type=stats` and `type=all`. `source` says where the months come from: `airbnb` = Airbnb's own numbers
+    for the host account (used whenever Repull has them); `listings_aggregate` = summed by Repull from the stats of that
+    host's listings in your workspace that your API key can read (inactive listings and listings in other workspaces are
+    left out). Airbnb's quality statistics API currently returns listing rows only, so `listings_aggregate` is what you
+    get today: the two counts are summed, the two rates are `null`, and `listingsCovered` gives the basis of each month.
+    `monthly` is empty when no month is stored yet; `host` is `null` when the listing's Airbnb connection has no host
+    account.
 
         Attributes:
             airbnb_host_id (str): The Airbnb host (user) id. Example: 1234567890123456789.
+            source (GetAirbnbListingQualityResponse200HostType0Source): `airbnb`: Airbnb's own host-account numbers.
+                `listings_aggregate`: summed by Repull from the host's listings in your workspace (counts summed, rates `null`).
+                Example: listings_aggregate.
             monthly (list[GetAirbnbListingQualityResponse200HostType0MonthlyItem]):
      """
 
     airbnb_host_id: str
+    source: GetAirbnbListingQualityResponse200HostType0Source
     monthly: list[GetAirbnbListingQualityResponse200HostType0MonthlyItem]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -44,6 +53,8 @@ class GetAirbnbListingQualityResponse200HostType0:
     def to_dict(self) -> dict[str, Any]:
         from ..models.get_airbnb_listing_quality_response_200_host_type_0_monthly_item import GetAirbnbListingQualityResponse200HostType0MonthlyItem
         airbnb_host_id = self.airbnb_host_id
+
+        source = self.source.value
 
         monthly = []
         for monthly_item_data in self.monthly:
@@ -57,6 +68,7 @@ class GetAirbnbListingQualityResponse200HostType0:
         field_dict.update(self.additional_properties)
         field_dict.update({
             "airbnbHostId": airbnb_host_id,
+            "source": source,
             "monthly": monthly,
         })
 
@@ -70,6 +82,11 @@ class GetAirbnbListingQualityResponse200HostType0:
         d = dict(src_dict)
         airbnb_host_id = d.pop("airbnbHostId")
 
+        source = GetAirbnbListingQualityResponse200HostType0Source(d.pop("source"))
+
+
+
+
         monthly = []
         _monthly = d.pop("monthly")
         for monthly_item_data in (_monthly):
@@ -82,6 +99,7 @@ class GetAirbnbListingQualityResponse200HostType0:
 
         get_airbnb_listing_quality_response_200_host_type_0 = cls(
             airbnb_host_id=airbnb_host_id,
+            source=source,
             monthly=monthly,
         )
 

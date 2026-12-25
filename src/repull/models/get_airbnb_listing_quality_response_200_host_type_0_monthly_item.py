@@ -28,13 +28,21 @@ class GetAirbnbListingQualityResponse200HostType0MonthlyItem:
         Attributes:
             month (datetime.date | Unset): First day of the month the numbers cover. Example: 2026-11-01.
             overall_issue_trip_rate (None | str | Unset): Share of the host's trips that had an issue (reservation issue,
-                low rating or customer-service report) that month. Fraction 0–1 as a decimal string. Example: 0.0500.
+                low rating or customer-service report) that month. Fraction 0–1 as a decimal string. Always `null` when `source`
+                is `listings_aggregate`: rates cannot be combined across listings without each listing's trip count, which
+                Airbnb does not return.
             host_cancellation_rate (None | str | Unset): Share of the host's reservations the host cancelled that month.
-                Fraction 0–1 as a decimal string. Example: 0.0000.
-            cancellations_by_host (int | None | Unset): Number of reservations the host cancelled that month.
+                Fraction 0–1 as a decimal string. Always `null` when `source` is `listings_aggregate`, for the same reason.
+            cancellations_by_host (int | None | Unset): Number of reservations the host cancelled that month. With
+                `listings_aggregate`, the sum over the covered listings; `null` when none of them has a count that month.
+                Example: 1.
             trips_cs_report_high_severity (int | None | Unset): Number of the host's trips with a high-severity customer-
-                service report that month.
-            synced_at (datetime.datetime | None | Unset): When Repull last read this month from Airbnb.
+                service report that month. With `listings_aggregate`, the sum over the covered listings; `null` when none of
+                them has a count that month.
+            listings_covered (int | None | Unset): With `listings_aggregate`: how many of the host's listings in your
+                workspace had stats for that month (the basis of the sums). `null` when `source` is `airbnb`. Example: 12.
+            synced_at (datetime.datetime | None | Unset): When Repull last read this month from Airbnb (with
+                `listings_aggregate`, the newest read among the covered listings).
      """
 
     month: datetime.date | Unset = UNSET
@@ -42,6 +50,7 @@ class GetAirbnbListingQualityResponse200HostType0MonthlyItem:
     host_cancellation_rate: None | str | Unset = UNSET
     cancellations_by_host: int | None | Unset = UNSET
     trips_cs_report_high_severity: int | None | Unset = UNSET
+    listings_covered: int | None | Unset = UNSET
     synced_at: datetime.datetime | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -78,6 +87,12 @@ class GetAirbnbListingQualityResponse200HostType0MonthlyItem:
         else:
             trips_cs_report_high_severity = self.trips_cs_report_high_severity
 
+        listings_covered: int | None | Unset
+        if isinstance(self.listings_covered, Unset):
+            listings_covered = UNSET
+        else:
+            listings_covered = self.listings_covered
+
         synced_at: None | str | Unset
         if isinstance(self.synced_at, Unset):
             synced_at = UNSET
@@ -101,6 +116,8 @@ class GetAirbnbListingQualityResponse200HostType0MonthlyItem:
             field_dict["cancellationsByHost"] = cancellations_by_host
         if trips_cs_report_high_severity is not UNSET:
             field_dict["tripsCsReportHighSeverity"] = trips_cs_report_high_severity
+        if listings_covered is not UNSET:
+            field_dict["listingsCovered"] = listings_covered
         if synced_at is not UNSET:
             field_dict["syncedAt"] = synced_at
 
@@ -161,6 +178,16 @@ class GetAirbnbListingQualityResponse200HostType0MonthlyItem:
         trips_cs_report_high_severity = _parse_trips_cs_report_high_severity(d.pop("tripsCsReportHighSeverity", UNSET))
 
 
+        def _parse_listings_covered(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        listings_covered = _parse_listings_covered(d.pop("listingsCovered", UNSET))
+
+
         def _parse_synced_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
@@ -187,6 +214,7 @@ class GetAirbnbListingQualityResponse200HostType0MonthlyItem:
             host_cancellation_rate=host_cancellation_rate,
             cancellations_by_host=cancellations_by_host,
             trips_cs_report_high_severity=trips_cs_report_high_severity,
+            listings_covered=listings_covered,
             synced_at=synced_at,
         )
 
