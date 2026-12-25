@@ -29,9 +29,13 @@ class ApplyConnectionMappingsBodyMappingsItem:
             create (bool | Unset):
             calendar_sync (bool | Unset): Vrbo: push this listing's prices and availability to Vrbo. Omit to follow the
                 connection's access type (`messaging` = off, `full_access` = on). A new listing (`create`) always follows the
-                access type. Other channels ignore it. `true` returns `409 calendar_managed_elsewhere` while Vrbo says another
-                tool (such as a PMS) manages the account's calendar (`calendar.managedBy` on `GET /v1/connect/vrbo-login`); see
-                https://repull.dev/docs/channels/vrbo/calendar-managed-elsewhere.
+                access type. `true` returns `409 calendar_managed_elsewhere` while Vrbo says another tool (such as a PMS)
+                manages the account's calendar (`calendar.managedBy` on `GET /v1/connect/vrbo-login`); see
+                https://repull.dev/docs/channels/vrbo/calendar-managed-elsewhere. Expedia: turns rates and availability sync on
+                or off for the unit's property (every unit of one property must send the same value); `true` returns `409
+                calendar_managed_elsewhere` for a unit whose property Expedia says another channel manager holds
+                (`meta.calendar.managedBy` on `GET /v1/connections/{id}/units`), while the account's other properties can be
+                turned on; see https://repull.dev/docs/channels/expedia/calendar-managed-elsewhere. Other channels ignore it.
      """
 
     unit_id: str

@@ -27,7 +27,11 @@ class ListConnectionUnitsResponse200UnitsItemMeta:
     feedUrl, status, otherFeeds }` — the listing's Repull iCal backup feed and whether Vrbo imports it (`status` as on
     `GET /v1/listings/{id}/ical`: `imported`, `pending`, `failed`, `not_imported`, `off`; Repull adds it itself, so only
     on `failed` does the host add `feedUrl` in Vrbo → Calendar → Import calendar, named "Repull"); the Vrbo listing ID
-    is `unit_id`.
+    is `unit_id`. Expedia: `propertyId`, `property` (property name), `roomTypeId`, `city`, `calendarSync` (whether the
+    property's rates and availability are pushed to Expedia; it is per property, so every unit of a property shows the
+    same value), `calendar` (the property's own `ExpediaPropertyCalendarAccess`: whether another channel manager holds
+    its Availability and Rates) and, while it does, `calendarSyncBlocked: "calendar_managed_elsewhere"` for that
+    property's units only, and for a mapped unit `icalBackup`: `{ feedUrl, status }`; `unit_id` is `<roomTypeId>#<n>`.
 
      """
 

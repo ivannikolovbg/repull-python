@@ -13,6 +13,8 @@ from dateutil.parser import isoparse
 from typing import cast
 import datetime
 
+if TYPE_CHECKING:
+  from ..models.expedia_property_calendar_access import ExpediaPropertyCalendarAccess
 
 
 
@@ -36,6 +38,12 @@ class ExpediaPropertySummary:
             status (None | str | Unset): `in_review` until Expedia approves a new property, then `live`.
             sync_enabled (bool | Unset):
             last_synced_at (datetime.datetime | None | Unset):
+            calendar (ExpediaPropertyCalendarAccess | Unset): Whether another channel manager holds one Expedia property's
+                Availability and Rates. Expedia reports it per property, so one property can sync with Repull while the
+                account's other properties stay on another channel manager. Repull asks when the account connects and once a
+                day. While `managedBy` is set, calendar sync is off for that property's units and turning it on returns `409
+                calendar_managed_elsewhere`; bookings and messages keep working. A property Expedia has not answered for yet
+                (`checkedAt: null`) shows its account's state.
      """
 
     property_id: str | Unset = UNSET
@@ -48,6 +56,7 @@ class ExpediaPropertySummary:
     status: None | str | Unset = UNSET
     sync_enabled: bool | Unset = UNSET
     last_synced_at: datetime.datetime | None | Unset = UNSET
+    calendar: ExpediaPropertyCalendarAccess | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -55,6 +64,7 @@ class ExpediaPropertySummary:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.expedia_property_calendar_access import ExpediaPropertyCalendarAccess
         property_id = self.property_id
 
         connection_id = self.connection_id
@@ -105,6 +115,10 @@ class ExpediaPropertySummary:
         else:
             last_synced_at = self.last_synced_at
 
+        calendar: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.calendar, Unset):
+            calendar = self.calendar.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -130,6 +144,8 @@ class ExpediaPropertySummary:
             field_dict["syncEnabled"] = sync_enabled
         if last_synced_at is not UNSET:
             field_dict["lastSyncedAt"] = last_synced_at
+        if calendar is not UNSET:
+            field_dict["calendar"] = calendar
 
         return field_dict
 
@@ -137,6 +153,7 @@ class ExpediaPropertySummary:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.expedia_property_calendar_access import ExpediaPropertyCalendarAccess
         d = dict(src_dict)
         property_id = d.pop("propertyId", UNSET)
 
@@ -224,6 +241,16 @@ class ExpediaPropertySummary:
         last_synced_at = _parse_last_synced_at(d.pop("lastSyncedAt", UNSET))
 
 
+        _calendar = d.pop("calendar", UNSET)
+        calendar: ExpediaPropertyCalendarAccess | Unset
+        if isinstance(_calendar,  Unset):
+            calendar = UNSET
+        else:
+            calendar = ExpediaPropertyCalendarAccess.from_dict(_calendar)
+
+
+
+
         expedia_property_summary = cls(
             property_id=property_id,
             connection_id=connection_id,
@@ -235,6 +262,7 @@ class ExpediaPropertySummary:
             status=status,
             sync_enabled=sync_enabled,
             last_synced_at=last_synced_at,
+            calendar=calendar,
         )
 
 

@@ -9,11 +9,13 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..models.account_calendar_access_changed_payload_provider import AccountCalendarAccessChangedPayloadProvider
+from ..types import UNSET, Unset
 from dateutil.parser import isoparse
 from typing import cast
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.account_calendar_access_changed_payload_properties_item import AccountCalendarAccessChangedPayloadPropertiesItem
   from ..models.vrbo_calendar_access import VrboCalendarAccess
 
 
@@ -31,12 +33,16 @@ class AccountCalendarAccessChangedPayload:
             workspace_id (int):
             provider (AccountCalendarAccessChangedPayloadProvider):
             account_id (None | str): Vrbo's account number (`accounts[].externalAccountId` on `GET /v1/connect/vrbo-login`).
+                Expedia: the account id in the connection handle `expedia:<accountId>`.
             connection_id (int | None): The workspace's Vrbo connection record.
             calendar (VrboCalendarAccess): Whether another tool manages a Vrbo account's calendar. Vrbo reports it per
                 account; Repull asks when the account connects and once a day. While `managedBy` is set, Vrbo refuses price and
                 availability changes from anyone else, so calendar sync is off for every unit of the account and turning it on
                 returns `409 calendar_managed_elsewhere`. Bookings and messages keep working.
             changed_at (datetime.datetime):
+            properties (list[AccountCalendarAccessChangedPayloadPropertiesItem] | Unset): Expedia only: each property whose
+                own state changed, with that state. Expedia reports it per property, so `calendar` is the account's summary
+                (managed while at least one property is) and this says which properties changed. Absent for Vrbo.
      """
 
     workspace_id: int
@@ -45,6 +51,7 @@ class AccountCalendarAccessChangedPayload:
     connection_id: int | None
     calendar: VrboCalendarAccess
     changed_at: datetime.datetime
+    properties: list[AccountCalendarAccessChangedPayloadPropertiesItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -52,6 +59,7 @@ class AccountCalendarAccessChangedPayload:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.account_calendar_access_changed_payload_properties_item import AccountCalendarAccessChangedPayloadPropertiesItem
         from ..models.vrbo_calendar_access import VrboCalendarAccess
         workspace_id = self.workspace_id
 
@@ -67,6 +75,15 @@ class AccountCalendarAccessChangedPayload:
 
         changed_at = self.changed_at.isoformat()
 
+        properties: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.properties, Unset):
+            properties = []
+            for properties_item_data in self.properties:
+                properties_item = properties_item_data.to_dict()
+                properties.append(properties_item)
+
+
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -78,6 +95,8 @@ class AccountCalendarAccessChangedPayload:
             "calendar": calendar,
             "changedAt": changed_at,
         })
+        if properties is not UNSET:
+            field_dict["properties"] = properties
 
         return field_dict
 
@@ -85,6 +104,7 @@ class AccountCalendarAccessChangedPayload:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.account_calendar_access_changed_payload_properties_item import AccountCalendarAccessChangedPayloadPropertiesItem
         from ..models.vrbo_calendar_access import VrboCalendarAccess
         d = dict(src_dict)
         workspace_id = d.pop("workspaceId")
@@ -120,6 +140,18 @@ class AccountCalendarAccessChangedPayload:
 
 
 
+        _properties = d.pop("properties", UNSET)
+        properties: list[AccountCalendarAccessChangedPayloadPropertiesItem] | Unset = UNSET
+        if _properties is not UNSET:
+            properties = []
+            for properties_item_data in _properties:
+                properties_item = AccountCalendarAccessChangedPayloadPropertiesItem.from_dict(properties_item_data)
+
+
+
+                properties.append(properties_item)
+
+
         account_calendar_access_changed_payload = cls(
             workspace_id=workspace_id,
             provider=provider,
@@ -127,6 +159,7 @@ class AccountCalendarAccessChangedPayload:
             connection_id=connection_id,
             calendar=calendar,
             changed_at=changed_at,
+            properties=properties,
         )
 
 

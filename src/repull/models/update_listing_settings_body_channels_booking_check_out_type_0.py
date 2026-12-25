@@ -1,0 +1,59 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
+
+
+
+
+
+
+
+T = TypeVar("T", bound="UpdateListingSettingsBodyChannelsBookingCheckOutType0")
+
+
+
+@_attrs_define
+class UpdateListingSettingsBodyChannelsBookingCheckOutType0:
+    """ Airbnb only: the check-out time, an hour of the day (0-23).
+
+        Attributes:
+            time (int):
+     """
+
+    time: int
+
+
+
+
+
+    def to_dict(self) -> dict[str, Any]:
+        time = self.time
+
+
+        field_dict: dict[str, Any] = {}
+
+        field_dict.update({
+            "time": time,
+        })
+
+        return field_dict
+
+
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
+        time = d.pop("time")
+
+        update_listing_settings_body_channels_booking_check_out_type_0 = cls(
+            time=time,
+        )
+
+        return update_listing_settings_body_channels_booking_check_out_type_0
+

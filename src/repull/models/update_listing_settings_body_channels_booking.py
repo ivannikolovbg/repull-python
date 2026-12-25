@@ -1,0 +1,281 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
+
+from ..types import UNSET, Unset
+from typing import cast
+
+if TYPE_CHECKING:
+  from ..models.update_listing_settings_body_channels_booking_advance_notice_type_0 import UpdateListingSettingsBodyChannelsBookingAdvanceNoticeType0
+  from ..models.update_listing_settings_body_channels_booking_booking_window_type_0 import UpdateListingSettingsBodyChannelsBookingBookingWindowType0
+  from ..models.update_listing_settings_body_channels_booking_check_in_type_0 import UpdateListingSettingsBodyChannelsBookingCheckInType0
+  from ..models.update_listing_settings_body_channels_booking_check_out_type_0 import UpdateListingSettingsBodyChannelsBookingCheckOutType0
+  from ..models.update_listing_settings_body_channels_booking_instant_book_type_0 import UpdateListingSettingsBodyChannelsBookingInstantBookType0
+  from ..models.update_listing_settings_body_channels_booking_preparation_time_type_0 import UpdateListingSettingsBodyChannelsBookingPreparationTimeType0
+
+
+
+
+
+T = TypeVar("T", bound="UpdateListingSettingsBodyChannelsBooking")
+
+
+
+@_attrs_define
+class UpdateListingSettingsBodyChannelsBooking:
+    """ Settings for this channel only. They win over the top-level values for this channel. On Booking.com, `null` for
+    `advanceNotice` or `bookingWindow` removes the Booking.com value, so Booking.com follows the listing again.
+
+        Attributes:
+            advance_notice (None | Unset | UpdateListingSettingsBodyChannelsBookingAdvanceNoticeType0): How much notice a
+                booking needs. Airbnb: its advance notice (0-24, 48, 72 or 168 hours, counted back from 11:59 PM on the check-in
+                day). Booking.com: the minimum advance reservation (0-8640 hours).
+            booking_window (None | Unset | UpdateListingSettingsBodyChannelsBookingBookingWindowType0): How far ahead guests
+                may book. Send `days`, or `unlimited: true` (Airbnb only). Airbnb: 0-1125 days. Booking.com: the maximum advance
+                reservation, 1-360 days.
+            instant_book (None | Unset | UpdateListingSettingsBodyChannelsBookingInstantBookType0): Airbnb only. `true`
+                turns Instant Book on for every guest, `false` makes the listing request-to-book. To limit Instant Book to
+                guests with a good track record, use `PUT /v1/channels/airbnb/listings/{id}/booking-settings`. Every Booking.com
+                booking is instant.
+            preparation_time (None | Unset | UpdateListingSettingsBodyChannelsBookingPreparationTimeType0): Airbnb only:
+                nights blocked between two stays (0, 1 or 2).
+            check_in (None | Unset | UpdateListingSettingsBodyChannelsBookingCheckInType0): Airbnb only: the check-in
+                window, hours of the day (0-23) or `FLEXIBLE`. `start` must be earlier than `end`.
+            check_out (None | Unset | UpdateListingSettingsBodyChannelsBookingCheckOutType0): Airbnb only: the check-out
+                time, an hour of the day (0-23).
+     """
+
+    advance_notice: None | Unset | UpdateListingSettingsBodyChannelsBookingAdvanceNoticeType0 = UNSET
+    booking_window: None | Unset | UpdateListingSettingsBodyChannelsBookingBookingWindowType0 = UNSET
+    instant_book: None | Unset | UpdateListingSettingsBodyChannelsBookingInstantBookType0 = UNSET
+    preparation_time: None | Unset | UpdateListingSettingsBodyChannelsBookingPreparationTimeType0 = UNSET
+    check_in: None | Unset | UpdateListingSettingsBodyChannelsBookingCheckInType0 = UNSET
+    check_out: None | Unset | UpdateListingSettingsBodyChannelsBookingCheckOutType0 = UNSET
+
+
+
+
+
+    def to_dict(self) -> dict[str, Any]:
+        from ..models.update_listing_settings_body_channels_booking_advance_notice_type_0 import UpdateListingSettingsBodyChannelsBookingAdvanceNoticeType0
+        from ..models.update_listing_settings_body_channels_booking_booking_window_type_0 import UpdateListingSettingsBodyChannelsBookingBookingWindowType0
+        from ..models.update_listing_settings_body_channels_booking_check_in_type_0 import UpdateListingSettingsBodyChannelsBookingCheckInType0
+        from ..models.update_listing_settings_body_channels_booking_check_out_type_0 import UpdateListingSettingsBodyChannelsBookingCheckOutType0
+        from ..models.update_listing_settings_body_channels_booking_instant_book_type_0 import UpdateListingSettingsBodyChannelsBookingInstantBookType0
+        from ..models.update_listing_settings_body_channels_booking_preparation_time_type_0 import UpdateListingSettingsBodyChannelsBookingPreparationTimeType0
+        advance_notice: dict[str, Any] | None | Unset
+        if isinstance(self.advance_notice, Unset):
+            advance_notice = UNSET
+        elif isinstance(self.advance_notice, UpdateListingSettingsBodyChannelsBookingAdvanceNoticeType0):
+            advance_notice = self.advance_notice.to_dict()
+        else:
+            advance_notice = self.advance_notice
+
+        booking_window: dict[str, Any] | None | Unset
+        if isinstance(self.booking_window, Unset):
+            booking_window = UNSET
+        elif isinstance(self.booking_window, UpdateListingSettingsBodyChannelsBookingBookingWindowType0):
+            booking_window = self.booking_window.to_dict()
+        else:
+            booking_window = self.booking_window
+
+        instant_book: dict[str, Any] | None | Unset
+        if isinstance(self.instant_book, Unset):
+            instant_book = UNSET
+        elif isinstance(self.instant_book, UpdateListingSettingsBodyChannelsBookingInstantBookType0):
+            instant_book = self.instant_book.to_dict()
+        else:
+            instant_book = self.instant_book
+
+        preparation_time: dict[str, Any] | None | Unset
+        if isinstance(self.preparation_time, Unset):
+            preparation_time = UNSET
+        elif isinstance(self.preparation_time, UpdateListingSettingsBodyChannelsBookingPreparationTimeType0):
+            preparation_time = self.preparation_time.to_dict()
+        else:
+            preparation_time = self.preparation_time
+
+        check_in: dict[str, Any] | None | Unset
+        if isinstance(self.check_in, Unset):
+            check_in = UNSET
+        elif isinstance(self.check_in, UpdateListingSettingsBodyChannelsBookingCheckInType0):
+            check_in = self.check_in.to_dict()
+        else:
+            check_in = self.check_in
+
+        check_out: dict[str, Any] | None | Unset
+        if isinstance(self.check_out, Unset):
+            check_out = UNSET
+        elif isinstance(self.check_out, UpdateListingSettingsBodyChannelsBookingCheckOutType0):
+            check_out = self.check_out.to_dict()
+        else:
+            check_out = self.check_out
+
+
+        field_dict: dict[str, Any] = {}
+
+        field_dict.update({
+        })
+        if advance_notice is not UNSET:
+            field_dict["advanceNotice"] = advance_notice
+        if booking_window is not UNSET:
+            field_dict["bookingWindow"] = booking_window
+        if instant_book is not UNSET:
+            field_dict["instantBook"] = instant_book
+        if preparation_time is not UNSET:
+            field_dict["preparationTime"] = preparation_time
+        if check_in is not UNSET:
+            field_dict["checkIn"] = check_in
+        if check_out is not UNSET:
+            field_dict["checkOut"] = check_out
+
+        return field_dict
+
+
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.update_listing_settings_body_channels_booking_advance_notice_type_0 import UpdateListingSettingsBodyChannelsBookingAdvanceNoticeType0
+        from ..models.update_listing_settings_body_channels_booking_booking_window_type_0 import UpdateListingSettingsBodyChannelsBookingBookingWindowType0
+        from ..models.update_listing_settings_body_channels_booking_check_in_type_0 import UpdateListingSettingsBodyChannelsBookingCheckInType0
+        from ..models.update_listing_settings_body_channels_booking_check_out_type_0 import UpdateListingSettingsBodyChannelsBookingCheckOutType0
+        from ..models.update_listing_settings_body_channels_booking_instant_book_type_0 import UpdateListingSettingsBodyChannelsBookingInstantBookType0
+        from ..models.update_listing_settings_body_channels_booking_preparation_time_type_0 import UpdateListingSettingsBodyChannelsBookingPreparationTimeType0
+        d = dict(src_dict)
+        def _parse_advance_notice(data: object) -> None | Unset | UpdateListingSettingsBodyChannelsBookingAdvanceNoticeType0:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                advance_notice_type_0 = UpdateListingSettingsBodyChannelsBookingAdvanceNoticeType0.from_dict(data)
+
+
+
+                return advance_notice_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UpdateListingSettingsBodyChannelsBookingAdvanceNoticeType0, data)
+
+        advance_notice = _parse_advance_notice(d.pop("advanceNotice", UNSET))
+
+
+        def _parse_booking_window(data: object) -> None | Unset | UpdateListingSettingsBodyChannelsBookingBookingWindowType0:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                booking_window_type_0 = UpdateListingSettingsBodyChannelsBookingBookingWindowType0.from_dict(data)
+
+
+
+                return booking_window_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UpdateListingSettingsBodyChannelsBookingBookingWindowType0, data)
+
+        booking_window = _parse_booking_window(d.pop("bookingWindow", UNSET))
+
+
+        def _parse_instant_book(data: object) -> None | Unset | UpdateListingSettingsBodyChannelsBookingInstantBookType0:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                instant_book_type_0 = UpdateListingSettingsBodyChannelsBookingInstantBookType0.from_dict(data)
+
+
+
+                return instant_book_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UpdateListingSettingsBodyChannelsBookingInstantBookType0, data)
+
+        instant_book = _parse_instant_book(d.pop("instantBook", UNSET))
+
+
+        def _parse_preparation_time(data: object) -> None | Unset | UpdateListingSettingsBodyChannelsBookingPreparationTimeType0:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                preparation_time_type_0 = UpdateListingSettingsBodyChannelsBookingPreparationTimeType0.from_dict(data)
+
+
+
+                return preparation_time_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UpdateListingSettingsBodyChannelsBookingPreparationTimeType0, data)
+
+        preparation_time = _parse_preparation_time(d.pop("preparationTime", UNSET))
+
+
+        def _parse_check_in(data: object) -> None | Unset | UpdateListingSettingsBodyChannelsBookingCheckInType0:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                check_in_type_0 = UpdateListingSettingsBodyChannelsBookingCheckInType0.from_dict(data)
+
+
+
+                return check_in_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UpdateListingSettingsBodyChannelsBookingCheckInType0, data)
+
+        check_in = _parse_check_in(d.pop("checkIn", UNSET))
+
+
+        def _parse_check_out(data: object) -> None | Unset | UpdateListingSettingsBodyChannelsBookingCheckOutType0:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                check_out_type_0 = UpdateListingSettingsBodyChannelsBookingCheckOutType0.from_dict(data)
+
+
+
+                return check_out_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UpdateListingSettingsBodyChannelsBookingCheckOutType0, data)
+
+        check_out = _parse_check_out(d.pop("checkOut", UNSET))
+
+
+        update_listing_settings_body_channels_booking = cls(
+            advance_notice=advance_notice,
+            booking_window=booking_window,
+            instant_book=instant_book,
+            preparation_time=preparation_time,
+            check_in=check_in,
+            check_out=check_out,
+        )
+
+        return update_listing_settings_body_channels_booking
+

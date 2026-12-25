@@ -37,7 +37,8 @@ class ListingContentUpdateRequestPoliciesBookingType0:
                 `maxDays`: at most this many days ahead (1 to 360, Booking.com's limit). A field you leave out keeps its value;
                 `null` in a field clears it; `advanceBooking: null` clears both, so Booking.com follows the listing's Airbnb
                 settings again. Sent by the next `POST /v1/listings/{id}/publish/booking` and kept by every calendar push after
-                it.
+                it. To change it on Booking.com right away without a publish, use `PATCH /v1/listings/{id}/settings` with
+                `channels.booking.advanceNotice` / `bookingWindow`: same stored value, pushed on its own.
             copy_fees (bool | None | Unset): `false` stops copying the listing's fees (cleaning fee, pet fee) to the
                 Booking.com property, for a property whose charges you manage elsewhere. `true` or `null` copies them again on
                 the next Booking.com publish. Same setting as `copy_fees` when the property was created.
