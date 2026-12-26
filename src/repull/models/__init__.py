@@ -1366,6 +1366,8 @@ from .get_reservation_summary_response_200_basis import GetReservationSummaryRes
 from .get_reservation_summary_response_200_group_by_item import GetReservationSummaryResponse200GroupByItem
 from .get_reservation_summary_response_200_groups_item import GetReservationSummaryResponse200GroupsItem
 from .get_reservation_summary_response_200_totals_item import GetReservationSummaryResponse200TotalsItem
+from .get_reservation_virtual_card_response_200 import GetReservationVirtualCardResponse200
+from .get_reservation_virtual_card_response_200_source import GetReservationVirtualCardResponse200Source
 from .get_review_response_200 import GetReviewResponse200
 from .get_sandbox_response_200 import GetSandboxResponse200
 from .get_sandbox_response_200_data import GetSandboxResponse200Data
@@ -5296,6 +5298,8 @@ __all__ = (
     "GetReservationSummaryResponse200GroupByItem",
     "GetReservationSummaryResponse200GroupsItem",
     "GetReservationSummaryResponse200TotalsItem",
+    "GetReservationVirtualCardResponse200",
+    "GetReservationVirtualCardResponse200Source",
     "GetReviewResponse200",
     "GetSandboxResponse200",
     "GetSandboxResponse200Data",

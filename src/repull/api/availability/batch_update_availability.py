@@ -133,7 +133,7 @@ def sync_detailed(
     r""" Update availability across many properties
 
      Applies ONE settings object across up to 500 properties and pushes the result to every connected
-    channel.
+    channel whose sync is on.
 
     Ownership is checked before anything is written: a batch containing a property from another
     workspace is refused as a whole and names the offending ids, rather than being partially applied.
@@ -189,7 +189,7 @@ def sync(
     r""" Update availability across many properties
 
      Applies ONE settings object across up to 500 properties and pushes the result to every connected
-    channel.
+    channel whose sync is on.
 
     Ownership is checked before anything is written: a batch containing a property from another
     workspace is refused as a whole and names the offending ids, rather than being partially applied.
@@ -240,7 +240,7 @@ async def asyncio_detailed(
     r""" Update availability across many properties
 
      Applies ONE settings object across up to 500 properties and pushes the result to every connected
-    channel.
+    channel whose sync is on.
 
     Ownership is checked before anything is written: a batch containing a property from another
     workspace is refused as a whole and names the offending ids, rather than being partially applied.
@@ -296,7 +296,7 @@ async def asyncio(
     r""" Update availability across many properties
 
      Applies ONE settings object across up to 500 properties and pushes the result to every connected
-    channel.
+    channel whose sync is on.
 
     Ownership is checked before anything is written: a batch containing a property from another
     workspace is refused as a whole and names the offending ids, rather than being partially applied.

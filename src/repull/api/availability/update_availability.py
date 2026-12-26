@@ -159,8 +159,9 @@ def sync_detailed(
 ) -> Response[AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error | VrboCalendarJobQueued]:
     r""" Set prices, block or unblock dates
 
-     Writes the calendar for one property AND pushes to every connected channel in the same step. A write
-    that only changed our copy would leave the OTA calendars stale and eventually double-book a guest.
+     Writes the calendar for one property AND pushes to every connected channel whose sync is on, in the
+    same step. A write that only changed our copy would leave the OTA calendars stale and eventually
+    double-book a guest.
 
     The fields apply to every date in `dates`; to give nights different values, send one request per
     group of nights. `closedToArrival` and `closedToDeparture` reach Airbnb, Booking.com and Vrbo.
@@ -247,8 +248,9 @@ def sync(
 ) -> AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error | VrboCalendarJobQueued | None:
     r""" Set prices, block or unblock dates
 
-     Writes the calendar for one property AND pushes to every connected channel in the same step. A write
-    that only changed our copy would leave the OTA calendars stale and eventually double-book a guest.
+     Writes the calendar for one property AND pushes to every connected channel whose sync is on, in the
+    same step. A write that only changed our copy would leave the OTA calendars stale and eventually
+    double-book a guest.
 
     The fields apply to every date in `dates`; to give nights different values, send one request per
     group of nights. `closedToArrival` and `closedToDeparture` reach Airbnb, Booking.com and Vrbo.
@@ -330,8 +332,9 @@ async def asyncio_detailed(
 ) -> Response[AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error | VrboCalendarJobQueued]:
     r""" Set prices, block or unblock dates
 
-     Writes the calendar for one property AND pushes to every connected channel in the same step. A write
-    that only changed our copy would leave the OTA calendars stale and eventually double-book a guest.
+     Writes the calendar for one property AND pushes to every connected channel whose sync is on, in the
+    same step. A write that only changed our copy would leave the OTA calendars stale and eventually
+    double-book a guest.
 
     The fields apply to every date in `dates`; to give nights different values, send one request per
     group of nights. `closedToArrival` and `closedToDeparture` reach Airbnb, Booking.com and Vrbo.
@@ -418,8 +421,9 @@ async def asyncio(
 ) -> AvailabilityWriteResult | RatePlanAvailabilityWriteResult | UpdateAvailabilityAirbnbOnlyAvailabilityWriteResult | Error | VrboCalendarJobQueued | None:
     r""" Set prices, block or unblock dates
 
-     Writes the calendar for one property AND pushes to every connected channel in the same step. A write
-    that only changed our copy would leave the OTA calendars stale and eventually double-book a guest.
+     Writes the calendar for one property AND pushes to every connected channel whose sync is on, in the
+    same step. A write that only changed our copy would leave the OTA calendars stale and eventually
+    double-book a guest.
 
     The fields apply to every date in `dates`; to give nights different values, send one request per
     group of nights. `closedToArrival` and `closedToDeparture` reach Airbnb, Booking.com and Vrbo.

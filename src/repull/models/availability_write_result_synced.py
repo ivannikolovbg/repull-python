@@ -24,16 +24,19 @@ T = TypeVar("T", bound="AvailabilityWriteResultSynced")
 
 @_attrs_define
 class AvailabilityWriteResultSynced:
-    """ Per-channel push outcome. A partial failure is surfaced, not swallowed: "saved locally but the channel rejected it"
-    is precisely the state a caller must know about.
+    """ Per-channel push outcome, always present. The counts cover only the channels the write was sent to. A partial
+    failure is surfaced, not swallowed: "saved locally but the channel rejected it" is precisely the state a caller must
+    know about. A channel with sync off is not listed; `attempted: 0` with an empty `channels` list means the change was
+    saved in Repull but not sent to any channel.
 
         Attributes:
             attempted (int | Unset):
             succeeded (int | Unset):
             failed (int | Unset):
             auth_errors (int | Unset): Channels whose token has expired — these need reconnecting, not retrying.
-            channels (list[AvailabilityWriteResultSyncedChannelsItem] | Unset): One entry per listing per connected channel:
-                which channel took the write and which refused it.
+            channels (list[AvailabilityWriteResultSyncedChannelsItem] | Unset): One entry per listing per channel the write
+                was sent to: which channel took the write and which refused it. A channel whose sync is off is not listed, and
+                neither is an Expedia property whose availability and rates another channel manager holds.
      """
 
     attempted: int | Unset = UNSET

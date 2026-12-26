@@ -29,8 +29,10 @@ class AvailabilityWriteResult:
         Attributes:
             listing_ids (list[str] | Unset):
             dates (int | Unset): How many dates were written.
-            synced (AvailabilityWriteResultSynced | Unset): Per-channel push outcome. A partial failure is surfaced, not
-                swallowed: "saved locally but the channel rejected it" is precisely the state a caller must know about.
+            synced (AvailabilityWriteResultSynced | Unset): Per-channel push outcome, always present. The counts cover only
+                the channels the write was sent to. A partial failure is surfaced, not swallowed: "saved locally but the channel
+                rejected it" is precisely the state a caller must know about. A channel with sync off is not listed; `attempted:
+                0` with an empty `channels` list means the change was saved in Repull but not sent to any channel.
             kept_closed (list[KeptClosedNight] | Unset): Nights this write asked to open but did not apply, because a
                 reservation holds them. Nothing in the write changed those nights; every night not listed was applied as asked.
                 Empty when every night was applied.

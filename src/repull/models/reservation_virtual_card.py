@@ -23,21 +23,28 @@ T = TypeVar("T", bound="ReservationVirtualCard")
 
 @_attrs_define
 class ReservationVirtualCard:
-    """ Summary of the virtual card the channel issued to pay the property. The full card number and security code are never
-    returned. A field is `null` when the channel did not share it — a card can be known to exist while its details are
-    not.
+    """ Summary of the virtual card the channel issued to pay the property. The reservation never carries the full card
+    number or security code: when Repull holds them, `detailsAvailable` is `true` and `GET
+    /v1/reservations/{id}/virtual-card` (`detailsUrl`) returns the full card. A field is `null` when the channel did not
+    share it — a card can be known to exist while its details are not.
 
         Attributes:
             last4 (None | str): Last 4 digits of the card number. Example: 4444.
             brand (None | str): Card brand as the channel reports it. Example: Mastercard.
             activates_on (datetime.date | None): First day the card can be charged (YYYY-MM-DD). Example: 2027-02-12.
             expires_on (datetime.date | None): Last day the card can be charged (YYYY-MM-DD). Example: 2027-02-28.
+            details_available (bool): `true` when the full card (number, expiry, security code) can be read with `GET
+                /v1/reservations/{id}/virtual-card`. Example: True.
+            details_url (None | str): The path that returns the full card, when `detailsAvailable`. `null` otherwise.
+                Example: /v1/reservations/700501/virtual-card.
      """
 
     last4: None | str
     brand: None | str
     activates_on: datetime.date | None
     expires_on: datetime.date | None
+    details_available: bool
+    details_url: None | str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -63,6 +70,11 @@ class ReservationVirtualCard:
         else:
             expires_on = self.expires_on
 
+        details_available = self.details_available
+
+        details_url: None | str
+        details_url = self.details_url
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -71,6 +83,8 @@ class ReservationVirtualCard:
             "brand": brand,
             "activatesOn": activates_on,
             "expiresOn": expires_on,
+            "detailsAvailable": details_available,
+            "detailsUrl": details_url,
         })
 
         return field_dict
@@ -132,11 +146,23 @@ class ReservationVirtualCard:
         expires_on = _parse_expires_on(d.pop("expiresOn"))
 
 
+        details_available = d.pop("detailsAvailable")
+
+        def _parse_details_url(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        details_url = _parse_details_url(d.pop("detailsUrl"))
+
+
         reservation_virtual_card = cls(
             last4=last4,
             brand=brand,
             activates_on=activates_on,
             expires_on=expires_on,
+            details_available=details_available,
+            details_url=details_url,
         )
 
 

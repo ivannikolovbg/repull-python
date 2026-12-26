@@ -33,8 +33,9 @@ class AvailabilityWriteResultSyncedChannelsItem:
             channel (str | Unset): `airbnb`, `booking`, `vrbo`, or another connected channel. Example: booking.
             channel_listing_id (None | str | Unset): The channel's own id for the listing or room.
             status (AvailabilityWriteResultSyncedChannelsItemStatus | Unset): `accepted`: the channel took the write in this
-                request. `queued` (Vrbo): sent within minutes and read back; `GET /v1/listings/{id}/calendar-sync` shows the
-                outcome. `failed`: the channel refused it; see `error`.
+                request. `queued` (Vrbo and Expedia): the change is on its way and is read back or pushed shortly after; for
+                Vrbo, `GET /v1/listings/{id}/calendar-sync` shows the outcome. `failed`: the channel refused the push; see
+                `error`.
             error (None | str | Unset):
             auth_error (bool | Unset): True when the channel's authorization has expired: reconnect, don't retry.
             currency (str | Unset): FX conversion on: the channel's currency the price was sent in. Absent when no
