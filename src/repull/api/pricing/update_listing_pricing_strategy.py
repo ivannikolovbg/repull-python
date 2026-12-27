@@ -51,12 +51,33 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_200
 
+    if response.status_code == 401:
+        response_401 = Error.from_dict(response.json())
+
+
+
+        return response_401
+
     if response.status_code == 403:
         response_403 = Error.from_dict(response.json())
 
 
 
         return response_403
+
+    if response.status_code == 404:
+        response_404 = Error.from_dict(response.json())
+
+
+
+        return response_404
+
+    if response.status_code == 422:
+        response_422 = Error.from_dict(response.json())
+
+
+
+        return response_422
 
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
@@ -82,8 +103,11 @@ def sync_detailed(
 ) -> Response[Error | UpdateListingPricingStrategyResponse200]:
     """ Update pricing strategy
 
-     Upserts the strategy on `(listing_id, customer_id)` — repeated PUTs are idempotent. Send only the
-    fields you want to change; omitted fields take server-side defaults.
+     Saves the strategy for this listing — repeated PUTs are idempotent. Send only the fields you want to
+    change; fields you leave out keep their saved value (or the default, on the first save). Returns
+    `422 invalid_params` when a value is outside the schema (for example a `mode` other than `recommend`
+    or `auto`), and nothing is saved. Returns `404 not_found` when the listing does not exist or is not
+    yours.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything
@@ -124,8 +148,11 @@ def sync(
 ) -> Error | UpdateListingPricingStrategyResponse200 | None:
     """ Update pricing strategy
 
-     Upserts the strategy on `(listing_id, customer_id)` — repeated PUTs are idempotent. Send only the
-    fields you want to change; omitted fields take server-side defaults.
+     Saves the strategy for this listing — repeated PUTs are idempotent. Send only the fields you want to
+    change; fields you leave out keep their saved value (or the default, on the first save). Returns
+    `422 invalid_params` when a value is outside the schema (for example a `mode` other than `recommend`
+    or `auto`), and nothing is saved. Returns `404 not_found` when the listing does not exist or is not
+    yours.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything
@@ -161,8 +188,11 @@ async def asyncio_detailed(
 ) -> Response[Error | UpdateListingPricingStrategyResponse200]:
     """ Update pricing strategy
 
-     Upserts the strategy on `(listing_id, customer_id)` — repeated PUTs are idempotent. Send only the
-    fields you want to change; omitted fields take server-side defaults.
+     Saves the strategy for this listing — repeated PUTs are idempotent. Send only the fields you want to
+    change; fields you leave out keep their saved value (or the default, on the first save). Returns
+    `422 invalid_params` when a value is outside the schema (for example a `mode` other than `recommend`
+    or `auto`), and nothing is saved. Returns `404 not_found` when the listing does not exist or is not
+    yours.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything
@@ -203,8 +233,11 @@ async def asyncio(
 ) -> Error | UpdateListingPricingStrategyResponse200 | None:
     """ Update pricing strategy
 
-     Upserts the strategy on `(listing_id, customer_id)` — repeated PUTs are idempotent. Send only the
-    fields you want to change; omitted fields take server-side defaults.
+     Saves the strategy for this listing — repeated PUTs are idempotent. Send only the fields you want to
+    change; fields you leave out keep their saved value (or the default, on the first save). Returns
+    `422 invalid_params` when a value is outside the schema (for example a `mode` other than `recommend`
+    or `auto`), and nothing is saved. Returns `404 not_found` when the listing does not exist or is not
+    yours.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything

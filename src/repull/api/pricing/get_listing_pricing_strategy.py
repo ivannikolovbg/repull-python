@@ -56,6 +56,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_403
 
+    if response.status_code == 404:
+        response_404 = Error.from_dict(response.json())
+
+
+
+        return response_404
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -80,7 +87,9 @@ def sync_detailed(
     """ Get pricing strategy
 
      Returns the strategy that constrains how the Atlas pricing model behaves for this listing. If no
-    strategy row exists yet, returns sane defaults flagged with `isDefault: true`.
+    strategy is saved yet, returns `200` with the defaults flagged `isDefault: true` — a listing without
+    a strategy is never a 404. Returns `404 not_found` only when the listing does not exist or is not
+    yours.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything
@@ -118,7 +127,9 @@ def sync(
     """ Get pricing strategy
 
      Returns the strategy that constrains how the Atlas pricing model behaves for this listing. If no
-    strategy row exists yet, returns sane defaults flagged with `isDefault: true`.
+    strategy is saved yet, returns `200` with the defaults flagged `isDefault: true` — a listing without
+    a strategy is never a 404. Returns `404 not_found` only when the listing does not exist or is not
+    yours.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything
@@ -151,7 +162,9 @@ async def asyncio_detailed(
     """ Get pricing strategy
 
      Returns the strategy that constrains how the Atlas pricing model behaves for this listing. If no
-    strategy row exists yet, returns sane defaults flagged with `isDefault: true`.
+    strategy is saved yet, returns `200` with the defaults flagged `isDefault: true` — a listing without
+    a strategy is never a 404. Returns `404 not_found` only when the listing does not exist or is not
+    yours.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything
@@ -189,7 +202,9 @@ async def asyncio(
     """ Get pricing strategy
 
      Returns the strategy that constrains how the Atlas pricing model behaves for this listing. If no
-    strategy row exists yet, returns sane defaults flagged with `isDefault: true`.
+    strategy is saved yet, returns `200` with the defaults flagged `isDefault: true` — a listing without
+    a strategy is never a 404. Returns `404 not_found` only when the listing does not exist or is not
+    yours.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything
