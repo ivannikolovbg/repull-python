@@ -33,15 +33,19 @@ class AvailabilityWriteResultSynced:
             attempted (int | Unset):
             succeeded (int | Unset):
             failed (int | Unset):
+            skipped (int | Unset): Connected PMSs the write was not sent to (listed in `channels` with `status: "skipped"`
+                and the reason).
             auth_errors (int | Unset): Channels whose token has expired — these need reconnecting, not retrying.
             channels (list[AvailabilityWriteResultSyncedChannelsItem] | Unset): One entry per listing per channel the write
-                was sent to: which channel took the write and which refused it. A channel whose sync is off is not listed, and
-                neither is an Expedia property whose availability and rates another channel manager holds.
+                was sent to: which channel took the write and which refused it — plus each connected PMS the write was not sent
+                to, as `skipped` with the reason. A channel whose sync is off is not listed, and neither is an Expedia property
+                whose availability and rates another channel manager holds.
      """
 
     attempted: int | Unset = UNSET
     succeeded: int | Unset = UNSET
     failed: int | Unset = UNSET
+    skipped: int | Unset = UNSET
     auth_errors: int | Unset = UNSET
     channels: list[AvailabilityWriteResultSyncedChannelsItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -57,6 +61,8 @@ class AvailabilityWriteResultSynced:
         succeeded = self.succeeded
 
         failed = self.failed
+
+        skipped = self.skipped
 
         auth_errors = self.auth_errors
 
@@ -80,6 +86,8 @@ class AvailabilityWriteResultSynced:
             field_dict["succeeded"] = succeeded
         if failed is not UNSET:
             field_dict["failed"] = failed
+        if skipped is not UNSET:
+            field_dict["skipped"] = skipped
         if auth_errors is not UNSET:
             field_dict["authErrors"] = auth_errors
         if channels is not UNSET:
@@ -99,6 +107,8 @@ class AvailabilityWriteResultSynced:
 
         failed = d.pop("failed", UNSET)
 
+        skipped = d.pop("skipped", UNSET)
+
         auth_errors = d.pop("authErrors", UNSET)
 
         _channels = d.pop("channels", UNSET)
@@ -117,6 +127,7 @@ class AvailabilityWriteResultSynced:
             attempted=attempted,
             succeeded=succeeded,
             failed=failed,
+            skipped=skipped,
             auth_errors=auth_errors,
             channels=channels,
         )

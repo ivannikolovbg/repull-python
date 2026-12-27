@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.availability_write_result_synced_channels_item_skip_reason import AvailabilityWriteResultSyncedChannelsItemSkipReason
 from ..models.availability_write_result_synced_channels_item_status import AvailabilityWriteResultSyncedChannelsItemStatus
 from ..types import UNSET, Unset
 from dateutil.parser import isoparse
@@ -35,9 +36,14 @@ class AvailabilityWriteResultSyncedChannelsItem:
             status (AvailabilityWriteResultSyncedChannelsItemStatus | Unset): `accepted`: the channel took the write in this
                 request. `queued` (Vrbo and Expedia): the change is on its way and is read back or pushed shortly after; for
                 Vrbo, `GET /v1/listings/{id}/calendar-sync` shows the outcome. `failed`: the channel refused the push; see
-                `error`.
+                `error`. `skipped`: a connected PMS (Guesty, Hostaway, …) the write was not sent to; `skipReason` and `error`
+                say why. Not counted in `attempted` or `failed`.
             error (None | str | Unset):
             auth_error (bool | Unset): True when the channel's authorization has expired: reconnect, don't retry.
+            skip_reason (AvailabilityWriteResultSyncedChannelsItemSkipReason | Unset): `skipped` only.
+                `pms_write_policy_off`: the PMS connection's calendar write policy is off for what the write set (turn it on
+                with `PATCH /v1/connect/{provider}/write-policy`). `pms_calendar_write_unsupported`: the PMS's API takes no
+                calendar changes. `pms_link_inactive`: the listing is inactive (archived or unlisted) in the PMS.
             currency (str | Unset): FX conversion on: the channel's currency the price was sent in. Absent when no
                 conversion happened. Example: EUR.
             source_currency (str | Unset): FX conversion on: the listing's currency the price was set in. Example: USD.
@@ -56,6 +62,7 @@ class AvailabilityWriteResultSyncedChannelsItem:
     status: AvailabilityWriteResultSyncedChannelsItemStatus | Unset = UNSET
     error: None | str | Unset = UNSET
     auth_error: bool | Unset = UNSET
+    skip_reason: AvailabilityWriteResultSyncedChannelsItemSkipReason | Unset = UNSET
     currency: str | Unset = UNSET
     source_currency: str | Unset = UNSET
     fx_rate: float | Unset = UNSET
@@ -93,6 +100,11 @@ class AvailabilityWriteResultSyncedChannelsItem:
 
         auth_error = self.auth_error
 
+        skip_reason: str | Unset = UNSET
+        if not isinstance(self.skip_reason, Unset):
+            skip_reason = self.skip_reason.value
+
+
         currency = self.currency
 
         source_currency = self.source_currency
@@ -126,6 +138,8 @@ class AvailabilityWriteResultSyncedChannelsItem:
             field_dict["error"] = error
         if auth_error is not UNSET:
             field_dict["authError"] = auth_error
+        if skip_reason is not UNSET:
+            field_dict["skipReason"] = skip_reason
         if currency is not UNSET:
             field_dict["currency"] = currency
         if source_currency is not UNSET:
@@ -183,6 +197,16 @@ class AvailabilityWriteResultSyncedChannelsItem:
 
         auth_error = d.pop("authError", UNSET)
 
+        _skip_reason = d.pop("skipReason", UNSET)
+        skip_reason: AvailabilityWriteResultSyncedChannelsItemSkipReason | Unset
+        if isinstance(_skip_reason,  Unset):
+            skip_reason = UNSET
+        else:
+            skip_reason = AvailabilityWriteResultSyncedChannelsItemSkipReason(_skip_reason)
+
+
+
+
         currency = d.pop("currency", UNSET)
 
         source_currency = d.pop("sourceCurrency", UNSET)
@@ -218,6 +242,7 @@ class AvailabilityWriteResultSyncedChannelsItem:
             status=status,
             error=error,
             auth_error=auth_error,
+            skip_reason=skip_reason,
             currency=currency,
             source_currency=source_currency,
             fx_rate=fx_rate,

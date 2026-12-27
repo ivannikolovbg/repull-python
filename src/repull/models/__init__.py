@@ -322,6 +322,7 @@ from .availability_write_result_synced import AvailabilityWriteResultSynced
 from .availability_write_result_synced_channels_item import AvailabilityWriteResultSyncedChannelsItem
 from .availability_write_result_synced_channels_item_price_refused import AvailabilityWriteResultSyncedChannelsItemPriceRefused
 from .availability_write_result_synced_channels_item_price_refused_code import AvailabilityWriteResultSyncedChannelsItemPriceRefusedCode
+from .availability_write_result_synced_channels_item_skip_reason import AvailabilityWriteResultSyncedChannelsItemSkipReason
 from .availability_write_result_synced_channels_item_status import AvailabilityWriteResultSyncedChannelsItemStatus
 from .availability_write_settings import AvailabilityWriteSettings
 from .billing_notice import BillingNotice
@@ -4254,6 +4255,7 @@ __all__ = (
     "AvailabilityWriteResultSyncedChannelsItem",
     "AvailabilityWriteResultSyncedChannelsItemPriceRefused",
     "AvailabilityWriteResultSyncedChannelsItemPriceRefusedCode",
+    "AvailabilityWriteResultSyncedChannelsItemSkipReason",
     "AvailabilityWriteResultSyncedChannelsItemStatus",
     "AvailabilityWriteSettings",
     "BillingNotice",

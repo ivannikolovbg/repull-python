@@ -42,9 +42,13 @@ class GetListingCalendarSyncResponse200ChannelsItem:
             last_sync_at (datetime.datetime | None): When a push last wrote to this listing's calendar.
             nights_with_problems (int):
             problems (list[GetListingCalendarSyncResponse200ChannelsItemProblemsItem]):
-            off_reason (GetListingCalendarSyncResponse200ChannelsItemOffReason | Unset): Vrbo only, when Repull turned
-                calendar sync off: Vrbo says another tool (such as a PMS) manages the account's calendar. Absent when the host
-                turned it off.
+            off_reason (GetListingCalendarSyncResponse200ChannelsItemOffReason | Unset): Why the channel is `off` when the
+                host did not switch it off. `calendar_managed_elsewhere` (Vrbo): Vrbo says another tool (such as a PMS) manages
+                the account's calendar. For a connected PMS (Guesty, Hostaway, …), Repull sends it no calendar changes:
+                `pms_write_policy_off` — every calendar switch of the connection's write policy is off (turn them on with `PATCH
+                /v1/connect/{provider}/write-policy`); `pms_calendar_write_unsupported` — the PMS's API takes no calendar
+                changes; `pms_link_inactive` — the listing is inactive (archived or unlisted) in the PMS. Absent when the host
+                turned sync off.
             docs_url (str | Unset): Explains `offReason` and how to turn calendar sync back on.
             queue (GetListingCalendarSyncResponse200ChannelsItemQueue | Unset): VRBO only — the paced push queue.
      """
