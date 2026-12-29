@@ -113,8 +113,22 @@ def sync_detailed(
      Push pricing changes to Airbnb. The `type` discriminator selects the sub-resource (model, standard
     settings, LOS, rate-plan, fees, currency, rule, or per-date `calendar`). `type: \"calendar\"`
     carries the full per-date restriction set — nightly price, min/max nights, closed-to-arrival,
-    closed-to-departure, and stop-sell (`availability: \"unavailable\"`). For settings sub-resources the
-    full object is replaced — GET first, mutate locally, then PUT the whole object.
+    closed-to-departure, and stop-sell (`availability: \"unavailable\"`).
+
+    **`type: \"standard\"` changes only the fields you send.**
+    `{\"type\":\"standard\",\"settings\":{\"guests_included\":2,\"price_per_extra_person\":10}}` sets
+    those two and leaves every other setting as Airbnb holds it; there is no need to GET first. Airbnb's
+    snake_case names and the camelCase names GET returns are both accepted, read-only fields
+    (`host_fee_percent`, `guest_fee_percent`, `airbnb_collected_taxes`, ids, timestamps) are dropped,
+    and a field equal to what GET returns is not re-sent. Lists inside it are sent whole:
+    `default_pricing_rules` (early-bird `BOOKED_BEYOND_AT_LEAST_X_DAYS`, last-minute
+    `BOOKED_WITHIN_AT_MOST_X_DAYS`, length of stay `STAYED_AT_LEAST_X_DAYS` with `threshold_one` 7 for
+    weekly and 28 for monthly) and `pass_through_taxes` are what Airbnb keeps, so to change or delete
+    one rule send the list with it changed or left out, and `[]` removes them all. The answer is
+    Airbnb's, `{}` with 200 (`{\"updated\":false,\"unchanged\":true}` when nothing differed and nothing
+    was sent); to see what Airbnb kept, `POST /v1/listings/{id}/pull/airbnb` and GET again. `type:
+    \"fees\"` with `fees` merges by fee type (see the `fees` field); `type: \"rate-plan\"` replaces the
+    whole rate-plan settings object.
 
     `{id}` is the **Repull listing id** (from `GET /v1/properties` or `GET
     /v1/channels/airbnb/listings`), not the Airbnb listing id — Repull translates it before calling
@@ -187,8 +201,22 @@ def sync(
      Push pricing changes to Airbnb. The `type` discriminator selects the sub-resource (model, standard
     settings, LOS, rate-plan, fees, currency, rule, or per-date `calendar`). `type: \"calendar\"`
     carries the full per-date restriction set — nightly price, min/max nights, closed-to-arrival,
-    closed-to-departure, and stop-sell (`availability: \"unavailable\"`). For settings sub-resources the
-    full object is replaced — GET first, mutate locally, then PUT the whole object.
+    closed-to-departure, and stop-sell (`availability: \"unavailable\"`).
+
+    **`type: \"standard\"` changes only the fields you send.**
+    `{\"type\":\"standard\",\"settings\":{\"guests_included\":2,\"price_per_extra_person\":10}}` sets
+    those two and leaves every other setting as Airbnb holds it; there is no need to GET first. Airbnb's
+    snake_case names and the camelCase names GET returns are both accepted, read-only fields
+    (`host_fee_percent`, `guest_fee_percent`, `airbnb_collected_taxes`, ids, timestamps) are dropped,
+    and a field equal to what GET returns is not re-sent. Lists inside it are sent whole:
+    `default_pricing_rules` (early-bird `BOOKED_BEYOND_AT_LEAST_X_DAYS`, last-minute
+    `BOOKED_WITHIN_AT_MOST_X_DAYS`, length of stay `STAYED_AT_LEAST_X_DAYS` with `threshold_one` 7 for
+    weekly and 28 for monthly) and `pass_through_taxes` are what Airbnb keeps, so to change or delete
+    one rule send the list with it changed or left out, and `[]` removes them all. The answer is
+    Airbnb's, `{}` with 200 (`{\"updated\":false,\"unchanged\":true}` when nothing differed and nothing
+    was sent); to see what Airbnb kept, `POST /v1/listings/{id}/pull/airbnb` and GET again. `type:
+    \"fees\"` with `fees` merges by fee type (see the `fees` field); `type: \"rate-plan\"` replaces the
+    whole rate-plan settings object.
 
     `{id}` is the **Repull listing id** (from `GET /v1/properties` or `GET
     /v1/channels/airbnb/listings`), not the Airbnb listing id — Repull translates it before calling
@@ -256,8 +284,22 @@ async def asyncio_detailed(
      Push pricing changes to Airbnb. The `type` discriminator selects the sub-resource (model, standard
     settings, LOS, rate-plan, fees, currency, rule, or per-date `calendar`). `type: \"calendar\"`
     carries the full per-date restriction set — nightly price, min/max nights, closed-to-arrival,
-    closed-to-departure, and stop-sell (`availability: \"unavailable\"`). For settings sub-resources the
-    full object is replaced — GET first, mutate locally, then PUT the whole object.
+    closed-to-departure, and stop-sell (`availability: \"unavailable\"`).
+
+    **`type: \"standard\"` changes only the fields you send.**
+    `{\"type\":\"standard\",\"settings\":{\"guests_included\":2,\"price_per_extra_person\":10}}` sets
+    those two and leaves every other setting as Airbnb holds it; there is no need to GET first. Airbnb's
+    snake_case names and the camelCase names GET returns are both accepted, read-only fields
+    (`host_fee_percent`, `guest_fee_percent`, `airbnb_collected_taxes`, ids, timestamps) are dropped,
+    and a field equal to what GET returns is not re-sent. Lists inside it are sent whole:
+    `default_pricing_rules` (early-bird `BOOKED_BEYOND_AT_LEAST_X_DAYS`, last-minute
+    `BOOKED_WITHIN_AT_MOST_X_DAYS`, length of stay `STAYED_AT_LEAST_X_DAYS` with `threshold_one` 7 for
+    weekly and 28 for monthly) and `pass_through_taxes` are what Airbnb keeps, so to change or delete
+    one rule send the list with it changed or left out, and `[]` removes them all. The answer is
+    Airbnb's, `{}` with 200 (`{\"updated\":false,\"unchanged\":true}` when nothing differed and nothing
+    was sent); to see what Airbnb kept, `POST /v1/listings/{id}/pull/airbnb` and GET again. `type:
+    \"fees\"` with `fees` merges by fee type (see the `fees` field); `type: \"rate-plan\"` replaces the
+    whole rate-plan settings object.
 
     `{id}` is the **Repull listing id** (from `GET /v1/properties` or `GET
     /v1/channels/airbnb/listings`), not the Airbnb listing id — Repull translates it before calling
@@ -330,8 +372,22 @@ async def asyncio(
      Push pricing changes to Airbnb. The `type` discriminator selects the sub-resource (model, standard
     settings, LOS, rate-plan, fees, currency, rule, or per-date `calendar`). `type: \"calendar\"`
     carries the full per-date restriction set — nightly price, min/max nights, closed-to-arrival,
-    closed-to-departure, and stop-sell (`availability: \"unavailable\"`). For settings sub-resources the
-    full object is replaced — GET first, mutate locally, then PUT the whole object.
+    closed-to-departure, and stop-sell (`availability: \"unavailable\"`).
+
+    **`type: \"standard\"` changes only the fields you send.**
+    `{\"type\":\"standard\",\"settings\":{\"guests_included\":2,\"price_per_extra_person\":10}}` sets
+    those two and leaves every other setting as Airbnb holds it; there is no need to GET first. Airbnb's
+    snake_case names and the camelCase names GET returns are both accepted, read-only fields
+    (`host_fee_percent`, `guest_fee_percent`, `airbnb_collected_taxes`, ids, timestamps) are dropped,
+    and a field equal to what GET returns is not re-sent. Lists inside it are sent whole:
+    `default_pricing_rules` (early-bird `BOOKED_BEYOND_AT_LEAST_X_DAYS`, last-minute
+    `BOOKED_WITHIN_AT_MOST_X_DAYS`, length of stay `STAYED_AT_LEAST_X_DAYS` with `threshold_one` 7 for
+    weekly and 28 for monthly) and `pass_through_taxes` are what Airbnb keeps, so to change or delete
+    one rule send the list with it changed or left out, and `[]` removes them all. The answer is
+    Airbnb's, `{}` with 200 (`{\"updated\":false,\"unchanged\":true}` when nothing differed and nothing
+    was sent); to see what Airbnb kept, `POST /v1/listings/{id}/pull/airbnb` and GET again. `type:
+    \"fees\"` with `fees` merges by fee type (see the `fees` field); `type: \"rate-plan\"` replaces the
+    whole rate-plan settings object.
 
     `{id}` is the **Repull listing id** (from `GET /v1/properties` or `GET
     /v1/channels/airbnb/listings`), not the Airbnb listing id — Repull translates it before calling

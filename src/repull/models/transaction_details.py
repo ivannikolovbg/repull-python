@@ -26,8 +26,8 @@ T = TypeVar("T", bound="TransactionDetails")
 
 @_attrs_define
 class TransactionDetails:
-    """ The channel's own fields for this row: exactly one block is set — the row's `platform` — and the others are `null`.
-    Always present.
+    """ The channel's own fields for this row: at most one block is set — the row's `platform` — and the others are `null`.
+    A row with no channel fields of its own (some Expedia rows) has all four `null`. Always present.
 
         Attributes:
             airbnb (None | TransactionDetailsAirbnbType0): Airbnb settlement-ledger fields (as `GET

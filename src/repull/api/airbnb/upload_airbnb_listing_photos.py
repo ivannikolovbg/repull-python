@@ -10,6 +10,7 @@ from ... import errors
 
 from ...models.error import Error
 from ...models.upload_airbnb_listing_photos_body import UploadAirbnbListingPhotosBody
+from ...models.upload_airbnb_listing_photos_response_201_item import UploadAirbnbListingPhotosResponse201Item
 from typing import cast
 
 
@@ -42,9 +43,17 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | Error | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | list[UploadAirbnbListingPhotosResponse201Item] | None:
     if response.status_code == 201:
-        response_201 = cast(Any, None)
+        response_201 = []
+        _response_201 = response.json()
+        for response_201_item_data in (_response_201):
+            response_201_item = UploadAirbnbListingPhotosResponse201Item.from_dict(response_201_item_data)
+
+
+
+            response_201.append(response_201_item)
+
         return response_201
 
     if response.status_code == 401:
@@ -88,7 +97,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | Error]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | list[UploadAirbnbListingPhotosResponse201Item]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -103,7 +112,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: UploadAirbnbListingPhotosBody,
 
-) -> Response[Any | Error]:
+) -> Response[Error | list[UploadAirbnbListingPhotosResponse201Item]]:
     """ Upload photos to Airbnb
 
      Upload one or more photos to an Airbnb listing.
@@ -112,9 +121,15 @@ def sync_detailed(
     stripped, and the decoded image must be under 25 MB. (This operation previously documented public
     image urls that Airbnb would fetch. It never did: a url arrived at Airbnb as a ~60-byte image.)
 
-    Airbnb assigns the photo id and CDN urls, so the newly uploaded photos appear in `GET /photos` after
-    the next sync. Caption, order and room assignment can be set straight away with `PATCH /photos`,
-    `PUT /photos/order` and `PUT /photos/cover`.
+    The answer is `201` with one entry per uploaded photo, in the order sent, each carrying the new
+    photo's `id` — the `photo_id` that `PATCH /photos`, `PUT /photos/order`, `PUT /photos/cover` and
+    `DELETE /photos` take, and the `photoAirbnbId` that `GET /photos` shows. `room_id` (`roomId` from
+    `GET /rooms`) files the photo under that room on upload; the answer shows it as `roomId`. `existing:
+    true` means Airbnb already had this exact image on the listing, so no copy was made and `id` is that
+    photo's. When a requested `sort_order` could not be set, the photo is still uploaded and its entry
+    carries `sortOrderError` with Airbnb's reason. The uploaded photos appear in `GET /photos` after the
+    next sync; caption, order and room can be changed straight away with `PATCH /photos`, `PUT
+    /photos/order` and `PUT /photos/cover` using the returned `id`.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything
@@ -129,7 +144,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | Error]
+        Response[Error | list[UploadAirbnbListingPhotosResponse201Item]]
      """
 
 
@@ -151,7 +166,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: UploadAirbnbListingPhotosBody,
 
-) -> Any | Error | None:
+) -> Error | list[UploadAirbnbListingPhotosResponse201Item] | None:
     """ Upload photos to Airbnb
 
      Upload one or more photos to an Airbnb listing.
@@ -160,9 +175,15 @@ def sync(
     stripped, and the decoded image must be under 25 MB. (This operation previously documented public
     image urls that Airbnb would fetch. It never did: a url arrived at Airbnb as a ~60-byte image.)
 
-    Airbnb assigns the photo id and CDN urls, so the newly uploaded photos appear in `GET /photos` after
-    the next sync. Caption, order and room assignment can be set straight away with `PATCH /photos`,
-    `PUT /photos/order` and `PUT /photos/cover`.
+    The answer is `201` with one entry per uploaded photo, in the order sent, each carrying the new
+    photo's `id` — the `photo_id` that `PATCH /photos`, `PUT /photos/order`, `PUT /photos/cover` and
+    `DELETE /photos` take, and the `photoAirbnbId` that `GET /photos` shows. `room_id` (`roomId` from
+    `GET /rooms`) files the photo under that room on upload; the answer shows it as `roomId`. `existing:
+    true` means Airbnb already had this exact image on the listing, so no copy was made and `id` is that
+    photo's. When a requested `sort_order` could not be set, the photo is still uploaded and its entry
+    carries `sortOrderError` with Airbnb's reason. The uploaded photos appear in `GET /photos` after the
+    next sync; caption, order and room can be changed straight away with `PATCH /photos`, `PUT
+    /photos/order` and `PUT /photos/cover` using the returned `id`.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything
@@ -177,7 +198,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | Error
+        Error | list[UploadAirbnbListingPhotosResponse201Item]
      """
 
 
@@ -194,7 +215,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: UploadAirbnbListingPhotosBody,
 
-) -> Response[Any | Error]:
+) -> Response[Error | list[UploadAirbnbListingPhotosResponse201Item]]:
     """ Upload photos to Airbnb
 
      Upload one or more photos to an Airbnb listing.
@@ -203,9 +224,15 @@ async def asyncio_detailed(
     stripped, and the decoded image must be under 25 MB. (This operation previously documented public
     image urls that Airbnb would fetch. It never did: a url arrived at Airbnb as a ~60-byte image.)
 
-    Airbnb assigns the photo id and CDN urls, so the newly uploaded photos appear in `GET /photos` after
-    the next sync. Caption, order and room assignment can be set straight away with `PATCH /photos`,
-    `PUT /photos/order` and `PUT /photos/cover`.
+    The answer is `201` with one entry per uploaded photo, in the order sent, each carrying the new
+    photo's `id` — the `photo_id` that `PATCH /photos`, `PUT /photos/order`, `PUT /photos/cover` and
+    `DELETE /photos` take, and the `photoAirbnbId` that `GET /photos` shows. `room_id` (`roomId` from
+    `GET /rooms`) files the photo under that room on upload; the answer shows it as `roomId`. `existing:
+    true` means Airbnb already had this exact image on the listing, so no copy was made and `id` is that
+    photo's. When a requested `sort_order` could not be set, the photo is still uploaded and its entry
+    carries `sortOrderError` with Airbnb's reason. The uploaded photos appear in `GET /photos` after the
+    next sync; caption, order and room can be changed straight away with `PATCH /photos`, `PUT
+    /photos/order` and `PUT /photos/cover` using the returned `id`.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything
@@ -220,7 +247,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | Error]
+        Response[Error | list[UploadAirbnbListingPhotosResponse201Item]]
      """
 
 
@@ -242,7 +269,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: UploadAirbnbListingPhotosBody,
 
-) -> Any | Error | None:
+) -> Error | list[UploadAirbnbListingPhotosResponse201Item] | None:
     """ Upload photos to Airbnb
 
      Upload one or more photos to an Airbnb listing.
@@ -251,9 +278,15 @@ async def asyncio(
     stripped, and the decoded image must be under 25 MB. (This operation previously documented public
     image urls that Airbnb would fetch. It never did: a url arrived at Airbnb as a ~60-byte image.)
 
-    Airbnb assigns the photo id and CDN urls, so the newly uploaded photos appear in `GET /photos` after
-    the next sync. Caption, order and room assignment can be set straight away with `PATCH /photos`,
-    `PUT /photos/order` and `PUT /photos/cover`.
+    The answer is `201` with one entry per uploaded photo, in the order sent, each carrying the new
+    photo's `id` — the `photo_id` that `PATCH /photos`, `PUT /photos/order`, `PUT /photos/cover` and
+    `DELETE /photos` take, and the `photoAirbnbId` that `GET /photos` shows. `room_id` (`roomId` from
+    `GET /rooms`) files the photo under that room on upload; the answer shows it as `roomId`. `existing:
+    true` means Airbnb already had this exact image on the listing, so no copy was made and `id` is that
+    photo's. When a requested `sort_order` could not be set, the photo is still uploaded and its entry
+    carries `sortOrderError` with Airbnb's reason. The uploaded photos appear in `GET /photos` after the
+    next sync; caption, order and room can be changed straight away with `PATCH /photos`, `PUT
+    /photos/order` and `PUT /photos/cover` using the returned `id`.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything
@@ -268,7 +301,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | Error
+        Error | list[UploadAirbnbListingPhotosResponse201Item]
      """
 
 

@@ -3851,6 +3851,7 @@ from .upload_airbnb_listing_photos_body import UploadAirbnbListingPhotosBody
 from .upload_airbnb_listing_photos_body_photos_item import UploadAirbnbListingPhotosBodyPhotosItem
 from .upload_airbnb_listing_photos_body_photos_item_category import UploadAirbnbListingPhotosBodyPhotosItemCategory
 from .upload_airbnb_listing_photos_body_photos_item_metadata import UploadAirbnbListingPhotosBodyPhotosItemMetadata
+from .upload_airbnb_listing_photos_response_201_item import UploadAirbnbListingPhotosResponse201Item
 from .upload_booking_host_photo_body import UploadBookingHostPhotoBody
 from .usage_quota_warning_event import UsageQuotaWarningEvent
 from .usage_quota_warning_event_event import UsageQuotaWarningEventEvent
@@ -7784,6 +7785,7 @@ __all__ = (
     "UploadAirbnbListingPhotosBodyPhotosItem",
     "UploadAirbnbListingPhotosBodyPhotosItemCategory",
     "UploadAirbnbListingPhotosBodyPhotosItemMetadata",
+    "UploadAirbnbListingPhotosResponse201Item",
     "UploadBookingHostPhotoBody",
     "UsageQuotaWarningEvent",
     "UsageQuotaWarningEventEvent",

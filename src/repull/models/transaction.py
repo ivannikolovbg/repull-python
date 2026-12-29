@@ -57,8 +57,10 @@ class Transaction:
             amount (float | None | Unset): Net amount; for a payout, what the host received. Example: 18597.12.
             gross_amount (float | None | Unset): Guest-paid gross (payouts). Example: 22272.
             confirmation_code (None | str | Unset):  Example: 5463377687.
-            reservation_id (int | None | Unset):
-            listing_id (int | None | Unset):
+            reservation_id (None | str | Unset): The Repull reservation id, when the reservation is in the workspace. A
+                string, like every id in API responses. Example: 900123.
+            listing_id (None | str | Unset): The Repull listing id. A string, like every id in API responses. The channel's
+                own listing id is in `details` (e.g. `details.airbnb.airbnbListingId`). Example: 4118.
             on_inactive_listing (bool | Unset): Deprecated: always `false`. Rows on listings inactive in Repull (not billed)
                 are never served, so no row is on one. Activate the listings to see their rows.
             collapsed_line_count (int | None | Unset): Deprecated: always `null`. Rows on inactive listings are no longer
@@ -67,8 +69,9 @@ class Transaction:
             account (None | RecordAccountType0 | Unset): The connected account this row belongs to — the same block as on
                 reservations and webhooks (Airbnb: the host; Booking.com: the hotel's account; Vrbo: the sign-in; Expedia: the
                 Partner Central login, `hotelId` the property). Filter on it with `?account=`. Null when it cannot be resolved.
-            details (TransactionDetails | Unset): The channel's own fields for this row: exactly one block is set — the
-                row's `platform` — and the others are `null`. Always present.
+            details (TransactionDetails | Unset): The channel's own fields for this row: at most one block is set — the
+                row's `platform` — and the others are `null`. A row with no channel fields of its own (some Expedia rows) has
+                all four `null`. Always present.
             booking_payments_api (None | TransactionBookingPaymentsApiType0 | Unset): Booking.com only: the booking's payout
                 and price breakdown as Booking.com's Payments API reports it (read when Booking.com notifies a payout change).
                 Null on other channels and for bookings not read yet. Money is in `currency`.
@@ -86,8 +89,8 @@ class Transaction:
     amount: float | None | Unset = UNSET
     gross_amount: float | None | Unset = UNSET
     confirmation_code: None | str | Unset = UNSET
-    reservation_id: int | None | Unset = UNSET
-    listing_id: int | None | Unset = UNSET
+    reservation_id: None | str | Unset = UNSET
+    listing_id: None | str | Unset = UNSET
     on_inactive_listing: bool | Unset = UNSET
     collapsed_line_count: int | None | Unset = UNSET
     synced_at: datetime.datetime | None | Unset = UNSET
@@ -160,13 +163,13 @@ class Transaction:
         else:
             confirmation_code = self.confirmation_code
 
-        reservation_id: int | None | Unset
+        reservation_id: None | str | Unset
         if isinstance(self.reservation_id, Unset):
             reservation_id = UNSET
         else:
             reservation_id = self.reservation_id
 
-        listing_id: int | None | Unset
+        listing_id: None | str | Unset
         if isinstance(self.listing_id, Unset):
             listing_id = UNSET
         else:
@@ -359,22 +362,22 @@ class Transaction:
         confirmation_code = _parse_confirmation_code(d.pop("confirmationCode", UNSET))
 
 
-        def _parse_reservation_id(data: object) -> int | None | Unset:
+        def _parse_reservation_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(int | None | Unset, data)
+            return cast(None | str | Unset, data)
 
         reservation_id = _parse_reservation_id(d.pop("reservationId", UNSET))
 
 
-        def _parse_listing_id(data: object) -> int | None | Unset:
+        def _parse_listing_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(int | None | Unset, data)
+            return cast(None | str | Unset, data)
 
         listing_id = _parse_listing_id(d.pop("listingId", UNSET))
 

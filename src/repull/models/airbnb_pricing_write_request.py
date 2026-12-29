@@ -40,10 +40,12 @@ class AirbnbPricingWriteRequest:
                 restriction operations.
             model_type (AirbnbPricingWriteRequestModelType | Unset): Required when `type: "model"` — the pricing-
                 availability model to switch the listing to.
-            settings (AirbnbPricingWriteRequestSettingsType0 | None | Unset): Required for `type: "standard" | "rate-plan"`
-                — the pricing-settings object to PUT. With `type: "fees"` it is the raw alternative to `fees`:
-                `{"standard_fees": [...]}` **replaces every fee** on the listing (Airbnb does not merge), so send the complete
-                list. Prefer `fees`.
+            settings (AirbnbPricingWriteRequestSettingsType0 | None | Unset): Required for `type: "standard" | "rate-plan"`.
+                With `type: "standard"`, only the fields you send are changed (e.g. `{"guests_included": 2,
+                "price_per_extra_person": 10}`); `default_pricing_rules` and `pass_through_taxes` are sent as the whole list.
+                With `type: "rate-plan"`, the whole rate-plan settings object. With `type: "fees"` it is the raw alternative to
+                `fees`: `{"standard_fees": [...]}` **replaces every fee** on the listing (Airbnb does not merge), so send the
+                complete list. Prefer `fees`.
             fees (list[AirbnbPricingWriteRequestFeesType0Item] | None | Unset): With `type: "fees"` — the fee changes to
                 apply. **Merged by `fee_type`**: fees you do not mention are kept, the ones you send are set, and `amount: null`
                 removes that fee. (Airbnb itself replaces the whole fee list on every write, so Repull reads the listing's
