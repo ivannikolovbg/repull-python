@@ -27,13 +27,17 @@ T = TypeVar("T", bound="UpdateAirbnbPropertyBodyCancellation")
 class UpdateAirbnbPropertyBodyCancellation:
     """ 
         Attributes:
-            short_stay_policy (UpdateAirbnbPropertyBodyCancellationShortStayPolicy | Unset):
-            long_stay_policy (str | Unset):
+            short_stay_policy (UpdateAirbnbPropertyBodyCancellationShortStayPolicy | Unset): A short name or Airbnb's id:
+                `limited` = CANCEL_FIRM_14, `firm` = CANCEL_BETTER_STRICT_WITH_GRACE_PERIOD. Only a policy in the property's
+                `attributes.cancellation.eligibleShortStayPolicies` is accepted; any other is `422 invalid_params` with
+                `valid_values`, and nothing is written. Example: limited.
+            long_stay_policy (None | str | Unset): Airbnb's long-stay (28+ nights) policy id: CANCEL_LONG_TERM_FAIR or
+                CANCEL_LONG_TERM_WITH_GRACE_PERIOD. Example: CANCEL_LONG_TERM_FAIR.
             non_refundable (UpdateAirbnbPropertyBodyCancellationNonRefundable | Unset):
      """
 
     short_stay_policy: UpdateAirbnbPropertyBodyCancellationShortStayPolicy | Unset = UNSET
-    long_stay_policy: str | Unset = UNSET
+    long_stay_policy: None | str | Unset = UNSET
     non_refundable: UpdateAirbnbPropertyBodyCancellationNonRefundable | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -48,7 +52,11 @@ class UpdateAirbnbPropertyBodyCancellation:
             short_stay_policy = self.short_stay_policy.value
 
 
-        long_stay_policy = self.long_stay_policy
+        long_stay_policy: None | str | Unset
+        if isinstance(self.long_stay_policy, Unset):
+            long_stay_policy = UNSET
+        else:
+            long_stay_policy = self.long_stay_policy
 
         non_refundable: dict[str, Any] | Unset = UNSET
         if not isinstance(self.non_refundable, Unset):
@@ -84,7 +92,15 @@ class UpdateAirbnbPropertyBodyCancellation:
 
 
 
-        long_stay_policy = d.pop("longStayPolicy", UNSET)
+        def _parse_long_stay_policy(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        long_stay_policy = _parse_long_stay_policy(d.pop("longStayPolicy", UNSET))
+
 
         _non_refundable = d.pop("nonRefundable", UNSET)
         non_refundable: UpdateAirbnbPropertyBodyCancellationNonRefundable | Unset

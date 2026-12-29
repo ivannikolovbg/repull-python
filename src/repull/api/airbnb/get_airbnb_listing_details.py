@@ -100,10 +100,11 @@ def sync_detailed(
 ) -> Response[Error | GetAirbnbListingDetailsResponse200]:
     """ Get Airbnb listing details
 
-     What kind of property Airbnb thinks this is — property type group and category, room type, capacity
-    — plus the check-in method (`checkInOption`), the host-only internal name (`listingNickname`),
-    whether the listing is live (`hasAvailability`), and **`lockedFields`: the attributes Airbnb has
-    locked from API updates on this listing**.
+     What kind of property Airbnb thinks this is — property type group and category, room type, capacity,
+    bedrooms, beds, bathrooms — plus the check-in method (`checkInOption`), the Wi-Fi network and
+    password guests see (`wifiNetwork`, `wifiPassword`), the house manual (`houseManual`), the host-only
+    internal name (`listingNickname`), whether the listing is live (`hasAvailability`), and
+    **`lockedFields`: the attributes Airbnb has locked from API updates on this listing**.
 
     **Pure DB read** from the local mirror, one entry per Airbnb connection.
 
@@ -148,10 +149,11 @@ def sync(
 ) -> Error | GetAirbnbListingDetailsResponse200 | None:
     """ Get Airbnb listing details
 
-     What kind of property Airbnb thinks this is — property type group and category, room type, capacity
-    — plus the check-in method (`checkInOption`), the host-only internal name (`listingNickname`),
-    whether the listing is live (`hasAvailability`), and **`lockedFields`: the attributes Airbnb has
-    locked from API updates on this listing**.
+     What kind of property Airbnb thinks this is — property type group and category, room type, capacity,
+    bedrooms, beds, bathrooms — plus the check-in method (`checkInOption`), the Wi-Fi network and
+    password guests see (`wifiNetwork`, `wifiPassword`), the house manual (`houseManual`), the host-only
+    internal name (`listingNickname`), whether the listing is live (`hasAvailability`), and
+    **`lockedFields`: the attributes Airbnb has locked from API updates on this listing**.
 
     **Pure DB read** from the local mirror, one entry per Airbnb connection.
 
@@ -191,10 +193,11 @@ async def asyncio_detailed(
 ) -> Response[Error | GetAirbnbListingDetailsResponse200]:
     """ Get Airbnb listing details
 
-     What kind of property Airbnb thinks this is — property type group and category, room type, capacity
-    — plus the check-in method (`checkInOption`), the host-only internal name (`listingNickname`),
-    whether the listing is live (`hasAvailability`), and **`lockedFields`: the attributes Airbnb has
-    locked from API updates on this listing**.
+     What kind of property Airbnb thinks this is — property type group and category, room type, capacity,
+    bedrooms, beds, bathrooms — plus the check-in method (`checkInOption`), the Wi-Fi network and
+    password guests see (`wifiNetwork`, `wifiPassword`), the house manual (`houseManual`), the host-only
+    internal name (`listingNickname`), whether the listing is live (`hasAvailability`), and
+    **`lockedFields`: the attributes Airbnb has locked from API updates on this listing**.
 
     **Pure DB read** from the local mirror, one entry per Airbnb connection.
 
@@ -239,10 +242,11 @@ async def asyncio(
 ) -> Error | GetAirbnbListingDetailsResponse200 | None:
     """ Get Airbnb listing details
 
-     What kind of property Airbnb thinks this is — property type group and category, room type, capacity
-    — plus the check-in method (`checkInOption`), the host-only internal name (`listingNickname`),
-    whether the listing is live (`hasAvailability`), and **`lockedFields`: the attributes Airbnb has
-    locked from API updates on this listing**.
+     What kind of property Airbnb thinks this is — property type group and category, room type, capacity,
+    bedrooms, beds, bathrooms — plus the check-in method (`checkInOption`), the Wi-Fi network and
+    password guests see (`wifiNetwork`, `wifiPassword`), the house manual (`houseManual`), the host-only
+    internal name (`listingNickname`), whether the listing is live (`hasAvailability`), and
+    **`lockedFields`: the attributes Airbnb has locked from API updates on this listing**.
 
     **Pure DB read** from the local mirror, one entry per Airbnb connection.
 

@@ -10,6 +10,7 @@ from ..types import UNSET, Unset
 
 from ..models.airbnb_access_accounts_item_role import AirbnbAccessAccountsItemRole
 from ..models.airbnb_access_accounts_item_state import AirbnbAccessAccountsItemState
+from ..types import UNSET, Unset
 from dateutil.parser import isoparse
 from typing import cast
 import datetime
@@ -33,6 +34,8 @@ class AirbnbAccessAccountsItem:
             state (AirbnbAccessAccountsItemState): `connected` can act now; `disconnected` was connected to this workspace;
                 `never_connected` is on the listing but was never connected here.
             disconnected_at (datetime.datetime | None):
+            is_superhost (bool | None | Unset): Whether Airbnb lists this host as a Superhost on the listing. `null` when
+                Airbnb did not say. Kept current on import, refresh and the listing webhook.
      """
 
     account: str
@@ -40,6 +43,7 @@ class AirbnbAccessAccountsItem:
     role: AirbnbAccessAccountsItemRole
     state: AirbnbAccessAccountsItemState
     disconnected_at: datetime.datetime | None
+    is_superhost: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -62,6 +66,12 @@ class AirbnbAccessAccountsItem:
         else:
             disconnected_at = self.disconnected_at
 
+        is_superhost: bool | None | Unset
+        if isinstance(self.is_superhost, Unset):
+            is_superhost = UNSET
+        else:
+            is_superhost = self.is_superhost
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -72,6 +82,8 @@ class AirbnbAccessAccountsItem:
             "state": state,
             "disconnectedAt": disconnected_at,
         })
+        if is_superhost is not UNSET:
+            field_dict["isSuperhost"] = is_superhost
 
         return field_dict
 
@@ -118,12 +130,23 @@ class AirbnbAccessAccountsItem:
         disconnected_at = _parse_disconnected_at(d.pop("disconnectedAt"))
 
 
+        def _parse_is_superhost(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        is_superhost = _parse_is_superhost(d.pop("isSuperhost", UNSET))
+
+
         airbnb_access_accounts_item = cls(
             account=account,
             name=name,
             role=role,
             state=state,
             disconnected_at=disconnected_at,
+            is_superhost=is_superhost,
         )
 
 

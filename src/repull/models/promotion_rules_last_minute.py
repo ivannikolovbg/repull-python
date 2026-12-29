@@ -22,7 +22,9 @@ T = TypeVar("T", bound="PromotionRulesLastMinute")
 
 @_attrs_define
 class PromotionRulesLastMinute:
-    """ 
+    """ Bookings made at most `value` days or hours before arrival. Expedia: `{"unit": "day", "value": 1–30}` is its last-
+    minute deal, `{"unit": "hour", "value": 24}` its same-day deal.
+
         Attributes:
             unit (PromotionRulesLastMinuteUnit | Unset):
             value (int | Unset):

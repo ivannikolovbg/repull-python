@@ -26,7 +26,9 @@ class ExpediaPropertyDetailRoomTypesItem:
         Attributes:
             room_type_id (str | Unset):
             name (None | str | Unset):
-            units (int | None | Unset): How many units this room type sells, when known.
+            units (int | None | Unset): How many units this room type sells: Partner Central's count for it, or, when
+                Partner Central gives none (a room type made in the onboarding wizard shows 0 of its own), the listings mapped
+                as its units — what every rates & availability push sells it with. `null` only when neither is known.
             max_occupancy (int | None | Unset):
             rate_plan_id (None | str | Unset): The standalone rate plan rates are pushed to.
             package_rate_plan_id (None | str | Unset):

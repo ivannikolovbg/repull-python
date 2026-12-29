@@ -127,6 +127,18 @@ def sync_detailed(
     `?include=content,details,rooms,policies,pricing,fees,taxes`. The default response stays lean;
     consumers must opt in.
 
+    **Airbnb listings:** a section the listing has no copy of its own for (an imported listing that was
+    never pulled) is filled from its Airbnb copy — the same values `GET
+    /v1/channels/airbnb/listings/{id}/details`, `/descriptions`, `/rooms`, `/photos`, `/booking-
+    settings` and `/pricing` return — in the same shape as any other listing. `POST
+    /v1/listings/{id}/pull/airbnb` makes it the listing's own copy. Airbnb listings also carry
+    `airbnbStanding` (Guest Favorite, quality score, Superhost) and
+    `airbnbAccess.accounts[].isSuperhost`.
+
+    **Channel listing ids:** `{id}` is the Repull listing id. A channel's own listing id (e.g. an Airbnb
+    listing number) returns `422 invalid_params`; when it is one of this workspace's listings, `message`
+    names its Repull id and `did_you_mean` is the same path with that id.
+
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything
     it is missing, including its calendar.
@@ -184,6 +196,18 @@ def sync(
     `?include=content,details,rooms,policies,pricing,fees,taxes`. The default response stays lean;
     consumers must opt in.
 
+    **Airbnb listings:** a section the listing has no copy of its own for (an imported listing that was
+    never pulled) is filled from its Airbnb copy — the same values `GET
+    /v1/channels/airbnb/listings/{id}/details`, `/descriptions`, `/rooms`, `/photos`, `/booking-
+    settings` and `/pricing` return — in the same shape as any other listing. `POST
+    /v1/listings/{id}/pull/airbnb` makes it the listing's own copy. Airbnb listings also carry
+    `airbnbStanding` (Guest Favorite, quality score, Superhost) and
+    `airbnbAccess.accounts[].isSuperhost`.
+
+    **Channel listing ids:** `{id}` is the Repull listing id. A channel's own listing id (e.g. an Airbnb
+    listing number) returns `422 invalid_params`; when it is one of this workspace's listings, `message`
+    names its Repull id and `did_you_mean` is the same path with that id.
+
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything
     it is missing, including its calendar.
@@ -235,6 +259,18 @@ async def asyncio_detailed(
     whatever channel or PMS the listing comes from, and `photos`. Combine comma-separated, e.g.
     `?include=content,details,rooms,policies,pricing,fees,taxes`. The default response stays lean;
     consumers must opt in.
+
+    **Airbnb listings:** a section the listing has no copy of its own for (an imported listing that was
+    never pulled) is filled from its Airbnb copy — the same values `GET
+    /v1/channels/airbnb/listings/{id}/details`, `/descriptions`, `/rooms`, `/photos`, `/booking-
+    settings` and `/pricing` return — in the same shape as any other listing. `POST
+    /v1/listings/{id}/pull/airbnb` makes it the listing's own copy. Airbnb listings also carry
+    `airbnbStanding` (Guest Favorite, quality score, Superhost) and
+    `airbnbAccess.accounts[].isSuperhost`.
+
+    **Channel listing ids:** `{id}` is the Repull listing id. A channel's own listing id (e.g. an Airbnb
+    listing number) returns `422 invalid_params`; when it is one of this workspace's listings, `message`
+    names its Repull id and `did_you_mean` is the same path with that id.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything
@@ -292,6 +328,18 @@ async def asyncio(
     whatever channel or PMS the listing comes from, and `photos`. Combine comma-separated, e.g.
     `?include=content,details,rooms,policies,pricing,fees,taxes`. The default response stays lean;
     consumers must opt in.
+
+    **Airbnb listings:** a section the listing has no copy of its own for (an imported listing that was
+    never pulled) is filled from its Airbnb copy — the same values `GET
+    /v1/channels/airbnb/listings/{id}/details`, `/descriptions`, `/rooms`, `/photos`, `/booking-
+    settings` and `/pricing` return — in the same shape as any other listing. `POST
+    /v1/listings/{id}/pull/airbnb` makes it the listing's own copy. Airbnb listings also carry
+    `airbnbStanding` (Guest Favorite, quality score, Superhost) and
+    `airbnbAccess.accounts[].isSuperhost`.
+
+    **Channel listing ids:** `{id}` is the Repull listing id. A channel's own listing id (e.g. an Airbnb
+    listing number) returns `422 invalid_params`; when it is one of this workspace's listings, `message`
+    names its Repull id and `did_you_mean` is the same path with that id.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything

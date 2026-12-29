@@ -15,6 +15,7 @@ from typing import cast
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.airbnb_listing_standing import AirbnbListingStanding
   from ..models.import_notice import ImportNotice
   from ..models.listing_amenity import ListingAmenity
   from ..models.postal_address import PostalAddress
@@ -32,6 +33,11 @@ T = TypeVar("T", bound="GetPropertyResponse200")
 class GetPropertyResponse200:
     """ 
         Attributes:
+            airbnb_standing (AirbnbListingStanding | Unset): The listing's standing on Airbnb: Guest Favorite, its quality
+                score, and whether its primary host is a Superhost — as Airbnb last reported them, kept current on import,
+                refresh (`POST /v1/listings/{id}/pull/airbnb`) and Airbnb's listing webhook. A value Airbnb has not given is
+                `null` (unknown), never `false`. Filter on it with `?guest_favorite=true|false` on `GET /v1/listings` and `GET
+                /v1/properties`.
             accounts (list[None | RecordAccountType0] | Unset): The connected account the property belongs to on each
                 channel it is on. List endpoint.
             id (str | Unset): Internal Repull property ID. Equal to the listing id (`listings.id`); the same integer is used
@@ -74,6 +80,7 @@ class GetPropertyResponse200:
                 is still running; never present missing items as empty or totals as final.
      """
 
+    airbnb_standing: AirbnbListingStanding | Unset = UNSET
     accounts: list[None | RecordAccountType0] | Unset = UNSET
     id: str | Unset = UNSET
     name: str | Unset = UNSET
@@ -98,10 +105,15 @@ class GetPropertyResponse200:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.airbnb_listing_standing import AirbnbListingStanding
         from ..models.import_notice import ImportNotice
         from ..models.listing_amenity import ListingAmenity
         from ..models.postal_address import PostalAddress
         from ..models.record_account_type_0 import RecordAccountType0
+        airbnb_standing: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.airbnb_standing, Unset):
+            airbnb_standing = self.airbnb_standing.to_dict()
+
         accounts: list[dict[str, Any] | None] | Unset = UNSET
         if not isinstance(self.accounts, Unset):
             accounts = []
@@ -202,6 +214,8 @@ class GetPropertyResponse200:
         field_dict.update(self.additional_properties)
         field_dict.update({
         })
+        if airbnb_standing is not UNSET:
+            field_dict["airbnbStanding"] = airbnb_standing
         if accounts is not UNSET:
             field_dict["accounts"] = accounts
         if id is not UNSET:
@@ -243,11 +257,22 @@ class GetPropertyResponse200:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.airbnb_listing_standing import AirbnbListingStanding
         from ..models.import_notice import ImportNotice
         from ..models.listing_amenity import ListingAmenity
         from ..models.postal_address import PostalAddress
         from ..models.record_account_type_0 import RecordAccountType0
         d = dict(src_dict)
+        _airbnb_standing = d.pop("airbnbStanding", UNSET)
+        airbnb_standing: AirbnbListingStanding | Unset
+        if isinstance(_airbnb_standing,  Unset):
+            airbnb_standing = UNSET
+        else:
+            airbnb_standing = AirbnbListingStanding.from_dict(_airbnb_standing)
+
+
+
+
         _accounts = d.pop("accounts", UNSET)
         accounts: list[None | RecordAccountType0] | Unset = UNSET
         if _accounts is not UNSET:
@@ -413,6 +438,7 @@ class GetPropertyResponse200:
 
 
         get_property_response_200 = cls(
+            airbnb_standing=airbnb_standing,
             accounts=accounts,
             id=id,
             name=name,

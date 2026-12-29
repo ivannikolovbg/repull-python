@@ -121,6 +121,13 @@ def sync_detailed(
     0–30%). The same write as `PUT …/booking-settings` `{ \"cancellation\": … }`; the answer is the
     policy Airbnb holds after it.
 
+    `shortStayPolicy` takes a short name or Airbnb's id: `flexible`, `moderate`, `limited`
+    (CANCEL_FIRM_14, Airbnb's Limited), `firm` (CANCEL_BETTER_STRICT_WITH_GRACE_PERIOD, Airbnb's Firm),
+    and the deprecated `strict` / `super_strict`. Repull first reads the policies Airbnb lets the
+    listing use: any other is `422 invalid_params` with `valid_values` (the eligible ids) and nothing is
+    written. Non-refundable (CANCEL_TIERED_PRICING_NON_REFUNDABLE) is the `nonRefundable` option, not a
+    `shortStayPolicy`.
+
     On a listing Airbnb has grouped into a property (`airbnbPropertyId`), the whole cancellation setting
     — both policies and the non-refundable option — is the property's: it is written there and applies
     to **every room** of it (`appliedTo.property`). Only policies the property is eligible for are
@@ -167,6 +174,13 @@ def sync(
     0–30%). The same write as `PUT …/booking-settings` `{ \"cancellation\": … }`; the answer is the
     policy Airbnb holds after it.
 
+    `shortStayPolicy` takes a short name or Airbnb's id: `flexible`, `moderate`, `limited`
+    (CANCEL_FIRM_14, Airbnb's Limited), `firm` (CANCEL_BETTER_STRICT_WITH_GRACE_PERIOD, Airbnb's Firm),
+    and the deprecated `strict` / `super_strict`. Repull first reads the policies Airbnb lets the
+    listing use: any other is `422 invalid_params` with `valid_values` (the eligible ids) and nothing is
+    written. Non-refundable (CANCEL_TIERED_PRICING_NON_REFUNDABLE) is the `nonRefundable` option, not a
+    `shortStayPolicy`.
+
     On a listing Airbnb has grouped into a property (`airbnbPropertyId`), the whole cancellation setting
     — both policies and the non-refundable option — is the property's: it is written there and applies
     to **every room** of it (`appliedTo.property`). Only policies the property is eligible for are
@@ -207,6 +221,13 @@ async def asyncio_detailed(
      Set any of `shortStayPolicy`, `longStayPolicy`, `nonRefundable` (`{ enabled, discountPercent }`,
     0–30%). The same write as `PUT …/booking-settings` `{ \"cancellation\": … }`; the answer is the
     policy Airbnb holds after it.
+
+    `shortStayPolicy` takes a short name or Airbnb's id: `flexible`, `moderate`, `limited`
+    (CANCEL_FIRM_14, Airbnb's Limited), `firm` (CANCEL_BETTER_STRICT_WITH_GRACE_PERIOD, Airbnb's Firm),
+    and the deprecated `strict` / `super_strict`. Repull first reads the policies Airbnb lets the
+    listing use: any other is `422 invalid_params` with `valid_values` (the eligible ids) and nothing is
+    written. Non-refundable (CANCEL_TIERED_PRICING_NON_REFUNDABLE) is the `nonRefundable` option, not a
+    `shortStayPolicy`.
 
     On a listing Airbnb has grouped into a property (`airbnbPropertyId`), the whole cancellation setting
     — both policies and the non-refundable option — is the property's: it is written there and applies
@@ -253,6 +274,13 @@ async def asyncio(
      Set any of `shortStayPolicy`, `longStayPolicy`, `nonRefundable` (`{ enabled, discountPercent }`,
     0–30%). The same write as `PUT …/booking-settings` `{ \"cancellation\": … }`; the answer is the
     policy Airbnb holds after it.
+
+    `shortStayPolicy` takes a short name or Airbnb's id: `flexible`, `moderate`, `limited`
+    (CANCEL_FIRM_14, Airbnb's Limited), `firm` (CANCEL_BETTER_STRICT_WITH_GRACE_PERIOD, Airbnb's Firm),
+    and the deprecated `strict` / `super_strict`. Repull first reads the policies Airbnb lets the
+    listing use: any other is `422 invalid_params` with `valid_values` (the eligible ids) and nothing is
+    written. Non-refundable (CANCEL_TIERED_PRICING_NON_REFUNDABLE) is the `nonRefundable` option, not a
+    `shortStayPolicy`.
 
     On a listing Airbnb has grouped into a property (`airbnbPropertyId`), the whole cancellation setting
     — both policies and the non-refundable option — is the property's: it is written there and applies

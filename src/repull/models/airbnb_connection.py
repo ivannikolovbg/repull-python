@@ -17,6 +17,7 @@ import datetime
 if TYPE_CHECKING:
   from ..models.airbnb_connection_accessibility_amenities_type_0_item import AirbnbConnectionAccessibilityAmenitiesType0Item
   from ..models.airbnb_connection_amenities_type_0_item import AirbnbConnectionAmenitiesType0Item
+  from ..models.airbnb_listing_standing import AirbnbListingStanding
 
 
 
@@ -68,6 +69,8 @@ class AirbnbConnection:
                 policy (non-refundable option included), the location, directions and the house manual, and a change to those
                 reaches every room. Repull routes such writes to the property and reports it in `appliedTo`. Also the hotel id
                 `airbnb:<propertyId>` in `GET /v1/hotels`. Refreshed daily. Example: 900001.
+            airbnb_standing (AirbnbListingStanding | None | Unset): This Airbnb listing's Guest Favorite badge, quality
+                score and Superhost flag. `null` when the listing has not synced yet.
             created_at (datetime.datetime | Unset):
             locked_fields (list[str] | Unset): Fields Airbnb has locked from API updates on this listing —
                 `property_type_category`, `name`, `check_in_option`, `summary`, `space`, individual amenities, … Airbnb locks a
@@ -103,6 +106,7 @@ class AirbnbConnection:
     sync_category: AirbnbConnectionSyncCategory | Unset = UNSET
     writable: bool | Unset = UNSET
     airbnb_property_id: None | str | Unset = UNSET
+    airbnb_standing: AirbnbListingStanding | None | Unset = UNSET
     created_at: datetime.datetime | Unset = UNSET
     locked_fields: list[str] | Unset = UNSET
     amenities: list[AirbnbConnectionAmenitiesType0Item] | None | Unset = UNSET
@@ -116,6 +120,7 @@ class AirbnbConnection:
     def to_dict(self) -> dict[str, Any]:
         from ..models.airbnb_connection_accessibility_amenities_type_0_item import AirbnbConnectionAccessibilityAmenitiesType0Item
         from ..models.airbnb_connection_amenities_type_0_item import AirbnbConnectionAmenitiesType0Item
+        from ..models.airbnb_listing_standing import AirbnbListingStanding
         id = self.id
 
         airbnb_id = self.airbnb_id
@@ -168,6 +173,14 @@ class AirbnbConnection:
             airbnb_property_id = UNSET
         else:
             airbnb_property_id = self.airbnb_property_id
+
+        airbnb_standing: dict[str, Any] | None | Unset
+        if isinstance(self.airbnb_standing, Unset):
+            airbnb_standing = UNSET
+        elif isinstance(self.airbnb_standing, AirbnbListingStanding):
+            airbnb_standing = self.airbnb_standing.to_dict()
+        else:
+            airbnb_standing = self.airbnb_standing
 
         created_at: str | Unset = UNSET
         if not isinstance(self.created_at, Unset):
@@ -236,6 +249,8 @@ class AirbnbConnection:
             field_dict["writable"] = writable
         if airbnb_property_id is not UNSET:
             field_dict["airbnbPropertyId"] = airbnb_property_id
+        if airbnb_standing is not UNSET:
+            field_dict["airbnbStanding"] = airbnb_standing
         if created_at is not UNSET:
             field_dict["createdAt"] = created_at
         if locked_fields is not UNSET:
@@ -253,6 +268,7 @@ class AirbnbConnection:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.airbnb_connection_accessibility_amenities_type_0_item import AirbnbConnectionAccessibilityAmenitiesType0Item
         from ..models.airbnb_connection_amenities_type_0_item import AirbnbConnectionAmenitiesType0Item
+        from ..models.airbnb_listing_standing import AirbnbListingStanding
         d = dict(src_dict)
         id = d.pop("id", UNSET)
 
@@ -336,6 +352,26 @@ class AirbnbConnection:
         airbnb_property_id = _parse_airbnb_property_id(d.pop("airbnbPropertyId", UNSET))
 
 
+        def _parse_airbnb_standing(data: object) -> AirbnbListingStanding | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                airbnb_standing_type_1 = AirbnbListingStanding.from_dict(data)
+
+
+
+                return airbnb_standing_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(AirbnbListingStanding | None | Unset, data)
+
+        airbnb_standing = _parse_airbnb_standing(d.pop("airbnbStanding", UNSET))
+
+
         _created_at = d.pop("createdAt", UNSET)
         created_at: datetime.datetime | Unset
         if isinstance(_created_at,  Unset):
@@ -413,6 +449,7 @@ class AirbnbConnection:
             sync_category=sync_category,
             writable=writable,
             airbnb_property_id=airbnb_property_id,
+            airbnb_standing=airbnb_standing,
             created_at=created_at,
             locked_fields=locked_fields,
             amenities=amenities,

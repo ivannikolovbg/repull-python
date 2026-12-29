@@ -128,14 +128,16 @@ def sync_detailed(
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[AirbnbContentWriteResponse | Error]:
-    """ Update property type, quiet hours, check-in method, house manual, directions, Wi-Fi or nickname
+    """ Update property type, quiet hours, check-in method, capacity, bedrooms, beds, bathrooms, house
+    manual, directions, Wi-Fi or nickname
 
-     Change what kind of property the Airbnb listing is, when its quiet hours are, how the guest gets in
-    (`check_in_option.instruction` is the arrival instructions), the house manual, directions to the
-    property, the Wi-Fi network and password, or the listing nickname (`listing_nickname`: the internal
-    name only the host sees in Airbnb, never shown to guests; 1-40 characters). Partial: only the fields
-    you send are written. At least one required; an unknown field is refused by name rather than
-    dropped.
+     Change what kind of property the Airbnb listing is, how many guests it sleeps (`person_capacity`)
+    and its `bedrooms`, `beds` and `bathrooms` (in halves: 1.5), when its quiet hours are, how the guest
+    gets in (`check_in_option.instruction` is the arrival instructions), the house manual, directions to
+    the property, the Wi-Fi network and password, or the listing nickname (`listing_nickname`: the
+    internal name only the host sees in Airbnb, never shown to guests; 1-40 characters). Partial: only
+    the fields you send are written. At least one required; an unknown field is refused by name rather
+    than dropped.
 
     This is the UPDATE path for fields that previously had none. `POST /v1/listings` accepts a
     `propertyType` when a listing is CREATED and nothing could change it afterwards, so a listing mis-
@@ -153,8 +155,9 @@ def sync_detailed(
 
     Send `Idempotency-Key` to make a retry safe.
 
-    A nickname Airbnb accepted is also saved to Repull’s copy, so `GET …/details` returns it as
-    `listingNickname` straight away.
+    Every field Airbnb accepted is also saved to Repull’s copy, as Airbnb reads it back, so `GET
+    …/details` returns it straight away: `listingNickname`, `personCapacity`, `bedrooms`, `beds`,
+    `bathrooms`, `wifiNetwork`, `wifiPassword`, `houseManual` and the property and room type.
 
     **Grouped listings (Airbnb properties).** When Airbnb has grouped the listing into a property
     (`airbnbPropertyId`), `house_manual` and `directions` belong to the property: Repull writes them
@@ -164,10 +167,11 @@ def sync_detailed(
     Args:
         id (str):
         idempotency_key (str | Unset):  Example: 9f1c2f7e-4a3b-4f2e-9c8d-1b6a0e5d7c31.
-        body (AirbnbListingDetailsWriteRequest): Update what kind of property this is, when the
-            quiet hours are, how the guest gets in, the house manual, directions, Wi-Fi details or the
-            host-only listing nickname. At least one field required. These are among the attributes
-            Airbnb locks on established listings — see `blockedFields` on the response.
+        body (AirbnbListingDetailsWriteRequest): Update what kind of property this is, how many
+            guests it sleeps and its bedrooms, beds and bathrooms, when the quiet hours are, how the
+            guest gets in, the house manual, directions, Wi-Fi details or the host-only listing
+            nickname. At least one field required. These are among the attributes Airbnb locks on
+            established listings — see `blockedFields` on the response.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -199,14 +203,16 @@ def sync(
     idempotency_key: str | Unset = UNSET,
 
 ) -> AirbnbContentWriteResponse | Error | None:
-    """ Update property type, quiet hours, check-in method, house manual, directions, Wi-Fi or nickname
+    """ Update property type, quiet hours, check-in method, capacity, bedrooms, beds, bathrooms, house
+    manual, directions, Wi-Fi or nickname
 
-     Change what kind of property the Airbnb listing is, when its quiet hours are, how the guest gets in
-    (`check_in_option.instruction` is the arrival instructions), the house manual, directions to the
-    property, the Wi-Fi network and password, or the listing nickname (`listing_nickname`: the internal
-    name only the host sees in Airbnb, never shown to guests; 1-40 characters). Partial: only the fields
-    you send are written. At least one required; an unknown field is refused by name rather than
-    dropped.
+     Change what kind of property the Airbnb listing is, how many guests it sleeps (`person_capacity`)
+    and its `bedrooms`, `beds` and `bathrooms` (in halves: 1.5), when its quiet hours are, how the guest
+    gets in (`check_in_option.instruction` is the arrival instructions), the house manual, directions to
+    the property, the Wi-Fi network and password, or the listing nickname (`listing_nickname`: the
+    internal name only the host sees in Airbnb, never shown to guests; 1-40 characters). Partial: only
+    the fields you send are written. At least one required; an unknown field is refused by name rather
+    than dropped.
 
     This is the UPDATE path for fields that previously had none. `POST /v1/listings` accepts a
     `propertyType` when a listing is CREATED and nothing could change it afterwards, so a listing mis-
@@ -224,8 +230,9 @@ def sync(
 
     Send `Idempotency-Key` to make a retry safe.
 
-    A nickname Airbnb accepted is also saved to Repull’s copy, so `GET …/details` returns it as
-    `listingNickname` straight away.
+    Every field Airbnb accepted is also saved to Repull’s copy, as Airbnb reads it back, so `GET
+    …/details` returns it straight away: `listingNickname`, `personCapacity`, `bedrooms`, `beds`,
+    `bathrooms`, `wifiNetwork`, `wifiPassword`, `houseManual` and the property and room type.
 
     **Grouped listings (Airbnb properties).** When Airbnb has grouped the listing into a property
     (`airbnbPropertyId`), `house_manual` and `directions` belong to the property: Repull writes them
@@ -235,10 +242,11 @@ def sync(
     Args:
         id (str):
         idempotency_key (str | Unset):  Example: 9f1c2f7e-4a3b-4f2e-9c8d-1b6a0e5d7c31.
-        body (AirbnbListingDetailsWriteRequest): Update what kind of property this is, when the
-            quiet hours are, how the guest gets in, the house manual, directions, Wi-Fi details or the
-            host-only listing nickname. At least one field required. These are among the attributes
-            Airbnb locks on established listings — see `blockedFields` on the response.
+        body (AirbnbListingDetailsWriteRequest): Update what kind of property this is, how many
+            guests it sleeps and its bedrooms, beds and bathrooms, when the quiet hours are, how the
+            guest gets in, the house manual, directions, Wi-Fi details or the host-only listing
+            nickname. At least one field required. These are among the attributes Airbnb locks on
+            established listings — see `blockedFields` on the response.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -265,14 +273,16 @@ async def asyncio_detailed(
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[AirbnbContentWriteResponse | Error]:
-    """ Update property type, quiet hours, check-in method, house manual, directions, Wi-Fi or nickname
+    """ Update property type, quiet hours, check-in method, capacity, bedrooms, beds, bathrooms, house
+    manual, directions, Wi-Fi or nickname
 
-     Change what kind of property the Airbnb listing is, when its quiet hours are, how the guest gets in
-    (`check_in_option.instruction` is the arrival instructions), the house manual, directions to the
-    property, the Wi-Fi network and password, or the listing nickname (`listing_nickname`: the internal
-    name only the host sees in Airbnb, never shown to guests; 1-40 characters). Partial: only the fields
-    you send are written. At least one required; an unknown field is refused by name rather than
-    dropped.
+     Change what kind of property the Airbnb listing is, how many guests it sleeps (`person_capacity`)
+    and its `bedrooms`, `beds` and `bathrooms` (in halves: 1.5), when its quiet hours are, how the guest
+    gets in (`check_in_option.instruction` is the arrival instructions), the house manual, directions to
+    the property, the Wi-Fi network and password, or the listing nickname (`listing_nickname`: the
+    internal name only the host sees in Airbnb, never shown to guests; 1-40 characters). Partial: only
+    the fields you send are written. At least one required; an unknown field is refused by name rather
+    than dropped.
 
     This is the UPDATE path for fields that previously had none. `POST /v1/listings` accepts a
     `propertyType` when a listing is CREATED and nothing could change it afterwards, so a listing mis-
@@ -290,8 +300,9 @@ async def asyncio_detailed(
 
     Send `Idempotency-Key` to make a retry safe.
 
-    A nickname Airbnb accepted is also saved to Repull’s copy, so `GET …/details` returns it as
-    `listingNickname` straight away.
+    Every field Airbnb accepted is also saved to Repull’s copy, as Airbnb reads it back, so `GET
+    …/details` returns it straight away: `listingNickname`, `personCapacity`, `bedrooms`, `beds`,
+    `bathrooms`, `wifiNetwork`, `wifiPassword`, `houseManual` and the property and room type.
 
     **Grouped listings (Airbnb properties).** When Airbnb has grouped the listing into a property
     (`airbnbPropertyId`), `house_manual` and `directions` belong to the property: Repull writes them
@@ -301,10 +312,11 @@ async def asyncio_detailed(
     Args:
         id (str):
         idempotency_key (str | Unset):  Example: 9f1c2f7e-4a3b-4f2e-9c8d-1b6a0e5d7c31.
-        body (AirbnbListingDetailsWriteRequest): Update what kind of property this is, when the
-            quiet hours are, how the guest gets in, the house manual, directions, Wi-Fi details or the
-            host-only listing nickname. At least one field required. These are among the attributes
-            Airbnb locks on established listings — see `blockedFields` on the response.
+        body (AirbnbListingDetailsWriteRequest): Update what kind of property this is, how many
+            guests it sleeps and its bedrooms, beds and bathrooms, when the quiet hours are, how the
+            guest gets in, the house manual, directions, Wi-Fi details or the host-only listing
+            nickname. At least one field required. These are among the attributes Airbnb locks on
+            established listings — see `blockedFields` on the response.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -336,14 +348,16 @@ async def asyncio(
     idempotency_key: str | Unset = UNSET,
 
 ) -> AirbnbContentWriteResponse | Error | None:
-    """ Update property type, quiet hours, check-in method, house manual, directions, Wi-Fi or nickname
+    """ Update property type, quiet hours, check-in method, capacity, bedrooms, beds, bathrooms, house
+    manual, directions, Wi-Fi or nickname
 
-     Change what kind of property the Airbnb listing is, when its quiet hours are, how the guest gets in
-    (`check_in_option.instruction` is the arrival instructions), the house manual, directions to the
-    property, the Wi-Fi network and password, or the listing nickname (`listing_nickname`: the internal
-    name only the host sees in Airbnb, never shown to guests; 1-40 characters). Partial: only the fields
-    you send are written. At least one required; an unknown field is refused by name rather than
-    dropped.
+     Change what kind of property the Airbnb listing is, how many guests it sleeps (`person_capacity`)
+    and its `bedrooms`, `beds` and `bathrooms` (in halves: 1.5), when its quiet hours are, how the guest
+    gets in (`check_in_option.instruction` is the arrival instructions), the house manual, directions to
+    the property, the Wi-Fi network and password, or the listing nickname (`listing_nickname`: the
+    internal name only the host sees in Airbnb, never shown to guests; 1-40 characters). Partial: only
+    the fields you send are written. At least one required; an unknown field is refused by name rather
+    than dropped.
 
     This is the UPDATE path for fields that previously had none. `POST /v1/listings` accepts a
     `propertyType` when a listing is CREATED and nothing could change it afterwards, so a listing mis-
@@ -361,8 +375,9 @@ async def asyncio(
 
     Send `Idempotency-Key` to make a retry safe.
 
-    A nickname Airbnb accepted is also saved to Repull’s copy, so `GET …/details` returns it as
-    `listingNickname` straight away.
+    Every field Airbnb accepted is also saved to Repull’s copy, as Airbnb reads it back, so `GET
+    …/details` returns it straight away: `listingNickname`, `personCapacity`, `bedrooms`, `beds`,
+    `bathrooms`, `wifiNetwork`, `wifiPassword`, `houseManual` and the property and room type.
 
     **Grouped listings (Airbnb properties).** When Airbnb has grouped the listing into a property
     (`airbnbPropertyId`), `house_manual` and `directions` belong to the property: Repull writes them
@@ -372,10 +387,11 @@ async def asyncio(
     Args:
         id (str):
         idempotency_key (str | Unset):  Example: 9f1c2f7e-4a3b-4f2e-9c8d-1b6a0e5d7c31.
-        body (AirbnbListingDetailsWriteRequest): Update what kind of property this is, when the
-            quiet hours are, how the guest gets in, the house manual, directions, Wi-Fi details or the
-            host-only listing nickname. At least one field required. These are among the attributes
-            Airbnb locks on established listings — see `blockedFields` on the response.
+        body (AirbnbListingDetailsWriteRequest): Update what kind of property this is, how many
+            guests it sleeps and its bedrooms, beds and bathrooms, when the quiet hours are, how the
+            guest gets in, the house manual, directions, Wi-Fi details or the host-only listing
+            nickname. At least one field required. These are among the attributes Airbnb locks on
+            established listings — see `blockedFields` on the response.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

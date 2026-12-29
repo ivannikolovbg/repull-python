@@ -36,35 +36,42 @@ T = TypeVar("T", bound="Promotion")
 @_attrs_define
 class Promotion:
     """ One promotion on one listing. Airbnb sets the discount for its promotions (`discount.setBy: channel`); Booking.com
-    promotions belong to the property and list the rooms they cover in `appliesTo`.
+    promotions belong to the property and list the rooms they cover in `appliesTo`. Expedia promotions belong to the
+    Expedia property the listing is a unit of and list the rate plans they cover in `appliesTo.ratePlans`; their `id` is
+    Expedia’s promotion id (a UUID for a member-only deal with tiers).
 
         Attributes:
             id (str | Unset): Repull id of this promotion on this listing (use it in `/promotions/{promotionId}`).
             listing_id (str | Unset):
             channel (PromotionChannel | Unset):
-            type_ (PromotionType | Unset): The same idea on both channels shares a type: `mobile` is Airbnb’s mobile-only
-                discount or Booking.com’s mobile rate; `new_listing` is Airbnb’s new listing promotion or Booking.com’s new
-                property deal. `top_rated_guests` is Airbnb only; the deal, last-minute, early-booker, country and campaign
-                types are Booking.com only; `custom` (Airbnb Custom promotion) is read-only.
+            type_ (PromotionType | Unset): The same idea on every channel shares a type: `mobile` is Airbnb’s mobile-only
+                discount, Booking.com’s mobile rate or Expedia’s mobile deal; `new_listing` is Airbnb’s new listing promotion or
+                Booking.com’s new property deal. `top_rated_guests` is Airbnb only; `campaign` is Booking.com only; `deal`,
+                `last_minute` and `early_booker` are Booking.com’s basic / last-minute / early booker deals and Expedia’s basic,
+                last-minute (days) or same-day (hours), and early booking deals — on Expedia a `deal` with `rules.audience:
+                subscribers` is its member-only deal and with `packages` its package deal. `country` is Booking.com’s country
+                rate, or an Expedia international deal (read-only). `custom` (Airbnb Custom promotion) is read-only.
             channel_type (str | Unset): The channel’s own name, e.g. `HIGH_RATED_GUEST_DISCOUNT`, `basic`,
-                `campaign_getaway`.
+                `campaign_getaway`. Expedia: `basic`, `early_booking`, `last_minute`, `same_day`, `mobile`, `members_only`,
+                `package`, `international`.
             external_id (str | Unset): The channel’s promotion id. Booking.com may issue a new one when a promotion is
                 changed; the Repull `id` stays the same.
-            channel_property_id (str | Unset): Airbnb listing id, or the Booking.com property (hotel id) the promotion
-                belongs to.
+            channel_property_id (str | Unset): Airbnb listing id, or the Booking.com property (hotel id) / Expedia property
+                id the promotion belongs to.
             name (None | str | Unset):
             status (PromotionStatus | Unset): `eligible`: the listing qualifies but is not enrolled (Airbnb new listing
-                promotion). `inactive`: switched off; Booking.com keeps deactivated promotions.
+                promotion). `inactive`: switched off; Booking.com keeps deactivated promotions, and an Expedia promotion is
+                paused (Expedia has no delete).
             managed_by (PromotionManagedBy | Unset): `channel`: created in the channel’s own tools and read-only here
-                (Airbnb Custom promotions).
+                (Airbnb Custom promotions, Expedia contracted deals).
             managed_key (PromotionManagedKey | Unset): Set when it comes from the listing’s weekly or monthly discount in
                 its pricing settings — change those instead.
             editable (bool | Unset):
             removable (bool | Unset):
             discount (PromotionDiscount | Unset):
             rules (PromotionRules | Unset): Which rules a type supports depends on the channel — see the catalog.
-            applies_to (None | PromotionAppliesToType0 | Unset): Booking.com only. An empty `rooms` list means every room on
-                the property.
+            applies_to (None | PromotionAppliesToType0 | Unset): Booking.com: the rooms (an empty `rooms` list means every
+                room on the property). Expedia: the rate plans in `ratePlans`.
             usage (None | PromotionUsageType0 | Unset):
             expires_at (datetime.datetime | None | Unset):
             synced_at (datetime.datetime | Unset):

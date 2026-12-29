@@ -8,26 +8,41 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
+from ...models.delete_listing_promotion_channel import DeleteListingPromotionChannel
 from ...models.error import Error
 from ...models.promotion_delete_response import PromotionDeleteResponse
+from ...types import UNSET, Unset
 from typing import cast
 
 
 
 def _get_kwargs(
     id: int,
-    promotion_id: int,
+    promotion_id: str,
+    *,
+    channel: DeleteListingPromotionChannel | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    json_channel: str | Unset = UNSET
+    if not isinstance(channel, Unset):
+        json_channel = channel.value
+
+    params["channel"] = json_channel
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "delete",
         "url": "/v1/listings/{id}/promotions/{promotion_id}".format(id=quote(str(id), safe=""),promotion_id=quote(str(promotion_id), safe=""),),
+        "params": params,
     }
 
 
@@ -106,18 +121,20 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
 def sync_detailed(
     id: int,
-    promotion_id: int,
+    promotion_id: str,
     *,
     client: AuthenticatedClient | Client,
+    channel: DeleteListingPromotionChannel | Unset = UNSET,
 
 ) -> Response[Any | Error | PromotionDeleteResponse]:
-    """ Remove a promotion from a listing
+    r""" Remove a promotion from a listing
 
      Airbnb: ends the listing's enrolment. Airbnb disables the promotion rather than deleting it: it
     keeps its id and blackout dates, lists with `GET …/promotions?status=disabled`, and adding the same
     type again turns the same promotion (same `id`) back on. Booking.com: takes the listing's room off
     the promotion — it keeps running for any other rooms it covers, and is deactivated when none are
-    left. Airbnb Custom promotions can only be ended in Airbnb.
+    left. Expedia: pauses the promotion — Expedia has no delete; it lists with `status: inactive` and
+    `PATCH {\"active\": true}` resumes it. Airbnb Custom promotions can only be ended in Airbnb.
 
     A request a channel can't take is refused with `422` and a `promotion_*` code; the message names the
     channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes
@@ -129,7 +146,8 @@ def sync_detailed(
 
     Args:
         id (int):
-        promotion_id (int):
+        promotion_id (str):
+        channel (DeleteListingPromotionChannel | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -143,6 +161,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         id=id,
 promotion_id=promotion_id,
+channel=channel,
 
     )
 
@@ -154,18 +173,20 @@ promotion_id=promotion_id,
 
 def sync(
     id: int,
-    promotion_id: int,
+    promotion_id: str,
     *,
     client: AuthenticatedClient | Client,
+    channel: DeleteListingPromotionChannel | Unset = UNSET,
 
 ) -> Any | Error | PromotionDeleteResponse | None:
-    """ Remove a promotion from a listing
+    r""" Remove a promotion from a listing
 
      Airbnb: ends the listing's enrolment. Airbnb disables the promotion rather than deleting it: it
     keeps its id and blackout dates, lists with `GET …/promotions?status=disabled`, and adding the same
     type again turns the same promotion (same `id`) back on. Booking.com: takes the listing's room off
     the promotion — it keeps running for any other rooms it covers, and is deactivated when none are
-    left. Airbnb Custom promotions can only be ended in Airbnb.
+    left. Expedia: pauses the promotion — Expedia has no delete; it lists with `status: inactive` and
+    `PATCH {\"active\": true}` resumes it. Airbnb Custom promotions can only be ended in Airbnb.
 
     A request a channel can't take is refused with `422` and a `promotion_*` code; the message names the
     channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes
@@ -177,7 +198,8 @@ def sync(
 
     Args:
         id (int):
-        promotion_id (int):
+        promotion_id (str):
+        channel (DeleteListingPromotionChannel | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -192,23 +214,26 @@ def sync(
         id=id,
 promotion_id=promotion_id,
 client=client,
+channel=channel,
 
     ).parsed
 
 async def asyncio_detailed(
     id: int,
-    promotion_id: int,
+    promotion_id: str,
     *,
     client: AuthenticatedClient | Client,
+    channel: DeleteListingPromotionChannel | Unset = UNSET,
 
 ) -> Response[Any | Error | PromotionDeleteResponse]:
-    """ Remove a promotion from a listing
+    r""" Remove a promotion from a listing
 
      Airbnb: ends the listing's enrolment. Airbnb disables the promotion rather than deleting it: it
     keeps its id and blackout dates, lists with `GET …/promotions?status=disabled`, and adding the same
     type again turns the same promotion (same `id`) back on. Booking.com: takes the listing's room off
     the promotion — it keeps running for any other rooms it covers, and is deactivated when none are
-    left. Airbnb Custom promotions can only be ended in Airbnb.
+    left. Expedia: pauses the promotion — Expedia has no delete; it lists with `status: inactive` and
+    `PATCH {\"active\": true}` resumes it. Airbnb Custom promotions can only be ended in Airbnb.
 
     A request a channel can't take is refused with `422` and a `promotion_*` code; the message names the
     channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes
@@ -220,7 +245,8 @@ async def asyncio_detailed(
 
     Args:
         id (int):
-        promotion_id (int):
+        promotion_id (str):
+        channel (DeleteListingPromotionChannel | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -234,6 +260,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         id=id,
 promotion_id=promotion_id,
+channel=channel,
 
     )
 
@@ -245,18 +272,20 @@ promotion_id=promotion_id,
 
 async def asyncio(
     id: int,
-    promotion_id: int,
+    promotion_id: str,
     *,
     client: AuthenticatedClient | Client,
+    channel: DeleteListingPromotionChannel | Unset = UNSET,
 
 ) -> Any | Error | PromotionDeleteResponse | None:
-    """ Remove a promotion from a listing
+    r""" Remove a promotion from a listing
 
      Airbnb: ends the listing's enrolment. Airbnb disables the promotion rather than deleting it: it
     keeps its id and blackout dates, lists with `GET …/promotions?status=disabled`, and adding the same
     type again turns the same promotion (same `id`) back on. Booking.com: takes the listing's room off
     the promotion — it keeps running for any other rooms it covers, and is deactivated when none are
-    left. Airbnb Custom promotions can only be ended in Airbnb.
+    left. Expedia: pauses the promotion — Expedia has no delete; it lists with `status: inactive` and
+    `PATCH {\"active\": true}` resumes it. Airbnb Custom promotions can only be ended in Airbnb.
 
     A request a channel can't take is refused with `422` and a `promotion_*` code; the message names the
     channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes
@@ -268,7 +297,8 @@ async def asyncio(
 
     Args:
         id (int):
-        promotion_id (int):
+        promotion_id (str):
+        channel (DeleteListingPromotionChannel | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -283,5 +313,6 @@ async def asyncio(
         id=id,
 promotion_id=promotion_id,
 client=client,
+channel=channel,
 
     )).parsed

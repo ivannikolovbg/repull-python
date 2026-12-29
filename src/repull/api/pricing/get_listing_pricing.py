@@ -9,6 +9,8 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.error import Error
+from ...models.get_listing_pricing_response_200_type_1 import GetListingPricingResponse200Type1
+from ...models.get_listing_pricing_type import GetListingPricingType
 from ...models.listing_pricing_response import ListingPricingResponse
 from ...types import UNSET, Unset
 from dateutil.parser import isoparse
@@ -22,6 +24,7 @@ def _get_kwargs(
     *,
     start_date: datetime.date | Unset = UNSET,
     end_date: datetime.date | Unset = UNSET,
+    type_: GetListingPricingType | Unset = GetListingPricingType.RECOMMENDATIONS,
 
 ) -> dict[str, Any]:
     
@@ -40,6 +43,12 @@ def _get_kwargs(
         json_end_date = end_date.isoformat()
     params["endDate"] = json_end_date
 
+    json_type_: str | Unset = UNSET
+    if not isinstance(type_, Unset):
+        json_type_ = type_.value
+
+    params["type"] = json_type_
+
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -55,11 +64,28 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | Error | ListingPricingResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | Error | GetListingPricingResponse200Type1 | ListingPricingResponse | None:
     if response.status_code == 200:
-        response_200 = ListingPricingResponse.from_dict(response.json())
+        def _parse_response_200(data: object) -> GetListingPricingResponse200Type1 | ListingPricingResponse:
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                response_200_type_0 = ListingPricingResponse.from_dict(data)
 
 
+
+                return response_200_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            if not isinstance(data, dict):
+                raise TypeError()
+            response_200_type_1 = GetListingPricingResponse200Type1.from_dict(data)
+
+
+
+            return response_200_type_1
+
+        response_200 = _parse_response_200(response.json())
 
         return response_200
 
@@ -94,7 +120,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | Error | ListingPricingResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | Error | GetListingPricingResponse200Type1 | ListingPricingResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -109,8 +135,9 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     start_date: datetime.date | Unset = UNSET,
     end_date: datetime.date | Unset = UNSET,
+    type_: GetListingPricingType | Unset = GetListingPricingType.RECOMMENDATIONS,
 
-) -> Response[Any | Error | ListingPricingResponse]:
+) -> Response[Any | Error | GetListingPricingResponse200Type1 | ListingPricingResponse]:
     """ Get pricing recommendations
 
      Returns date-by-date pricing recommendations for a listing's upcoming calendar window, plus the
@@ -126,13 +153,14 @@ def sync_detailed(
         id (int):
         start_date (datetime.date | Unset):
         end_date (datetime.date | Unset):
+        type_ (GetListingPricingType | Unset):  Default: GetListingPricingType.RECOMMENDATIONS.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | Error | ListingPricingResponse]
+        Response[Any | Error | GetListingPricingResponse200Type1 | ListingPricingResponse]
      """
 
 
@@ -140,6 +168,7 @@ def sync_detailed(
         id=id,
 start_date=start_date,
 end_date=end_date,
+type_=type_,
 
     )
 
@@ -155,8 +184,9 @@ def sync(
     client: AuthenticatedClient | Client,
     start_date: datetime.date | Unset = UNSET,
     end_date: datetime.date | Unset = UNSET,
+    type_: GetListingPricingType | Unset = GetListingPricingType.RECOMMENDATIONS,
 
-) -> Any | Error | ListingPricingResponse | None:
+) -> Any | Error | GetListingPricingResponse200Type1 | ListingPricingResponse | None:
     """ Get pricing recommendations
 
      Returns date-by-date pricing recommendations for a listing's upcoming calendar window, plus the
@@ -172,13 +202,14 @@ def sync(
         id (int):
         start_date (datetime.date | Unset):
         end_date (datetime.date | Unset):
+        type_ (GetListingPricingType | Unset):  Default: GetListingPricingType.RECOMMENDATIONS.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | Error | ListingPricingResponse
+        Any | Error | GetListingPricingResponse200Type1 | ListingPricingResponse
      """
 
 
@@ -187,6 +218,7 @@ def sync(
 client=client,
 start_date=start_date,
 end_date=end_date,
+type_=type_,
 
     ).parsed
 
@@ -196,8 +228,9 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     start_date: datetime.date | Unset = UNSET,
     end_date: datetime.date | Unset = UNSET,
+    type_: GetListingPricingType | Unset = GetListingPricingType.RECOMMENDATIONS,
 
-) -> Response[Any | Error | ListingPricingResponse]:
+) -> Response[Any | Error | GetListingPricingResponse200Type1 | ListingPricingResponse]:
     """ Get pricing recommendations
 
      Returns date-by-date pricing recommendations for a listing's upcoming calendar window, plus the
@@ -213,13 +246,14 @@ async def asyncio_detailed(
         id (int):
         start_date (datetime.date | Unset):
         end_date (datetime.date | Unset):
+        type_ (GetListingPricingType | Unset):  Default: GetListingPricingType.RECOMMENDATIONS.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | Error | ListingPricingResponse]
+        Response[Any | Error | GetListingPricingResponse200Type1 | ListingPricingResponse]
      """
 
 
@@ -227,6 +261,7 @@ async def asyncio_detailed(
         id=id,
 start_date=start_date,
 end_date=end_date,
+type_=type_,
 
     )
 
@@ -242,8 +277,9 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     start_date: datetime.date | Unset = UNSET,
     end_date: datetime.date | Unset = UNSET,
+    type_: GetListingPricingType | Unset = GetListingPricingType.RECOMMENDATIONS,
 
-) -> Any | Error | ListingPricingResponse | None:
+) -> Any | Error | GetListingPricingResponse200Type1 | ListingPricingResponse | None:
     """ Get pricing recommendations
 
      Returns date-by-date pricing recommendations for a listing's upcoming calendar window, plus the
@@ -259,13 +295,14 @@ async def asyncio(
         id (int):
         start_date (datetime.date | Unset):
         end_date (datetime.date | Unset):
+        type_ (GetListingPricingType | Unset):  Default: GetListingPricingType.RECOMMENDATIONS.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | Error | ListingPricingResponse
+        Any | Error | GetListingPricingResponse200Type1 | ListingPricingResponse
      """
 
 
@@ -274,5 +311,6 @@ async def asyncio(
 client=client,
 start_date=start_date,
 end_date=end_date,
+type_=type_,
 
     )).parsed

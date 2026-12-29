@@ -54,6 +54,13 @@ class AirbnbAlteration:
             new_check_out (datetime.datetime | None | Unset): Proposed new check-out.
             new_guest_count (int | None | Unset): Proposed new guest count.
             new_total_price (None | str | Unset): Proposed new total price (decimal string).
+            original_host_payout (float | None | Unset): Your payout on the reservation as it stands, in the listing's
+                currency — from Airbnb's pricing snapshot of the booking (the highest version). Set on a pending alteration;
+                `null` when Airbnb's snapshots do not state it. Example: 1520.4.
+            new_host_payout (float | None | Unset): Your payout if you accept, in the listing's currency — from Airbnb's
+                pricing snapshot of this alteration (an ALTERATION snapshot without a version: not applied yet). Set while the
+                alteration is pending; `null` once Airbnb has settled it, or when Airbnb states none. Compare it with
+                `originalHostPayout` before accepting. Example: 1712.85.
             new_listing_id (None | str | Unset): Repull listing id the alteration moves the reservation to — a **listing
                 transfer**. `null` when the alteration does not change the listing, which is the usual case. Compare it with the
                 reservation's current `listingId` to render the move. Like every id on this API it is a string. Example: 4118.
@@ -82,6 +89,8 @@ class AirbnbAlteration:
     new_check_out: datetime.datetime | None | Unset = UNSET
     new_guest_count: int | None | Unset = UNSET
     new_total_price: None | str | Unset = UNSET
+    original_host_payout: float | None | Unset = UNSET
+    new_host_payout: float | None | Unset = UNSET
     new_listing_id: None | str | Unset = UNSET
     new_airbnb_listing_id: None | str | Unset = UNSET
     created_at: datetime.datetime | None | Unset = UNSET
@@ -201,6 +210,18 @@ class AirbnbAlteration:
         else:
             new_total_price = self.new_total_price
 
+        original_host_payout: float | None | Unset
+        if isinstance(self.original_host_payout, Unset):
+            original_host_payout = UNSET
+        else:
+            original_host_payout = self.original_host_payout
+
+        new_host_payout: float | None | Unset
+        if isinstance(self.new_host_payout, Unset):
+            new_host_payout = UNSET
+        else:
+            new_host_payout = self.new_host_payout
+
         new_listing_id: None | str | Unset
         if isinstance(self.new_listing_id, Unset):
             new_listing_id = UNSET
@@ -270,6 +291,10 @@ class AirbnbAlteration:
             field_dict["newGuestCount"] = new_guest_count
         if new_total_price is not UNSET:
             field_dict["newTotalPrice"] = new_total_price
+        if original_host_payout is not UNSET:
+            field_dict["originalHostPayout"] = original_host_payout
+        if new_host_payout is not UNSET:
+            field_dict["newHostPayout"] = new_host_payout
         if new_listing_id is not UNSET:
             field_dict["newListingId"] = new_listing_id
         if new_airbnb_listing_id is not UNSET:
@@ -490,6 +515,26 @@ class AirbnbAlteration:
         new_total_price = _parse_new_total_price(d.pop("newTotalPrice", UNSET))
 
 
+        def _parse_original_host_payout(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        original_host_payout = _parse_original_host_payout(d.pop("originalHostPayout", UNSET))
+
+
+        def _parse_new_host_payout(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        new_host_payout = _parse_new_host_payout(d.pop("newHostPayout", UNSET))
+
+
         def _parse_new_listing_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -569,6 +614,8 @@ class AirbnbAlteration:
             new_check_out=new_check_out,
             new_guest_count=new_guest_count,
             new_total_price=new_total_price,
+            original_host_payout=original_host_payout,
+            new_host_payout=new_host_payout,
             new_listing_id=new_listing_id,
             new_airbnb_listing_id=new_airbnb_listing_id,
             created_at=created_at,

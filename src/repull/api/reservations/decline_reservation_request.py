@@ -140,17 +140,24 @@ def sync_detailed(
      Decline a pending Airbnb, Vrbo or Booking.com booking request (a reservation with status `pending`;
     find them with `GET /v1/reservations?status=pending`).
 
-    `reason` must be one of Airbnb’s own decline reasons. `message` is required: the channel sends it to
+    `reason` is one of Airbnb’s own decline reasons — `dates_not_available`, `not_a_good_fit`,
+    `waiting_for_better_reservation`, `not_comfortable` — or one of the older values
+    (`listing_not_ready`, `different_dates_needed`, `spam`, `other`), which are still accepted and sent
+    to Airbnb as the nearest of Airbnb’s (see `reason`). `message` is required: the channel sends it to
     the guest with the decline (Airbnb: at most 500 characters; Vrbo: 250; Booking.com: as a message in
     the request’s conversation). It is not defaulted — a canned message would put words in your mouth.
 
+    **Airbnb** also takes an optional private note, `messageToAirbnb` (at most 500 characters). Airbnb
+    sees it; the guest never does. It is refused on other channels rather than dropped.
+
     **Booking.com** takes the same reasons, each sent as Booking’s own rejection reason:
-    `dates_not_available` and `different_dates_needed` → `DATES_NOT_AVAILABLE`; `listing_not_ready` →
-    `POLICY_DONT_FIT_NEEDS`; `not_comfortable` and `spam` → `NOT_COMFORTABLE`; `other` →
-    `MISSING_INFORMATION`. Booking.com’s rejection carries no text to the guest, so `message` is posted
-    to the guest in the request’s conversation. Official Booking.com connection only (an Extranet login
-    cannot answer requests), and the host must see Booking.com’s non-discrimination notice when
-    declining — see `POST /v1/reservations/{id}/accept`.
+    `dates_not_available` and `different_dates_needed` → `DATES_NOT_AVAILABLE`; `not_a_good_fit`,
+    `waiting_for_better_reservation` and `listing_not_ready` → `POLICY_DONT_FIT_NEEDS`;
+    `not_comfortable` and `spam` → `NOT_COMFORTABLE`; `other` → `MISSING_INFORMATION`. Booking.com’s
+    rejection carries no text to the guest, so `message` is posted to the guest in the request’s
+    conversation. Official Booking.com connection only (an Extranet login cannot answer requests), and
+    the host must see Booking.com’s non-discrimination notice when declining — see `POST
+    /v1/reservations/{id}/accept`.
 
     **Vrbo** has its own decline reasons: `dates_not_available` is sent as Vrbo’s “dates unavailable”
     (and blocks the dates, as Vrbo does); any other reason is refused with `422 invalid_params` pointing
@@ -204,17 +211,24 @@ def sync(
      Decline a pending Airbnb, Vrbo or Booking.com booking request (a reservation with status `pending`;
     find them with `GET /v1/reservations?status=pending`).
 
-    `reason` must be one of Airbnb’s own decline reasons. `message` is required: the channel sends it to
+    `reason` is one of Airbnb’s own decline reasons — `dates_not_available`, `not_a_good_fit`,
+    `waiting_for_better_reservation`, `not_comfortable` — or one of the older values
+    (`listing_not_ready`, `different_dates_needed`, `spam`, `other`), which are still accepted and sent
+    to Airbnb as the nearest of Airbnb’s (see `reason`). `message` is required: the channel sends it to
     the guest with the decline (Airbnb: at most 500 characters; Vrbo: 250; Booking.com: as a message in
     the request’s conversation). It is not defaulted — a canned message would put words in your mouth.
 
+    **Airbnb** also takes an optional private note, `messageToAirbnb` (at most 500 characters). Airbnb
+    sees it; the guest never does. It is refused on other channels rather than dropped.
+
     **Booking.com** takes the same reasons, each sent as Booking’s own rejection reason:
-    `dates_not_available` and `different_dates_needed` → `DATES_NOT_AVAILABLE`; `listing_not_ready` →
-    `POLICY_DONT_FIT_NEEDS`; `not_comfortable` and `spam` → `NOT_COMFORTABLE`; `other` →
-    `MISSING_INFORMATION`. Booking.com’s rejection carries no text to the guest, so `message` is posted
-    to the guest in the request’s conversation. Official Booking.com connection only (an Extranet login
-    cannot answer requests), and the host must see Booking.com’s non-discrimination notice when
-    declining — see `POST /v1/reservations/{id}/accept`.
+    `dates_not_available` and `different_dates_needed` → `DATES_NOT_AVAILABLE`; `not_a_good_fit`,
+    `waiting_for_better_reservation` and `listing_not_ready` → `POLICY_DONT_FIT_NEEDS`;
+    `not_comfortable` and `spam` → `NOT_COMFORTABLE`; `other` → `MISSING_INFORMATION`. Booking.com’s
+    rejection carries no text to the guest, so `message` is posted to the guest in the request’s
+    conversation. Official Booking.com connection only (an Extranet login cannot answer requests), and
+    the host must see Booking.com’s non-discrimination notice when declining — see `POST
+    /v1/reservations/{id}/accept`.
 
     **Vrbo** has its own decline reasons: `dates_not_available` is sent as Vrbo’s “dates unavailable”
     (and blocks the dates, as Vrbo does); any other reason is refused with `422 invalid_params` pointing
@@ -263,17 +277,24 @@ async def asyncio_detailed(
      Decline a pending Airbnb, Vrbo or Booking.com booking request (a reservation with status `pending`;
     find them with `GET /v1/reservations?status=pending`).
 
-    `reason` must be one of Airbnb’s own decline reasons. `message` is required: the channel sends it to
+    `reason` is one of Airbnb’s own decline reasons — `dates_not_available`, `not_a_good_fit`,
+    `waiting_for_better_reservation`, `not_comfortable` — or one of the older values
+    (`listing_not_ready`, `different_dates_needed`, `spam`, `other`), which are still accepted and sent
+    to Airbnb as the nearest of Airbnb’s (see `reason`). `message` is required: the channel sends it to
     the guest with the decline (Airbnb: at most 500 characters; Vrbo: 250; Booking.com: as a message in
     the request’s conversation). It is not defaulted — a canned message would put words in your mouth.
 
+    **Airbnb** also takes an optional private note, `messageToAirbnb` (at most 500 characters). Airbnb
+    sees it; the guest never does. It is refused on other channels rather than dropped.
+
     **Booking.com** takes the same reasons, each sent as Booking’s own rejection reason:
-    `dates_not_available` and `different_dates_needed` → `DATES_NOT_AVAILABLE`; `listing_not_ready` →
-    `POLICY_DONT_FIT_NEEDS`; `not_comfortable` and `spam` → `NOT_COMFORTABLE`; `other` →
-    `MISSING_INFORMATION`. Booking.com’s rejection carries no text to the guest, so `message` is posted
-    to the guest in the request’s conversation. Official Booking.com connection only (an Extranet login
-    cannot answer requests), and the host must see Booking.com’s non-discrimination notice when
-    declining — see `POST /v1/reservations/{id}/accept`.
+    `dates_not_available` and `different_dates_needed` → `DATES_NOT_AVAILABLE`; `not_a_good_fit`,
+    `waiting_for_better_reservation` and `listing_not_ready` → `POLICY_DONT_FIT_NEEDS`;
+    `not_comfortable` and `spam` → `NOT_COMFORTABLE`; `other` → `MISSING_INFORMATION`. Booking.com’s
+    rejection carries no text to the guest, so `message` is posted to the guest in the request’s
+    conversation. Official Booking.com connection only (an Extranet login cannot answer requests), and
+    the host must see Booking.com’s non-discrimination notice when declining — see `POST
+    /v1/reservations/{id}/accept`.
 
     **Vrbo** has its own decline reasons: `dates_not_available` is sent as Vrbo’s “dates unavailable”
     (and blocks the dates, as Vrbo does); any other reason is refused with `422 invalid_params` pointing
@@ -327,17 +348,24 @@ async def asyncio(
      Decline a pending Airbnb, Vrbo or Booking.com booking request (a reservation with status `pending`;
     find them with `GET /v1/reservations?status=pending`).
 
-    `reason` must be one of Airbnb’s own decline reasons. `message` is required: the channel sends it to
+    `reason` is one of Airbnb’s own decline reasons — `dates_not_available`, `not_a_good_fit`,
+    `waiting_for_better_reservation`, `not_comfortable` — or one of the older values
+    (`listing_not_ready`, `different_dates_needed`, `spam`, `other`), which are still accepted and sent
+    to Airbnb as the nearest of Airbnb’s (see `reason`). `message` is required: the channel sends it to
     the guest with the decline (Airbnb: at most 500 characters; Vrbo: 250; Booking.com: as a message in
     the request’s conversation). It is not defaulted — a canned message would put words in your mouth.
 
+    **Airbnb** also takes an optional private note, `messageToAirbnb` (at most 500 characters). Airbnb
+    sees it; the guest never does. It is refused on other channels rather than dropped.
+
     **Booking.com** takes the same reasons, each sent as Booking’s own rejection reason:
-    `dates_not_available` and `different_dates_needed` → `DATES_NOT_AVAILABLE`; `listing_not_ready` →
-    `POLICY_DONT_FIT_NEEDS`; `not_comfortable` and `spam` → `NOT_COMFORTABLE`; `other` →
-    `MISSING_INFORMATION`. Booking.com’s rejection carries no text to the guest, so `message` is posted
-    to the guest in the request’s conversation. Official Booking.com connection only (an Extranet login
-    cannot answer requests), and the host must see Booking.com’s non-discrimination notice when
-    declining — see `POST /v1/reservations/{id}/accept`.
+    `dates_not_available` and `different_dates_needed` → `DATES_NOT_AVAILABLE`; `not_a_good_fit`,
+    `waiting_for_better_reservation` and `listing_not_ready` → `POLICY_DONT_FIT_NEEDS`;
+    `not_comfortable` and `spam` → `NOT_COMFORTABLE`; `other` → `MISSING_INFORMATION`. Booking.com’s
+    rejection carries no text to the guest, so `message` is posted to the guest in the request’s
+    conversation. Official Booking.com connection only (an Extranet login cannot answer requests), and
+    the host must see Booking.com’s non-discrimination notice when declining — see `POST
+    /v1/reservations/{id}/accept`.
 
     **Vrbo** has its own decline reasons: `dates_not_available` is sent as Vrbo’s “dates unavailable”
     (and blocks the dates, as Vrbo does); any other reason is refused with `422 invalid_params` pointing

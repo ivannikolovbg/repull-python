@@ -115,7 +115,7 @@ def sync_detailed(
     body: UpdateAirbnbBookingSettingsBody,
 
 ) -> Response[Error | UpdateAirbnbBookingSettingsResponse200]:
-    """ Update Airbnb booking settings
+    r""" Update Airbnb booking settings
 
      Set any subset of a listing's booking settings on Airbnb. Partial — a field you do not send is left
     as it is.
@@ -140,6 +140,18 @@ def sync_detailed(
     (`advanceNotice`, `preparationTime`, `bookingWindow`) to this listing. `appliedTo` says which went
     where. The property only accepts the cancellation policies it is eligible for: any other is a `422
     invalid_params` with `valid_values`, and nothing is written.
+
+    **Cancellation policies.** `cancellation.shortStayPolicy` takes a short name (`flexible`,
+    `moderate`, `limited`, `firm`, `strict`, `super_strict`) or Airbnb's id (`CANCEL_FIRM_14`). Before
+    writing, Repull reads the policies Airbnb lets the listing use; any other policy is `422
+    invalid_params` with `field`, `valid_values` (the eligible ids) and a `fix` naming them, and nothing
+    is written. `strict` and `super_strict` are deprecated by Airbnb and accepted only where the listing
+    is still eligible for them. Before Dec 2026 Repull sent `firm` as CANCEL_FIRM_14, which is Airbnb's
+    Limited; `firm` is now Airbnb's Firm, CANCEL_BETTER_STRICT_WITH_GRACE_PERIOD.
+
+    **Guest controls.** `guestControls` sets whether the place suits children and infants and allows
+    pets, smoking and events: `{\"guestControls\": {\"allowsPets\": true}}`. The ones you leave out keep
+    their value.
 
     **Non-refundable is a percentage here, a factor on Airbnb.** Airbnb stores
     `non_refundable_price_factor` between 0.7 and 1.0; send `cancellation.nonRefundable.discountPercent`
@@ -188,7 +200,7 @@ def sync(
     body: UpdateAirbnbBookingSettingsBody,
 
 ) -> Error | UpdateAirbnbBookingSettingsResponse200 | None:
-    """ Update Airbnb booking settings
+    r""" Update Airbnb booking settings
 
      Set any subset of a listing's booking settings on Airbnb. Partial — a field you do not send is left
     as it is.
@@ -213,6 +225,18 @@ def sync(
     (`advanceNotice`, `preparationTime`, `bookingWindow`) to this listing. `appliedTo` says which went
     where. The property only accepts the cancellation policies it is eligible for: any other is a `422
     invalid_params` with `valid_values`, and nothing is written.
+
+    **Cancellation policies.** `cancellation.shortStayPolicy` takes a short name (`flexible`,
+    `moderate`, `limited`, `firm`, `strict`, `super_strict`) or Airbnb's id (`CANCEL_FIRM_14`). Before
+    writing, Repull reads the policies Airbnb lets the listing use; any other policy is `422
+    invalid_params` with `field`, `valid_values` (the eligible ids) and a `fix` naming them, and nothing
+    is written. `strict` and `super_strict` are deprecated by Airbnb and accepted only where the listing
+    is still eligible for them. Before Dec 2026 Repull sent `firm` as CANCEL_FIRM_14, which is Airbnb's
+    Limited; `firm` is now Airbnb's Firm, CANCEL_BETTER_STRICT_WITH_GRACE_PERIOD.
+
+    **Guest controls.** `guestControls` sets whether the place suits children and infants and allows
+    pets, smoking and events: `{\"guestControls\": {\"allowsPets\": true}}`. The ones you leave out keep
+    their value.
 
     **Non-refundable is a percentage here, a factor on Airbnb.** Airbnb stores
     `non_refundable_price_factor` between 0.7 and 1.0; send `cancellation.nonRefundable.discountPercent`
@@ -256,7 +280,7 @@ async def asyncio_detailed(
     body: UpdateAirbnbBookingSettingsBody,
 
 ) -> Response[Error | UpdateAirbnbBookingSettingsResponse200]:
-    """ Update Airbnb booking settings
+    r""" Update Airbnb booking settings
 
      Set any subset of a listing's booking settings on Airbnb. Partial — a field you do not send is left
     as it is.
@@ -281,6 +305,18 @@ async def asyncio_detailed(
     (`advanceNotice`, `preparationTime`, `bookingWindow`) to this listing. `appliedTo` says which went
     where. The property only accepts the cancellation policies it is eligible for: any other is a `422
     invalid_params` with `valid_values`, and nothing is written.
+
+    **Cancellation policies.** `cancellation.shortStayPolicy` takes a short name (`flexible`,
+    `moderate`, `limited`, `firm`, `strict`, `super_strict`) or Airbnb's id (`CANCEL_FIRM_14`). Before
+    writing, Repull reads the policies Airbnb lets the listing use; any other policy is `422
+    invalid_params` with `field`, `valid_values` (the eligible ids) and a `fix` naming them, and nothing
+    is written. `strict` and `super_strict` are deprecated by Airbnb and accepted only where the listing
+    is still eligible for them. Before Dec 2026 Repull sent `firm` as CANCEL_FIRM_14, which is Airbnb's
+    Limited; `firm` is now Airbnb's Firm, CANCEL_BETTER_STRICT_WITH_GRACE_PERIOD.
+
+    **Guest controls.** `guestControls` sets whether the place suits children and infants and allows
+    pets, smoking and events: `{\"guestControls\": {\"allowsPets\": true}}`. The ones you leave out keep
+    their value.
 
     **Non-refundable is a percentage here, a factor on Airbnb.** Airbnb stores
     `non_refundable_price_factor` between 0.7 and 1.0; send `cancellation.nonRefundable.discountPercent`
@@ -329,7 +365,7 @@ async def asyncio(
     body: UpdateAirbnbBookingSettingsBody,
 
 ) -> Error | UpdateAirbnbBookingSettingsResponse200 | None:
-    """ Update Airbnb booking settings
+    r""" Update Airbnb booking settings
 
      Set any subset of a listing's booking settings on Airbnb. Partial — a field you do not send is left
     as it is.
@@ -354,6 +390,18 @@ async def asyncio(
     (`advanceNotice`, `preparationTime`, `bookingWindow`) to this listing. `appliedTo` says which went
     where. The property only accepts the cancellation policies it is eligible for: any other is a `422
     invalid_params` with `valid_values`, and nothing is written.
+
+    **Cancellation policies.** `cancellation.shortStayPolicy` takes a short name (`flexible`,
+    `moderate`, `limited`, `firm`, `strict`, `super_strict`) or Airbnb's id (`CANCEL_FIRM_14`). Before
+    writing, Repull reads the policies Airbnb lets the listing use; any other policy is `422
+    invalid_params` with `field`, `valid_values` (the eligible ids) and a `fix` naming them, and nothing
+    is written. `strict` and `super_strict` are deprecated by Airbnb and accepted only where the listing
+    is still eligible for them. Before Dec 2026 Repull sent `firm` as CANCEL_FIRM_14, which is Airbnb's
+    Limited; `firm` is now Airbnb's Firm, CANCEL_BETTER_STRICT_WITH_GRACE_PERIOD.
+
+    **Guest controls.** `guestControls` sets whether the place suits children and infants and allows
+    pets, smoking and events: `{\"guestControls\": {\"allowsPets\": true}}`. The ones you leave out keep
+    their value.
 
     **Non-refundable is a percentage here, a factor on Airbnb.** Airbnb stores
     `non_refundable_price_factor` between 0.7 and 1.0; send `cancellation.nonRefundable.discountPercent`

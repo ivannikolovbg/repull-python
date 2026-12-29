@@ -29,7 +29,7 @@ class BookingVerifyHotelResponse:
         Attributes:
             valid (bool):  Example: True.
             session_id (str):
-            connection_id (str): Repull-side `pms_connections.id` for the linked Booking account.
+            connection_id (str): Repull id of the workspace's Booking.com connection. Example: 4812.
             hotel_id (str):
             hotel_name (None | str | Unset):
             hotel_type (None | str | Unset): Booking.com hotel/property type code (e.g. `apartment`, `hotel`).

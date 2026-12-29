@@ -93,10 +93,11 @@ def sync_detailed(
 ) -> Response[Error | GetAirbnbListingCancellationResponse200]:
     """ Get the Airbnb cancellation policy
 
-     The short-stay and long-stay cancellation policies and the non-refundable option — the same section
-    as `GET /v1/channels/vrbo/listings/{id}/cancellation`, and the `cancellation` of `GET …/booking-
-    settings`. **Repull's stored copy**, like every Airbnb read: check `dataFreshness` before treating a
-    value as current. `POST /v1/listings/{id}/pull/airbnb` refreshes it from Airbnb.
+     The short-stay and long-stay cancellation policies, the non-refundable option, and the policies
+    Airbnb lets this listing use (`eligiblePolicies`) — the same section as `GET
+    /v1/channels/vrbo/listings/{id}/cancellation`, and the `cancellation` of `GET …/booking-settings`.
+    **Repull's stored copy**, like every Airbnb read: check `dataFreshness` before treating a value as
+    current. `POST /v1/listings/{id}/pull/airbnb` refreshes it from Airbnb.
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.
@@ -132,10 +133,11 @@ def sync(
 ) -> Error | GetAirbnbListingCancellationResponse200 | None:
     """ Get the Airbnb cancellation policy
 
-     The short-stay and long-stay cancellation policies and the non-refundable option — the same section
-    as `GET /v1/channels/vrbo/listings/{id}/cancellation`, and the `cancellation` of `GET …/booking-
-    settings`. **Repull's stored copy**, like every Airbnb read: check `dataFreshness` before treating a
-    value as current. `POST /v1/listings/{id}/pull/airbnb` refreshes it from Airbnb.
+     The short-stay and long-stay cancellation policies, the non-refundable option, and the policies
+    Airbnb lets this listing use (`eligiblePolicies`) — the same section as `GET
+    /v1/channels/vrbo/listings/{id}/cancellation`, and the `cancellation` of `GET …/booking-settings`.
+    **Repull's stored copy**, like every Airbnb read: check `dataFreshness` before treating a value as
+    current. `POST /v1/listings/{id}/pull/airbnb` refreshes it from Airbnb.
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.
@@ -166,10 +168,11 @@ async def asyncio_detailed(
 ) -> Response[Error | GetAirbnbListingCancellationResponse200]:
     """ Get the Airbnb cancellation policy
 
-     The short-stay and long-stay cancellation policies and the non-refundable option — the same section
-    as `GET /v1/channels/vrbo/listings/{id}/cancellation`, and the `cancellation` of `GET …/booking-
-    settings`. **Repull's stored copy**, like every Airbnb read: check `dataFreshness` before treating a
-    value as current. `POST /v1/listings/{id}/pull/airbnb` refreshes it from Airbnb.
+     The short-stay and long-stay cancellation policies, the non-refundable option, and the policies
+    Airbnb lets this listing use (`eligiblePolicies`) — the same section as `GET
+    /v1/channels/vrbo/listings/{id}/cancellation`, and the `cancellation` of `GET …/booking-settings`.
+    **Repull's stored copy**, like every Airbnb read: check `dataFreshness` before treating a value as
+    current. `POST /v1/listings/{id}/pull/airbnb` refreshes it from Airbnb.
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.
@@ -205,10 +208,11 @@ async def asyncio(
 ) -> Error | GetAirbnbListingCancellationResponse200 | None:
     """ Get the Airbnb cancellation policy
 
-     The short-stay and long-stay cancellation policies and the non-refundable option — the same section
-    as `GET /v1/channels/vrbo/listings/{id}/cancellation`, and the `cancellation` of `GET …/booking-
-    settings`. **Repull's stored copy**, like every Airbnb read: check `dataFreshness` before treating a
-    value as current. `POST /v1/listings/{id}/pull/airbnb` refreshes it from Airbnb.
+     The short-stay and long-stay cancellation policies, the non-refundable option, and the policies
+    Airbnb lets this listing use (`eligiblePolicies`) — the same section as `GET
+    /v1/channels/vrbo/listings/{id}/cancellation`, and the `cancellation` of `GET …/booking-settings`.
+    **Repull's stored copy**, like every Airbnb read: check `dataFreshness` before treating a value as
+    current. `POST /v1/listings/{id}/pull/airbnb` refreshes it from Airbnb.
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.

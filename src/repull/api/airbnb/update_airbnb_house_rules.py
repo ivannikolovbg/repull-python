@@ -163,7 +163,9 @@ def sync_detailed(
     `blockedFields`).
 
     On Airbnb the check-in and check-out times are booking settings: set them with `PUT …/booking-
-    settings`. Whether pets, smoking, events or children are allowed is set in the Airbnb app.
+    settings`. Whether children, infants, pets, smoking and events are allowed is set with `PUT
+    …/booking-settings` and `guestControls` (e.g. `{\"guestControls\": {\"allowsPets\": true}}`);
+    sending `pets` & co. here is a `422` that says so.
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.
@@ -225,7 +227,9 @@ def sync(
     `blockedFields`).
 
     On Airbnb the check-in and check-out times are booking settings: set them with `PUT …/booking-
-    settings`. Whether pets, smoking, events or children are allowed is set in the Airbnb app.
+    settings`. Whether children, infants, pets, smoking and events are allowed is set with `PUT
+    …/booking-settings` and `guestControls` (e.g. `{\"guestControls\": {\"allowsPets\": true}}`);
+    sending `pets` & co. here is a `422` that says so.
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.
@@ -282,7 +286,9 @@ async def asyncio_detailed(
     `blockedFields`).
 
     On Airbnb the check-in and check-out times are booking settings: set them with `PUT …/booking-
-    settings`. Whether pets, smoking, events or children are allowed is set in the Airbnb app.
+    settings`. Whether children, infants, pets, smoking and events are allowed is set with `PUT
+    …/booking-settings` and `guestControls` (e.g. `{\"guestControls\": {\"allowsPets\": true}}`);
+    sending `pets` & co. here is a `422` that says so.
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.
@@ -344,7 +350,9 @@ async def asyncio(
     `blockedFields`).
 
     On Airbnb the check-in and check-out times are booking settings: set them with `PUT …/booking-
-    settings`. Whether pets, smoking, events or children are allowed is set in the Airbnb app.
+    settings`. Whether children, infants, pets, smoking and events are allowed is set with `PUT
+    …/booking-settings` and `guestControls` (e.g. `{\"guestControls\": {\"allowsPets\": true}}`);
+    sending `pets` & co. here is a `422` that says so.
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.

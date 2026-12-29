@@ -27,9 +27,10 @@ T = TypeVar("T", bound="AirbnbListingDetailsWriteRequest")
 
 @_attrs_define
 class AirbnbListingDetailsWriteRequest:
-    """ Update what kind of property this is, when the quiet hours are, how the guest gets in, the house manual, directions,
-    Wi-Fi details or the host-only listing nickname. At least one field required. These are among the attributes Airbnb
-    locks on established listings — see `blockedFields` on the response.
+    """ Update what kind of property this is, how many guests it sleeps and its bedrooms, beds and bathrooms, when the quiet
+    hours are, how the guest gets in, the house manual, directions, Wi-Fi details or the host-only listing nickname. At
+    least one field required. These are among the attributes Airbnb locks on established listings — see `blockedFields`
+    on the response.
 
         Attributes:
             property_type_group (AirbnbListingDetailsWriteRequestPropertyTypeGroup | Unset): The coarse building family.
@@ -46,6 +47,11 @@ class AirbnbListingDetailsWriteRequest:
             directions (None | str | Unset): Directions to the property, shown to booked guests.
             wifi_network (None | str | Unset): Wi-Fi network name.
             wifi_password (None | str | Unset): Wi-Fi password.
+            person_capacity (int | Unset): The most guests the place sleeps. Read back as `personCapacity`. Example: 8.
+            bedrooms (int | Unset): Number of bedrooms (0 for a studio). Read back as `bedrooms`. Example: 4.
+            beds (int | Unset): Number of beds. Read back as `beds`. Example: 4.
+            bathrooms (float | Unset): Number of bathrooms, in halves (1.5 = one full and one half bathroom). Read back as
+                `bathrooms` (a string, e.g. `"2.5"`). Example: 2.5.
             listing_nickname (str | Unset): The listing's internal name in Airbnb — shown only to the host (in the listings
                 list, calendar and reservations), never to guests. 1-40 characters; Airbnb refuses longer. Not the guest-facing
                 title, which is `name` on `PUT …/descriptions`. Read it back as `listingNickname` on `GET …/details`. Example:
@@ -61,6 +67,10 @@ class AirbnbListingDetailsWriteRequest:
     directions: None | str | Unset = UNSET
     wifi_network: None | str | Unset = UNSET
     wifi_password: None | str | Unset = UNSET
+    person_capacity: int | Unset = UNSET
+    bedrooms: int | Unset = UNSET
+    beds: int | Unset = UNSET
+    bathrooms: float | Unset = UNSET
     listing_nickname: str | Unset = UNSET
 
 
@@ -119,6 +129,14 @@ class AirbnbListingDetailsWriteRequest:
         else:
             wifi_password = self.wifi_password
 
+        person_capacity = self.person_capacity
+
+        bedrooms = self.bedrooms
+
+        beds = self.beds
+
+        bathrooms = self.bathrooms
+
         listing_nickname = self.listing_nickname
 
 
@@ -144,6 +162,14 @@ class AirbnbListingDetailsWriteRequest:
             field_dict["wifi_network"] = wifi_network
         if wifi_password is not UNSET:
             field_dict["wifi_password"] = wifi_password
+        if person_capacity is not UNSET:
+            field_dict["person_capacity"] = person_capacity
+        if bedrooms is not UNSET:
+            field_dict["bedrooms"] = bedrooms
+        if beds is not UNSET:
+            field_dict["beds"] = beds
+        if bathrooms is not UNSET:
+            field_dict["bathrooms"] = bathrooms
         if listing_nickname is not UNSET:
             field_dict["listing_nickname"] = listing_nickname
 
@@ -240,6 +266,14 @@ class AirbnbListingDetailsWriteRequest:
         wifi_password = _parse_wifi_password(d.pop("wifi_password", UNSET))
 
 
+        person_capacity = d.pop("person_capacity", UNSET)
+
+        bedrooms = d.pop("bedrooms", UNSET)
+
+        beds = d.pop("beds", UNSET)
+
+        bathrooms = d.pop("bathrooms", UNSET)
+
         listing_nickname = d.pop("listing_nickname", UNSET)
 
         airbnb_listing_details_write_request = cls(
@@ -252,6 +286,10 @@ class AirbnbListingDetailsWriteRequest:
             directions=directions,
             wifi_network=wifi_network,
             wifi_password=wifi_password,
+            person_capacity=person_capacity,
+            bedrooms=bedrooms,
+            beds=beds,
+            bathrooms=bathrooms,
             listing_nickname=listing_nickname,
         )
 

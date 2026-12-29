@@ -10,6 +10,7 @@ from ..types import UNSET, Unset
 
 from ..models.get_airbnb_listing_taxes_response_200_data_item_source import GetAirbnbListingTaxesResponse200DataItemSource
 from ..types import UNSET, Unset
+from typing import cast
 
 
 
@@ -24,10 +25,22 @@ T = TypeVar("T", bound="GetAirbnbListingTaxesResponse200DataItem")
 class GetAirbnbListingTaxesResponse200DataItem:
     """ 
         Attributes:
-            source (GetAirbnbListingTaxesResponse200DataItemSource | Unset):
+            amount (float): A percent (`amountType` `percent_*`) or a flat amount in plain currency units (`flat_*`) —
+                unlike fees, not micro-units. Example: 13.
+            source (GetAirbnbListingTaxesResponse200DataItemSource):
+            name (None | str | Unset):  Example: City lodging tax.
+            tax_type (str | Unset):  Example: airbnb_collected_tax.
+            amount_type (str | Unset): Airbnb's tax amount type, e.g. `percent_per_reservation`, `flat_per_night`,
+                `flat_per_guest_per_night`. Example: percent_per_reservation.
+            taxable_base (list[str] | Unset): Present on pass-through taxes Airbnb returns it for.
      """
 
-    source: GetAirbnbListingTaxesResponse200DataItemSource | Unset = UNSET
+    amount: float
+    source: GetAirbnbListingTaxesResponse200DataItemSource
+    name: None | str | Unset = UNSET
+    tax_type: str | Unset = UNSET
+    amount_type: str | Unset = UNSET
+    taxable_base: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -35,18 +48,41 @@ class GetAirbnbListingTaxesResponse200DataItem:
 
 
     def to_dict(self) -> dict[str, Any]:
-        source: str | Unset = UNSET
-        if not isinstance(self.source, Unset):
-            source = self.source.value
+        amount = self.amount
+
+        source = self.source.value
+
+        name: None | str | Unset
+        if isinstance(self.name, Unset):
+            name = UNSET
+        else:
+            name = self.name
+
+        tax_type = self.tax_type
+
+        amount_type = self.amount_type
+
+        taxable_base: list[str] | Unset = UNSET
+        if not isinstance(self.taxable_base, Unset):
+            taxable_base = self.taxable_base
+
 
 
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({
+            "amount": amount,
+            "source": source,
         })
-        if source is not UNSET:
-            field_dict["source"] = source
+        if name is not UNSET:
+            field_dict["name"] = name
+        if tax_type is not UNSET:
+            field_dict["taxType"] = tax_type
+        if amount_type is not UNSET:
+            field_dict["amountType"] = amount_type
+        if taxable_base is not UNSET:
+            field_dict["taxableBase"] = taxable_base
 
         return field_dict
 
@@ -55,18 +91,37 @@ class GetAirbnbListingTaxesResponse200DataItem:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        _source = d.pop("source", UNSET)
-        source: GetAirbnbListingTaxesResponse200DataItemSource | Unset
-        if isinstance(_source,  Unset):
-            source = UNSET
-        else:
-            source = GetAirbnbListingTaxesResponse200DataItemSource(_source)
+        amount = d.pop("amount")
+
+        source = GetAirbnbListingTaxesResponse200DataItemSource(d.pop("source"))
 
 
+
+
+        def _parse_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        name = _parse_name(d.pop("name", UNSET))
+
+
+        tax_type = d.pop("taxType", UNSET)
+
+        amount_type = d.pop("amountType", UNSET)
+
+        taxable_base = cast(list[str], d.pop("taxableBase", UNSET))
 
 
         get_airbnb_listing_taxes_response_200_data_item = cls(
+            amount=amount,
             source=source,
+            name=name,
+            tax_type=tax_type,
+            amount_type=amount_type,
+            taxable_base=taxable_base,
         )
 
 

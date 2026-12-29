@@ -149,6 +149,20 @@ def sync_detailed(
     - **A channel booking** (Airbnb, Booking.com, Vrbo, tiket.com and every other channel), including
     one that came in through a PMS: `409 reservation_owned_by_channel`. Cancel it on the channel; the
     cancellation reaches Repull with the next sync.
+    - **An Airbnb booking with `reasonCode`** (Airbnb connected directly, full access): cancelled **on
+    Airbnb, as the host**, with that reason (`calendar_conflict`, `maintenance_issue`, `unable_to_host`,
+    `other`). **Airbnb’s host cancellation penalties apply.** Only a confirmed booking can be cancelled
+    this way (a pending request is declined: `POST /v1/reservations/{id}/decline`). Airbnb confirms by
+    notification: the reservation reads `cancelled` and `reservation.cancelled` fires when it lands. The
+    response says `cancelledIn: \"airbnb\"`, `status: \"cancellation_requested\"` and `channelCancelled:
+    true` (a read right after still shows the booking until Airbnb's notification lands). Other channels
+    with `reasonCode`: `422 channel_not_supported`. Without `reasonCode` nothing changes from the rules
+    above.
+    - **`\"dryRun\": true`** changes nothing anywhere. It answers where the reservation would be
+    cancelled (`wouldCancelIn`: `airbnb`, `pms` or `repull`) or the refusal the real call would get
+    (`refusal`), the cancellation policy, and `payoutAtStake` — what the booking pays you now (Airbnb:
+    from Airbnb’s current pricing snapshot). `hostPenalty` is always `null`: Airbnb does not preview the
+    host cancellation penalty.
     - **A channel booking with `\"scope\": \"repull\"`** (any channel connected directly: Airbnb,
     Booking.com, Vrbo, tiket.com and every other channel): cancelled **in Repull only**. For a guest who
     asked to cancel when the channel has not processed it yet. The nights reopen on your **other**
@@ -222,6 +236,20 @@ def sync(
     - **A channel booking** (Airbnb, Booking.com, Vrbo, tiket.com and every other channel), including
     one that came in through a PMS: `409 reservation_owned_by_channel`. Cancel it on the channel; the
     cancellation reaches Repull with the next sync.
+    - **An Airbnb booking with `reasonCode`** (Airbnb connected directly, full access): cancelled **on
+    Airbnb, as the host**, with that reason (`calendar_conflict`, `maintenance_issue`, `unable_to_host`,
+    `other`). **Airbnb’s host cancellation penalties apply.** Only a confirmed booking can be cancelled
+    this way (a pending request is declined: `POST /v1/reservations/{id}/decline`). Airbnb confirms by
+    notification: the reservation reads `cancelled` and `reservation.cancelled` fires when it lands. The
+    response says `cancelledIn: \"airbnb\"`, `status: \"cancellation_requested\"` and `channelCancelled:
+    true` (a read right after still shows the booking until Airbnb's notification lands). Other channels
+    with `reasonCode`: `422 channel_not_supported`. Without `reasonCode` nothing changes from the rules
+    above.
+    - **`\"dryRun\": true`** changes nothing anywhere. It answers where the reservation would be
+    cancelled (`wouldCancelIn`: `airbnb`, `pms` or `repull`) or the refusal the real call would get
+    (`refusal`), the cancellation policy, and `payoutAtStake` — what the booking pays you now (Airbnb:
+    from Airbnb’s current pricing snapshot). `hostPenalty` is always `null`: Airbnb does not preview the
+    host cancellation penalty.
     - **A channel booking with `\"scope\": \"repull\"`** (any channel connected directly: Airbnb,
     Booking.com, Vrbo, tiket.com and every other channel): cancelled **in Repull only**. For a guest who
     asked to cancel when the channel has not processed it yet. The nights reopen on your **other**
@@ -290,6 +318,20 @@ async def asyncio_detailed(
     - **A channel booking** (Airbnb, Booking.com, Vrbo, tiket.com and every other channel), including
     one that came in through a PMS: `409 reservation_owned_by_channel`. Cancel it on the channel; the
     cancellation reaches Repull with the next sync.
+    - **An Airbnb booking with `reasonCode`** (Airbnb connected directly, full access): cancelled **on
+    Airbnb, as the host**, with that reason (`calendar_conflict`, `maintenance_issue`, `unable_to_host`,
+    `other`). **Airbnb’s host cancellation penalties apply.** Only a confirmed booking can be cancelled
+    this way (a pending request is declined: `POST /v1/reservations/{id}/decline`). Airbnb confirms by
+    notification: the reservation reads `cancelled` and `reservation.cancelled` fires when it lands. The
+    response says `cancelledIn: \"airbnb\"`, `status: \"cancellation_requested\"` and `channelCancelled:
+    true` (a read right after still shows the booking until Airbnb's notification lands). Other channels
+    with `reasonCode`: `422 channel_not_supported`. Without `reasonCode` nothing changes from the rules
+    above.
+    - **`\"dryRun\": true`** changes nothing anywhere. It answers where the reservation would be
+    cancelled (`wouldCancelIn`: `airbnb`, `pms` or `repull`) or the refusal the real call would get
+    (`refusal`), the cancellation policy, and `payoutAtStake` — what the booking pays you now (Airbnb:
+    from Airbnb’s current pricing snapshot). `hostPenalty` is always `null`: Airbnb does not preview the
+    host cancellation penalty.
     - **A channel booking with `\"scope\": \"repull\"`** (any channel connected directly: Airbnb,
     Booking.com, Vrbo, tiket.com and every other channel): cancelled **in Repull only**. For a guest who
     asked to cancel when the channel has not processed it yet. The nights reopen on your **other**
@@ -363,6 +405,20 @@ async def asyncio(
     - **A channel booking** (Airbnb, Booking.com, Vrbo, tiket.com and every other channel), including
     one that came in through a PMS: `409 reservation_owned_by_channel`. Cancel it on the channel; the
     cancellation reaches Repull with the next sync.
+    - **An Airbnb booking with `reasonCode`** (Airbnb connected directly, full access): cancelled **on
+    Airbnb, as the host**, with that reason (`calendar_conflict`, `maintenance_issue`, `unable_to_host`,
+    `other`). **Airbnb’s host cancellation penalties apply.** Only a confirmed booking can be cancelled
+    this way (a pending request is declined: `POST /v1/reservations/{id}/decline`). Airbnb confirms by
+    notification: the reservation reads `cancelled` and `reservation.cancelled` fires when it lands. The
+    response says `cancelledIn: \"airbnb\"`, `status: \"cancellation_requested\"` and `channelCancelled:
+    true` (a read right after still shows the booking until Airbnb's notification lands). Other channels
+    with `reasonCode`: `422 channel_not_supported`. Without `reasonCode` nothing changes from the rules
+    above.
+    - **`\"dryRun\": true`** changes nothing anywhere. It answers where the reservation would be
+    cancelled (`wouldCancelIn`: `airbnb`, `pms` or `repull`) or the refusal the real call would get
+    (`refusal`), the cancellation policy, and `payoutAtStake` — what the booking pays you now (Airbnb:
+    from Airbnb’s current pricing snapshot). `hostPenalty` is always `null`: Airbnb does not preview the
+    host cancellation penalty.
     - **A channel booking with `\"scope\": \"repull\"`** (any channel connected directly: Airbnb,
     Booking.com, Vrbo, tiket.com and every other channel): cancelled **in Repull only**. For a guest who
     asked to cancel when the channel has not processed it yet. The nights reopen on your **other**

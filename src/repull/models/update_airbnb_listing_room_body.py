@@ -32,11 +32,13 @@ class UpdateAirbnbListingRoomBody:
         Attributes:
             room_number (int | Unset): The room's position among the listing's rooms. Airbnb keys rooms of the same type by
                 this number, so two bedrooms are 1 and 2.
-            room_type (UpdateAirbnbListingRoomBodyRoomType | Unset):
+            room_type (UpdateAirbnbListingRoomBodyRoomType | Unset): Airbnb room type. Every type Airbnb returns on synced
+                listings is accepted, e.g. `full_bathroom`, `half_bathroom`, `exterior`, `kitchenette`, `pool`.
             beds (list[UpdateAirbnbListingRoomBodyBedsItem] | Unset): The room's whole sleeping arrangement. Replaces what
                 is there — send every bed, not just the changed one.
             room_amenities (list[UpdateAirbnbListingRoomBodyRoomAmenitiesItem] | Unset): Amenities attached to this room,
-                not to the listing.
+                not to the listing. Once Airbnb accepts them they are kept in Repull's copy and returned as `roomAmenities` on
+                `GET …/rooms`.
             is_private (bool | Unset):
             metadata (UpdateAirbnbListingRoomBodyMetadata | Unset):
      """

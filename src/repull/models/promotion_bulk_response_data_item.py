@@ -31,13 +31,18 @@ class PromotionBulkResponseDataItem:
             ok (bool | Unset):
             promotion (Promotion | Unset): One promotion on one listing. Airbnb sets the discount for its promotions
                 (`discount.setBy: channel`); Booking.com promotions belong to the property and list the rooms they cover in
-                `appliesTo`.
+                `appliesTo`. Expedia promotions belong to the Expedia property the listing is a unit of and list the rate plans
+                they cover in `appliesTo.ratePlans`; their `id` is Expedia’s promotion id (a UUID for a member-only deal with
+                tiers).
+            promotions (list[Promotion] | Unset): Expedia `remove`: every promotion paused on the listing’s property, when
+                it was more than one (`promotion` is the first).
             error (PromotionBulkResponseDataItemError | Unset):
      """
 
     listing_id: str | Unset = UNSET
     ok: bool | Unset = UNSET
     promotion: Promotion | Unset = UNSET
+    promotions: list[Promotion] | Unset = UNSET
     error: PromotionBulkResponseDataItemError | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -56,6 +61,15 @@ class PromotionBulkResponseDataItem:
         if not isinstance(self.promotion, Unset):
             promotion = self.promotion.to_dict()
 
+        promotions: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.promotions, Unset):
+            promotions = []
+            for promotions_item_data in self.promotions:
+                promotions_item = promotions_item_data.to_dict()
+                promotions.append(promotions_item)
+
+
+
         error: dict[str, Any] | Unset = UNSET
         if not isinstance(self.error, Unset):
             error = self.error.to_dict()
@@ -71,6 +85,8 @@ class PromotionBulkResponseDataItem:
             field_dict["ok"] = ok
         if promotion is not UNSET:
             field_dict["promotion"] = promotion
+        if promotions is not UNSET:
+            field_dict["promotions"] = promotions
         if error is not UNSET:
             field_dict["error"] = error
 
@@ -97,6 +113,18 @@ class PromotionBulkResponseDataItem:
 
 
 
+        _promotions = d.pop("promotions", UNSET)
+        promotions: list[Promotion] | Unset = UNSET
+        if _promotions is not UNSET:
+            promotions = []
+            for promotions_item_data in _promotions:
+                promotions_item = Promotion.from_dict(promotions_item_data)
+
+
+
+                promotions.append(promotions_item)
+
+
         _error = d.pop("error", UNSET)
         error: PromotionBulkResponseDataItemError | Unset
         if isinstance(_error,  Unset):
@@ -111,6 +139,7 @@ class PromotionBulkResponseDataItem:
             listing_id=listing_id,
             ok=ok,
             promotion=promotion,
+            promotions=promotions,
             error=error,
         )
 

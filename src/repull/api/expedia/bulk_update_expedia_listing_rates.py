@@ -128,7 +128,13 @@ def sync_detailed(
 ) -> Response[BulkUpdateExpediaListingRatesResponse200 | BulkUpdateExpediaListingRatesResponse202 | Error]:
     """ Bulk rates & restrictions
 
-     Rates, min/max stay, closed, closed to arrival / departure straight onto rate plans over date ranges
+     **Deprecated** — use `PUT /v1/availability/{id} with `operations[]` (each with its own dates, price,
+    minNights, maxNights, available, closedToArrival, closedToDeparture)`, which does the same for every
+    channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the
+    [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates-bulk). It is
+    removed only once no one calls it.
+
+    Rates, min/max stay, closed, closed to arrival / departure straight onto rate plans over date ranges
     (default: this room type's plans), read back from Partner Central's calendar. While sync is on, the
     next push of the same nights from the listing calendar overwrites these.
 
@@ -169,7 +175,13 @@ def sync(
 ) -> BulkUpdateExpediaListingRatesResponse200 | BulkUpdateExpediaListingRatesResponse202 | Error | None:
     """ Bulk rates & restrictions
 
-     Rates, min/max stay, closed, closed to arrival / departure straight onto rate plans over date ranges
+     **Deprecated** — use `PUT /v1/availability/{id} with `operations[]` (each with its own dates, price,
+    minNights, maxNights, available, closedToArrival, closedToDeparture)`, which does the same for every
+    channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the
+    [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates-bulk). It is
+    removed only once no one calls it.
+
+    Rates, min/max stay, closed, closed to arrival / departure straight onto rate plans over date ranges
     (default: this room type's plans), read back from Partner Central's calendar. While sync is on, the
     next push of the same nights from the listing calendar overwrites these.
 
@@ -205,7 +217,13 @@ async def asyncio_detailed(
 ) -> Response[BulkUpdateExpediaListingRatesResponse200 | BulkUpdateExpediaListingRatesResponse202 | Error]:
     """ Bulk rates & restrictions
 
-     Rates, min/max stay, closed, closed to arrival / departure straight onto rate plans over date ranges
+     **Deprecated** — use `PUT /v1/availability/{id} with `operations[]` (each with its own dates, price,
+    minNights, maxNights, available, closedToArrival, closedToDeparture)`, which does the same for every
+    channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the
+    [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates-bulk). It is
+    removed only once no one calls it.
+
+    Rates, min/max stay, closed, closed to arrival / departure straight onto rate plans over date ranges
     (default: this room type's plans), read back from Partner Central's calendar. While sync is on, the
     next push of the same nights from the listing calendar overwrites these.
 
@@ -246,7 +264,13 @@ async def asyncio(
 ) -> BulkUpdateExpediaListingRatesResponse200 | BulkUpdateExpediaListingRatesResponse202 | Error | None:
     """ Bulk rates & restrictions
 
-     Rates, min/max stay, closed, closed to arrival / departure straight onto rate plans over date ranges
+     **Deprecated** — use `PUT /v1/availability/{id} with `operations[]` (each with its own dates, price,
+    minNights, maxNights, available, closedToArrival, closedToDeparture)`, which does the same for every
+    channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the
+    [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates-bulk). It is
+    removed only once no one calls it.
+
+    Rates, min/max stay, closed, closed to arrival / departure straight onto rate plans over date ranges
     (default: this room type's plans), read back from Partner Central's calendar. While sync is on, the
     next push of the same nights from the listing calendar overwrites these.
 

@@ -8,11 +8,15 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.availability_batch_write_request_busy_subtype import AvailabilityBatchWriteRequestBusySubtype
+from ..models.availability_batch_write_request_channels_item import AvailabilityBatchWriteRequestChannelsItem
 from ..types import UNSET, Unset
 from dateutil.parser import isoparse
 from typing import cast
 import datetime
 
+if TYPE_CHECKING:
+  from ..models.channel_scoped_availability_change import ChannelScopedAvailabilityChange
 
 
 
@@ -43,6 +47,14 @@ class AvailabilityBatchWriteRequest:
                 room count — and with `409 invalid_state` above 1 on a listing whose units only Airbnb counts until multi-unit
                 is turned on (`PATCH /v1/listings/{id}` `unitCount`). `capabilities.inventory.unitsToSell` on `GET
                 /v1/listings/{id}` says whether it is writable.
+            channels (list[AvailabilityBatchWriteRequestChannelsItem] | Unset): Send the change to these channels only; the
+                calendars are written either way. A `price` with `channels` is the price those channels show.
+            operations (list[ChannelScopedAvailabilityChange] | Unset): Several changes in one write, each with its own
+                nights, applied to every property. Instead of `dates` + values.
+            start_date (datetime.date | Unset): With `endDate`, instead of `dates` (inclusive).
+            end_date (datetime.date | Unset):
+            busy_subtype (AvailabilityBatchWriteRequestBusySubtype | Unset): Airbnb: why blocked nights are blocked.
+            notes (str | Unset): Airbnb: the nights' note.
      """
 
     dates: list[datetime.date]
@@ -54,6 +66,12 @@ class AvailabilityBatchWriteRequest:
     closed_to_arrival: bool | Unset = UNSET
     closed_to_departure: bool | Unset = UNSET
     available_units: int | Unset = UNSET
+    channels: list[AvailabilityBatchWriteRequestChannelsItem] | Unset = UNSET
+    operations: list[ChannelScopedAvailabilityChange] | Unset = UNSET
+    start_date: datetime.date | Unset = UNSET
+    end_date: datetime.date | Unset = UNSET
+    busy_subtype: AvailabilityBatchWriteRequestBusySubtype | Unset = UNSET
+    notes: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -61,6 +79,7 @@ class AvailabilityBatchWriteRequest:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.channel_scoped_availability_change import ChannelScopedAvailabilityChange
         dates = []
         for dates_item_data in self.dates:
             dates_item = dates_item_data.isoformat()
@@ -86,6 +105,39 @@ class AvailabilityBatchWriteRequest:
 
         available_units = self.available_units
 
+        channels: list[str] | Unset = UNSET
+        if not isinstance(self.channels, Unset):
+            channels = []
+            for channels_item_data in self.channels:
+                channels_item = channels_item_data.value
+                channels.append(channels_item)
+
+
+
+        operations: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.operations, Unset):
+            operations = []
+            for operations_item_data in self.operations:
+                operations_item = operations_item_data.to_dict()
+                operations.append(operations_item)
+
+
+
+        start_date: str | Unset = UNSET
+        if not isinstance(self.start_date, Unset):
+            start_date = self.start_date.isoformat()
+
+        end_date: str | Unset = UNSET
+        if not isinstance(self.end_date, Unset):
+            end_date = self.end_date.isoformat()
+
+        busy_subtype: str | Unset = UNSET
+        if not isinstance(self.busy_subtype, Unset):
+            busy_subtype = self.busy_subtype.value
+
+
+        notes = self.notes
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -107,6 +159,18 @@ class AvailabilityBatchWriteRequest:
             field_dict["closedToDeparture"] = closed_to_departure
         if available_units is not UNSET:
             field_dict["availableUnits"] = available_units
+        if channels is not UNSET:
+            field_dict["channels"] = channels
+        if operations is not UNSET:
+            field_dict["operations"] = operations
+        if start_date is not UNSET:
+            field_dict["startDate"] = start_date
+        if end_date is not UNSET:
+            field_dict["endDate"] = end_date
+        if busy_subtype is not UNSET:
+            field_dict["busySubtype"] = busy_subtype
+        if notes is not UNSET:
+            field_dict["notes"] = notes
 
         return field_dict
 
@@ -114,6 +178,7 @@ class AvailabilityBatchWriteRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.channel_scoped_availability_change import ChannelScopedAvailabilityChange
         d = dict(src_dict)
         dates = []
         _dates = d.pop("dates")
@@ -142,6 +207,62 @@ class AvailabilityBatchWriteRequest:
 
         available_units = d.pop("availableUnits", UNSET)
 
+        _channels = d.pop("channels", UNSET)
+        channels: list[AvailabilityBatchWriteRequestChannelsItem] | Unset = UNSET
+        if _channels is not UNSET:
+            channels = []
+            for channels_item_data in _channels:
+                channels_item = AvailabilityBatchWriteRequestChannelsItem(channels_item_data)
+
+
+
+                channels.append(channels_item)
+
+
+        _operations = d.pop("operations", UNSET)
+        operations: list[ChannelScopedAvailabilityChange] | Unset = UNSET
+        if _operations is not UNSET:
+            operations = []
+            for operations_item_data in _operations:
+                operations_item = ChannelScopedAvailabilityChange.from_dict(operations_item_data)
+
+
+
+                operations.append(operations_item)
+
+
+        _start_date = d.pop("startDate", UNSET)
+        start_date: datetime.date | Unset
+        if isinstance(_start_date,  Unset):
+            start_date = UNSET
+        else:
+            start_date = isoparse(_start_date).date()
+
+
+
+
+        _end_date = d.pop("endDate", UNSET)
+        end_date: datetime.date | Unset
+        if isinstance(_end_date,  Unset):
+            end_date = UNSET
+        else:
+            end_date = isoparse(_end_date).date()
+
+
+
+
+        _busy_subtype = d.pop("busySubtype", UNSET)
+        busy_subtype: AvailabilityBatchWriteRequestBusySubtype | Unset
+        if isinstance(_busy_subtype,  Unset):
+            busy_subtype = UNSET
+        else:
+            busy_subtype = AvailabilityBatchWriteRequestBusySubtype(_busy_subtype)
+
+
+
+
+        notes = d.pop("notes", UNSET)
+
         availability_batch_write_request = cls(
             dates=dates,
             property_ids=property_ids,
@@ -152,6 +273,12 @@ class AvailabilityBatchWriteRequest:
             closed_to_arrival=closed_to_arrival,
             closed_to_departure=closed_to_departure,
             available_units=available_units,
+            channels=channels,
+            operations=operations,
+            start_date=start_date,
+            end_date=end_date,
+            busy_subtype=busy_subtype,
+            notes=notes,
         )
 
 

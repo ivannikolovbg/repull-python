@@ -20,7 +20,8 @@ T = TypeVar("T", bound="UpdateListingSettingsBodyChannelsExpediaCheckOutType0")
 
 @_attrs_define
 class UpdateListingSettingsBodyChannelsExpediaCheckOutType0:
-    """ Airbnb only: the check-out time, an hour of the day (0-23).
+    """ Airbnb and Expedia: the check-out time, an hour of the day (0-23). On Expedia it is the property's check-out time,
+    shared by every unit.
 
         Attributes:
             time (int):

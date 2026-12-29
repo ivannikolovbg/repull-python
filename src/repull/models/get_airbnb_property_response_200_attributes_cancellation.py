@@ -31,8 +31,9 @@ class GetAirbnbPropertyResponse200AttributesCancellation:
         Attributes:
             short_stay_policy (GetAirbnbPropertyResponse200AttributesCancellationShortStayPolicyType1 |
                 GetAirbnbPropertyResponse200AttributesCancellationShortStayPolicyType2Type1 |
-                GetAirbnbPropertyResponse200AttributesCancellationShortStayPolicyType3Type1 | None | Unset):
-            short_stay_policy_id (None | str | Unset): Airbnb's own id, e.g. `CANCEL_FIRM_14`.
+                GetAirbnbPropertyResponse200AttributesCancellationShortStayPolicyType3Type1 | None | Unset): `limited` is
+                CANCEL_FIRM_14 (Airbnb's Limited), `firm` CANCEL_BETTER_STRICT_WITH_GRACE_PERIOD (Airbnb's Firm).
+            short_stay_policy_id (None | str | Unset): Airbnb's own id, e.g. `CANCEL_FIRM_14` (Limited).
             long_stay_policy (None | str | Unset):  Example: CANCEL_LONG_TERM_FAIR.
             non_refundable (GetAirbnbPropertyResponse200AttributesCancellationNonRefundable | Unset):
             eligible_short_stay_policies (list[str] | Unset): The short-stay policies this property may use.

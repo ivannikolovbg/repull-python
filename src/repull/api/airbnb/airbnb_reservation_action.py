@@ -136,8 +136,9 @@ def sync_detailed(
     - `accept` — accept a pending booking request.
     - `decline` — decline a pending booking request. Requires `reason` (one of Airbnb's decline reasons)
     and `message` (sent to the guest, at most 500 characters).
-    - `cancel` — cancel a confirmed booking as the host. Requires `reason` (one of Airbnb's host-
-    cancellation reasons). **Host cancellations carry Airbnb penalties.**
+    - `cancel` — **deprecated: use `POST /v1/reservations/{id}/cancel` with `reasonCode`** (and `dryRun`
+    to preview). This action now runs that same path and answers in its shape. Requires `reason` (one of
+    Airbnb's host-cancellation reasons). **Host cancellations carry Airbnb penalties.**
 
     The body is validated before anything reaches Airbnb; unknown fields are refused. There is no `pre-
     approve` action: a pre-approval answers an inquiry, which has no confirmation code — use `POST
@@ -197,8 +198,9 @@ def sync(
     - `accept` — accept a pending booking request.
     - `decline` — decline a pending booking request. Requires `reason` (one of Airbnb's decline reasons)
     and `message` (sent to the guest, at most 500 characters).
-    - `cancel` — cancel a confirmed booking as the host. Requires `reason` (one of Airbnb's host-
-    cancellation reasons). **Host cancellations carry Airbnb penalties.**
+    - `cancel` — **deprecated: use `POST /v1/reservations/{id}/cancel` with `reasonCode`** (and `dryRun`
+    to preview). This action now runs that same path and answers in its shape. Requires `reason` (one of
+    Airbnb's host-cancellation reasons). **Host cancellations carry Airbnb penalties.**
 
     The body is validated before anything reaches Airbnb; unknown fields are refused. There is no `pre-
     approve` action: a pre-approval answers an inquiry, which has no confirmation code — use `POST
@@ -253,8 +255,9 @@ async def asyncio_detailed(
     - `accept` — accept a pending booking request.
     - `decline` — decline a pending booking request. Requires `reason` (one of Airbnb's decline reasons)
     and `message` (sent to the guest, at most 500 characters).
-    - `cancel` — cancel a confirmed booking as the host. Requires `reason` (one of Airbnb's host-
-    cancellation reasons). **Host cancellations carry Airbnb penalties.**
+    - `cancel` — **deprecated: use `POST /v1/reservations/{id}/cancel` with `reasonCode`** (and `dryRun`
+    to preview). This action now runs that same path and answers in its shape. Requires `reason` (one of
+    Airbnb's host-cancellation reasons). **Host cancellations carry Airbnb penalties.**
 
     The body is validated before anything reaches Airbnb; unknown fields are refused. There is no `pre-
     approve` action: a pre-approval answers an inquiry, which has no confirmation code — use `POST
@@ -314,8 +317,9 @@ async def asyncio(
     - `accept` — accept a pending booking request.
     - `decline` — decline a pending booking request. Requires `reason` (one of Airbnb's decline reasons)
     and `message` (sent to the guest, at most 500 characters).
-    - `cancel` — cancel a confirmed booking as the host. Requires `reason` (one of Airbnb's host-
-    cancellation reasons). **Host cancellations carry Airbnb penalties.**
+    - `cancel` — **deprecated: use `POST /v1/reservations/{id}/cancel` with `reasonCode`** (and `dryRun`
+    to preview). This action now runs that same path and answers in its shape. Requires `reason` (one of
+    Airbnb's host-cancellation reasons). **Host cancellations carry Airbnb penalties.**
 
     The body is validated before anything reaches Airbnb; unknown fields are refused. There is no `pre-
     approve` action: a pre-approval answers an inquiry, which has no confirmation code — use `POST

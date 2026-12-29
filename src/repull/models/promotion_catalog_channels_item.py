@@ -30,7 +30,8 @@ class PromotionCatalogChannelsItem:
             channel (PromotionCatalogChannelsItemChannel | Unset):
             connected (bool | Unset):
             reason (str | Unset):
-            properties (list[str] | Unset): Booking.com properties the listing has a room on.
+            properties (list[str] | Unset): Booking.com properties the listing has a room on, or the Expedia property it is
+                a unit of.
             entries (list[PromotionCatalogEntry] | Unset):
      """
 

@@ -25,8 +25,8 @@ class GetAirbnbListingCancellationResponse200DataNonRefundable:
     """ 
         Attributes:
             enabled (bool | None | Unset):
-            discount_percent (int | None | Unset):
-            price_factor (float | None | Unset):
+            discount_percent (int | None | Unset): Whole-percent discount a guest gets for giving up refundability.
+            price_factor (float | None | Unset): Airbnb's own representation: `1 - discountPercent/100`.
      """
 
     enabled: bool | None | Unset = UNSET

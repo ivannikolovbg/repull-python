@@ -35,7 +35,7 @@ class ExpediaPropertySummary:
             country (None | str | Unset):
             currency (None | str | Unset):
             business_model (None | str | Unset): Partner Central's payment model, e.g. `ExpediaCollect` or `HotelCollect`.
-            status (None | str | Unset): `in_review` until Expedia approves a new property, then `live`.
+            status (None | str | Unset): `in_review` until Expedia approves a new property, then `active`.
             sync_enabled (bool | Unset):
             last_synced_at (datetime.datetime | None | Unset):
             calendar (ExpediaPropertyCalendarAccess | Unset): Whether another channel manager holds one Expedia property's

@@ -123,9 +123,17 @@ def sync_detailed(
     preparation time and booking window to its stay rules, merged onto what Airbnb holds so the other
     rules (minimum and maximum nights) are kept. Same write as `PUT
     /v1/channels/airbnb/listings/{id}/booking-settings`.
-    - **Vrbo and Expedia** — not changed here yet; each setting is reported as rejected with the
-    endpoint to use (`/v1/channels/vrbo/listings/{id}/booking-settings`,
-    `/v1/channels/expedia/listings/{id}/booking-settings`).
+    - **Expedia** — `checkIn` and `checkOut` go to Partner Central as the property's check-in and check-
+    out times (hours of the day; `FLEXIBLE` is refused). They are the property's: every listing mapped
+    to a unit of it shares them, and `detail` names the property, the room type and `unitListingIds`.
+    The write waits up to 2 minutes for Partner Central; when it is still working the fields are
+    rejected with `expedia_pending` and `detail.jobId` to poll (`GET
+    /v1/channels/expedia/jobs/{jobId}`). Expedia keeps the booking window and advance notice on each
+    rate plan (`advanceBooking` on `PUT /v1/channels/expedia/listings/{id}/rates/{ratePlanId}`), so
+    `advanceNotice`, `bookingWindow`, `instantBook` and `preparationTime` are rejected for Expedia with
+    where to change them.
+    - **Vrbo** — not changed here yet; each setting is reported as rejected with the endpoint to use
+    (`/v1/channels/vrbo/listings/{id}/booking-settings`).
 
     **Nothing is dropped silently.** A setting a channel does not have (Instant Book or preparation time
     on Booking.com), or a value it cannot hold (36 hours of advance notice on Airbnb, more than 360 days
@@ -198,9 +206,17 @@ def sync(
     preparation time and booking window to its stay rules, merged onto what Airbnb holds so the other
     rules (minimum and maximum nights) are kept. Same write as `PUT
     /v1/channels/airbnb/listings/{id}/booking-settings`.
-    - **Vrbo and Expedia** — not changed here yet; each setting is reported as rejected with the
-    endpoint to use (`/v1/channels/vrbo/listings/{id}/booking-settings`,
-    `/v1/channels/expedia/listings/{id}/booking-settings`).
+    - **Expedia** — `checkIn` and `checkOut` go to Partner Central as the property's check-in and check-
+    out times (hours of the day; `FLEXIBLE` is refused). They are the property's: every listing mapped
+    to a unit of it shares them, and `detail` names the property, the room type and `unitListingIds`.
+    The write waits up to 2 minutes for Partner Central; when it is still working the fields are
+    rejected with `expedia_pending` and `detail.jobId` to poll (`GET
+    /v1/channels/expedia/jobs/{jobId}`). Expedia keeps the booking window and advance notice on each
+    rate plan (`advanceBooking` on `PUT /v1/channels/expedia/listings/{id}/rates/{ratePlanId}`), so
+    `advanceNotice`, `bookingWindow`, `instantBook` and `preparationTime` are rejected for Expedia with
+    where to change them.
+    - **Vrbo** — not changed here yet; each setting is reported as rejected with the endpoint to use
+    (`/v1/channels/vrbo/listings/{id}/booking-settings`).
 
     **Nothing is dropped silently.** A setting a channel does not have (Instant Book or preparation time
     on Booking.com), or a value it cannot hold (36 hours of advance notice on Airbnb, more than 360 days
@@ -268,9 +284,17 @@ async def asyncio_detailed(
     preparation time and booking window to its stay rules, merged onto what Airbnb holds so the other
     rules (minimum and maximum nights) are kept. Same write as `PUT
     /v1/channels/airbnb/listings/{id}/booking-settings`.
-    - **Vrbo and Expedia** — not changed here yet; each setting is reported as rejected with the
-    endpoint to use (`/v1/channels/vrbo/listings/{id}/booking-settings`,
-    `/v1/channels/expedia/listings/{id}/booking-settings`).
+    - **Expedia** — `checkIn` and `checkOut` go to Partner Central as the property's check-in and check-
+    out times (hours of the day; `FLEXIBLE` is refused). They are the property's: every listing mapped
+    to a unit of it shares them, and `detail` names the property, the room type and `unitListingIds`.
+    The write waits up to 2 minutes for Partner Central; when it is still working the fields are
+    rejected with `expedia_pending` and `detail.jobId` to poll (`GET
+    /v1/channels/expedia/jobs/{jobId}`). Expedia keeps the booking window and advance notice on each
+    rate plan (`advanceBooking` on `PUT /v1/channels/expedia/listings/{id}/rates/{ratePlanId}`), so
+    `advanceNotice`, `bookingWindow`, `instantBook` and `preparationTime` are rejected for Expedia with
+    where to change them.
+    - **Vrbo** — not changed here yet; each setting is reported as rejected with the endpoint to use
+    (`/v1/channels/vrbo/listings/{id}/booking-settings`).
 
     **Nothing is dropped silently.** A setting a channel does not have (Instant Book or preparation time
     on Booking.com), or a value it cannot hold (36 hours of advance notice on Airbnb, more than 360 days
@@ -343,9 +367,17 @@ async def asyncio(
     preparation time and booking window to its stay rules, merged onto what Airbnb holds so the other
     rules (minimum and maximum nights) are kept. Same write as `PUT
     /v1/channels/airbnb/listings/{id}/booking-settings`.
-    - **Vrbo and Expedia** — not changed here yet; each setting is reported as rejected with the
-    endpoint to use (`/v1/channels/vrbo/listings/{id}/booking-settings`,
-    `/v1/channels/expedia/listings/{id}/booking-settings`).
+    - **Expedia** — `checkIn` and `checkOut` go to Partner Central as the property's check-in and check-
+    out times (hours of the day; `FLEXIBLE` is refused). They are the property's: every listing mapped
+    to a unit of it shares them, and `detail` names the property, the room type and `unitListingIds`.
+    The write waits up to 2 minutes for Partner Central; when it is still working the fields are
+    rejected with `expedia_pending` and `detail.jobId` to poll (`GET
+    /v1/channels/expedia/jobs/{jobId}`). Expedia keeps the booking window and advance notice on each
+    rate plan (`advanceBooking` on `PUT /v1/channels/expedia/listings/{id}/rates/{ratePlanId}`), so
+    `advanceNotice`, `bookingWindow`, `instantBook` and `preparationTime` are rejected for Expedia with
+    where to change them.
+    - **Vrbo** — not changed here yet; each setting is reported as rejected with the endpoint to use
+    (`/v1/channels/vrbo/listings/{id}/booking-settings`).
 
     **Nothing is dropped silently.** A setting a channel does not have (Instant Book or preparation time
     on Booking.com), or a value it cannot hold (36 hours of advance notice on Airbnb, more than 360 days

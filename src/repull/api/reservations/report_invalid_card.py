@@ -9,8 +9,10 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.error import Error
-from ...models.report_invalid_card_body import ReportInvalidCardBody
+from ...models.report_invalid_card_booking_invalid_card_report import ReportInvalidCardBookingInvalidCardReport
+from ...models.report_invalid_card_expedia_invalid_card_report import ReportInvalidCardExpediaInvalidCardReport
 from ...models.report_invalid_card_response_200 import ReportInvalidCardResponse200
+from ...models.report_invalid_card_response_202 import ReportInvalidCardResponse202
 from ...types import UNSET, Unset
 from typing import cast
 
@@ -19,7 +21,7 @@ from typing import cast
 def _get_kwargs(
     id: int,
     *,
-    body: ReportInvalidCardBody | Unset = UNSET,
+    body: ReportInvalidCardBookingInvalidCardReport | ReportInvalidCardExpediaInvalidCardReport | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
     x_account_id: str | Unset = UNSET,
 
@@ -42,9 +44,13 @@ def _get_kwargs(
         "url": "/v1/reservations/{id}/invalid-card".format(id=quote(str(id), safe=""),),
     }
 
-    
     if not isinstance(body, Unset):
-        _kwargs["json"] = body.to_dict()
+        
+        if isinstance(body, ReportInvalidCardBookingInvalidCardReport):
+            _kwargs["json"] = body.to_dict()
+        else:
+            _kwargs["json"] = body.to_dict()
+
 
 
     headers["Content-Type"] = "application/json"
@@ -54,13 +60,20 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | ReportInvalidCardResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | ReportInvalidCardResponse200 | ReportInvalidCardResponse202 | None:
     if response.status_code == 200:
         response_200 = ReportInvalidCardResponse200.from_dict(response.json())
 
 
 
         return response_200
+
+    if response.status_code == 202:
+        response_202 = ReportInvalidCardResponse202.from_dict(response.json())
+
+
+
+        return response_202
 
     if response.status_code == 400:
         response_400 = Error.from_dict(response.json())
@@ -124,7 +137,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | ReportInvalidCardResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | ReportInvalidCardResponse200 | ReportInvalidCardResponse202]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -137,15 +150,24 @@ def sync_detailed(
     id: int,
     *,
     client: AuthenticatedClient | Client,
-    body: ReportInvalidCardBody | Unset = UNSET,
+    body: ReportInvalidCardBookingInvalidCardReport | ReportInvalidCardExpediaInvalidCardReport | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
     x_account_id: str | Unset = UNSET,
 
-) -> Response[Error | ReportInvalidCardResponse200]:
+) -> Response[Error | ReportInvalidCardResponse200 | ReportInvalidCardResponse202]:
     r""" Report an invalid card
 
      Report that the guest's card is invalid (expired, wrong number, declined), or cancel the booking
-    because it is. **Booking.com** only, on the official Booking.com connection.
+    because it is. On **Booking.com** (official Booking.com connection) and **Expedia**.
+
+    **Expedia** (Partner Central's \"Request updated card\"): send `reason` (why the card is invalid:
+    `invalid_card_number`, `invalid_expiration_date`, `invalid_security_code`, `insufficient_funds`,
+    `invalid_account`, `other`) and, optionally, `message` for the guest. Expedia asks the guest for a
+    new card at once; it cannot be undone. Expedia decides per booking whether it takes the report (for
+    example, once per booking); its refusal comes back as `422 channel_rejected` with its words.
+    `cancel` is Booking.com only.
+
+    **Booking.com**:
 
     - **`{}`** (or `\"cancel\": false`): Booking.com emails and texts the guest asking for a new card.
     Booking.com takes it from the booking until 00:00 on the check-in date (property time), for the
@@ -156,8 +178,8 @@ def sync_detailed(
     cancelled_invalid_card`, its nights reopen on your other channels (`released`), and
     `reservation.cancelled` fires with `cancelledIn: \"channel\"`.
 
-    Expedia and other channels: `422 channel_not_supported`. A property connected only through the
-    Booking.com Extranet login: `422 not_available_on_extranet`. `GET /v1/reservations/{id}` →
+    Other channels: `422 channel_not_supported`. A property connected only through the Booking.com
+    Extranet login: `422 not_available_on_extranet`. `GET /v1/reservations/{id}` →
     `capabilities.canReportInvalidCard` says beforehand whether it applies.
 
     Send `Idempotency-Key`: a repeat with the same key replays the first response instead of reporting
@@ -168,14 +190,16 @@ def sync_detailed(
         id (int):
         idempotency_key (str | Unset):  Example: 9f1c2f7e-4a3b-4f2e-9c8d-1b6a0e5d7c31.
         x_account_id (str | Unset):  Example: 126.
-        body (ReportInvalidCardBody | Unset):
+        body (ReportInvalidCardBookingInvalidCardReport |
+            ReportInvalidCardExpediaInvalidCardReport | Unset): Booking.com and Expedia take different
+            reports: send the body of the booking's channel.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | ReportInvalidCardResponse200]
+        Response[Error | ReportInvalidCardResponse200 | ReportInvalidCardResponse202]
      """
 
 
@@ -197,15 +221,24 @@ def sync(
     id: int,
     *,
     client: AuthenticatedClient | Client,
-    body: ReportInvalidCardBody | Unset = UNSET,
+    body: ReportInvalidCardBookingInvalidCardReport | ReportInvalidCardExpediaInvalidCardReport | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
     x_account_id: str | Unset = UNSET,
 
-) -> Error | ReportInvalidCardResponse200 | None:
+) -> Error | ReportInvalidCardResponse200 | ReportInvalidCardResponse202 | None:
     r""" Report an invalid card
 
      Report that the guest's card is invalid (expired, wrong number, declined), or cancel the booking
-    because it is. **Booking.com** only, on the official Booking.com connection.
+    because it is. On **Booking.com** (official Booking.com connection) and **Expedia**.
+
+    **Expedia** (Partner Central's \"Request updated card\"): send `reason` (why the card is invalid:
+    `invalid_card_number`, `invalid_expiration_date`, `invalid_security_code`, `insufficient_funds`,
+    `invalid_account`, `other`) and, optionally, `message` for the guest. Expedia asks the guest for a
+    new card at once; it cannot be undone. Expedia decides per booking whether it takes the report (for
+    example, once per booking); its refusal comes back as `422 channel_rejected` with its words.
+    `cancel` is Booking.com only.
+
+    **Booking.com**:
 
     - **`{}`** (or `\"cancel\": false`): Booking.com emails and texts the guest asking for a new card.
     Booking.com takes it from the booking until 00:00 on the check-in date (property time), for the
@@ -216,8 +249,8 @@ def sync(
     cancelled_invalid_card`, its nights reopen on your other channels (`released`), and
     `reservation.cancelled` fires with `cancelledIn: \"channel\"`.
 
-    Expedia and other channels: `422 channel_not_supported`. A property connected only through the
-    Booking.com Extranet login: `422 not_available_on_extranet`. `GET /v1/reservations/{id}` →
+    Other channels: `422 channel_not_supported`. A property connected only through the Booking.com
+    Extranet login: `422 not_available_on_extranet`. `GET /v1/reservations/{id}` →
     `capabilities.canReportInvalidCard` says beforehand whether it applies.
 
     Send `Idempotency-Key`: a repeat with the same key replays the first response instead of reporting
@@ -228,14 +261,16 @@ def sync(
         id (int):
         idempotency_key (str | Unset):  Example: 9f1c2f7e-4a3b-4f2e-9c8d-1b6a0e5d7c31.
         x_account_id (str | Unset):  Example: 126.
-        body (ReportInvalidCardBody | Unset):
+        body (ReportInvalidCardBookingInvalidCardReport |
+            ReportInvalidCardExpediaInvalidCardReport | Unset): Booking.com and Expedia take different
+            reports: send the body of the booking's channel.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | ReportInvalidCardResponse200
+        Error | ReportInvalidCardResponse200 | ReportInvalidCardResponse202
      """
 
 
@@ -252,15 +287,24 @@ async def asyncio_detailed(
     id: int,
     *,
     client: AuthenticatedClient | Client,
-    body: ReportInvalidCardBody | Unset = UNSET,
+    body: ReportInvalidCardBookingInvalidCardReport | ReportInvalidCardExpediaInvalidCardReport | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
     x_account_id: str | Unset = UNSET,
 
-) -> Response[Error | ReportInvalidCardResponse200]:
+) -> Response[Error | ReportInvalidCardResponse200 | ReportInvalidCardResponse202]:
     r""" Report an invalid card
 
      Report that the guest's card is invalid (expired, wrong number, declined), or cancel the booking
-    because it is. **Booking.com** only, on the official Booking.com connection.
+    because it is. On **Booking.com** (official Booking.com connection) and **Expedia**.
+
+    **Expedia** (Partner Central's \"Request updated card\"): send `reason` (why the card is invalid:
+    `invalid_card_number`, `invalid_expiration_date`, `invalid_security_code`, `insufficient_funds`,
+    `invalid_account`, `other`) and, optionally, `message` for the guest. Expedia asks the guest for a
+    new card at once; it cannot be undone. Expedia decides per booking whether it takes the report (for
+    example, once per booking); its refusal comes back as `422 channel_rejected` with its words.
+    `cancel` is Booking.com only.
+
+    **Booking.com**:
 
     - **`{}`** (or `\"cancel\": false`): Booking.com emails and texts the guest asking for a new card.
     Booking.com takes it from the booking until 00:00 on the check-in date (property time), for the
@@ -271,8 +315,8 @@ async def asyncio_detailed(
     cancelled_invalid_card`, its nights reopen on your other channels (`released`), and
     `reservation.cancelled` fires with `cancelledIn: \"channel\"`.
 
-    Expedia and other channels: `422 channel_not_supported`. A property connected only through the
-    Booking.com Extranet login: `422 not_available_on_extranet`. `GET /v1/reservations/{id}` →
+    Other channels: `422 channel_not_supported`. A property connected only through the Booking.com
+    Extranet login: `422 not_available_on_extranet`. `GET /v1/reservations/{id}` →
     `capabilities.canReportInvalidCard` says beforehand whether it applies.
 
     Send `Idempotency-Key`: a repeat with the same key replays the first response instead of reporting
@@ -283,14 +327,16 @@ async def asyncio_detailed(
         id (int):
         idempotency_key (str | Unset):  Example: 9f1c2f7e-4a3b-4f2e-9c8d-1b6a0e5d7c31.
         x_account_id (str | Unset):  Example: 126.
-        body (ReportInvalidCardBody | Unset):
+        body (ReportInvalidCardBookingInvalidCardReport |
+            ReportInvalidCardExpediaInvalidCardReport | Unset): Booking.com and Expedia take different
+            reports: send the body of the booking's channel.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | ReportInvalidCardResponse200]
+        Response[Error | ReportInvalidCardResponse200 | ReportInvalidCardResponse202]
      """
 
 
@@ -312,15 +358,24 @@ async def asyncio(
     id: int,
     *,
     client: AuthenticatedClient | Client,
-    body: ReportInvalidCardBody | Unset = UNSET,
+    body: ReportInvalidCardBookingInvalidCardReport | ReportInvalidCardExpediaInvalidCardReport | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
     x_account_id: str | Unset = UNSET,
 
-) -> Error | ReportInvalidCardResponse200 | None:
+) -> Error | ReportInvalidCardResponse200 | ReportInvalidCardResponse202 | None:
     r""" Report an invalid card
 
      Report that the guest's card is invalid (expired, wrong number, declined), or cancel the booking
-    because it is. **Booking.com** only, on the official Booking.com connection.
+    because it is. On **Booking.com** (official Booking.com connection) and **Expedia**.
+
+    **Expedia** (Partner Central's \"Request updated card\"): send `reason` (why the card is invalid:
+    `invalid_card_number`, `invalid_expiration_date`, `invalid_security_code`, `insufficient_funds`,
+    `invalid_account`, `other`) and, optionally, `message` for the guest. Expedia asks the guest for a
+    new card at once; it cannot be undone. Expedia decides per booking whether it takes the report (for
+    example, once per booking); its refusal comes back as `422 channel_rejected` with its words.
+    `cancel` is Booking.com only.
+
+    **Booking.com**:
 
     - **`{}`** (or `\"cancel\": false`): Booking.com emails and texts the guest asking for a new card.
     Booking.com takes it from the booking until 00:00 on the check-in date (property time), for the
@@ -331,8 +386,8 @@ async def asyncio(
     cancelled_invalid_card`, its nights reopen on your other channels (`released`), and
     `reservation.cancelled` fires with `cancelledIn: \"channel\"`.
 
-    Expedia and other channels: `422 channel_not_supported`. A property connected only through the
-    Booking.com Extranet login: `422 not_available_on_extranet`. `GET /v1/reservations/{id}` →
+    Other channels: `422 channel_not_supported`. A property connected only through the Booking.com
+    Extranet login: `422 not_available_on_extranet`. `GET /v1/reservations/{id}` →
     `capabilities.canReportInvalidCard` says beforehand whether it applies.
 
     Send `Idempotency-Key`: a repeat with the same key replays the first response instead of reporting
@@ -343,14 +398,16 @@ async def asyncio(
         id (int):
         idempotency_key (str | Unset):  Example: 9f1c2f7e-4a3b-4f2e-9c8d-1b6a0e5d7c31.
         x_account_id (str | Unset):  Example: 126.
-        body (ReportInvalidCardBody | Unset):
+        body (ReportInvalidCardBookingInvalidCardReport |
+            ReportInvalidCardExpediaInvalidCardReport | Unset): Booking.com and Expedia take different
+            reports: send the body of the booking's channel.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | ReportInvalidCardResponse200
+        Error | ReportInvalidCardResponse200 | ReportInvalidCardResponse202
      """
 
 

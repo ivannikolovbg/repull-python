@@ -45,10 +45,11 @@ class UpdateListingSettingsBodyChannelsBooking:
                 booking is instant.
             preparation_time (None | Unset | UpdateListingSettingsBodyChannelsBookingPreparationTimeType0): Airbnb only:
                 nights blocked between two stays (0, 1 or 2).
-            check_in (None | Unset | UpdateListingSettingsBodyChannelsBookingCheckInType0): Airbnb only: the check-in
-                window, hours of the day (0-23) or `FLEXIBLE`. `start` must be earlier than `end`.
-            check_out (None | Unset | UpdateListingSettingsBodyChannelsBookingCheckOutType0): Airbnb only: the check-out
-                time, an hour of the day (0-23).
+            check_in (None | Unset | UpdateListingSettingsBodyChannelsBookingCheckInType0): Airbnb and Expedia: the check-in
+                window, hours of the day (0-23), or `FLEXIBLE` (Airbnb only). `start` must be earlier than `end`. On Expedia it
+                is the property's check-in time, shared by every unit.
+            check_out (None | Unset | UpdateListingSettingsBodyChannelsBookingCheckOutType0): Airbnb and Expedia: the check-
+                out time, an hour of the day (0-23). On Expedia it is the property's check-out time, shared by every unit.
      """
 
     advance_notice: None | Unset | UpdateListingSettingsBodyChannelsBookingAdvanceNoticeType0 = UNSET

@@ -130,6 +130,12 @@ def sync_detailed(
     \"fees\"` with `fees` merges by fee type (see the `fees` field); `type: \"rate-plan\"` replaces the
     whole rate-plan settings object.
 
+    **`type: \"calendar\"` is deprecated** — use `PUT /v1/availability/{id}` with `channels:
+    [\"airbnb\"]` and `operations[]` (each with its own dates and values), which this type is now an
+    alias of: same write, same answer. `availability: \"default\"` is still taken: the night is opened
+    and the push applies the listing's own rules (booking window, advance notice). The settings types
+    (`model`, `standard`, `los`, `rate-plan`, `fees`, `currency`, `rule`) are not deprecated.
+
     `{id}` is the **Repull listing id** (from `GET /v1/properties` or `GET
     /v1/channels/airbnb/listings`), not the Airbnb listing id — Repull translates it before calling
     Airbnb.
@@ -154,11 +160,10 @@ def sync_detailed(
     and retries once; the response then carries `pricingModelSet: \"STANDARD\"` and a `warning`. `429
     airbnb_rate_limited` — back off. `502 airbnb_error` — Airbnb outage or timeout; retry.
 
-    **Nights a reservation holds.** Airbnb receives every operation as sent, but Repull's calendar never
-    opens a night a reservation (from any channel) holds, so the next calendar push from Repull closes
-    that night on Airbnb again. Each such night is listed in `keptClosed` with the reservation, and
-    `warning` is set. To release a booked night, cancel the reservation: `POST
-    /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
+    **Nights a reservation holds** (from any channel) are never opened, on Airbnb or in Repull's
+    calendar: the rest of the operation (price, stay rules) is applied. Each such night is listed in
+    `keptClosed` with the reservation, and `warning` is set. To release a booked night, cancel the
+    reservation: `POST /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
 
     Args:
         id (str):
@@ -218,6 +223,12 @@ def sync(
     \"fees\"` with `fees` merges by fee type (see the `fees` field); `type: \"rate-plan\"` replaces the
     whole rate-plan settings object.
 
+    **`type: \"calendar\"` is deprecated** — use `PUT /v1/availability/{id}` with `channels:
+    [\"airbnb\"]` and `operations[]` (each with its own dates and values), which this type is now an
+    alias of: same write, same answer. `availability: \"default\"` is still taken: the night is opened
+    and the push applies the listing's own rules (booking window, advance notice). The settings types
+    (`model`, `standard`, `los`, `rate-plan`, `fees`, `currency`, `rule`) are not deprecated.
+
     `{id}` is the **Repull listing id** (from `GET /v1/properties` or `GET
     /v1/channels/airbnb/listings`), not the Airbnb listing id — Repull translates it before calling
     Airbnb.
@@ -242,11 +253,10 @@ def sync(
     and retries once; the response then carries `pricingModelSet: \"STANDARD\"` and a `warning`. `429
     airbnb_rate_limited` — back off. `502 airbnb_error` — Airbnb outage or timeout; retry.
 
-    **Nights a reservation holds.** Airbnb receives every operation as sent, but Repull's calendar never
-    opens a night a reservation (from any channel) holds, so the next calendar push from Repull closes
-    that night on Airbnb again. Each such night is listed in `keptClosed` with the reservation, and
-    `warning` is set. To release a booked night, cancel the reservation: `POST
-    /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
+    **Nights a reservation holds** (from any channel) are never opened, on Airbnb or in Repull's
+    calendar: the rest of the operation (price, stay rules) is applied. Each such night is listed in
+    `keptClosed` with the reservation, and `warning` is set. To release a booked night, cancel the
+    reservation: `POST /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
 
     Args:
         id (str):
@@ -301,6 +311,12 @@ async def asyncio_detailed(
     \"fees\"` with `fees` merges by fee type (see the `fees` field); `type: \"rate-plan\"` replaces the
     whole rate-plan settings object.
 
+    **`type: \"calendar\"` is deprecated** — use `PUT /v1/availability/{id}` with `channels:
+    [\"airbnb\"]` and `operations[]` (each with its own dates and values), which this type is now an
+    alias of: same write, same answer. `availability: \"default\"` is still taken: the night is opened
+    and the push applies the listing's own rules (booking window, advance notice). The settings types
+    (`model`, `standard`, `los`, `rate-plan`, `fees`, `currency`, `rule`) are not deprecated.
+
     `{id}` is the **Repull listing id** (from `GET /v1/properties` or `GET
     /v1/channels/airbnb/listings`), not the Airbnb listing id — Repull translates it before calling
     Airbnb.
@@ -325,11 +341,10 @@ async def asyncio_detailed(
     and retries once; the response then carries `pricingModelSet: \"STANDARD\"` and a `warning`. `429
     airbnb_rate_limited` — back off. `502 airbnb_error` — Airbnb outage or timeout; retry.
 
-    **Nights a reservation holds.** Airbnb receives every operation as sent, but Repull's calendar never
-    opens a night a reservation (from any channel) holds, so the next calendar push from Repull closes
-    that night on Airbnb again. Each such night is listed in `keptClosed` with the reservation, and
-    `warning` is set. To release a booked night, cancel the reservation: `POST
-    /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
+    **Nights a reservation holds** (from any channel) are never opened, on Airbnb or in Repull's
+    calendar: the rest of the operation (price, stay rules) is applied. Each such night is listed in
+    `keptClosed` with the reservation, and `warning` is set. To release a booked night, cancel the
+    reservation: `POST /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
 
     Args:
         id (str):
@@ -389,6 +404,12 @@ async def asyncio(
     \"fees\"` with `fees` merges by fee type (see the `fees` field); `type: \"rate-plan\"` replaces the
     whole rate-plan settings object.
 
+    **`type: \"calendar\"` is deprecated** — use `PUT /v1/availability/{id}` with `channels:
+    [\"airbnb\"]` and `operations[]` (each with its own dates and values), which this type is now an
+    alias of: same write, same answer. `availability: \"default\"` is still taken: the night is opened
+    and the push applies the listing's own rules (booking window, advance notice). The settings types
+    (`model`, `standard`, `los`, `rate-plan`, `fees`, `currency`, `rule`) are not deprecated.
+
     `{id}` is the **Repull listing id** (from `GET /v1/properties` or `GET
     /v1/channels/airbnb/listings`), not the Airbnb listing id — Repull translates it before calling
     Airbnb.
@@ -413,11 +434,10 @@ async def asyncio(
     and retries once; the response then carries `pricingModelSet: \"STANDARD\"` and a `warning`. `429
     airbnb_rate_limited` — back off. `502 airbnb_error` — Airbnb outage or timeout; retry.
 
-    **Nights a reservation holds.** Airbnb receives every operation as sent, but Repull's calendar never
-    opens a night a reservation (from any channel) holds, so the next calendar push from Repull closes
-    that night on Airbnb again. Each such night is listed in `keptClosed` with the reservation, and
-    `warning` is set. To release a booked night, cancel the reservation: `POST
-    /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
+    **Nights a reservation holds** (from any channel) are never opened, on Airbnb or in Repull's
+    calendar: the rest of the operation (price, stay rules) is applied. Each such night is listed in
+    `keptClosed` with the reservation, and `warning` is set. To release a booked night, cancel the
+    reservation: `POST /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
 
     Args:
         id (str):

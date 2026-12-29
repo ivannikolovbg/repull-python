@@ -27,8 +27,12 @@ T = TypeVar("T", bound="UpdateAirbnbListingCancellationBody")
 class UpdateAirbnbListingCancellationBody:
     """ 
         Attributes:
-            short_stay_policy (UpdateAirbnbListingCancellationBodyShortStayPolicy | Unset):
-            long_stay_policy (None | str | Unset):
+            short_stay_policy (UpdateAirbnbListingCancellationBodyShortStayPolicy | Unset): A short name or Airbnb's id:
+                `limited` = CANCEL_FIRM_14, `firm` = CANCEL_BETTER_STRICT_WITH_GRACE_PERIOD. Only a policy in the listing's
+                `cancellation.eligiblePolicies` is accepted; any other is `422 invalid_params` with `valid_values` and nothing
+                is written. Ids are accepted in any case. Example: limited.
+            long_stay_policy (None | str | Unset): Airbnb's long-stay (28+ nights) policy id: CANCEL_LONG_TERM_FAIR or
+                CANCEL_LONG_TERM_WITH_GRACE_PERIOD. Example: CANCEL_LONG_TERM_FAIR.
             non_refundable (UpdateAirbnbListingCancellationBodyNonRefundable | Unset):
      """
 

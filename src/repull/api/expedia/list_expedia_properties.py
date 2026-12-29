@@ -8,7 +8,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.expedia_property_summary import ExpediaPropertySummary
+from ...models.expedia_property_list_item import ExpediaPropertyListItem
 from typing import cast
 
 
@@ -32,12 +32,12 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> list[ExpediaPropertySummary] | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> list[ExpediaPropertyListItem] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
         for response_200_item_data in (_response_200):
-            response_200_item = ExpediaPropertySummary.from_dict(response_200_item_data)
+            response_200_item = ExpediaPropertyListItem.from_dict(response_200_item_data)
 
 
 
@@ -51,7 +51,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[list[ExpediaPropertySummary]]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[list[ExpediaPropertyListItem]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -64,17 +64,21 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[list[ExpediaPropertySummary]]:
+) -> Response[list[ExpediaPropertyListItem]]:
     """ List Expedia properties
 
-     The workspace's Expedia properties, across every connected Partner Central login.
+     The workspace's Expedia properties, across every connected Partner Central login, each with its
+    units: `units` (the total) and `roomTypes` (each room type with its units, the same counts `GET
+    /v1/channels/expedia/properties/{propertyId}` gives). A room type's units are Partner Central's
+    count for it, or, when Partner Central gives none, the listings mapped as its units. Read from what
+    Repull holds, with no Partner Central call.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list[ExpediaPropertySummary]]
+        Response[list[ExpediaPropertyListItem]]
      """
 
 
@@ -92,17 +96,21 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 
-) -> list[ExpediaPropertySummary] | None:
+) -> list[ExpediaPropertyListItem] | None:
     """ List Expedia properties
 
-     The workspace's Expedia properties, across every connected Partner Central login.
+     The workspace's Expedia properties, across every connected Partner Central login, each with its
+    units: `units` (the total) and `roomTypes` (each room type with its units, the same counts `GET
+    /v1/channels/expedia/properties/{propertyId}` gives). A room type's units are Partner Central's
+    count for it, or, when Partner Central gives none, the listings mapped as its units. Read from what
+    Repull holds, with no Partner Central call.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list[ExpediaPropertySummary]
+        list[ExpediaPropertyListItem]
      """
 
 
@@ -115,17 +123,21 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[list[ExpediaPropertySummary]]:
+) -> Response[list[ExpediaPropertyListItem]]:
     """ List Expedia properties
 
-     The workspace's Expedia properties, across every connected Partner Central login.
+     The workspace's Expedia properties, across every connected Partner Central login, each with its
+    units: `units` (the total) and `roomTypes` (each room type with its units, the same counts `GET
+    /v1/channels/expedia/properties/{propertyId}` gives). A room type's units are Partner Central's
+    count for it, or, when Partner Central gives none, the listings mapped as its units. Read from what
+    Repull holds, with no Partner Central call.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list[ExpediaPropertySummary]]
+        Response[list[ExpediaPropertyListItem]]
      """
 
 
@@ -143,17 +155,21 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 
-) -> list[ExpediaPropertySummary] | None:
+) -> list[ExpediaPropertyListItem] | None:
     """ List Expedia properties
 
-     The workspace's Expedia properties, across every connected Partner Central login.
+     The workspace's Expedia properties, across every connected Partner Central login, each with its
+    units: `units` (the total) and `roomTypes` (each room type with its units, the same counts `GET
+    /v1/channels/expedia/properties/{propertyId}` gives). A room type's units are Partner Central's
+    count for it, or, when Partner Central gives none, the listings mapped as its units. Read from what
+    Repull holds, with no Partner Central call.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list[ExpediaPropertySummary]
+        list[ExpediaPropertyListItem]
      """
 
 

@@ -15,6 +15,7 @@ from typing import cast
 if TYPE_CHECKING:
   from ..models.promotion_blackout_dates_change import PromotionBlackoutDatesChange
   from ..models.promotion_input import PromotionInput
+  from ..models.promotion_update_request import PromotionUpdateRequest
 
 
 
@@ -28,10 +29,15 @@ T = TypeVar("T", bound="PromotionBulkRequest")
 class PromotionBulkRequest:
     """ 
         Attributes:
-            listing_ids (list[int]):
-            action (PromotionBulkRequestAction): `update`: set `blackoutDates` on each listing’s running promotion of that
-                channel and type (Airbnb top-rated guests or mobile-only).
+            listing_ids (list[int]): Repull listing ids. The ids as reads return them (strings such as `"4118"`) are
+                accepted too.
+            action (PromotionBulkRequestAction): `update`: change each listing’s running promotion of that channel and type
+                — with `changes` (the fields of `PATCH /v1/listings/{id}/promotions/{promotionId}`, e.g. a Booking.com deal’s
+                `discountPercent` or `rules`), or with `blackoutDates` (Airbnb top-rated guests or mobile-only). Expedia: `add`
+                creates the promotion once per Expedia property (it belongs to the property) and answers it for each of that
+                property’s listings; `remove` pauses the property’s running promotions of that type and audience.
             promotion (PromotionInput):
+            changes (PromotionUpdateRequest | Unset):
             blackout_dates (PromotionBlackoutDatesChange | Unset): Airbnb top-rated guests and mobile-only discounts:
                 blackout dates to add and remove, YYYY-MM-DD. Send alone. 30 per calendar year; from today, up to 2 years ahead.
      """
@@ -39,6 +45,7 @@ class PromotionBulkRequest:
     listing_ids: list[int]
     action: PromotionBulkRequestAction
     promotion: PromotionInput
+    changes: PromotionUpdateRequest | Unset = UNSET
     blackout_dates: PromotionBlackoutDatesChange | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -49,6 +56,7 @@ class PromotionBulkRequest:
     def to_dict(self) -> dict[str, Any]:
         from ..models.promotion_blackout_dates_change import PromotionBlackoutDatesChange
         from ..models.promotion_input import PromotionInput
+        from ..models.promotion_update_request import PromotionUpdateRequest
         listing_ids = self.listing_ids
 
 
@@ -56,6 +64,10 @@ class PromotionBulkRequest:
         action = self.action.value
 
         promotion = self.promotion.to_dict()
+
+        changes: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.changes, Unset):
+            changes = self.changes.to_dict()
 
         blackout_dates: dict[str, Any] | Unset = UNSET
         if not isinstance(self.blackout_dates, Unset):
@@ -69,6 +81,8 @@ class PromotionBulkRequest:
             "action": action,
             "promotion": promotion,
         })
+        if changes is not UNSET:
+            field_dict["changes"] = changes
         if blackout_dates is not UNSET:
             field_dict["blackoutDates"] = blackout_dates
 
@@ -80,6 +94,7 @@ class PromotionBulkRequest:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.promotion_blackout_dates_change import PromotionBlackoutDatesChange
         from ..models.promotion_input import PromotionInput
+        from ..models.promotion_update_request import PromotionUpdateRequest
         d = dict(src_dict)
         listing_ids = cast(list[int], d.pop("listingIds"))
 
@@ -90,6 +105,16 @@ class PromotionBulkRequest:
 
 
         promotion = PromotionInput.from_dict(d.pop("promotion"))
+
+
+
+
+        _changes = d.pop("changes", UNSET)
+        changes: PromotionUpdateRequest | Unset
+        if isinstance(_changes,  Unset):
+            changes = UNSET
+        else:
+            changes = PromotionUpdateRequest.from_dict(_changes)
 
 
 
@@ -108,6 +133,7 @@ class PromotionBulkRequest:
             listing_ids=listing_ids,
             action=action,
             promotion=promotion,
+            changes=changes,
             blackout_dates=blackout_dates,
         )
 

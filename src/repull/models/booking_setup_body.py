@@ -85,7 +85,8 @@ class BookingSetupBody:
             copy_fees (bool | Unset): `create-property` only. `false` creates the property without copying the listing's
                 fees (cleaning fee, pet fee) as Booking.com charges, now or on later publishes; set them with `PUT
                 /v1/channels/booking/charges`. Default `true`. `copyFees` is accepted as an alias.
-            leid (int | Unset): Legal entity id — required for `check-legal-status`, which always answers 404.
+            leid (int | Unset): Legal entity id — required for `check-legal-status`. Only this workspace's own legal
+                entities answer; any other id is `404`.
             contacts (list[BookingSetupBodyContactsItem] | Unset): Contacts payload for `set-contacts`.
      """
 

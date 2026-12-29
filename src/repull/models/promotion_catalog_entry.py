@@ -29,10 +29,13 @@ class PromotionCatalogEntry:
     """ 
         Attributes:
             channel (PromotionCatalogEntryChannel | Unset):
-            type_ (PromotionType | Unset): The same idea on both channels shares a type: `mobile` is Airbnb’s mobile-only
-                discount or Booking.com’s mobile rate; `new_listing` is Airbnb’s new listing promotion or Booking.com’s new
-                property deal. `top_rated_guests` is Airbnb only; the deal, last-minute, early-booker, country and campaign
-                types are Booking.com only; `custom` (Airbnb Custom promotion) is read-only.
+            type_ (PromotionType | Unset): The same idea on every channel shares a type: `mobile` is Airbnb’s mobile-only
+                discount, Booking.com’s mobile rate or Expedia’s mobile deal; `new_listing` is Airbnb’s new listing promotion or
+                Booking.com’s new property deal. `top_rated_guests` is Airbnb only; `campaign` is Booking.com only; `deal`,
+                `last_minute` and `early_booker` are Booking.com’s basic / last-minute / early booker deals and Expedia’s basic,
+                last-minute (days) or same-day (hours), and early booking deals — on Expedia a `deal` with `rules.audience:
+                subscribers` is its member-only deal and with `packages` its package deal. `country` is Booking.com’s country
+                rate, or an Expedia international deal (read-only). `custom` (Airbnb Custom promotion) is read-only.
             channel_type (str | Unset):
             campaign (str | Unset):
             label (str | Unset):

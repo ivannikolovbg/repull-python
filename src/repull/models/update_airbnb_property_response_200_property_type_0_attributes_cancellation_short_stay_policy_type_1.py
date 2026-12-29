@@ -3,6 +3,7 @@ from enum import Enum
 class UpdateAirbnbPropertyResponse200PropertyType0AttributesCancellationShortStayPolicyType1(str, Enum):
     FIRM = "firm"
     FLEXIBLE = "flexible"
+    LIMITED = "limited"
     MODERATE = "moderate"
     STRICT = "strict"
     SUPER_STRICT = "super_strict"

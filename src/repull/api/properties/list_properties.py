@@ -29,6 +29,7 @@ def _get_kwargs(
     status: ListPropertiesStatus | Unset = ListPropertiesStatus.ACTIVE,
     lifecycle_status: str | Unset = UNSET,
     channel: ListPropertiesChannel | Unset = UNSET,
+    guest_favorite: bool | Unset = UNSET,
     updated_since: datetime.datetime | Unset = UNSET,
     include_total: bool | Unset = True,
 
@@ -62,6 +63,8 @@ def _get_kwargs(
         json_channel = channel.value
 
     params["channel"] = json_channel
+
+    params["guest_favorite"] = guest_favorite
 
     json_updated_since: str | Unset = UNSET
     if not isinstance(updated_since, Unset):
@@ -133,6 +136,7 @@ def sync_detailed(
     status: ListPropertiesStatus | Unset = ListPropertiesStatus.ACTIVE,
     lifecycle_status: str | Unset = UNSET,
     channel: ListPropertiesChannel | Unset = UNSET,
+    guest_favorite: bool | Unset = UNSET,
     updated_since: datetime.datetime | Unset = UNSET,
     include_total: bool | Unset = True,
 
@@ -175,6 +179,7 @@ def sync_detailed(
         status (ListPropertiesStatus | Unset):  Default: ListPropertiesStatus.ACTIVE.
         lifecycle_status (str | Unset):  Example: live.
         channel (ListPropertiesChannel | Unset):  Example: airbnb.
+        guest_favorite (bool | Unset):
         updated_since (datetime.datetime | Unset):  Example: 2026-08-01T00:00:00Z.
         include_total (bool | Unset):  Default: True.
 
@@ -196,6 +201,7 @@ q=q,
 status=status,
 lifecycle_status=lifecycle_status,
 channel=channel,
+guest_favorite=guest_favorite,
 updated_since=updated_since,
 include_total=include_total,
 
@@ -218,6 +224,7 @@ def sync(
     status: ListPropertiesStatus | Unset = ListPropertiesStatus.ACTIVE,
     lifecycle_status: str | Unset = UNSET,
     channel: ListPropertiesChannel | Unset = UNSET,
+    guest_favorite: bool | Unset = UNSET,
     updated_since: datetime.datetime | Unset = UNSET,
     include_total: bool | Unset = True,
 
@@ -260,6 +267,7 @@ def sync(
         status (ListPropertiesStatus | Unset):  Default: ListPropertiesStatus.ACTIVE.
         lifecycle_status (str | Unset):  Example: live.
         channel (ListPropertiesChannel | Unset):  Example: airbnb.
+        guest_favorite (bool | Unset):
         updated_since (datetime.datetime | Unset):  Example: 2026-08-01T00:00:00Z.
         include_total (bool | Unset):  Default: True.
 
@@ -282,6 +290,7 @@ q=q,
 status=status,
 lifecycle_status=lifecycle_status,
 channel=channel,
+guest_favorite=guest_favorite,
 updated_since=updated_since,
 include_total=include_total,
 
@@ -298,6 +307,7 @@ async def asyncio_detailed(
     status: ListPropertiesStatus | Unset = ListPropertiesStatus.ACTIVE,
     lifecycle_status: str | Unset = UNSET,
     channel: ListPropertiesChannel | Unset = UNSET,
+    guest_favorite: bool | Unset = UNSET,
     updated_since: datetime.datetime | Unset = UNSET,
     include_total: bool | Unset = True,
 
@@ -340,6 +350,7 @@ async def asyncio_detailed(
         status (ListPropertiesStatus | Unset):  Default: ListPropertiesStatus.ACTIVE.
         lifecycle_status (str | Unset):  Example: live.
         channel (ListPropertiesChannel | Unset):  Example: airbnb.
+        guest_favorite (bool | Unset):
         updated_since (datetime.datetime | Unset):  Example: 2026-08-01T00:00:00Z.
         include_total (bool | Unset):  Default: True.
 
@@ -361,6 +372,7 @@ q=q,
 status=status,
 lifecycle_status=lifecycle_status,
 channel=channel,
+guest_favorite=guest_favorite,
 updated_since=updated_since,
 include_total=include_total,
 
@@ -383,6 +395,7 @@ async def asyncio(
     status: ListPropertiesStatus | Unset = ListPropertiesStatus.ACTIVE,
     lifecycle_status: str | Unset = UNSET,
     channel: ListPropertiesChannel | Unset = UNSET,
+    guest_favorite: bool | Unset = UNSET,
     updated_since: datetime.datetime | Unset = UNSET,
     include_total: bool | Unset = True,
 
@@ -425,6 +438,7 @@ async def asyncio(
         status (ListPropertiesStatus | Unset):  Default: ListPropertiesStatus.ACTIVE.
         lifecycle_status (str | Unset):  Example: live.
         channel (ListPropertiesChannel | Unset):  Example: airbnb.
+        guest_favorite (bool | Unset):
         updated_since (datetime.datetime | Unset):  Example: 2026-08-01T00:00:00Z.
         include_total (bool | Unset):  Default: True.
 
@@ -447,6 +461,7 @@ q=q,
 status=status,
 lifecycle_status=lifecycle_status,
 channel=channel,
+guest_favorite=guest_favorite,
 updated_since=updated_since,
 include_total=include_total,
 

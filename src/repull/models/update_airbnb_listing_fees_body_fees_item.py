@@ -27,21 +27,24 @@ T = TypeVar("T", bound="UpdateAirbnbListingFeesBodyFeesItem")
 class UpdateAirbnbListingFeesBodyFeesItem:
     """ 
         Attributes:
-            fee_type (str | Unset):  Example: PASS_THROUGH_CLEANING_FEE.
-            amount (float | None | Unset):
-            amount_type (UpdateAirbnbListingFeesBodyFeesItemAmountType | Unset):
+            fee_type (str):  Example: PASS_THROUGH_CLEANING_FEE.
+            amount (float | None): Airbnb's units, unchanged by Repull: with `amountType` / `amount_type` `flat` the amount
+                is in **micro-units of the listing currency** (amount × 1,000,000, so `180000000` is 180.00 in
+                `listingCurrency`); with `percent` it is a whole percent (`10` = 10%). `null` removes the fee. Example:
+                90000000.
+            amount_type (UpdateAirbnbListingFeesBodyFeesItemAmountType | Unset): Kept from the stored fee when left out;
+                `flat` for a new one.
             charge_type (UpdateAirbnbListingFeesBodyFeesItemChargeType | Unset):
             charge_period (UpdateAirbnbListingFeesBodyFeesItemChargePeriod | Unset):
             offline (bool | Unset):
      """
 
-    fee_type: str | Unset = UNSET
-    amount: float | None | Unset = UNSET
+    fee_type: str
+    amount: float | None
     amount_type: UpdateAirbnbListingFeesBodyFeesItemAmountType | Unset = UNSET
     charge_type: UpdateAirbnbListingFeesBodyFeesItemChargeType | Unset = UNSET
     charge_period: UpdateAirbnbListingFeesBodyFeesItemChargePeriod | Unset = UNSET
     offline: bool | Unset = UNSET
-    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
 
@@ -50,11 +53,8 @@ class UpdateAirbnbListingFeesBodyFeesItem:
     def to_dict(self) -> dict[str, Any]:
         fee_type = self.fee_type
 
-        amount: float | None | Unset
-        if isinstance(self.amount, Unset):
-            amount = UNSET
-        else:
-            amount = self.amount
+        amount: float | None
+        amount = self.amount
 
         amount_type: str | Unset = UNSET
         if not isinstance(self.amount_type, Unset):
@@ -75,13 +75,11 @@ class UpdateAirbnbListingFeesBodyFeesItem:
 
 
         field_dict: dict[str, Any] = {}
-        field_dict.update(self.additional_properties)
+
         field_dict.update({
+            "fee_type": fee_type,
+            "amount": amount,
         })
-        if fee_type is not UNSET:
-            field_dict["fee_type"] = fee_type
-        if amount is not UNSET:
-            field_dict["amount"] = amount
         if amount_type is not UNSET:
             field_dict["amount_type"] = amount_type
         if charge_type is not UNSET:
@@ -98,16 +96,14 @@ class UpdateAirbnbListingFeesBodyFeesItem:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        fee_type = d.pop("fee_type", UNSET)
+        fee_type = d.pop("fee_type")
 
-        def _parse_amount(data: object) -> float | None | Unset:
+        def _parse_amount(data: object) -> float | None:
             if data is None:
                 return data
-            if isinstance(data, Unset):
-                return data
-            return cast(float | None | Unset, data)
+            return cast(float | None, data)
 
-        amount = _parse_amount(d.pop("amount", UNSET))
+        amount = _parse_amount(d.pop("amount"))
 
 
         _amount_type = d.pop("amount_type", UNSET)
@@ -151,22 +147,5 @@ class UpdateAirbnbListingFeesBodyFeesItem:
             offline=offline,
         )
 
-
-        update_airbnb_listing_fees_body_fees_item.additional_properties = d
         return update_airbnb_listing_fees_body_fees_item
 
-    @property
-    def additional_keys(self) -> list[str]:
-        return list(self.additional_properties.keys())
-
-    def __getitem__(self, key: str) -> Any:
-        return self.additional_properties[key]
-
-    def __setitem__(self, key: str, value: Any) -> None:
-        self.additional_properties[key] = value
-
-    def __delitem__(self, key: str) -> None:
-        del self.additional_properties[key]
-
-    def __contains__(self, key: str) -> bool:
-        return key in self.additional_properties

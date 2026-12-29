@@ -119,8 +119,9 @@ def sync_detailed(
 ) -> Response[Error | GetExpediaListingConnectivityResponse200 | GetExpediaListingConnectivityResponse202]:
     """ Read the connectivity settings
 
-     Which channel manager Partner Central has connected (if any) and whether automatic rate match is
-    offered.
+     Which channel manager Partner Central has connected (if any), whether automatic rate match is
+    offered, and Rate Auto-Renewal (`rateAutoRenewal`): whether Expedia extends the property's rates and
+    availability forward by itself. A part Partner Central could not read comes back as `{error}`.
 
     Args:
         id (int):
@@ -156,8 +157,9 @@ def sync(
 ) -> Error | GetExpediaListingConnectivityResponse200 | GetExpediaListingConnectivityResponse202 | None:
     """ Read the connectivity settings
 
-     Which channel manager Partner Central has connected (if any) and whether automatic rate match is
-    offered.
+     Which channel manager Partner Central has connected (if any), whether automatic rate match is
+    offered, and Rate Auto-Renewal (`rateAutoRenewal`): whether Expedia extends the property's rates and
+    availability forward by itself. A part Partner Central could not read comes back as `{error}`.
 
     Args:
         id (int):
@@ -188,8 +190,9 @@ async def asyncio_detailed(
 ) -> Response[Error | GetExpediaListingConnectivityResponse200 | GetExpediaListingConnectivityResponse202]:
     """ Read the connectivity settings
 
-     Which channel manager Partner Central has connected (if any) and whether automatic rate match is
-    offered.
+     Which channel manager Partner Central has connected (if any), whether automatic rate match is
+    offered, and Rate Auto-Renewal (`rateAutoRenewal`): whether Expedia extends the property's rates and
+    availability forward by itself. A part Partner Central could not read comes back as `{error}`.
 
     Args:
         id (int):
@@ -225,8 +228,9 @@ async def asyncio(
 ) -> Error | GetExpediaListingConnectivityResponse200 | GetExpediaListingConnectivityResponse202 | None:
     """ Read the connectivity settings
 
-     Which channel manager Partner Central has connected (if any) and whether automatic rate match is
-    offered.
+     Which channel manager Partner Central has connected (if any), whether automatic rate match is
+    offered, and Rate Auto-Renewal (`rateAutoRenewal`): whether Expedia extends the property's rates and
+    availability forward by itself. A part Partner Central could not read comes back as `{error}`.
 
     Args:
         id (int):

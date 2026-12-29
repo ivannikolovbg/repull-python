@@ -24,6 +24,7 @@ def _get_kwargs(
     q: str | Unset = UNSET,
     status: ListListingsStatus | Unset = ListListingsStatus.ACTIVE,
     channel: str | Unset = UNSET,
+    guest_favorite: bool | Unset = UNSET,
     include: str | Unset = UNSET,
     x_schema: str | Unset = UNSET,
 
@@ -53,6 +54,8 @@ def _get_kwargs(
     params["status"] = json_status
 
     params["channel"] = channel
+
+    params["guest_favorite"] = guest_favorite
 
     params["include"] = include
 
@@ -118,6 +121,7 @@ def sync_detailed(
     q: str | Unset = UNSET,
     status: ListListingsStatus | Unset = ListListingsStatus.ACTIVE,
     channel: str | Unset = UNSET,
+    guest_favorite: bool | Unset = UNSET,
     include: str | Unset = UNSET,
     x_schema: str | Unset = UNSET,
 
@@ -133,13 +137,15 @@ def sync_detailed(
     **Optional expansions:** Pass `?include=content` to enrich each row with the rich content slab
     (summary, description, space, house rules, etc. — sourced from `listings_descriptions` for the `en`
     locale). Pass `?include=details` for the structural slab (bedrooms, bathrooms, person capacity,
-    check-in window, wifi, house manual, etc.). Both default to `null` per row when the underlying
-    `listings_descriptions` / `listings_details` row is missing — distinct from the field being absent
-    (which signals the expansion was not requested). Pass `?include=thumbnail` to guarantee
-    `thumbnailUrl` on every returned row — including the reduced inactive ones. Pass `rooms`,
-    `policies`, `rules`, `pricing`, `fees`, `taxes` or `photos` for the same sections as `GET
-    /v1/listings/{id}`, loaded for the whole page in one go. Combine comma-separated, e.g.
-    `?include=content,thumbnail`. The default response stays lean; consumers must opt in.
+    check-in window, wifi, house manual, etc.). For an Airbnb listing that has no content of its own yet
+    (imported, never pulled), these and `rooms`, `policies`, `rules`, `pricing`, `photos` are filled
+    from its Airbnb copy, in the same shape. Both default to `null` per row when neither copy has them —
+    distinct from the field being absent (which signals the expansion was not requested). Pass
+    `?include=thumbnail` to guarantee `thumbnailUrl` on every returned row — including the reduced
+    inactive ones. Pass `rooms`, `policies`, `rules`, `pricing`, `fees`, `taxes` or `photos` for the
+    same sections as `GET /v1/listings/{id}`, loaded for the whole page in one go. Combine comma-
+    separated, e.g. `?include=content,thumbnail`. The default response stays lean; consumers must opt
+    in.
 
     **Inactive listings:** by default only active listings are returned. An inactive listing's data is
     kept, but it cannot be read or changed through the API until it is activated (activating it imports
@@ -157,6 +163,7 @@ def sync_detailed(
         q (str | Unset):
         status (ListListingsStatus | Unset):  Default: ListListingsStatus.ACTIVE.
         channel (str | Unset):  Example: airbnb.
+        guest_favorite (bool | Unset):
         include (str | Unset):  Example: content,thumbnail.
         x_schema (str | Unset):  Example: my-app-schema.
 
@@ -176,6 +183,7 @@ limit=limit,
 q=q,
 status=status,
 channel=channel,
+guest_favorite=guest_favorite,
 include=include,
 x_schema=x_schema,
 
@@ -196,6 +204,7 @@ def sync(
     q: str | Unset = UNSET,
     status: ListListingsStatus | Unset = ListListingsStatus.ACTIVE,
     channel: str | Unset = UNSET,
+    guest_favorite: bool | Unset = UNSET,
     include: str | Unset = UNSET,
     x_schema: str | Unset = UNSET,
 
@@ -211,13 +220,15 @@ def sync(
     **Optional expansions:** Pass `?include=content` to enrich each row with the rich content slab
     (summary, description, space, house rules, etc. — sourced from `listings_descriptions` for the `en`
     locale). Pass `?include=details` for the structural slab (bedrooms, bathrooms, person capacity,
-    check-in window, wifi, house manual, etc.). Both default to `null` per row when the underlying
-    `listings_descriptions` / `listings_details` row is missing — distinct from the field being absent
-    (which signals the expansion was not requested). Pass `?include=thumbnail` to guarantee
-    `thumbnailUrl` on every returned row — including the reduced inactive ones. Pass `rooms`,
-    `policies`, `rules`, `pricing`, `fees`, `taxes` or `photos` for the same sections as `GET
-    /v1/listings/{id}`, loaded for the whole page in one go. Combine comma-separated, e.g.
-    `?include=content,thumbnail`. The default response stays lean; consumers must opt in.
+    check-in window, wifi, house manual, etc.). For an Airbnb listing that has no content of its own yet
+    (imported, never pulled), these and `rooms`, `policies`, `rules`, `pricing`, `photos` are filled
+    from its Airbnb copy, in the same shape. Both default to `null` per row when neither copy has them —
+    distinct from the field being absent (which signals the expansion was not requested). Pass
+    `?include=thumbnail` to guarantee `thumbnailUrl` on every returned row — including the reduced
+    inactive ones. Pass `rooms`, `policies`, `rules`, `pricing`, `fees`, `taxes` or `photos` for the
+    same sections as `GET /v1/listings/{id}`, loaded for the whole page in one go. Combine comma-
+    separated, e.g. `?include=content,thumbnail`. The default response stays lean; consumers must opt
+    in.
 
     **Inactive listings:** by default only active listings are returned. An inactive listing's data is
     kept, but it cannot be read or changed through the API until it is activated (activating it imports
@@ -235,6 +246,7 @@ def sync(
         q (str | Unset):
         status (ListListingsStatus | Unset):  Default: ListListingsStatus.ACTIVE.
         channel (str | Unset):  Example: airbnb.
+        guest_favorite (bool | Unset):
         include (str | Unset):  Example: content,thumbnail.
         x_schema (str | Unset):  Example: my-app-schema.
 
@@ -255,6 +267,7 @@ limit=limit,
 q=q,
 status=status,
 channel=channel,
+guest_favorite=guest_favorite,
 include=include,
 x_schema=x_schema,
 
@@ -269,6 +282,7 @@ async def asyncio_detailed(
     q: str | Unset = UNSET,
     status: ListListingsStatus | Unset = ListListingsStatus.ACTIVE,
     channel: str | Unset = UNSET,
+    guest_favorite: bool | Unset = UNSET,
     include: str | Unset = UNSET,
     x_schema: str | Unset = UNSET,
 
@@ -284,13 +298,15 @@ async def asyncio_detailed(
     **Optional expansions:** Pass `?include=content` to enrich each row with the rich content slab
     (summary, description, space, house rules, etc. — sourced from `listings_descriptions` for the `en`
     locale). Pass `?include=details` for the structural slab (bedrooms, bathrooms, person capacity,
-    check-in window, wifi, house manual, etc.). Both default to `null` per row when the underlying
-    `listings_descriptions` / `listings_details` row is missing — distinct from the field being absent
-    (which signals the expansion was not requested). Pass `?include=thumbnail` to guarantee
-    `thumbnailUrl` on every returned row — including the reduced inactive ones. Pass `rooms`,
-    `policies`, `rules`, `pricing`, `fees`, `taxes` or `photos` for the same sections as `GET
-    /v1/listings/{id}`, loaded for the whole page in one go. Combine comma-separated, e.g.
-    `?include=content,thumbnail`. The default response stays lean; consumers must opt in.
+    check-in window, wifi, house manual, etc.). For an Airbnb listing that has no content of its own yet
+    (imported, never pulled), these and `rooms`, `policies`, `rules`, `pricing`, `photos` are filled
+    from its Airbnb copy, in the same shape. Both default to `null` per row when neither copy has them —
+    distinct from the field being absent (which signals the expansion was not requested). Pass
+    `?include=thumbnail` to guarantee `thumbnailUrl` on every returned row — including the reduced
+    inactive ones. Pass `rooms`, `policies`, `rules`, `pricing`, `fees`, `taxes` or `photos` for the
+    same sections as `GET /v1/listings/{id}`, loaded for the whole page in one go. Combine comma-
+    separated, e.g. `?include=content,thumbnail`. The default response stays lean; consumers must opt
+    in.
 
     **Inactive listings:** by default only active listings are returned. An inactive listing's data is
     kept, but it cannot be read or changed through the API until it is activated (activating it imports
@@ -308,6 +324,7 @@ async def asyncio_detailed(
         q (str | Unset):
         status (ListListingsStatus | Unset):  Default: ListListingsStatus.ACTIVE.
         channel (str | Unset):  Example: airbnb.
+        guest_favorite (bool | Unset):
         include (str | Unset):  Example: content,thumbnail.
         x_schema (str | Unset):  Example: my-app-schema.
 
@@ -327,6 +344,7 @@ limit=limit,
 q=q,
 status=status,
 channel=channel,
+guest_favorite=guest_favorite,
 include=include,
 x_schema=x_schema,
 
@@ -347,6 +365,7 @@ async def asyncio(
     q: str | Unset = UNSET,
     status: ListListingsStatus | Unset = ListListingsStatus.ACTIVE,
     channel: str | Unset = UNSET,
+    guest_favorite: bool | Unset = UNSET,
     include: str | Unset = UNSET,
     x_schema: str | Unset = UNSET,
 
@@ -362,13 +381,15 @@ async def asyncio(
     **Optional expansions:** Pass `?include=content` to enrich each row with the rich content slab
     (summary, description, space, house rules, etc. — sourced from `listings_descriptions` for the `en`
     locale). Pass `?include=details` for the structural slab (bedrooms, bathrooms, person capacity,
-    check-in window, wifi, house manual, etc.). Both default to `null` per row when the underlying
-    `listings_descriptions` / `listings_details` row is missing — distinct from the field being absent
-    (which signals the expansion was not requested). Pass `?include=thumbnail` to guarantee
-    `thumbnailUrl` on every returned row — including the reduced inactive ones. Pass `rooms`,
-    `policies`, `rules`, `pricing`, `fees`, `taxes` or `photos` for the same sections as `GET
-    /v1/listings/{id}`, loaded for the whole page in one go. Combine comma-separated, e.g.
-    `?include=content,thumbnail`. The default response stays lean; consumers must opt in.
+    check-in window, wifi, house manual, etc.). For an Airbnb listing that has no content of its own yet
+    (imported, never pulled), these and `rooms`, `policies`, `rules`, `pricing`, `photos` are filled
+    from its Airbnb copy, in the same shape. Both default to `null` per row when neither copy has them —
+    distinct from the field being absent (which signals the expansion was not requested). Pass
+    `?include=thumbnail` to guarantee `thumbnailUrl` on every returned row — including the reduced
+    inactive ones. Pass `rooms`, `policies`, `rules`, `pricing`, `fees`, `taxes` or `photos` for the
+    same sections as `GET /v1/listings/{id}`, loaded for the whole page in one go. Combine comma-
+    separated, e.g. `?include=content,thumbnail`. The default response stays lean; consumers must opt
+    in.
 
     **Inactive listings:** by default only active listings are returned. An inactive listing's data is
     kept, but it cannot be read or changed through the API until it is activated (activating it imports
@@ -386,6 +407,7 @@ async def asyncio(
         q (str | Unset):
         status (ListListingsStatus | Unset):  Default: ListListingsStatus.ACTIVE.
         channel (str | Unset):  Example: airbnb.
+        guest_favorite (bool | Unset):
         include (str | Unset):  Example: content,thumbnail.
         x_schema (str | Unset):  Example: my-app-schema.
 
@@ -406,6 +428,7 @@ limit=limit,
 q=q,
 status=status,
 channel=channel,
+guest_favorite=guest_favorite,
 include=include,
 x_schema=x_schema,
 

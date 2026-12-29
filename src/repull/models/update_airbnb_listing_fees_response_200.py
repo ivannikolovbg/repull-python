@@ -8,11 +8,10 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
-from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
-  from ..models.update_airbnb_listing_fees_response_200_data import UpdateAirbnbListingFeesResponse200Data
+  from ..models.update_airbnb_listing_fees_response_200_fees_item import UpdateAirbnbListingFeesResponse200FeesItem
 
 
 
@@ -26,10 +25,13 @@ T = TypeVar("T", bound="UpdateAirbnbListingFeesResponse200")
 class UpdateAirbnbListingFeesResponse200:
     """ 
         Attributes:
-            data (UpdateAirbnbListingFeesResponse200Data | Unset): Airbnb's pricing settings after the write.
+            listing_id (str):  Example: 98765.
+            fees (list[UpdateAirbnbListingFeesResponse200FeesItem]): The listing's fees as Airbnb holds them after the write
+                (read back from Airbnb).
      """
 
-    data: UpdateAirbnbListingFeesResponse200Data | Unset = UNSET
+    listing_id: str
+    fees: list[UpdateAirbnbListingFeesResponse200FeesItem]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -37,18 +39,23 @@ class UpdateAirbnbListingFeesResponse200:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.update_airbnb_listing_fees_response_200_data import UpdateAirbnbListingFeesResponse200Data
-        data: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.data, Unset):
-            data = self.data.to_dict()
+        from ..models.update_airbnb_listing_fees_response_200_fees_item import UpdateAirbnbListingFeesResponse200FeesItem
+        listing_id = self.listing_id
+
+        fees = []
+        for fees_item_data in self.fees:
+            fees_item = fees_item_data.to_dict()
+            fees.append(fees_item)
+
+
 
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({
+            "listingId": listing_id,
+            "fees": fees,
         })
-        if data is not UNSET:
-            field_dict["data"] = data
 
         return field_dict
 
@@ -56,20 +63,23 @@ class UpdateAirbnbListingFeesResponse200:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.update_airbnb_listing_fees_response_200_data import UpdateAirbnbListingFeesResponse200Data
+        from ..models.update_airbnb_listing_fees_response_200_fees_item import UpdateAirbnbListingFeesResponse200FeesItem
         d = dict(src_dict)
-        _data = d.pop("data", UNSET)
-        data: UpdateAirbnbListingFeesResponse200Data | Unset
-        if isinstance(_data,  Unset):
-            data = UNSET
-        else:
-            data = UpdateAirbnbListingFeesResponse200Data.from_dict(_data)
+        listing_id = d.pop("listingId")
+
+        fees = []
+        _fees = d.pop("fees")
+        for fees_item_data in (_fees):
+            fees_item = UpdateAirbnbListingFeesResponse200FeesItem.from_dict(fees_item_data)
 
 
+
+            fees.append(fees_item)
 
 
         update_airbnb_listing_fees_response_200 = cls(
-            data=data,
+            listing_id=listing_id,
+            fees=fees,
         )
 
 

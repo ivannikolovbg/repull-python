@@ -113,7 +113,8 @@ def sync_detailed(
     - **Vrbo** has no length-of-stay prices (`422 los_prices_not_supported`).
 
     Every targeted channel is checked first; a refusal sends nothing. Neither channel can read these
-    prices back, so a write the channel accepted is reported as `applied: \"unverified\"`.
+    prices back, so a write the channel accepted is reported as `applied: \"unverified\"`; `GET` on this
+    path returns Repull’s copy of what it sent, with `sentAt`.
 
     Beta: enabled per workspace (`403 feature_not_enabled` otherwise). For discounts on every channel,
     use `PUT /v1/listings/{id}/pricing/length-of-stay`.
@@ -162,7 +163,8 @@ def sync(
     - **Vrbo** has no length-of-stay prices (`422 los_prices_not_supported`).
 
     Every targeted channel is checked first; a refusal sends nothing. Neither channel can read these
-    prices back, so a write the channel accepted is reported as `applied: \"unverified\"`.
+    prices back, so a write the channel accepted is reported as `applied: \"unverified\"`; `GET` on this
+    path returns Repull’s copy of what it sent, with `sentAt`.
 
     Beta: enabled per workspace (`403 feature_not_enabled` otherwise). For discounts on every channel,
     use `PUT /v1/listings/{id}/pricing/length-of-stay`.
@@ -206,7 +208,8 @@ async def asyncio_detailed(
     - **Vrbo** has no length-of-stay prices (`422 los_prices_not_supported`).
 
     Every targeted channel is checked first; a refusal sends nothing. Neither channel can read these
-    prices back, so a write the channel accepted is reported as `applied: \"unverified\"`.
+    prices back, so a write the channel accepted is reported as `applied: \"unverified\"`; `GET` on this
+    path returns Repull’s copy of what it sent, with `sentAt`.
 
     Beta: enabled per workspace (`403 feature_not_enabled` otherwise). For discounts on every channel,
     use `PUT /v1/listings/{id}/pricing/length-of-stay`.
@@ -255,7 +258,8 @@ async def asyncio(
     - **Vrbo** has no length-of-stay prices (`422 los_prices_not_supported`).
 
     Every targeted channel is checked first; a refusal sends nothing. Neither channel can read these
-    prices back, so a write the channel accepted is reported as `applied: \"unverified\"`.
+    prices back, so a write the channel accepted is reported as `applied: \"unverified\"`; `GET` on this
+    path returns Repull’s copy of what it sent, with `sentAt`.
 
     Beta: enabled per workspace (`403 feature_not_enabled` otherwise). For discounts on every channel,
     use `PUT /v1/listings/{id}/pricing/length-of-stay`.

@@ -18,6 +18,7 @@ if TYPE_CHECKING:
   from ..models.get_airbnb_booking_settings_response_200_data_cancellation import GetAirbnbBookingSettingsResponse200DataCancellation
   from ..models.get_airbnb_booking_settings_response_200_data_check_in import GetAirbnbBookingSettingsResponse200DataCheckIn
   from ..models.get_airbnb_booking_settings_response_200_data_check_out import GetAirbnbBookingSettingsResponse200DataCheckOut
+  from ..models.get_airbnb_booking_settings_response_200_data_guest_controls import GetAirbnbBookingSettingsResponse200DataGuestControls
   from ..models.get_airbnb_booking_settings_response_200_data_instant_book import GetAirbnbBookingSettingsResponse200DataInstantBook
   from ..models.get_airbnb_booking_settings_response_200_data_preparation_time import GetAirbnbBookingSettingsResponse200DataPreparationTime
 
@@ -45,6 +46,8 @@ class GetAirbnbBookingSettingsResponse200Data:
                 nights blocked between two stays.
             booking_window (GetAirbnbBookingSettingsResponse200DataBookingWindow | Unset): How far ahead guests may book.
             cancellation (GetAirbnbBookingSettingsResponse200DataCancellation | Unset):
+            guest_controls (GetAirbnbBookingSettingsResponse200DataGuestControls | Unset): Airbnb's guest controls. Write
+                them with `guestControls` on `PUT …/booking-settings`. `null` for a switch Airbnb has not reported.
             airbnb_property_id (None | str | Unset): The Airbnb property this listing is grouped into (B&B and serviced-
                 apartment listings sharing a host and an address), else `null`. For a grouped listing the property owns check-
                 in/out, Instant Book and the cancellation policy, and they are the same for every room. Example: 900001.
@@ -61,6 +64,7 @@ class GetAirbnbBookingSettingsResponse200Data:
     preparation_time: GetAirbnbBookingSettingsResponse200DataPreparationTime | Unset = UNSET
     booking_window: GetAirbnbBookingSettingsResponse200DataBookingWindow | Unset = UNSET
     cancellation: GetAirbnbBookingSettingsResponse200DataCancellation | Unset = UNSET
+    guest_controls: GetAirbnbBookingSettingsResponse200DataGuestControls | Unset = UNSET
     airbnb_property_id: None | str | Unset = UNSET
     property_fields: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -75,6 +79,7 @@ class GetAirbnbBookingSettingsResponse200Data:
         from ..models.get_airbnb_booking_settings_response_200_data_cancellation import GetAirbnbBookingSettingsResponse200DataCancellation
         from ..models.get_airbnb_booking_settings_response_200_data_check_in import GetAirbnbBookingSettingsResponse200DataCheckIn
         from ..models.get_airbnb_booking_settings_response_200_data_check_out import GetAirbnbBookingSettingsResponse200DataCheckOut
+        from ..models.get_airbnb_booking_settings_response_200_data_guest_controls import GetAirbnbBookingSettingsResponse200DataGuestControls
         from ..models.get_airbnb_booking_settings_response_200_data_instant_book import GetAirbnbBookingSettingsResponse200DataInstantBook
         from ..models.get_airbnb_booking_settings_response_200_data_preparation_time import GetAirbnbBookingSettingsResponse200DataPreparationTime
         booking_mode: str | Unset = UNSET
@@ -110,6 +115,10 @@ class GetAirbnbBookingSettingsResponse200Data:
         if not isinstance(self.cancellation, Unset):
             cancellation = self.cancellation.to_dict()
 
+        guest_controls: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.guest_controls, Unset):
+            guest_controls = self.guest_controls.to_dict()
+
         airbnb_property_id: None | str | Unset
         if isinstance(self.airbnb_property_id, Unset):
             airbnb_property_id = UNSET
@@ -143,6 +152,8 @@ class GetAirbnbBookingSettingsResponse200Data:
             field_dict["bookingWindow"] = booking_window
         if cancellation is not UNSET:
             field_dict["cancellation"] = cancellation
+        if guest_controls is not UNSET:
+            field_dict["guestControls"] = guest_controls
         if airbnb_property_id is not UNSET:
             field_dict["airbnbPropertyId"] = airbnb_property_id
         if property_fields is not UNSET:
@@ -159,6 +170,7 @@ class GetAirbnbBookingSettingsResponse200Data:
         from ..models.get_airbnb_booking_settings_response_200_data_cancellation import GetAirbnbBookingSettingsResponse200DataCancellation
         from ..models.get_airbnb_booking_settings_response_200_data_check_in import GetAirbnbBookingSettingsResponse200DataCheckIn
         from ..models.get_airbnb_booking_settings_response_200_data_check_out import GetAirbnbBookingSettingsResponse200DataCheckOut
+        from ..models.get_airbnb_booking_settings_response_200_data_guest_controls import GetAirbnbBookingSettingsResponse200DataGuestControls
         from ..models.get_airbnb_booking_settings_response_200_data_instant_book import GetAirbnbBookingSettingsResponse200DataInstantBook
         from ..models.get_airbnb_booking_settings_response_200_data_preparation_time import GetAirbnbBookingSettingsResponse200DataPreparationTime
         d = dict(src_dict)
@@ -242,6 +254,16 @@ class GetAirbnbBookingSettingsResponse200Data:
 
 
 
+        _guest_controls = d.pop("guestControls", UNSET)
+        guest_controls: GetAirbnbBookingSettingsResponse200DataGuestControls | Unset
+        if isinstance(_guest_controls,  Unset):
+            guest_controls = UNSET
+        else:
+            guest_controls = GetAirbnbBookingSettingsResponse200DataGuestControls.from_dict(_guest_controls)
+
+
+
+
         def _parse_airbnb_property_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -264,6 +286,7 @@ class GetAirbnbBookingSettingsResponse200Data:
             preparation_time=preparation_time,
             booking_window=booking_window,
             cancellation=cancellation,
+            guest_controls=guest_controls,
             airbnb_property_id=airbnb_property_id,
             property_fields=property_fields,
         )

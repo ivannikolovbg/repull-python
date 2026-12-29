@@ -17,6 +17,7 @@ import datetime
 
 if TYPE_CHECKING:
   from ..models.airbnb_access import AirbnbAccess
+  from ..models.airbnb_listing_standing import AirbnbListingStanding
   from ..models.import_notice import ImportNotice
   from ..models.listing_address import ListingAddress
   from ..models.listing_amenity import ListingAmenity
@@ -90,6 +91,11 @@ class GetListingResponse200:
             status (ListingStatus | Unset):
             channels (list[ListingChannel] | Unset): Channels (Airbnb, Booking, VRBO, etc.) the listing is connected to.
             airbnb_access (AirbnbAccess | Unset):
+            airbnb_standing (AirbnbListingStanding | Unset): The listing's standing on Airbnb: Guest Favorite, its quality
+                score, and whether its primary host is a Superhost — as Airbnb last reported them, kept current on import,
+                refresh (`POST /v1/listings/{id}/pull/airbnb`) and Airbnb's listing webhook. A value Airbnb has not given is
+                `null` (unknown), never `false`. Filter on it with `?guest_favorite=true|false` on `GET /v1/listings` and `GET
+                /v1/properties`.
             amenities (list[ListingAmenity] | Unset): Amenity rows for the listing. **Only present when the caller passes
                 `?include=amenities`.** Empty array (`[]`) when the listing has no amenity rows.
             content (ListingContent | None | Unset): **Only present when the caller passes `?include=content`.** Sourced
@@ -141,6 +147,7 @@ class GetListingResponse200:
     status: ListingStatus | Unset = UNSET
     channels: list[ListingChannel] | Unset = UNSET
     airbnb_access: AirbnbAccess | Unset = UNSET
+    airbnb_standing: AirbnbListingStanding | Unset = UNSET
     amenities: list[ListingAmenity] | Unset = UNSET
     content: ListingContent | None | Unset = UNSET
     details: ListingDetails | None | Unset = UNSET
@@ -162,6 +169,7 @@ class GetListingResponse200:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.airbnb_access import AirbnbAccess
+        from ..models.airbnb_listing_standing import AirbnbListingStanding
         from ..models.import_notice import ImportNotice
         from ..models.listing_address import ListingAddress
         from ..models.listing_amenity import ListingAmenity
@@ -270,6 +278,10 @@ class GetListingResponse200:
         airbnb_access: dict[str, Any] | Unset = UNSET
         if not isinstance(self.airbnb_access, Unset):
             airbnb_access = self.airbnb_access.to_dict()
+
+        airbnb_standing: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.airbnb_standing, Unset):
+            airbnb_standing = self.airbnb_standing.to_dict()
 
         amenities: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.amenities, Unset):
@@ -407,6 +419,8 @@ class GetListingResponse200:
             field_dict["channels"] = channels
         if airbnb_access is not UNSET:
             field_dict["airbnbAccess"] = airbnb_access
+        if airbnb_standing is not UNSET:
+            field_dict["airbnbStanding"] = airbnb_standing
         if amenities is not UNSET:
             field_dict["amenities"] = amenities
         if content is not UNSET:
@@ -441,6 +455,7 @@ class GetListingResponse200:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.airbnb_access import AirbnbAccess
+        from ..models.airbnb_listing_standing import AirbnbListingStanding
         from ..models.import_notice import ImportNotice
         from ..models.listing_address import ListingAddress
         from ..models.listing_amenity import ListingAmenity
@@ -625,6 +640,16 @@ class GetListingResponse200:
             airbnb_access = UNSET
         else:
             airbnb_access = AirbnbAccess.from_dict(_airbnb_access)
+
+
+
+
+        _airbnb_standing = d.pop("airbnbStanding", UNSET)
+        airbnb_standing: AirbnbListingStanding | Unset
+        if isinstance(_airbnb_standing,  Unset):
+            airbnb_standing = UNSET
+        else:
+            airbnb_standing = AirbnbListingStanding.from_dict(_airbnb_standing)
 
 
 
@@ -837,6 +862,7 @@ class GetListingResponse200:
             status=status,
             channels=channels,
             airbnb_access=airbnb_access,
+            airbnb_standing=airbnb_standing,
             amenities=amenities,
             content=content,
             details=details,

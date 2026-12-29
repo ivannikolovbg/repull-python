@@ -11,6 +11,8 @@ from ..types import UNSET, Unset
 from ..types import UNSET, Unset
 from typing import cast
 
+if TYPE_CHECKING:
+  from ..models.guest_reputation import GuestReputation
 
 
 
@@ -27,10 +29,14 @@ class InquiryWebhookObjectGuest:
         Attributes:
             id (None | str | Unset):
             first_name (None | str | Unset):
+            reputation (GuestReputation | None | Unset): Airbnb inquiries only: the guest's Airbnb reputation. Airbnb gives
+                it on a guest's reservations, not on inquiries, so it is known only for a guest who has booked (or requested to
+                book) one of your listings before; otherwise `null`. Absent on other channels.
      """
 
     id: None | str | Unset = UNSET
     first_name: None | str | Unset = UNSET
+    reputation: GuestReputation | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -38,6 +44,7 @@ class InquiryWebhookObjectGuest:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.guest_reputation import GuestReputation
         id: None | str | Unset
         if isinstance(self.id, Unset):
             id = UNSET
@@ -50,6 +57,14 @@ class InquiryWebhookObjectGuest:
         else:
             first_name = self.first_name
 
+        reputation: dict[str, Any] | None | Unset
+        if isinstance(self.reputation, Unset):
+            reputation = UNSET
+        elif isinstance(self.reputation, GuestReputation):
+            reputation = self.reputation.to_dict()
+        else:
+            reputation = self.reputation
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -59,6 +74,8 @@ class InquiryWebhookObjectGuest:
             field_dict["id"] = id
         if first_name is not UNSET:
             field_dict["firstName"] = first_name
+        if reputation is not UNSET:
+            field_dict["reputation"] = reputation
 
         return field_dict
 
@@ -66,6 +83,7 @@ class InquiryWebhookObjectGuest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.guest_reputation import GuestReputation
         d = dict(src_dict)
         def _parse_id(data: object) -> None | str | Unset:
             if data is None:
@@ -87,9 +105,30 @@ class InquiryWebhookObjectGuest:
         first_name = _parse_first_name(d.pop("firstName", UNSET))
 
 
+        def _parse_reputation(data: object) -> GuestReputation | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                reputation_type_1 = GuestReputation.from_dict(data)
+
+
+
+                return reputation_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(GuestReputation | None | Unset, data)
+
+        reputation = _parse_reputation(d.pop("reputation", UNSET))
+
+
         inquiry_webhook_object_guest = cls(
             id=id,
             first_name=first_name,
+            reputation=reputation,
         )
 
 

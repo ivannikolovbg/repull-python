@@ -177,9 +177,11 @@ def sync_detailed(
     sign-in, the error also carries that link as `fixUrl`, and the connection's `action` (`reason:
     \"reconnect_required\"`).
 
-    `scope` is always `full` for these channels (`listings` is for Airbnb and PMS connections). Expedia
-    re-reads the account's properties and their reservations; Expedia imports are not recorded on `GET
-    /v1/connections/{id}/imports` yet, so its `importId` is `null`. The same resume is behind the
+    `scope` is always `full` for these channels (`listings` is for Airbnb and PMS connections). Expedia:
+    the import re-reads the account's properties and imports each property's reservations, conversations
+    and reviews, recorded like every other import — `importId` is the run on `GET
+    /v1/connections/{id}/imports`. An Expedia account whose latest import finished in full is imported
+    again (`202`, a new `importId`) rather than answered `up_to_date`. The same resume is behind the
     `import_incomplete` action and its `fixUrl` on `GET /v1/connect`. See [Resume an
     import](https://repull.dev/docs/imports#resume-an-import).
 
@@ -273,9 +275,11 @@ def sync(
     sign-in, the error also carries that link as `fixUrl`, and the connection's `action` (`reason:
     \"reconnect_required\"`).
 
-    `scope` is always `full` for these channels (`listings` is for Airbnb and PMS connections). Expedia
-    re-reads the account's properties and their reservations; Expedia imports are not recorded on `GET
-    /v1/connections/{id}/imports` yet, so its `importId` is `null`. The same resume is behind the
+    `scope` is always `full` for these channels (`listings` is for Airbnb and PMS connections). Expedia:
+    the import re-reads the account's properties and imports each property's reservations, conversations
+    and reviews, recorded like every other import — `importId` is the run on `GET
+    /v1/connections/{id}/imports`. An Expedia account whose latest import finished in full is imported
+    again (`202`, a new `importId`) rather than answered `up_to_date`. The same resume is behind the
     `import_incomplete` action and its `fixUrl` on `GET /v1/connect`. See [Resume an
     import](https://repull.dev/docs/imports#resume-an-import).
 
@@ -364,9 +368,11 @@ async def asyncio_detailed(
     sign-in, the error also carries that link as `fixUrl`, and the connection's `action` (`reason:
     \"reconnect_required\"`).
 
-    `scope` is always `full` for these channels (`listings` is for Airbnb and PMS connections). Expedia
-    re-reads the account's properties and their reservations; Expedia imports are not recorded on `GET
-    /v1/connections/{id}/imports` yet, so its `importId` is `null`. The same resume is behind the
+    `scope` is always `full` for these channels (`listings` is for Airbnb and PMS connections). Expedia:
+    the import re-reads the account's properties and imports each property's reservations, conversations
+    and reviews, recorded like every other import — `importId` is the run on `GET
+    /v1/connections/{id}/imports`. An Expedia account whose latest import finished in full is imported
+    again (`202`, a new `importId`) rather than answered `up_to_date`. The same resume is behind the
     `import_incomplete` action and its `fixUrl` on `GET /v1/connect`. See [Resume an
     import](https://repull.dev/docs/imports#resume-an-import).
 
@@ -460,9 +466,11 @@ async def asyncio(
     sign-in, the error also carries that link as `fixUrl`, and the connection's `action` (`reason:
     \"reconnect_required\"`).
 
-    `scope` is always `full` for these channels (`listings` is for Airbnb and PMS connections). Expedia
-    re-reads the account's properties and their reservations; Expedia imports are not recorded on `GET
-    /v1/connections/{id}/imports` yet, so its `importId` is `null`. The same resume is behind the
+    `scope` is always `full` for these channels (`listings` is for Airbnb and PMS connections). Expedia:
+    the import re-reads the account's properties and imports each property's reservations, conversations
+    and reviews, recorded like every other import — `importId` is the run on `GET
+    /v1/connections/{id}/imports`. An Expedia account whose latest import finished in full is imported
+    again (`202`, a new `importId`) rather than answered `up_to_date`. The same resume is behind the
     `import_incomplete` action and its `fixUrl` on `GET /v1/connect`. See [Resume an
     import](https://repull.dev/docs/imports#resume-an-import).
 

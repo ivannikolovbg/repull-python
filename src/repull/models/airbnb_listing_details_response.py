@@ -44,6 +44,12 @@ class AirbnbListingDetailsResponse:
                 how the guest gets in.
             listing_nickname (None | str | Unset): The listing's internal name in Airbnb — host-only, never shown to guests.
                 Set it with `PUT …/details` and `listing_nickname`.
+            wifi_network (None | str | Unset): The Wi-Fi network name guests see. Set it with `PUT …/details` and
+                `wifi_network`. Example: Seaside-Guest.
+            wifi_password (None | str | Unset): The Wi-Fi password guests see. Set it with `PUT …/details` and
+                `wifi_password`.
+            house_manual (None | str | Unset): The house manual guests get after booking. Set it with `PUT …/details` and
+                `house_manual`.
             locked_fields (list[str] | Unset): Attributes Airbnb has locked from API updates on this listing, because the
                 host edited them on Airbnb. The host can unlock a field on Airbnb (desktop): Listings → the listing → Listing
                 editor → Settings → Edit preferences → Property management software → “Manage from … app instead”; after that,
@@ -63,6 +69,9 @@ class AirbnbListingDetailsResponse:
     has_availability: bool | None | Unset = UNSET
     check_in_option: AirbnbListingDetailsResponseCheckInOptionType0 | None | Unset = UNSET
     listing_nickname: None | str | Unset = UNSET
+    wifi_network: None | str | Unset = UNSET
+    wifi_password: None | str | Unset = UNSET
+    house_manual: None | str | Unset = UNSET
     locked_fields: list[str] | Unset = UNSET
     updated_at: datetime.datetime | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -143,6 +152,24 @@ class AirbnbListingDetailsResponse:
         else:
             listing_nickname = self.listing_nickname
 
+        wifi_network: None | str | Unset
+        if isinstance(self.wifi_network, Unset):
+            wifi_network = UNSET
+        else:
+            wifi_network = self.wifi_network
+
+        wifi_password: None | str | Unset
+        if isinstance(self.wifi_password, Unset):
+            wifi_password = UNSET
+        else:
+            wifi_password = self.wifi_password
+
+        house_manual: None | str | Unset
+        if isinstance(self.house_manual, Unset):
+            house_manual = UNSET
+        else:
+            house_manual = self.house_manual
+
         locked_fields: list[str] | Unset = UNSET
         if not isinstance(self.locked_fields, Unset):
             locked_fields = self.locked_fields
@@ -186,6 +213,12 @@ class AirbnbListingDetailsResponse:
             field_dict["checkInOption"] = check_in_option
         if listing_nickname is not UNSET:
             field_dict["listingNickname"] = listing_nickname
+        if wifi_network is not UNSET:
+            field_dict["wifiNetwork"] = wifi_network
+        if wifi_password is not UNSET:
+            field_dict["wifiPassword"] = wifi_password
+        if house_manual is not UNSET:
+            field_dict["houseManual"] = house_manual
         if locked_fields is not UNSET:
             field_dict["lockedFields"] = locked_fields
         if updated_at is not UNSET:
@@ -321,6 +354,36 @@ class AirbnbListingDetailsResponse:
         listing_nickname = _parse_listing_nickname(d.pop("listingNickname", UNSET))
 
 
+        def _parse_wifi_network(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        wifi_network = _parse_wifi_network(d.pop("wifiNetwork", UNSET))
+
+
+        def _parse_wifi_password(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        wifi_password = _parse_wifi_password(d.pop("wifiPassword", UNSET))
+
+
+        def _parse_house_manual(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        house_manual = _parse_house_manual(d.pop("houseManual", UNSET))
+
+
         locked_fields = cast(list[str], d.pop("lockedFields", UNSET))
 
 
@@ -357,6 +420,9 @@ class AirbnbListingDetailsResponse:
             has_availability=has_availability,
             check_in_option=check_in_option,
             listing_nickname=listing_nickname,
+            wifi_network=wifi_network,
+            wifi_password=wifi_password,
+            house_manual=house_manual,
             locked_fields=locked_fields,
             updated_at=updated_at,
         )

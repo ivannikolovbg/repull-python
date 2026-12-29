@@ -27,7 +27,8 @@ class UpdateListingSettingsResponse422ErrorChannelsAdditionalPropertyRejectedIte
             code (str): `setting_not_supported` — the channel has no such setting. `value_not_supported` — it has the
                 setting but not this value. `channel_not_supported` — this endpoint does not change that channel yet (`fix`
                 names the one that does). `channel_not_connected` — the listing is not on that channel. `booking_push_failed` —
-                saved for Booking.com but Booking.com did not take it. Otherwise the channel's own error code (for example
+                saved for Booking.com but Booking.com did not take it. `expedia_pending` — Partner Central was still applying it
+                when the answer was sent (`detail.jobId`). Otherwise the channel's own error code (for example
                 `listing_not_api_connected`, `airbnb_rejected`). Example: setting_not_supported.
             message (str):
             fix (str):

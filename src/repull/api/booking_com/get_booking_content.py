@@ -131,8 +131,10 @@ def sync_detailed(
     room's gallery. To delete photos, set the order, the main photo or tags, use
     `/v1/channels/booking/listings/{id}/photos` (and `/photos/order`, `/photos/cover`), the same photo
     routes Airbnb and Vrbo have. |
-    | `facilities` | Property facilities, or a room's with `room_id` (Booking.com's ids — `GET` returns
-    them). |
+    | `facilities` | Property facilities, or a room's with `room_id`. `GET` returns Booking.com's id
+    with `name` — Booking.com's own name for it (`PARKING`, `WIRELESS_LAN`), from its Facilities meta
+    list — and `category: null` (Booking.com's official API has no facility categories). Write back with
+    the ids. |
     | `description` | The property description. Booking.com rewrites what you send into its own
     multilingual copy; allow about 3 hours to appear. |
     | `settings` | House rules, pets, children, damage deposit, invoice recipient, booking model. |
@@ -207,8 +209,10 @@ def sync(
     room's gallery. To delete photos, set the order, the main photo or tags, use
     `/v1/channels/booking/listings/{id}/photos` (and `/photos/order`, `/photos/cover`), the same photo
     routes Airbnb and Vrbo have. |
-    | `facilities` | Property facilities, or a room's with `room_id` (Booking.com's ids — `GET` returns
-    them). |
+    | `facilities` | Property facilities, or a room's with `room_id`. `GET` returns Booking.com's id
+    with `name` — Booking.com's own name for it (`PARKING`, `WIRELESS_LAN`), from its Facilities meta
+    list — and `category: null` (Booking.com's official API has no facility categories). Write back with
+    the ids. |
     | `description` | The property description. Booking.com rewrites what you send into its own
     multilingual copy; allow about 3 hours to appear. |
     | `settings` | House rules, pets, children, damage deposit, invoice recipient, booking model. |
@@ -278,8 +282,10 @@ async def asyncio_detailed(
     room's gallery. To delete photos, set the order, the main photo or tags, use
     `/v1/channels/booking/listings/{id}/photos` (and `/photos/order`, `/photos/cover`), the same photo
     routes Airbnb and Vrbo have. |
-    | `facilities` | Property facilities, or a room's with `room_id` (Booking.com's ids — `GET` returns
-    them). |
+    | `facilities` | Property facilities, or a room's with `room_id`. `GET` returns Booking.com's id
+    with `name` — Booking.com's own name for it (`PARKING`, `WIRELESS_LAN`), from its Facilities meta
+    list — and `category: null` (Booking.com's official API has no facility categories). Write back with
+    the ids. |
     | `description` | The property description. Booking.com rewrites what you send into its own
     multilingual copy; allow about 3 hours to appear. |
     | `settings` | House rules, pets, children, damage deposit, invoice recipient, booking model. |
@@ -354,8 +360,10 @@ async def asyncio(
     room's gallery. To delete photos, set the order, the main photo or tags, use
     `/v1/channels/booking/listings/{id}/photos` (and `/photos/order`, `/photos/cover`), the same photo
     routes Airbnb and Vrbo have. |
-    | `facilities` | Property facilities, or a room's with `room_id` (Booking.com's ids — `GET` returns
-    them). |
+    | `facilities` | Property facilities, or a room's with `room_id`. `GET` returns Booking.com's id
+    with `name` — Booking.com's own name for it (`PARKING`, `WIRELESS_LAN`), from its Facilities meta
+    list — and `category: null` (Booking.com's official API has no facility categories). Write back with
+    the ids. |
     | `description` | The property description. Booking.com rewrites what you send into its own
     multilingual copy; allow about 3 hours to appear. |
     | `settings` | House rules, pets, children, damage deposit, invoice recipient, booking model. |

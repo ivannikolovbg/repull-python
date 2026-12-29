@@ -9,25 +9,40 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.error import Error
+from ...models.get_listing_promotion_channel import GetListingPromotionChannel
 from ...models.promotion_response import PromotionResponse
+from ...types import UNSET, Unset
 from typing import cast
 
 
 
 def _get_kwargs(
     id: int,
-    promotion_id: int,
+    promotion_id: str,
+    *,
+    channel: GetListingPromotionChannel | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    json_channel: str | Unset = UNSET
+    if not isinstance(channel, Unset):
+        json_channel = channel.value
+
+    params["channel"] = json_channel
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/v1/listings/{id}/promotions/{promotion_id}".format(id=quote(str(id), safe=""),promotion_id=quote(str(promotion_id), safe=""),),
+        "params": params,
     }
 
 
@@ -88,14 +103,16 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
 def sync_detailed(
     id: int,
-    promotion_id: int,
+    promotion_id: str,
     *,
     client: AuthenticatedClient | Client,
+    channel: GetListingPromotionChannel | Unset = UNSET,
 
 ) -> Response[Error | PromotionResponse]:
     """ Get one promotion
 
-     One promotion on the listing.
+     One promotion on the listing. An Expedia promotion is read live from Expedia (add `?channel=expedia`
+    to skip the other channels).
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything
@@ -103,7 +120,8 @@ def sync_detailed(
 
     Args:
         id (int):
-        promotion_id (int):
+        promotion_id (str):
+        channel (GetListingPromotionChannel | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -117,6 +135,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         id=id,
 promotion_id=promotion_id,
+channel=channel,
 
     )
 
@@ -128,14 +147,16 @@ promotion_id=promotion_id,
 
 def sync(
     id: int,
-    promotion_id: int,
+    promotion_id: str,
     *,
     client: AuthenticatedClient | Client,
+    channel: GetListingPromotionChannel | Unset = UNSET,
 
 ) -> Error | PromotionResponse | None:
     """ Get one promotion
 
-     One promotion on the listing.
+     One promotion on the listing. An Expedia promotion is read live from Expedia (add `?channel=expedia`
+    to skip the other channels).
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything
@@ -143,7 +164,8 @@ def sync(
 
     Args:
         id (int):
-        promotion_id (int):
+        promotion_id (str):
+        channel (GetListingPromotionChannel | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -158,19 +180,22 @@ def sync(
         id=id,
 promotion_id=promotion_id,
 client=client,
+channel=channel,
 
     ).parsed
 
 async def asyncio_detailed(
     id: int,
-    promotion_id: int,
+    promotion_id: str,
     *,
     client: AuthenticatedClient | Client,
+    channel: GetListingPromotionChannel | Unset = UNSET,
 
 ) -> Response[Error | PromotionResponse]:
     """ Get one promotion
 
-     One promotion on the listing.
+     One promotion on the listing. An Expedia promotion is read live from Expedia (add `?channel=expedia`
+    to skip the other channels).
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything
@@ -178,7 +203,8 @@ async def asyncio_detailed(
 
     Args:
         id (int):
-        promotion_id (int):
+        promotion_id (str):
+        channel (GetListingPromotionChannel | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -192,6 +218,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         id=id,
 promotion_id=promotion_id,
+channel=channel,
 
     )
 
@@ -203,14 +230,16 @@ promotion_id=promotion_id,
 
 async def asyncio(
     id: int,
-    promotion_id: int,
+    promotion_id: str,
     *,
     client: AuthenticatedClient | Client,
+    channel: GetListingPromotionChannel | Unset = UNSET,
 
 ) -> Error | PromotionResponse | None:
     """ Get one promotion
 
-     One promotion on the listing.
+     One promotion on the listing. An Expedia promotion is read live from Expedia (add `?channel=expedia`
+    to skip the other channels).
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything
@@ -218,7 +247,8 @@ async def asyncio(
 
     Args:
         id (int):
-        promotion_id (int):
+        promotion_id (str):
+        channel (GetListingPromotionChannel | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -233,5 +263,6 @@ async def asyncio(
         id=id,
 promotion_id=promotion_id,
 client=client,
+channel=channel,
 
     )).parsed

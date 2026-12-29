@@ -132,8 +132,12 @@ def sync_detailed(
 ) -> Response[AvailabilityWriteResult | RatePlanAvailabilityBatchWriteResult | Error]:
     r""" Update availability across many properties
 
-     Applies ONE settings object across up to 500 properties and pushes the result to every connected
-    channel whose sync is on.
+     Applies ONE write across up to 500 properties and pushes the result to their connected channels —
+    the same write path as `PUT /v1/availability/{propertyId}`: one settings object, or `operations[]`
+    with their own dates and values (at most 731 operations and 731 distinct nights; every property gets
+    every operation), and optionally `channels` to limit the push (the calendar is written either way).
+    `synced.channels[]` reports each property on each channel; `operations` says how many operations
+    were applied.
 
     Ownership is checked before anything is written: a batch containing a property from another
     workspace is refused as a whole and names the offending ids, rather than being partially applied.
@@ -188,8 +192,12 @@ def sync(
 ) -> AvailabilityWriteResult | RatePlanAvailabilityBatchWriteResult | Error | None:
     r""" Update availability across many properties
 
-     Applies ONE settings object across up to 500 properties and pushes the result to every connected
-    channel whose sync is on.
+     Applies ONE write across up to 500 properties and pushes the result to their connected channels —
+    the same write path as `PUT /v1/availability/{propertyId}`: one settings object, or `operations[]`
+    with their own dates and values (at most 731 operations and 731 distinct nights; every property gets
+    every operation), and optionally `channels` to limit the push (the calendar is written either way).
+    `synced.channels[]` reports each property on each channel; `operations` says how many operations
+    were applied.
 
     Ownership is checked before anything is written: a batch containing a property from another
     workspace is refused as a whole and names the offending ids, rather than being partially applied.
@@ -239,8 +247,12 @@ async def asyncio_detailed(
 ) -> Response[AvailabilityWriteResult | RatePlanAvailabilityBatchWriteResult | Error]:
     r""" Update availability across many properties
 
-     Applies ONE settings object across up to 500 properties and pushes the result to every connected
-    channel whose sync is on.
+     Applies ONE write across up to 500 properties and pushes the result to their connected channels —
+    the same write path as `PUT /v1/availability/{propertyId}`: one settings object, or `operations[]`
+    with their own dates and values (at most 731 operations and 731 distinct nights; every property gets
+    every operation), and optionally `channels` to limit the push (the calendar is written either way).
+    `synced.channels[]` reports each property on each channel; `operations` says how many operations
+    were applied.
 
     Ownership is checked before anything is written: a batch containing a property from another
     workspace is refused as a whole and names the offending ids, rather than being partially applied.
@@ -295,8 +307,12 @@ async def asyncio(
 ) -> AvailabilityWriteResult | RatePlanAvailabilityBatchWriteResult | Error | None:
     r""" Update availability across many properties
 
-     Applies ONE settings object across up to 500 properties and pushes the result to every connected
-    channel whose sync is on.
+     Applies ONE write across up to 500 properties and pushes the result to their connected channels —
+    the same write path as `PUT /v1/availability/{propertyId}`: one settings object, or `operations[]`
+    with their own dates and values (at most 731 operations and 731 distinct nights; every property gets
+    every operation), and optionally `channels` to limit the push (the calendar is written either way).
+    `synced.channels[]` reports each property on each channel; `operations` says how many operations
+    were applied.
 
     Ownership is checked before anything is written: a batch containing a property from another
     workspace is refused as a whole and names the offending ids, rather than being partially applied.

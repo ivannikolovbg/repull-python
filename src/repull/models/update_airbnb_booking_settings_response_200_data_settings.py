@@ -18,6 +18,7 @@ if TYPE_CHECKING:
   from ..models.update_airbnb_booking_settings_response_200_data_settings_cancellation import UpdateAirbnbBookingSettingsResponse200DataSettingsCancellation
   from ..models.update_airbnb_booking_settings_response_200_data_settings_check_in import UpdateAirbnbBookingSettingsResponse200DataSettingsCheckIn
   from ..models.update_airbnb_booking_settings_response_200_data_settings_check_out import UpdateAirbnbBookingSettingsResponse200DataSettingsCheckOut
+  from ..models.update_airbnb_booking_settings_response_200_data_settings_guest_controls import UpdateAirbnbBookingSettingsResponse200DataSettingsGuestControls
   from ..models.update_airbnb_booking_settings_response_200_data_settings_instant_book import UpdateAirbnbBookingSettingsResponse200DataSettingsInstantBook
   from ..models.update_airbnb_booking_settings_response_200_data_settings_preparation_time import UpdateAirbnbBookingSettingsResponse200DataSettingsPreparationTime
 
@@ -47,6 +48,9 @@ class UpdateAirbnbBookingSettingsResponse200DataSettings:
             booking_window (UpdateAirbnbBookingSettingsResponse200DataSettingsBookingWindow | Unset): How far ahead guests
                 may book.
             cancellation (UpdateAirbnbBookingSettingsResponse200DataSettingsCancellation | Unset):
+            guest_controls (UpdateAirbnbBookingSettingsResponse200DataSettingsGuestControls | Unset): Airbnb's guest
+                controls. Write them with `guestControls` on `PUT …/booking-settings`. `null` for a switch Airbnb has not
+                reported.
      """
 
     booking_mode: UpdateAirbnbBookingSettingsResponse200DataSettingsBookingMode | Unset = UNSET
@@ -57,6 +61,7 @@ class UpdateAirbnbBookingSettingsResponse200DataSettings:
     preparation_time: UpdateAirbnbBookingSettingsResponse200DataSettingsPreparationTime | Unset = UNSET
     booking_window: UpdateAirbnbBookingSettingsResponse200DataSettingsBookingWindow | Unset = UNSET
     cancellation: UpdateAirbnbBookingSettingsResponse200DataSettingsCancellation | Unset = UNSET
+    guest_controls: UpdateAirbnbBookingSettingsResponse200DataSettingsGuestControls | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -69,6 +74,7 @@ class UpdateAirbnbBookingSettingsResponse200DataSettings:
         from ..models.update_airbnb_booking_settings_response_200_data_settings_cancellation import UpdateAirbnbBookingSettingsResponse200DataSettingsCancellation
         from ..models.update_airbnb_booking_settings_response_200_data_settings_check_in import UpdateAirbnbBookingSettingsResponse200DataSettingsCheckIn
         from ..models.update_airbnb_booking_settings_response_200_data_settings_check_out import UpdateAirbnbBookingSettingsResponse200DataSettingsCheckOut
+        from ..models.update_airbnb_booking_settings_response_200_data_settings_guest_controls import UpdateAirbnbBookingSettingsResponse200DataSettingsGuestControls
         from ..models.update_airbnb_booking_settings_response_200_data_settings_instant_book import UpdateAirbnbBookingSettingsResponse200DataSettingsInstantBook
         from ..models.update_airbnb_booking_settings_response_200_data_settings_preparation_time import UpdateAirbnbBookingSettingsResponse200DataSettingsPreparationTime
         booking_mode: str | Unset = UNSET
@@ -104,6 +110,10 @@ class UpdateAirbnbBookingSettingsResponse200DataSettings:
         if not isinstance(self.cancellation, Unset):
             cancellation = self.cancellation.to_dict()
 
+        guest_controls: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.guest_controls, Unset):
+            guest_controls = self.guest_controls.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -125,6 +135,8 @@ class UpdateAirbnbBookingSettingsResponse200DataSettings:
             field_dict["bookingWindow"] = booking_window
         if cancellation is not UNSET:
             field_dict["cancellation"] = cancellation
+        if guest_controls is not UNSET:
+            field_dict["guestControls"] = guest_controls
 
         return field_dict
 
@@ -137,6 +149,7 @@ class UpdateAirbnbBookingSettingsResponse200DataSettings:
         from ..models.update_airbnb_booking_settings_response_200_data_settings_cancellation import UpdateAirbnbBookingSettingsResponse200DataSettingsCancellation
         from ..models.update_airbnb_booking_settings_response_200_data_settings_check_in import UpdateAirbnbBookingSettingsResponse200DataSettingsCheckIn
         from ..models.update_airbnb_booking_settings_response_200_data_settings_check_out import UpdateAirbnbBookingSettingsResponse200DataSettingsCheckOut
+        from ..models.update_airbnb_booking_settings_response_200_data_settings_guest_controls import UpdateAirbnbBookingSettingsResponse200DataSettingsGuestControls
         from ..models.update_airbnb_booking_settings_response_200_data_settings_instant_book import UpdateAirbnbBookingSettingsResponse200DataSettingsInstantBook
         from ..models.update_airbnb_booking_settings_response_200_data_settings_preparation_time import UpdateAirbnbBookingSettingsResponse200DataSettingsPreparationTime
         d = dict(src_dict)
@@ -220,6 +233,16 @@ class UpdateAirbnbBookingSettingsResponse200DataSettings:
 
 
 
+        _guest_controls = d.pop("guestControls", UNSET)
+        guest_controls: UpdateAirbnbBookingSettingsResponse200DataSettingsGuestControls | Unset
+        if isinstance(_guest_controls,  Unset):
+            guest_controls = UNSET
+        else:
+            guest_controls = UpdateAirbnbBookingSettingsResponse200DataSettingsGuestControls.from_dict(_guest_controls)
+
+
+
+
         update_airbnb_booking_settings_response_200_data_settings = cls(
             booking_mode=booking_mode,
             instant_book=instant_book,
@@ -229,6 +252,7 @@ class UpdateAirbnbBookingSettingsResponse200DataSettings:
             preparation_time=preparation_time,
             booking_window=booking_window,
             cancellation=cancellation,
+            guest_controls=guest_controls,
         )
 
 

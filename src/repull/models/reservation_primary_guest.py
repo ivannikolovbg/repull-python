@@ -15,6 +15,7 @@ from typing import cast
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.guest_reputation import GuestReputation
   from ..models.postal_address import PostalAddress
 
 
@@ -61,6 +62,11 @@ class ReservationPrimaryGuest:
                 when nothing beyond the country is known (Airbnb, Vrbo, or a Booking.com booker who gave only a country). Always
                 present. Example: {'line1': 'Oudegracht 12', 'line2': None, 'city': 'Utrecht', 'state': None, 'postalCode':
                 '3511 AB', 'countryCode': 'NL'}.
+            reputation (GuestReputation | None | Unset): Airbnb reservations only: the guest's Airbnb reputation as Airbnb
+                last reported it — reviews from hosts, verified, joined. `null` when Airbnb has not given it (Airbnb shares
+                guest details only for reservations that end after the host connected). Absent on other channels.
+            reputation_at_booking (GuestReputation | None | Unset): Airbnb reservations only: the same, as it was when this
+                reservation first came in with it (kept, not refreshed). `null` when unknown. Absent on other channels.
      """
 
     id: str | Unset = UNSET
@@ -73,6 +79,8 @@ class ReservationPrimaryGuest:
     language: None | str | Unset = UNSET
     country: None | str | Unset = UNSET
     address: None | PostalAddress | Unset = UNSET
+    reputation: GuestReputation | None | Unset = UNSET
+    reputation_at_booking: GuestReputation | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -80,6 +88,7 @@ class ReservationPrimaryGuest:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.guest_reputation import GuestReputation
         from ..models.postal_address import PostalAddress
         id = self.id
 
@@ -140,6 +149,22 @@ class ReservationPrimaryGuest:
         else:
             address = self.address
 
+        reputation: dict[str, Any] | None | Unset
+        if isinstance(self.reputation, Unset):
+            reputation = UNSET
+        elif isinstance(self.reputation, GuestReputation):
+            reputation = self.reputation.to_dict()
+        else:
+            reputation = self.reputation
+
+        reputation_at_booking: dict[str, Any] | None | Unset
+        if isinstance(self.reputation_at_booking, Unset):
+            reputation_at_booking = UNSET
+        elif isinstance(self.reputation_at_booking, GuestReputation):
+            reputation_at_booking = self.reputation_at_booking.to_dict()
+        else:
+            reputation_at_booking = self.reputation_at_booking
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -165,6 +190,10 @@ class ReservationPrimaryGuest:
             field_dict["country"] = country
         if address is not UNSET:
             field_dict["address"] = address
+        if reputation is not UNSET:
+            field_dict["reputation"] = reputation
+        if reputation_at_booking is not UNSET:
+            field_dict["reputationAtBooking"] = reputation_at_booking
 
         return field_dict
 
@@ -172,6 +201,7 @@ class ReservationPrimaryGuest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.guest_reputation import GuestReputation
         from ..models.postal_address import PostalAddress
         d = dict(src_dict)
         id = d.pop("id", UNSET)
@@ -286,6 +316,46 @@ class ReservationPrimaryGuest:
         address = _parse_address(d.pop("address", UNSET))
 
 
+        def _parse_reputation(data: object) -> GuestReputation | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                reputation_type_1 = GuestReputation.from_dict(data)
+
+
+
+                return reputation_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(GuestReputation | None | Unset, data)
+
+        reputation = _parse_reputation(d.pop("reputation", UNSET))
+
+
+        def _parse_reputation_at_booking(data: object) -> GuestReputation | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                reputation_at_booking_type_1 = GuestReputation.from_dict(data)
+
+
+
+                return reputation_at_booking_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(GuestReputation | None | Unset, data)
+
+        reputation_at_booking = _parse_reputation_at_booking(d.pop("reputationAtBooking", UNSET))
+
+
         reservation_primary_guest = cls(
             id=id,
             first_name=first_name,
@@ -297,6 +367,8 @@ class ReservationPrimaryGuest:
             language=language,
             country=country,
             address=address,
+            reputation=reputation,
+            reputation_at_booking=reputation_at_booking,
         )
 
 

@@ -29,14 +29,19 @@ class PromotionCreateRequest:
     """ 
         Attributes:
             channel (PromotionInputChannel):
-            type_ (PromotionType): The same idea on both channels shares a type: `mobile` is Airbnb’s mobile-only discount
-                or Booking.com’s mobile rate; `new_listing` is Airbnb’s new listing promotion or Booking.com’s new property
-                deal. `top_rated_guests` is Airbnb only; the deal, last-minute, early-booker, country and campaign types are
-                Booking.com only; `custom` (Airbnb Custom promotion) is read-only.
-            name (str | Unset): Booking.com only; only you see it.
-            discount_percent (int | Unset): Booking.com only — Airbnb sets its own rates. Limits per type are in the
-                catalog.
+            type_ (PromotionType): The same idea on every channel shares a type: `mobile` is Airbnb’s mobile-only discount,
+                Booking.com’s mobile rate or Expedia’s mobile deal; `new_listing` is Airbnb’s new listing promotion or
+                Booking.com’s new property deal. `top_rated_guests` is Airbnb only; `campaign` is Booking.com only; `deal`,
+                `last_minute` and `early_booker` are Booking.com’s basic / last-minute / early booker deals and Expedia’s basic,
+                last-minute (days) or same-day (hours), and early booking deals — on Expedia a `deal` with `rules.audience:
+                subscribers` is its member-only deal and with `packages` its package deal. `country` is Booking.com’s country
+                rate, or an Expedia international deal (read-only). `custom` (Airbnb Custom promotion) is read-only.
+            name (str | Unset): Booking.com and Expedia (required there; no "_"); only you see it.
+            discount_percent (int | Unset): Booking.com and Expedia (1–75) — Airbnb sets its own rates. Limits per type are
+                in the catalog. On an Expedia member-only deal it is the Blue tier (`rules.memberTiers`).
             rules (PromotionRules | Unset): Which rules a type supports depends on the channel — see the catalog.
+            rate_plan_ids (list[str] | Unset): Expedia only: the rate plans the promotion covers (`GET
+                /v1/listings/{id}/rate-plans`). Omitted: every rate plan of the property.
             hotel_id (str | Unset): Booking.com: required when the listing has a room on more than one property (see
                 `properties` in the catalog).
      """
@@ -46,6 +51,7 @@ class PromotionCreateRequest:
     name: str | Unset = UNSET
     discount_percent: int | Unset = UNSET
     rules: PromotionRules | Unset = UNSET
+    rate_plan_ids: list[str] | Unset = UNSET
     hotel_id: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -67,6 +73,12 @@ class PromotionCreateRequest:
         if not isinstance(self.rules, Unset):
             rules = self.rules.to_dict()
 
+        rate_plan_ids: list[str] | Unset = UNSET
+        if not isinstance(self.rate_plan_ids, Unset):
+            rate_plan_ids = self.rate_plan_ids
+
+
+
         hotel_id = self.hotel_id
 
 
@@ -82,6 +94,8 @@ class PromotionCreateRequest:
             field_dict["discountPercent"] = discount_percent
         if rules is not UNSET:
             field_dict["rules"] = rules
+        if rate_plan_ids is not UNSET:
+            field_dict["ratePlanIds"] = rate_plan_ids
         if hotel_id is not UNSET:
             field_dict["hotelId"] = hotel_id
 
@@ -117,6 +131,9 @@ class PromotionCreateRequest:
 
 
 
+        rate_plan_ids = cast(list[str], d.pop("ratePlanIds", UNSET))
+
+
         hotel_id = d.pop("hotelId", UNSET)
 
         promotion_create_request = cls(
@@ -125,6 +142,7 @@ class PromotionCreateRequest:
             name=name,
             discount_percent=discount_percent,
             rules=rules,
+            rate_plan_ids=rate_plan_ids,
             hotel_id=hotel_id,
         )
 

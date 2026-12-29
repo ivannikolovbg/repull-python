@@ -28,7 +28,9 @@ class PromotionResponse:
         Attributes:
             data (Promotion | Unset): One promotion on one listing. Airbnb sets the discount for its promotions
                 (`discount.setBy: channel`); Booking.com promotions belong to the property and list the rooms they cover in
-                `appliesTo`.
+                `appliesTo`. Expedia promotions belong to the Expedia property the listing is a unit of and list the rate plans
+                they cover in `appliesTo.ratePlans`; their `id` is Expedia’s promotion id (a UUID for a member-only deal with
+                tiers).
      """
 
     data: Promotion | Unset = UNSET

@@ -92,14 +92,16 @@ def sync_detailed(
     body: PromotionBulkRequest,
 
 ) -> Response[Error | PromotionBulkResponse]:
-    """ Add or remove a promotion on many listings
+    """ Add, update or remove a promotion on many listings
 
      Applies one promotion to up to 100 listings — `add` it, `remove` the listing's running promotion of
-    that channel and type, or `update` it: with `blackoutDates: { add, remove }`, set the same Airbnb
-    blackout dates on each listing's top-rated guests or mobile-only discount (30 per calendar year
-    each). Each listing gets its own result with the channel's reason when refused, so one refusal
-    doesn't stop the rest. Returns `403 listing_inactive` before doing anything when any listing is
-    inactive.
+    that channel and type, or `update` it: with `changes` — the same fields as updating one promotion
+    (`name`, `discountPercent`, `rules`, `confirmShared`) — change each listing's Booking.com promotion
+    of that type (a promotion covering several listings' rooms is changed once and needs `confirmShared:
+    true`); with `blackoutDates: { add, remove }`, set the same Airbnb blackout dates on each listing's
+    top-rated guests or mobile-only discount (30 per calendar year each). Each listing gets its own
+    result with the channel's reason when refused, so one refusal doesn't stop the rest. Returns `403
+    listing_inactive` before doing anything when any listing is inactive.
 
     Args:
         body (PromotionBulkRequest):
@@ -130,14 +132,16 @@ def sync(
     body: PromotionBulkRequest,
 
 ) -> Error | PromotionBulkResponse | None:
-    """ Add or remove a promotion on many listings
+    """ Add, update or remove a promotion on many listings
 
      Applies one promotion to up to 100 listings — `add` it, `remove` the listing's running promotion of
-    that channel and type, or `update` it: with `blackoutDates: { add, remove }`, set the same Airbnb
-    blackout dates on each listing's top-rated guests or mobile-only discount (30 per calendar year
-    each). Each listing gets its own result with the channel's reason when refused, so one refusal
-    doesn't stop the rest. Returns `403 listing_inactive` before doing anything when any listing is
-    inactive.
+    that channel and type, or `update` it: with `changes` — the same fields as updating one promotion
+    (`name`, `discountPercent`, `rules`, `confirmShared`) — change each listing's Booking.com promotion
+    of that type (a promotion covering several listings' rooms is changed once and needs `confirmShared:
+    true`); with `blackoutDates: { add, remove }`, set the same Airbnb blackout dates on each listing's
+    top-rated guests or mobile-only discount (30 per calendar year each). Each listing gets its own
+    result with the channel's reason when refused, so one refusal doesn't stop the rest. Returns `403
+    listing_inactive` before doing anything when any listing is inactive.
 
     Args:
         body (PromotionBulkRequest):
@@ -163,14 +167,16 @@ async def asyncio_detailed(
     body: PromotionBulkRequest,
 
 ) -> Response[Error | PromotionBulkResponse]:
-    """ Add or remove a promotion on many listings
+    """ Add, update or remove a promotion on many listings
 
      Applies one promotion to up to 100 listings — `add` it, `remove` the listing's running promotion of
-    that channel and type, or `update` it: with `blackoutDates: { add, remove }`, set the same Airbnb
-    blackout dates on each listing's top-rated guests or mobile-only discount (30 per calendar year
-    each). Each listing gets its own result with the channel's reason when refused, so one refusal
-    doesn't stop the rest. Returns `403 listing_inactive` before doing anything when any listing is
-    inactive.
+    that channel and type, or `update` it: with `changes` — the same fields as updating one promotion
+    (`name`, `discountPercent`, `rules`, `confirmShared`) — change each listing's Booking.com promotion
+    of that type (a promotion covering several listings' rooms is changed once and needs `confirmShared:
+    true`); with `blackoutDates: { add, remove }`, set the same Airbnb blackout dates on each listing's
+    top-rated guests or mobile-only discount (30 per calendar year each). Each listing gets its own
+    result with the channel's reason when refused, so one refusal doesn't stop the rest. Returns `403
+    listing_inactive` before doing anything when any listing is inactive.
 
     Args:
         body (PromotionBulkRequest):
@@ -201,14 +207,16 @@ async def asyncio(
     body: PromotionBulkRequest,
 
 ) -> Error | PromotionBulkResponse | None:
-    """ Add or remove a promotion on many listings
+    """ Add, update or remove a promotion on many listings
 
      Applies one promotion to up to 100 listings — `add` it, `remove` the listing's running promotion of
-    that channel and type, or `update` it: with `blackoutDates: { add, remove }`, set the same Airbnb
-    blackout dates on each listing's top-rated guests or mobile-only discount (30 per calendar year
-    each). Each listing gets its own result with the channel's reason when refused, so one refusal
-    doesn't stop the rest. Returns `403 listing_inactive` before doing anything when any listing is
-    inactive.
+    that channel and type, or `update` it: with `changes` — the same fields as updating one promotion
+    (`name`, `discountPercent`, `rules`, `confirmShared`) — change each listing's Booking.com promotion
+    of that type (a promotion covering several listings' rooms is changed once and needs `confirmShared:
+    true`); with `blackoutDates: { add, remove }`, set the same Airbnb blackout dates on each listing's
+    top-rated guests or mobile-only discount (30 per calendar year each). Each listing gets its own
+    result with the channel's reason when refused, so one refusal doesn't stop the rest. Returns `403
+    listing_inactive` before doing anything when any listing is inactive.
 
     Args:
         body (PromotionBulkRequest):

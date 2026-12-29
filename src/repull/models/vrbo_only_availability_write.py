@@ -27,7 +27,8 @@ T = TypeVar("T", bound="VrboOnlyAvailabilityWrite")
 
 @_attrs_define
 class VrboOnlyAvailabilityWrite:
-    """ Vrbo only. Either `operations[]`, or one change at the top level.
+    """ The push goes to Vrbo only (a `ChannelScopedAvailabilityWrite` naming Vrbo, answered with the Vrbo calendar job).
+    Either `operations[]`, or one change at the top level.
 
         Example:
             {'channels': ['vrbo'], 'operations': [{'startDate': '2027-01-10', 'endDate': '2027-01-12', 'price': 240,

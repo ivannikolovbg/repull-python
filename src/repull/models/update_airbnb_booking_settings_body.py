@@ -17,6 +17,7 @@ if TYPE_CHECKING:
   from ..models.update_airbnb_booking_settings_body_cancellation import UpdateAirbnbBookingSettingsBodyCancellation
   from ..models.update_airbnb_booking_settings_body_check_in import UpdateAirbnbBookingSettingsBodyCheckIn
   from ..models.update_airbnb_booking_settings_body_check_out import UpdateAirbnbBookingSettingsBodyCheckOut
+  from ..models.update_airbnb_booking_settings_body_guest_controls import UpdateAirbnbBookingSettingsBodyGuestControls
   from ..models.update_airbnb_booking_settings_body_instant_book import UpdateAirbnbBookingSettingsBodyInstantBook
   from ..models.update_airbnb_booking_settings_body_preparation_time import UpdateAirbnbBookingSettingsBodyPreparationTime
 
@@ -41,6 +42,12 @@ class UpdateAirbnbBookingSettingsBody:
                 `FLEXIBLE`.
             check_out (UpdateAirbnbBookingSettingsBodyCheckOut | Unset):
             cancellation (UpdateAirbnbBookingSettingsBodyCancellation | Unset):
+            guest_controls (UpdateAirbnbBookingSettingsBodyGuestControls | Unset): Airbnb's guest controls: whether the
+                place suits children and infants, and allows pets, smoking and events. Send any of them; the ones you leave out
+                keep their value (Airbnb needs all five on a write, so Repull reads the rest first). A no to children or infants
+                needs `childrenNotAllowedDetails`, or Airbnb refuses it. For a listing grouped into an Airbnb property, pets and
+                events belong to the property: set them with `PUT /v1/channels/airbnb/properties/{id}` (`houseRules`); sending
+                them here is a `422`.
             advance_notice (UpdateAirbnbBookingSettingsBodyAdvanceNotice | Unset): Send `hours` (or `sameDayCutoff`),
                 `allowRequestToBook`, or both. The half you omit keeps the value Airbnb currently holds. `hours` and
                 `sameDayCutoff` are the same setting: send one.
@@ -53,6 +60,7 @@ class UpdateAirbnbBookingSettingsBody:
     check_in: UpdateAirbnbBookingSettingsBodyCheckIn | Unset = UNSET
     check_out: UpdateAirbnbBookingSettingsBodyCheckOut | Unset = UNSET
     cancellation: UpdateAirbnbBookingSettingsBodyCancellation | Unset = UNSET
+    guest_controls: UpdateAirbnbBookingSettingsBodyGuestControls | Unset = UNSET
     advance_notice: UpdateAirbnbBookingSettingsBodyAdvanceNotice | Unset = UNSET
     preparation_time: UpdateAirbnbBookingSettingsBodyPreparationTime | Unset = UNSET
     booking_window: UpdateAirbnbBookingSettingsBodyBookingWindow | Unset = UNSET
@@ -67,6 +75,7 @@ class UpdateAirbnbBookingSettingsBody:
         from ..models.update_airbnb_booking_settings_body_cancellation import UpdateAirbnbBookingSettingsBodyCancellation
         from ..models.update_airbnb_booking_settings_body_check_in import UpdateAirbnbBookingSettingsBodyCheckIn
         from ..models.update_airbnb_booking_settings_body_check_out import UpdateAirbnbBookingSettingsBodyCheckOut
+        from ..models.update_airbnb_booking_settings_body_guest_controls import UpdateAirbnbBookingSettingsBodyGuestControls
         from ..models.update_airbnb_booking_settings_body_instant_book import UpdateAirbnbBookingSettingsBodyInstantBook
         from ..models.update_airbnb_booking_settings_body_preparation_time import UpdateAirbnbBookingSettingsBodyPreparationTime
         instant_book: dict[str, Any] | Unset = UNSET
@@ -84,6 +93,10 @@ class UpdateAirbnbBookingSettingsBody:
         cancellation: dict[str, Any] | Unset = UNSET
         if not isinstance(self.cancellation, Unset):
             cancellation = self.cancellation.to_dict()
+
+        guest_controls: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.guest_controls, Unset):
+            guest_controls = self.guest_controls.to_dict()
 
         advance_notice: dict[str, Any] | Unset = UNSET
         if not isinstance(self.advance_notice, Unset):
@@ -110,6 +123,8 @@ class UpdateAirbnbBookingSettingsBody:
             field_dict["checkOut"] = check_out
         if cancellation is not UNSET:
             field_dict["cancellation"] = cancellation
+        if guest_controls is not UNSET:
+            field_dict["guestControls"] = guest_controls
         if advance_notice is not UNSET:
             field_dict["advanceNotice"] = advance_notice
         if preparation_time is not UNSET:
@@ -128,6 +143,7 @@ class UpdateAirbnbBookingSettingsBody:
         from ..models.update_airbnb_booking_settings_body_cancellation import UpdateAirbnbBookingSettingsBodyCancellation
         from ..models.update_airbnb_booking_settings_body_check_in import UpdateAirbnbBookingSettingsBodyCheckIn
         from ..models.update_airbnb_booking_settings_body_check_out import UpdateAirbnbBookingSettingsBodyCheckOut
+        from ..models.update_airbnb_booking_settings_body_guest_controls import UpdateAirbnbBookingSettingsBodyGuestControls
         from ..models.update_airbnb_booking_settings_body_instant_book import UpdateAirbnbBookingSettingsBodyInstantBook
         from ..models.update_airbnb_booking_settings_body_preparation_time import UpdateAirbnbBookingSettingsBodyPreparationTime
         d = dict(src_dict)
@@ -171,6 +187,16 @@ class UpdateAirbnbBookingSettingsBody:
 
 
 
+        _guest_controls = d.pop("guestControls", UNSET)
+        guest_controls: UpdateAirbnbBookingSettingsBodyGuestControls | Unset
+        if isinstance(_guest_controls,  Unset):
+            guest_controls = UNSET
+        else:
+            guest_controls = UpdateAirbnbBookingSettingsBodyGuestControls.from_dict(_guest_controls)
+
+
+
+
         _advance_notice = d.pop("advanceNotice", UNSET)
         advance_notice: UpdateAirbnbBookingSettingsBodyAdvanceNotice | Unset
         if isinstance(_advance_notice,  Unset):
@@ -206,6 +232,7 @@ class UpdateAirbnbBookingSettingsBody:
             check_in=check_in,
             check_out=check_out,
             cancellation=cancellation,
+            guest_controls=guest_controls,
             advance_notice=advance_notice,
             preparation_time=preparation_time,
             booking_window=booking_window,

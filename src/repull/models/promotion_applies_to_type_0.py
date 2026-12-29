@@ -22,11 +22,13 @@ T = TypeVar("T", bound="PromotionAppliesToType0")
 
 @_attrs_define
 class PromotionAppliesToType0:
-    """ Booking.com only. An empty `rooms` list means every room on the property.
+    """ Booking.com: the rooms (an empty `rooms` list means every room on the property). Expedia: the rate plans in
+    `ratePlans`.
 
         Attributes:
             rooms (list[str] | Unset):
-            rate_plans (list[str] | Unset):
+            rate_plans (list[str] | Unset): Expedia: the rate plan ids the promotion covers (`GET /v1/listings/{id}/rate-
+                plans`).
      """
 
     rooms: list[str] | Unset = UNSET

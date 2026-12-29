@@ -122,6 +122,13 @@ def sync_detailed(
     is Airbnb's (`PASS_THROUGH_CLEANING_FEE`, `PASS_THROUGH_PET_FEE`,
     `PASS_THROUGH_SHORT_TERM_CLEANING_FEE`, …).
 
+    The body uses Airbnb's snake_case names (`fee_type`, `amount_type`, `charge_type`, `charge_period`);
+    the read returns the same fields camelCased. **Units:** Airbnb's units, unchanged by Repull: with
+    `amountType` / `amount_type` `flat` the amount is in **micro-units of the listing currency** (amount
+    × 1,000,000, so `180000000` is 180.00 in `listingCurrency`); with `percent` it is a whole percent
+    (`10` = 10%). A 90.00 cleaning fee is `{ \"fee_type\": \"PASS_THROUGH_CLEANING_FEE\", \"amount\":
+    90000000, \"amount_type\": \"flat\" }`.
+
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.
 
@@ -164,6 +171,13 @@ def sync(
     is Airbnb's (`PASS_THROUGH_CLEANING_FEE`, `PASS_THROUGH_PET_FEE`,
     `PASS_THROUGH_SHORT_TERM_CLEANING_FEE`, …).
 
+    The body uses Airbnb's snake_case names (`fee_type`, `amount_type`, `charge_type`, `charge_period`);
+    the read returns the same fields camelCased. **Units:** Airbnb's units, unchanged by Repull: with
+    `amountType` / `amount_type` `flat` the amount is in **micro-units of the listing currency** (amount
+    × 1,000,000, so `180000000` is 180.00 in `listingCurrency`); with `percent` it is a whole percent
+    (`10` = 10%). A 90.00 cleaning fee is `{ \"fee_type\": \"PASS_THROUGH_CLEANING_FEE\", \"amount\":
+    90000000, \"amount_type\": \"flat\" }`.
+
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.
 
@@ -200,6 +214,13 @@ async def asyncio_detailed(
     as `PUT …/pricing` `{ \"type\": \"fees\", \"fees\": […] }`; `amount: null` removes a fee. `fee_type`
     is Airbnb's (`PASS_THROUGH_CLEANING_FEE`, `PASS_THROUGH_PET_FEE`,
     `PASS_THROUGH_SHORT_TERM_CLEANING_FEE`, …).
+
+    The body uses Airbnb's snake_case names (`fee_type`, `amount_type`, `charge_type`, `charge_period`);
+    the read returns the same fields camelCased. **Units:** Airbnb's units, unchanged by Repull: with
+    `amountType` / `amount_type` `flat` the amount is in **micro-units of the listing currency** (amount
+    × 1,000,000, so `180000000` is 180.00 in `listingCurrency`); with `percent` it is a whole percent
+    (`10` = 10%). A 90.00 cleaning fee is `{ \"fee_type\": \"PASS_THROUGH_CLEANING_FEE\", \"amount\":
+    90000000, \"amount_type\": \"flat\" }`.
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.
@@ -242,6 +263,13 @@ async def asyncio(
     as `PUT …/pricing` `{ \"type\": \"fees\", \"fees\": […] }`; `amount: null` removes a fee. `fee_type`
     is Airbnb's (`PASS_THROUGH_CLEANING_FEE`, `PASS_THROUGH_PET_FEE`,
     `PASS_THROUGH_SHORT_TERM_CLEANING_FEE`, …).
+
+    The body uses Airbnb's snake_case names (`fee_type`, `amount_type`, `charge_type`, `charge_period`);
+    the read returns the same fields camelCased. **Units:** Airbnb's units, unchanged by Repull: with
+    `amountType` / `amount_type` `flat` the amount is in **micro-units of the listing currency** (amount
+    × 1,000,000, so `180000000` is 180.00 in `listingCurrency`); with `percent` it is a whole percent
+    (`10` = 10%). A 90.00 cleaning fee is `{ \"fee_type\": \"PASS_THROUGH_CLEANING_FEE\", \"amount\":
+    90000000, \"amount_type\": \"flat\" }`.
 
     Returns `404` when the listing has no Airbnb connection in this workspace, and `403
     listing_inactive` when the listing is inactive.

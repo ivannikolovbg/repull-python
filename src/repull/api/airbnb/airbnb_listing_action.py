@@ -12,6 +12,7 @@ from ...models.airbnb_listing_action_request import AirbnbListingActionRequest
 from ...models.airbnb_listing_action_response_200_type_0 import AirbnbListingActionResponse200Type0
 from ...models.airbnb_listing_action_response_200_type_1 import AirbnbListingActionResponse200Type1
 from ...models.airbnb_listing_lifecycle_response import AirbnbListingLifecycleResponse
+from ...models.airbnb_sync_category_switch_response import AirbnbSyncCategorySwitchResponse
 from ...models.error import Error
 from ...types import UNSET, Unset
 from typing import cast
@@ -52,9 +53,9 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> AirbnbListingActionResponse200Type0 | AirbnbListingActionResponse200Type1 | AirbnbListingLifecycleResponse | Error | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> AirbnbListingActionResponse200Type0 | AirbnbListingActionResponse200Type1 | AirbnbListingLifecycleResponse | AirbnbSyncCategorySwitchResponse | Error | None:
     if response.status_code == 200:
-        def _parse_response_200(data: object) -> AirbnbListingActionResponse200Type0 | AirbnbListingActionResponse200Type1 | AirbnbListingLifecycleResponse:
+        def _parse_response_200(data: object) -> AirbnbListingActionResponse200Type0 | AirbnbListingActionResponse200Type1 | AirbnbListingLifecycleResponse | AirbnbSyncCategorySwitchResponse:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
@@ -75,13 +76,23 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
                 return response_200_type_1
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                response_200_type_2 = AirbnbListingLifecycleResponse.from_dict(data)
+
+
+
+                return response_200_type_2
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
             if not isinstance(data, dict):
                 raise TypeError()
-            response_200_type_2 = AirbnbListingLifecycleResponse.from_dict(data)
+            response_200_type_3 = AirbnbSyncCategorySwitchResponse.from_dict(data)
 
 
 
-            return response_200_type_2
+            return response_200_type_3
 
         response_200 = _parse_response_200(response.json())
 
@@ -135,7 +146,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[AirbnbListingActionResponse200Type0 | AirbnbListingActionResponse200Type1 | AirbnbListingLifecycleResponse | Error]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[AirbnbListingActionResponse200Type0 | AirbnbListingActionResponse200Type1 | AirbnbListingLifecycleResponse | AirbnbSyncCategorySwitchResponse | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -151,8 +162,8 @@ def sync_detailed(
     body: AirbnbListingActionRequest | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
-) -> Response[AirbnbListingActionResponse200Type0 | AirbnbListingActionResponse200Type1 | AirbnbListingLifecycleResponse | Error]:
-    r""" Listing action (delete/push/publish/unlist/relist)
+) -> Response[AirbnbListingActionResponse200Type0 | AirbnbListingActionResponse200Type1 | AirbnbListingLifecycleResponse | AirbnbSyncCategorySwitchResponse | Error]:
+    r""" Listing action (delete/push/publish/unlist/relist/set_sync_category)
 
      Apply a state action to a listing by id. The path `id` is the canonical Repull listing id.
 
@@ -193,10 +204,25 @@ def sync_detailed(
     Airbnb listing, or `hostId` to create + publish a new one under that host. `force` re-pushes every
     field, ignoring dirty-field tracking. The result is per-section: see `AirbnbPublishResult`.
 
+    `set_sync_category` switches what Airbnb lets Repull manage on the listing: `{ \"action\":
+    \"set_sync_category\", \"syncCategory\": \"sync_all\" }` (content, rates and availability) or
+    `\"sync_rates_and_availability\"` (rates and availability only; the host edits content on Airbnb).
+    Airbnb may refuse `sync_rates_and_availability`: on a tested listing it answered
+    `synchronization_category must be one of [sync_all, none]`, returned as `422 airbnb_rejected`, and
+    the listing kept its category; `sync_all` is the switch that works. `none` is not offered: it would
+    stop API management of the listing. Repull sends the switch to Airbnb, reads the listing back, and
+    returns and stores the category Airbnb reports, so `GET /v1/channels/airbnb/listings/{id}` shows it
+    right away. If Airbnb accepts the call but the read-back still shows the old category, the answer is
+    `422 airbnb_rejected`. `none` (disconnect) is not offered: a listing in `none` refuses every API
+    write. `airbnbConnectionId` is optional (defaults to the primary connection). Needs a Full access
+    Airbnb connection: Read only and Messaging & reviews connections get `403 insufficient_access` and
+    nothing is sent. Some listings accept only `sync_all`; Airbnb refusing the value is `422
+    airbnb_rejected` with its reason, and the listing keeps its category.
+
     Any other action (e.g. `pull`) returns a structured 422 naming the supported actions.
 
-    Returns `403 listing_inactive` for `push`/`publish`/`unlist`/`relist` when the listing is inactive.
-    `delete` (deactivation) is always accepted.
+    Returns `403 listing_inactive` for `push`/`publish`/`unlist`/`relist`/`set_sync_category` when the
+    listing is inactive. `delete` (deactivation) is always accepted.
 
     Args:
         id (str):
@@ -209,7 +235,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AirbnbListingActionResponse200Type0 | AirbnbListingActionResponse200Type1 | AirbnbListingLifecycleResponse | Error]
+        Response[AirbnbListingActionResponse200Type0 | AirbnbListingActionResponse200Type1 | AirbnbListingLifecycleResponse | AirbnbSyncCategorySwitchResponse | Error]
      """
 
 
@@ -233,8 +259,8 @@ def sync(
     body: AirbnbListingActionRequest | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
-) -> AirbnbListingActionResponse200Type0 | AirbnbListingActionResponse200Type1 | AirbnbListingLifecycleResponse | Error | None:
-    r""" Listing action (delete/push/publish/unlist/relist)
+) -> AirbnbListingActionResponse200Type0 | AirbnbListingActionResponse200Type1 | AirbnbListingLifecycleResponse | AirbnbSyncCategorySwitchResponse | Error | None:
+    r""" Listing action (delete/push/publish/unlist/relist/set_sync_category)
 
      Apply a state action to a listing by id. The path `id` is the canonical Repull listing id.
 
@@ -275,10 +301,25 @@ def sync(
     Airbnb listing, or `hostId` to create + publish a new one under that host. `force` re-pushes every
     field, ignoring dirty-field tracking. The result is per-section: see `AirbnbPublishResult`.
 
+    `set_sync_category` switches what Airbnb lets Repull manage on the listing: `{ \"action\":
+    \"set_sync_category\", \"syncCategory\": \"sync_all\" }` (content, rates and availability) or
+    `\"sync_rates_and_availability\"` (rates and availability only; the host edits content on Airbnb).
+    Airbnb may refuse `sync_rates_and_availability`: on a tested listing it answered
+    `synchronization_category must be one of [sync_all, none]`, returned as `422 airbnb_rejected`, and
+    the listing kept its category; `sync_all` is the switch that works. `none` is not offered: it would
+    stop API management of the listing. Repull sends the switch to Airbnb, reads the listing back, and
+    returns and stores the category Airbnb reports, so `GET /v1/channels/airbnb/listings/{id}` shows it
+    right away. If Airbnb accepts the call but the read-back still shows the old category, the answer is
+    `422 airbnb_rejected`. `none` (disconnect) is not offered: a listing in `none` refuses every API
+    write. `airbnbConnectionId` is optional (defaults to the primary connection). Needs a Full access
+    Airbnb connection: Read only and Messaging & reviews connections get `403 insufficient_access` and
+    nothing is sent. Some listings accept only `sync_all`; Airbnb refusing the value is `422
+    airbnb_rejected` with its reason, and the listing keeps its category.
+
     Any other action (e.g. `pull`) returns a structured 422 naming the supported actions.
 
-    Returns `403 listing_inactive` for `push`/`publish`/`unlist`/`relist` when the listing is inactive.
-    `delete` (deactivation) is always accepted.
+    Returns `403 listing_inactive` for `push`/`publish`/`unlist`/`relist`/`set_sync_category` when the
+    listing is inactive. `delete` (deactivation) is always accepted.
 
     Args:
         id (str):
@@ -291,7 +332,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AirbnbListingActionResponse200Type0 | AirbnbListingActionResponse200Type1 | AirbnbListingLifecycleResponse | Error
+        AirbnbListingActionResponse200Type0 | AirbnbListingActionResponse200Type1 | AirbnbListingLifecycleResponse | AirbnbSyncCategorySwitchResponse | Error
      """
 
 
@@ -310,8 +351,8 @@ async def asyncio_detailed(
     body: AirbnbListingActionRequest | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
-) -> Response[AirbnbListingActionResponse200Type0 | AirbnbListingActionResponse200Type1 | AirbnbListingLifecycleResponse | Error]:
-    r""" Listing action (delete/push/publish/unlist/relist)
+) -> Response[AirbnbListingActionResponse200Type0 | AirbnbListingActionResponse200Type1 | AirbnbListingLifecycleResponse | AirbnbSyncCategorySwitchResponse | Error]:
+    r""" Listing action (delete/push/publish/unlist/relist/set_sync_category)
 
      Apply a state action to a listing by id. The path `id` is the canonical Repull listing id.
 
@@ -352,10 +393,25 @@ async def asyncio_detailed(
     Airbnb listing, or `hostId` to create + publish a new one under that host. `force` re-pushes every
     field, ignoring dirty-field tracking. The result is per-section: see `AirbnbPublishResult`.
 
+    `set_sync_category` switches what Airbnb lets Repull manage on the listing: `{ \"action\":
+    \"set_sync_category\", \"syncCategory\": \"sync_all\" }` (content, rates and availability) or
+    `\"sync_rates_and_availability\"` (rates and availability only; the host edits content on Airbnb).
+    Airbnb may refuse `sync_rates_and_availability`: on a tested listing it answered
+    `synchronization_category must be one of [sync_all, none]`, returned as `422 airbnb_rejected`, and
+    the listing kept its category; `sync_all` is the switch that works. `none` is not offered: it would
+    stop API management of the listing. Repull sends the switch to Airbnb, reads the listing back, and
+    returns and stores the category Airbnb reports, so `GET /v1/channels/airbnb/listings/{id}` shows it
+    right away. If Airbnb accepts the call but the read-back still shows the old category, the answer is
+    `422 airbnb_rejected`. `none` (disconnect) is not offered: a listing in `none` refuses every API
+    write. `airbnbConnectionId` is optional (defaults to the primary connection). Needs a Full access
+    Airbnb connection: Read only and Messaging & reviews connections get `403 insufficient_access` and
+    nothing is sent. Some listings accept only `sync_all`; Airbnb refusing the value is `422
+    airbnb_rejected` with its reason, and the listing keeps its category.
+
     Any other action (e.g. `pull`) returns a structured 422 naming the supported actions.
 
-    Returns `403 listing_inactive` for `push`/`publish`/`unlist`/`relist` when the listing is inactive.
-    `delete` (deactivation) is always accepted.
+    Returns `403 listing_inactive` for `push`/`publish`/`unlist`/`relist`/`set_sync_category` when the
+    listing is inactive. `delete` (deactivation) is always accepted.
 
     Args:
         id (str):
@@ -368,7 +424,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AirbnbListingActionResponse200Type0 | AirbnbListingActionResponse200Type1 | AirbnbListingLifecycleResponse | Error]
+        Response[AirbnbListingActionResponse200Type0 | AirbnbListingActionResponse200Type1 | AirbnbListingLifecycleResponse | AirbnbSyncCategorySwitchResponse | Error]
      """
 
 
@@ -392,8 +448,8 @@ async def asyncio(
     body: AirbnbListingActionRequest | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
-) -> AirbnbListingActionResponse200Type0 | AirbnbListingActionResponse200Type1 | AirbnbListingLifecycleResponse | Error | None:
-    r""" Listing action (delete/push/publish/unlist/relist)
+) -> AirbnbListingActionResponse200Type0 | AirbnbListingActionResponse200Type1 | AirbnbListingLifecycleResponse | AirbnbSyncCategorySwitchResponse | Error | None:
+    r""" Listing action (delete/push/publish/unlist/relist/set_sync_category)
 
      Apply a state action to a listing by id. The path `id` is the canonical Repull listing id.
 
@@ -434,10 +490,25 @@ async def asyncio(
     Airbnb listing, or `hostId` to create + publish a new one under that host. `force` re-pushes every
     field, ignoring dirty-field tracking. The result is per-section: see `AirbnbPublishResult`.
 
+    `set_sync_category` switches what Airbnb lets Repull manage on the listing: `{ \"action\":
+    \"set_sync_category\", \"syncCategory\": \"sync_all\" }` (content, rates and availability) or
+    `\"sync_rates_and_availability\"` (rates and availability only; the host edits content on Airbnb).
+    Airbnb may refuse `sync_rates_and_availability`: on a tested listing it answered
+    `synchronization_category must be one of [sync_all, none]`, returned as `422 airbnb_rejected`, and
+    the listing kept its category; `sync_all` is the switch that works. `none` is not offered: it would
+    stop API management of the listing. Repull sends the switch to Airbnb, reads the listing back, and
+    returns and stores the category Airbnb reports, so `GET /v1/channels/airbnb/listings/{id}` shows it
+    right away. If Airbnb accepts the call but the read-back still shows the old category, the answer is
+    `422 airbnb_rejected`. `none` (disconnect) is not offered: a listing in `none` refuses every API
+    write. `airbnbConnectionId` is optional (defaults to the primary connection). Needs a Full access
+    Airbnb connection: Read only and Messaging & reviews connections get `403 insufficient_access` and
+    nothing is sent. Some listings accept only `sync_all`; Airbnb refusing the value is `422
+    airbnb_rejected` with its reason, and the listing keeps its category.
+
     Any other action (e.g. `pull`) returns a structured 422 naming the supported actions.
 
-    Returns `403 listing_inactive` for `push`/`publish`/`unlist`/`relist` when the listing is inactive.
-    `delete` (deactivation) is always accepted.
+    Returns `403 listing_inactive` for `push`/`publish`/`unlist`/`relist`/`set_sync_category` when the
+    listing is inactive. `delete` (deactivation) is always accepted.
 
     Args:
         id (str):
@@ -450,7 +521,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AirbnbListingActionResponse200Type0 | AirbnbListingActionResponse200Type1 | AirbnbListingLifecycleResponse | Error
+        AirbnbListingActionResponse200Type0 | AirbnbListingActionResponse200Type1 | AirbnbListingLifecycleResponse | AirbnbSyncCategorySwitchResponse | Error
      """
 
 

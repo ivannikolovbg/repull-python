@@ -168,11 +168,13 @@ def sync_detailed(
     ## Account and policy steps
 
     - `create-legal-entity` — register a legal entity directly (returns 201). Not normally needed: see
-    the legal-entity rules below.
-    - `check-legal-status` — always `404`. A legal entity's details are readable for any id on the
-    connectivity-provider credentials every workspace shares, and nothing records which workspace
-    registered which entity, so no entity can be shown to be yours. `create-property` resolves it for
-    you.
+    the legal-entity rules below. Repull records that this workspace created it.
+    - `check-legal-status` — the status of one of this workspace's own legal entities (`leid`): one it
+    created through Repull (`create-legal-entity`, or the one `create-property` registered), or one its
+    Booking.com properties already run under. Returns `{ action, legalEntityId, legalEntity }`,
+    `legalEntity` being Booking.com's legal details for it. Any other id answers `404 not_found`, the
+    same as an unknown id: a legal entity's details are readable for any id on the connectivity-provider
+    credentials every workspace shares, so Repull shows them only to the workspace that owns the entity.
     - `check-readiness` — whether a property is ready to open (`property_id`): `ready` and `blockers`,
     without trying to open it.
     - `open-property` — open the property for sale (`property_id`). Refused with `422 booking_rejected`
@@ -334,11 +336,13 @@ def sync(
     ## Account and policy steps
 
     - `create-legal-entity` — register a legal entity directly (returns 201). Not normally needed: see
-    the legal-entity rules below.
-    - `check-legal-status` — always `404`. A legal entity's details are readable for any id on the
-    connectivity-provider credentials every workspace shares, and nothing records which workspace
-    registered which entity, so no entity can be shown to be yours. `create-property` resolves it for
-    you.
+    the legal-entity rules below. Repull records that this workspace created it.
+    - `check-legal-status` — the status of one of this workspace's own legal entities (`leid`): one it
+    created through Repull (`create-legal-entity`, or the one `create-property` registered), or one its
+    Booking.com properties already run under. Returns `{ action, legalEntityId, legalEntity }`,
+    `legalEntity` being Booking.com's legal details for it. Any other id answers `404 not_found`, the
+    same as an unknown id: a legal entity's details are readable for any id on the connectivity-provider
+    credentials every workspace shares, so Repull shows them only to the workspace that owns the entity.
     - `check-readiness` — whether a property is ready to open (`property_id`): `ready` and `blockers`,
     without trying to open it.
     - `open-property` — open the property for sale (`property_id`). Refused with `422 booking_rejected`
@@ -495,11 +499,13 @@ async def asyncio_detailed(
     ## Account and policy steps
 
     - `create-legal-entity` — register a legal entity directly (returns 201). Not normally needed: see
-    the legal-entity rules below.
-    - `check-legal-status` — always `404`. A legal entity's details are readable for any id on the
-    connectivity-provider credentials every workspace shares, and nothing records which workspace
-    registered which entity, so no entity can be shown to be yours. `create-property` resolves it for
-    you.
+    the legal-entity rules below. Repull records that this workspace created it.
+    - `check-legal-status` — the status of one of this workspace's own legal entities (`leid`): one it
+    created through Repull (`create-legal-entity`, or the one `create-property` registered), or one its
+    Booking.com properties already run under. Returns `{ action, legalEntityId, legalEntity }`,
+    `legalEntity` being Booking.com's legal details for it. Any other id answers `404 not_found`, the
+    same as an unknown id: a legal entity's details are readable for any id on the connectivity-provider
+    credentials every workspace shares, so Repull shows them only to the workspace that owns the entity.
     - `check-readiness` — whether a property is ready to open (`property_id`): `ready` and `blockers`,
     without trying to open it.
     - `open-property` — open the property for sale (`property_id`). Refused with `422 booking_rejected`
@@ -661,11 +667,13 @@ async def asyncio(
     ## Account and policy steps
 
     - `create-legal-entity` — register a legal entity directly (returns 201). Not normally needed: see
-    the legal-entity rules below.
-    - `check-legal-status` — always `404`. A legal entity's details are readable for any id on the
-    connectivity-provider credentials every workspace shares, and nothing records which workspace
-    registered which entity, so no entity can be shown to be yours. `create-property` resolves it for
-    you.
+    the legal-entity rules below. Repull records that this workspace created it.
+    - `check-legal-status` — the status of one of this workspace's own legal entities (`leid`): one it
+    created through Repull (`create-legal-entity`, or the one `create-property` registered), or one its
+    Booking.com properties already run under. Returns `{ action, legalEntityId, legalEntity }`,
+    `legalEntity` being Booking.com's legal details for it. Any other id answers `404 not_found`, the
+    same as an unknown id: a legal entity's details are readable for any id on the connectivity-provider
+    credentials every workspace shares, so Repull shows them only to the workspace that owns the entity.
     - `check-readiness` — whether a property is ready to open (`property_id`): `ready` and `blockers`,
     without trying to open it.
     - `open-property` — open the property for sale (`property_id`). Refused with `422 booking_rejected`

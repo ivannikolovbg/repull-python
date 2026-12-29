@@ -32,8 +32,9 @@ class UpdateAirbnbPropertyResponse200PropertyType0AttributesCancellation:
             short_stay_policy (None | Unset |
                 UpdateAirbnbPropertyResponse200PropertyType0AttributesCancellationShortStayPolicyType1 |
                 UpdateAirbnbPropertyResponse200PropertyType0AttributesCancellationShortStayPolicyType2Type1 |
-                UpdateAirbnbPropertyResponse200PropertyType0AttributesCancellationShortStayPolicyType3Type1):
-            short_stay_policy_id (None | str | Unset): Airbnb's own id, e.g. `CANCEL_FIRM_14`.
+                UpdateAirbnbPropertyResponse200PropertyType0AttributesCancellationShortStayPolicyType3Type1): `limited` is
+                CANCEL_FIRM_14 (Airbnb's Limited), `firm` CANCEL_BETTER_STRICT_WITH_GRACE_PERIOD (Airbnb's Firm).
+            short_stay_policy_id (None | str | Unset): Airbnb's own id, e.g. `CANCEL_FIRM_14` (Limited).
             long_stay_policy (None | str | Unset):  Example: CANCEL_LONG_TERM_FAIR.
             non_refundable (UpdateAirbnbPropertyResponse200PropertyType0AttributesCancellationNonRefundable | Unset):
             eligible_short_stay_policies (list[str] | Unset): The short-stay policies this property may use.

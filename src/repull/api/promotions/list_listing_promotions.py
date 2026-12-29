@@ -113,13 +113,16 @@ def sync_detailed(
 ) -> Response[Error | PromotionListResponse]:
     """ List a listing's promotions
 
-     Airbnb and Booking.com promotions on the listing, in one model. Includes Airbnb promotions running
-    or available (the new listing promotion shows as `eligible` when the listing qualifies), Airbnb
-    Custom promotions (read-only — they override your prices on Airbnb), and Booking.com promotions
-    covering the listing's room, including deactivated ones. Airbnb promotions you removed are disabled,
-    not deleted: list them with `status=disabled`. Each Airbnb promotion's `usage.lastAppliedAt` /
-    `lastAppliedAmount` come from the latest booking that names it, and the top-rated guests and mobile-
-    only discounts carry `blackoutDates` and `blackoutQuota`.
+     Airbnb, Booking.com and Expedia promotions on the listing, in one model. Includes Airbnb promotions
+    running or available (the new listing promotion shows as `eligible` when the listing qualifies),
+    Airbnb Custom promotions (read-only — they override your prices on Airbnb), and Booking.com
+    promotions covering the listing's room, including deactivated ones. Expedia promotions are those of
+    the Expedia property the listing is a unit of — basic, early booking, last-minute, same-day, mobile,
+    member-only (with its tiers in `rules.memberTiers`), package and international deals, paused ones
+    included — read live from Expedia. Airbnb promotions you removed are disabled, not deleted: list
+    them with `status=disabled`. Each Airbnb promotion's `usage.lastAppliedAt` / `lastAppliedAmount`
+    come from the latest booking that names it, and the top-rated guests and mobile-only discounts carry
+    `blackoutDates` and `blackoutQuota`.
 
     Pass `refresh=true` to re-read the channels first; otherwise the stored copy is returned (kept
     current by Airbnb's notifications and a sync every 30 minutes).
@@ -165,13 +168,16 @@ def sync(
 ) -> Error | PromotionListResponse | None:
     """ List a listing's promotions
 
-     Airbnb and Booking.com promotions on the listing, in one model. Includes Airbnb promotions running
-    or available (the new listing promotion shows as `eligible` when the listing qualifies), Airbnb
-    Custom promotions (read-only — they override your prices on Airbnb), and Booking.com promotions
-    covering the listing's room, including deactivated ones. Airbnb promotions you removed are disabled,
-    not deleted: list them with `status=disabled`. Each Airbnb promotion's `usage.lastAppliedAt` /
-    `lastAppliedAmount` come from the latest booking that names it, and the top-rated guests and mobile-
-    only discounts carry `blackoutDates` and `blackoutQuota`.
+     Airbnb, Booking.com and Expedia promotions on the listing, in one model. Includes Airbnb promotions
+    running or available (the new listing promotion shows as `eligible` when the listing qualifies),
+    Airbnb Custom promotions (read-only — they override your prices on Airbnb), and Booking.com
+    promotions covering the listing's room, including deactivated ones. Expedia promotions are those of
+    the Expedia property the listing is a unit of — basic, early booking, last-minute, same-day, mobile,
+    member-only (with its tiers in `rules.memberTiers`), package and international deals, paused ones
+    included — read live from Expedia. Airbnb promotions you removed are disabled, not deleted: list
+    them with `status=disabled`. Each Airbnb promotion's `usage.lastAppliedAt` / `lastAppliedAmount`
+    come from the latest booking that names it, and the top-rated guests and mobile-only discounts carry
+    `blackoutDates` and `blackoutQuota`.
 
     Pass `refresh=true` to re-read the channels first; otherwise the stored copy is returned (kept
     current by Airbnb's notifications and a sync every 30 minutes).
@@ -212,13 +218,16 @@ async def asyncio_detailed(
 ) -> Response[Error | PromotionListResponse]:
     """ List a listing's promotions
 
-     Airbnb and Booking.com promotions on the listing, in one model. Includes Airbnb promotions running
-    or available (the new listing promotion shows as `eligible` when the listing qualifies), Airbnb
-    Custom promotions (read-only — they override your prices on Airbnb), and Booking.com promotions
-    covering the listing's room, including deactivated ones. Airbnb promotions you removed are disabled,
-    not deleted: list them with `status=disabled`. Each Airbnb promotion's `usage.lastAppliedAt` /
-    `lastAppliedAmount` come from the latest booking that names it, and the top-rated guests and mobile-
-    only discounts carry `blackoutDates` and `blackoutQuota`.
+     Airbnb, Booking.com and Expedia promotions on the listing, in one model. Includes Airbnb promotions
+    running or available (the new listing promotion shows as `eligible` when the listing qualifies),
+    Airbnb Custom promotions (read-only — they override your prices on Airbnb), and Booking.com
+    promotions covering the listing's room, including deactivated ones. Expedia promotions are those of
+    the Expedia property the listing is a unit of — basic, early booking, last-minute, same-day, mobile,
+    member-only (with its tiers in `rules.memberTiers`), package and international deals, paused ones
+    included — read live from Expedia. Airbnb promotions you removed are disabled, not deleted: list
+    them with `status=disabled`. Each Airbnb promotion's `usage.lastAppliedAt` / `lastAppliedAmount`
+    come from the latest booking that names it, and the top-rated guests and mobile-only discounts carry
+    `blackoutDates` and `blackoutQuota`.
 
     Pass `refresh=true` to re-read the channels first; otherwise the stored copy is returned (kept
     current by Airbnb's notifications and a sync every 30 minutes).
@@ -264,13 +273,16 @@ async def asyncio(
 ) -> Error | PromotionListResponse | None:
     """ List a listing's promotions
 
-     Airbnb and Booking.com promotions on the listing, in one model. Includes Airbnb promotions running
-    or available (the new listing promotion shows as `eligible` when the listing qualifies), Airbnb
-    Custom promotions (read-only — they override your prices on Airbnb), and Booking.com promotions
-    covering the listing's room, including deactivated ones. Airbnb promotions you removed are disabled,
-    not deleted: list them with `status=disabled`. Each Airbnb promotion's `usage.lastAppliedAt` /
-    `lastAppliedAmount` come from the latest booking that names it, and the top-rated guests and mobile-
-    only discounts carry `blackoutDates` and `blackoutQuota`.
+     Airbnb, Booking.com and Expedia promotions on the listing, in one model. Includes Airbnb promotions
+    running or available (the new listing promotion shows as `eligible` when the listing qualifies),
+    Airbnb Custom promotions (read-only — they override your prices on Airbnb), and Booking.com
+    promotions covering the listing's room, including deactivated ones. Expedia promotions are those of
+    the Expedia property the listing is a unit of — basic, early booking, last-minute, same-day, mobile,
+    member-only (with its tiers in `rules.memberTiers`), package and international deals, paused ones
+    included — read live from Expedia. Airbnb promotions you removed are disabled, not deleted: list
+    them with `status=disabled`. Each Airbnb promotion's `usage.lastAppliedAt` / `lastAppliedAmount`
+    come from the latest booking that names it, and the top-rated guests and mobile-only discounts carry
+    `blackoutDates` and `blackoutQuota`.
 
     Pass `refresh=true` to re-read the channels first; otherwise the stored copy is returned (kept
     current by Airbnb's notifications and a sync every 30 minutes).

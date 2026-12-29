@@ -119,15 +119,23 @@ def sync_detailed(
     body: PromotionCreateRequest,
 
 ) -> Response[Any | Error | PromotionResponse]:
-    """ Add a promotion to a listing
+    r""" Add a promotion to a listing
 
-     Adds an Airbnb or Booking.com promotion. Read `GET /v1/listings/{id}/promotions/catalog` first for
-    the types and fields the listing's channels accept.
+     Adds an Airbnb, Booking.com or Expedia promotion. Read `GET /v1/listings/{id}/promotions/catalog`
+    first for the types and fields the listing's channels accept.
 
     **Airbnb:** send `channel` and `type` only (`top_rated_guests`, `mobile`, `new_listing`) — Airbnb
     sets the discount. **Booking.com:** a listing's promotion covers that listing's room; send
     `discountPercent` and the rules the type takes, and `hotelId` when the listing is on several
     properties.
+
+    **Expedia:** the promotion is made on the Expedia property the listing is a unit of and covers its
+    rate plans (`ratePlanIds`, default every rate plan). Send `name` (no \"_\"), `discountPercent`
+    (1–75) and `rules.stayWindow`; `early_booker` takes `rules.earlyBookerDays` (31–500), `last_minute`
+    takes `rules.lastMinute` `{\"unit\": \"day\", \"value\": 1–30}` (or `{\"unit\": \"hour\"}` for a
+    same-day deal), a `deal` with `rules.audience: subscribers` is a member-only deal with
+    `rules.memberTiers` (Blue / Silver / Gold + Platinum), and `rules.audience: packages` limits it to
+    package travellers. The answer is the promotion as Expedia reads it back.
 
     A request a channel can't take is refused with `422` and a `promotion_*` code; the message names the
     channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes
@@ -169,15 +177,23 @@ def sync(
     body: PromotionCreateRequest,
 
 ) -> Any | Error | PromotionResponse | None:
-    """ Add a promotion to a listing
+    r""" Add a promotion to a listing
 
-     Adds an Airbnb or Booking.com promotion. Read `GET /v1/listings/{id}/promotions/catalog` first for
-    the types and fields the listing's channels accept.
+     Adds an Airbnb, Booking.com or Expedia promotion. Read `GET /v1/listings/{id}/promotions/catalog`
+    first for the types and fields the listing's channels accept.
 
     **Airbnb:** send `channel` and `type` only (`top_rated_guests`, `mobile`, `new_listing`) — Airbnb
     sets the discount. **Booking.com:** a listing's promotion covers that listing's room; send
     `discountPercent` and the rules the type takes, and `hotelId` when the listing is on several
     properties.
+
+    **Expedia:** the promotion is made on the Expedia property the listing is a unit of and covers its
+    rate plans (`ratePlanIds`, default every rate plan). Send `name` (no \"_\"), `discountPercent`
+    (1–75) and `rules.stayWindow`; `early_booker` takes `rules.earlyBookerDays` (31–500), `last_minute`
+    takes `rules.lastMinute` `{\"unit\": \"day\", \"value\": 1–30}` (or `{\"unit\": \"hour\"}` for a
+    same-day deal), a `deal` with `rules.audience: subscribers` is a member-only deal with
+    `rules.memberTiers` (Blue / Silver / Gold + Platinum), and `rules.audience: packages` limits it to
+    package travellers. The answer is the promotion as Expedia reads it back.
 
     A request a channel can't take is refused with `422` and a `promotion_*` code; the message names the
     channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes
@@ -214,15 +230,23 @@ async def asyncio_detailed(
     body: PromotionCreateRequest,
 
 ) -> Response[Any | Error | PromotionResponse]:
-    """ Add a promotion to a listing
+    r""" Add a promotion to a listing
 
-     Adds an Airbnb or Booking.com promotion. Read `GET /v1/listings/{id}/promotions/catalog` first for
-    the types and fields the listing's channels accept.
+     Adds an Airbnb, Booking.com or Expedia promotion. Read `GET /v1/listings/{id}/promotions/catalog`
+    first for the types and fields the listing's channels accept.
 
     **Airbnb:** send `channel` and `type` only (`top_rated_guests`, `mobile`, `new_listing`) — Airbnb
     sets the discount. **Booking.com:** a listing's promotion covers that listing's room; send
     `discountPercent` and the rules the type takes, and `hotelId` when the listing is on several
     properties.
+
+    **Expedia:** the promotion is made on the Expedia property the listing is a unit of and covers its
+    rate plans (`ratePlanIds`, default every rate plan). Send `name` (no \"_\"), `discountPercent`
+    (1–75) and `rules.stayWindow`; `early_booker` takes `rules.earlyBookerDays` (31–500), `last_minute`
+    takes `rules.lastMinute` `{\"unit\": \"day\", \"value\": 1–30}` (or `{\"unit\": \"hour\"}` for a
+    same-day deal), a `deal` with `rules.audience: subscribers` is a member-only deal with
+    `rules.memberTiers` (Blue / Silver / Gold + Platinum), and `rules.audience: packages` limits it to
+    package travellers. The answer is the promotion as Expedia reads it back.
 
     A request a channel can't take is refused with `422` and a `promotion_*` code; the message names the
     channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes
@@ -264,15 +288,23 @@ async def asyncio(
     body: PromotionCreateRequest,
 
 ) -> Any | Error | PromotionResponse | None:
-    """ Add a promotion to a listing
+    r""" Add a promotion to a listing
 
-     Adds an Airbnb or Booking.com promotion. Read `GET /v1/listings/{id}/promotions/catalog` first for
-    the types and fields the listing's channels accept.
+     Adds an Airbnb, Booking.com or Expedia promotion. Read `GET /v1/listings/{id}/promotions/catalog`
+    first for the types and fields the listing's channels accept.
 
     **Airbnb:** send `channel` and `type` only (`top_rated_guests`, `mobile`, `new_listing`) — Airbnb
     sets the discount. **Booking.com:** a listing's promotion covers that listing's room; send
     `discountPercent` and the rules the type takes, and `hotelId` when the listing is on several
     properties.
+
+    **Expedia:** the promotion is made on the Expedia property the listing is a unit of and covers its
+    rate plans (`ratePlanIds`, default every rate plan). Send `name` (no \"_\"), `discountPercent`
+    (1–75) and `rules.stayWindow`; `early_booker` takes `rules.earlyBookerDays` (31–500), `last_minute`
+    takes `rules.lastMinute` `{\"unit\": \"day\", \"value\": 1–30}` (or `{\"unit\": \"hour\"}` for a
+    same-day deal), a `deal` with `rules.audience: subscribers` is a member-only deal with
+    `rules.memberTiers` (Blue / Silver / Gold + Platinum), and `rules.audience: packages` limits it to
+    package travellers. The answer is the promotion as Expedia reads it back.
 
     A request a channel can't take is refused with `422` and a `promotion_*` code; the message names the
     channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes

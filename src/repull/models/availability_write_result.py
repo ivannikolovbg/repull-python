@@ -29,6 +29,8 @@ class AvailabilityWriteResult:
         Attributes:
             listing_ids (list[str] | Unset):
             dates (int | Unset): How many dates were written.
+            operations (int | Unset): How many operations were applied: the length of `operations[]`, or 1 for a write with
+                one value set. Example: 365.
             synced (AvailabilityWriteResultSynced | Unset): Per-channel push outcome, always present. The counts cover only
                 the channels the write was sent to. A partial failure is surfaced, not swallowed: "saved locally but the channel
                 rejected it" is precisely the state a caller must know about. A channel with sync off is not listed; `attempted:
@@ -42,6 +44,7 @@ class AvailabilityWriteResult:
 
     listing_ids: list[str] | Unset = UNSET
     dates: int | Unset = UNSET
+    operations: int | Unset = UNSET
     synced: AvailabilityWriteResultSynced | Unset = UNSET
     kept_closed: list[KeptClosedNight] | Unset = UNSET
     warning: str | Unset = UNSET
@@ -61,6 +64,8 @@ class AvailabilityWriteResult:
 
 
         dates = self.dates
+
+        operations = self.operations
 
         synced: dict[str, Any] | Unset = UNSET
         if not isinstance(self.synced, Unset):
@@ -86,6 +91,8 @@ class AvailabilityWriteResult:
             field_dict["listingIds"] = listing_ids
         if dates is not UNSET:
             field_dict["dates"] = dates
+        if operations is not UNSET:
+            field_dict["operations"] = operations
         if synced is not UNSET:
             field_dict["synced"] = synced
         if kept_closed is not UNSET:
@@ -106,6 +113,8 @@ class AvailabilityWriteResult:
 
 
         dates = d.pop("dates", UNSET)
+
+        operations = d.pop("operations", UNSET)
 
         _synced = d.pop("synced", UNSET)
         synced: AvailabilityWriteResultSynced | Unset
@@ -134,6 +143,7 @@ class AvailabilityWriteResult:
         availability_write_result = cls(
             listing_ids=listing_ids,
             dates=dates,
+            operations=operations,
             synced=synced,
             kept_closed=kept_closed,
             warning=warning,

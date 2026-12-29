@@ -102,8 +102,13 @@ def sync_detailed(
 
      Read how an Airbnb listing takes bookings and what happens when a guest cancels: booking mode,
     Instant Book state, the good-track-record requirement, check-in/check-out times, advance notice,
-    preparation time, booking window, the short-stay and long-stay cancellation policies, and the non-
-    refundable option.
+    preparation time, booking window, the short-stay and long-stay cancellation policies with the
+    policies Airbnb lets the listing use (`cancellation.eligiblePolicies`), the non-refundable option,
+    and the guest controls (children, infants, pets, smoking, events).
+
+    **Cancellation policies by Airbnb id.** `cancellation.shortStayPolicyId` is Airbnb's id
+    (`CANCEL_FIRM_14`) and `shortStayPolicy` Repull's short name for it. Airbnb's Limited is `limited`
+    (CANCEL_FIRM_14) and its Firm is `firm` (CANCEL_BETTER_STRICT_WITH_GRACE_PERIOD).
 
     **This is Repull's stored copy, not a live call to Airbnb.** Values come from the local Airbnb
     mirror that the sync workers fill, so the response always carries `dataFreshness` — check
@@ -160,8 +165,13 @@ def sync(
 
      Read how an Airbnb listing takes bookings and what happens when a guest cancels: booking mode,
     Instant Book state, the good-track-record requirement, check-in/check-out times, advance notice,
-    preparation time, booking window, the short-stay and long-stay cancellation policies, and the non-
-    refundable option.
+    preparation time, booking window, the short-stay and long-stay cancellation policies with the
+    policies Airbnb lets the listing use (`cancellation.eligiblePolicies`), the non-refundable option,
+    and the guest controls (children, infants, pets, smoking, events).
+
+    **Cancellation policies by Airbnb id.** `cancellation.shortStayPolicyId` is Airbnb's id
+    (`CANCEL_FIRM_14`) and `shortStayPolicy` Repull's short name for it. Airbnb's Limited is `limited`
+    (CANCEL_FIRM_14) and its Firm is `firm` (CANCEL_BETTER_STRICT_WITH_GRACE_PERIOD).
 
     **This is Repull's stored copy, not a live call to Airbnb.** Values come from the local Airbnb
     mirror that the sync workers fill, so the response always carries `dataFreshness` — check
@@ -213,8 +223,13 @@ async def asyncio_detailed(
 
      Read how an Airbnb listing takes bookings and what happens when a guest cancels: booking mode,
     Instant Book state, the good-track-record requirement, check-in/check-out times, advance notice,
-    preparation time, booking window, the short-stay and long-stay cancellation policies, and the non-
-    refundable option.
+    preparation time, booking window, the short-stay and long-stay cancellation policies with the
+    policies Airbnb lets the listing use (`cancellation.eligiblePolicies`), the non-refundable option,
+    and the guest controls (children, infants, pets, smoking, events).
+
+    **Cancellation policies by Airbnb id.** `cancellation.shortStayPolicyId` is Airbnb's id
+    (`CANCEL_FIRM_14`) and `shortStayPolicy` Repull's short name for it. Airbnb's Limited is `limited`
+    (CANCEL_FIRM_14) and its Firm is `firm` (CANCEL_BETTER_STRICT_WITH_GRACE_PERIOD).
 
     **This is Repull's stored copy, not a live call to Airbnb.** Values come from the local Airbnb
     mirror that the sync workers fill, so the response always carries `dataFreshness` — check
@@ -271,8 +286,13 @@ async def asyncio(
 
      Read how an Airbnb listing takes bookings and what happens when a guest cancels: booking mode,
     Instant Book state, the good-track-record requirement, check-in/check-out times, advance notice,
-    preparation time, booking window, the short-stay and long-stay cancellation policies, and the non-
-    refundable option.
+    preparation time, booking window, the short-stay and long-stay cancellation policies with the
+    policies Airbnb lets the listing use (`cancellation.eligiblePolicies`), the non-refundable option,
+    and the guest controls (children, infants, pets, smoking, events).
+
+    **Cancellation policies by Airbnb id.** `cancellation.shortStayPolicyId` is Airbnb's id
+    (`CANCEL_FIRM_14`) and `shortStayPolicy` Repull's short name for it. Airbnb's Limited is `limited`
+    (CANCEL_FIRM_14) and its Firm is `firm` (CANCEL_BETTER_STRICT_WITH_GRACE_PERIOD).
 
     **This is Repull's stored copy, not a live call to Airbnb.** Values come from the local Airbnb
     mirror that the sync workers fill, so the response always carries `dataFreshness` — check

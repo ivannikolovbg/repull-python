@@ -130,7 +130,10 @@ def sync_detailed(
 
      Uploads photos from https URLs. By default they are put on this listing's room type; `room_type:
     false` adds them to the property only. Expedia writes captions itself on processing — set one
-    afterwards with PATCH.
+    afterwards with PATCH. The answer lists each photo Partner Central created under `added` with its
+    `id` — the `photo_id` PATCH, DELETE, `…/photos/order` and `…/photos/cover` take — and the photos it
+    did not take under `failed`. A `202` (Partner Central still working) carries the job: its result at
+    `GET /v1/channels/expedia/jobs/{jobId}` has the same `added` and `failed`.
 
     Args:
         id (int):
@@ -171,7 +174,10 @@ def sync(
 
      Uploads photos from https URLs. By default they are put on this listing's room type; `room_type:
     false` adds them to the property only. Expedia writes captions itself on processing — set one
-    afterwards with PATCH.
+    afterwards with PATCH. The answer lists each photo Partner Central created under `added` with its
+    `id` — the `photo_id` PATCH, DELETE, `…/photos/order` and `…/photos/cover` take — and the photos it
+    did not take under `failed`. A `202` (Partner Central still working) carries the job: its result at
+    `GET /v1/channels/expedia/jobs/{jobId}` has the same `added` and `failed`.
 
     Args:
         id (int):
@@ -207,7 +213,10 @@ async def asyncio_detailed(
 
      Uploads photos from https URLs. By default they are put on this listing's room type; `room_type:
     false` adds them to the property only. Expedia writes captions itself on processing — set one
-    afterwards with PATCH.
+    afterwards with PATCH. The answer lists each photo Partner Central created under `added` with its
+    `id` — the `photo_id` PATCH, DELETE, `…/photos/order` and `…/photos/cover` take — and the photos it
+    did not take under `failed`. A `202` (Partner Central still working) carries the job: its result at
+    `GET /v1/channels/expedia/jobs/{jobId}` has the same `added` and `failed`.
 
     Args:
         id (int):
@@ -248,7 +257,10 @@ async def asyncio(
 
      Uploads photos from https URLs. By default they are put on this listing's room type; `room_type:
     false` adds them to the property only. Expedia writes captions itself on processing — set one
-    afterwards with PATCH.
+    afterwards with PATCH. The answer lists each photo Partner Central created under `added` with its
+    `id` — the `photo_id` PATCH, DELETE, `…/photos/order` and `…/photos/cover` take — and the photos it
+    did not take under `failed`. A `202` (Partner Central still working) carries the job: its result at
+    `GET /v1/channels/expedia/jobs/{jobId}` has the same `added` and `failed`.
 
     Args:
         id (int):

@@ -32,6 +32,9 @@ class PromotionUpdateRequest:
             rules (PromotionRules | Unset): Which rules a type supports depends on the channel — see the catalog.
             confirm_shared (bool | Unset): Required when the promotion also covers other listings’ rooms — the change
                 applies to them too.
+            rate_plan_ids (list[str] | Unset): Expedia only: the rate plans the promotion covers.
+            active (bool | Unset): Expedia only: `false` pauses the promotion (how Expedia ends one), `true` resumes it. Can
+                be sent alone, or with the changes.
             blackout_dates (PromotionBlackoutDatesChange | Unset): Airbnb top-rated guests and mobile-only discounts:
                 blackout dates to add and remove, YYYY-MM-DD. Send alone. 30 per calendar year; from today, up to 2 years ahead.
      """
@@ -40,6 +43,8 @@ class PromotionUpdateRequest:
     discount_percent: int | Unset = UNSET
     rules: PromotionRules | Unset = UNSET
     confirm_shared: bool | Unset = UNSET
+    rate_plan_ids: list[str] | Unset = UNSET
+    active: bool | Unset = UNSET
     blackout_dates: PromotionBlackoutDatesChange | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -60,6 +65,14 @@ class PromotionUpdateRequest:
 
         confirm_shared = self.confirm_shared
 
+        rate_plan_ids: list[str] | Unset = UNSET
+        if not isinstance(self.rate_plan_ids, Unset):
+            rate_plan_ids = self.rate_plan_ids
+
+
+
+        active = self.active
+
         blackout_dates: dict[str, Any] | Unset = UNSET
         if not isinstance(self.blackout_dates, Unset):
             blackout_dates = self.blackout_dates.to_dict()
@@ -77,6 +90,10 @@ class PromotionUpdateRequest:
             field_dict["rules"] = rules
         if confirm_shared is not UNSET:
             field_dict["confirmShared"] = confirm_shared
+        if rate_plan_ids is not UNSET:
+            field_dict["ratePlanIds"] = rate_plan_ids
+        if active is not UNSET:
+            field_dict["active"] = active
         if blackout_dates is not UNSET:
             field_dict["blackoutDates"] = blackout_dates
 
@@ -105,6 +122,11 @@ class PromotionUpdateRequest:
 
         confirm_shared = d.pop("confirmShared", UNSET)
 
+        rate_plan_ids = cast(list[str], d.pop("ratePlanIds", UNSET))
+
+
+        active = d.pop("active", UNSET)
+
         _blackout_dates = d.pop("blackoutDates", UNSET)
         blackout_dates: PromotionBlackoutDatesChange | Unset
         if isinstance(_blackout_dates,  Unset):
@@ -120,6 +142,8 @@ class PromotionUpdateRequest:
             discount_percent=discount_percent,
             rules=rules,
             confirm_shared=confirm_shared,
+            rate_plan_ids=rate_plan_ids,
+            active=active,
             blackout_dates=blackout_dates,
         )
 

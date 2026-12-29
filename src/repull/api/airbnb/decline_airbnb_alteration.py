@@ -9,6 +9,7 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.decline_airbnb_alteration_body import DeclineAirbnbAlterationBody
+from ...models.decline_airbnb_alteration_response_200 import DeclineAirbnbAlterationResponse200
 from ...models.error import Error
 from ...types import UNSET, Unset
 from typing import cast
@@ -45,9 +46,12 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | Error | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | DeclineAirbnbAlterationResponse200 | Error | None:
     if response.status_code == 200:
-        response_200 = cast(Any, None)
+        response_200 = DeclineAirbnbAlterationResponse200.from_dict(response.json())
+
+
+
         return response_200
 
     if response.status_code == 401:
@@ -72,10 +76,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return response_404
 
     if response.status_code == 422:
-        response_422 = Error.from_dict(response.json())
-
-
-
+        response_422 = cast(Any, None)
         return response_422
 
     if response.status_code == 429:
@@ -105,7 +106,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | Error]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | DeclineAirbnbAlterationResponse200 | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -120,13 +121,14 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: DeclineAirbnbAlterationBody | Unset = UNSET,
 
-) -> Response[Any | Error]:
+) -> Response[Any | DeclineAirbnbAlterationResponse200 | Error]:
     """ Decline Airbnb alteration
 
      Decline a pending Airbnb reservation alteration. **Write-side** — calls Airbnb upstream
     (`respondToAlteration`) to reject the proposed change. Requires a connected Airbnb host for the
     workspace (else `404 no_connection`) and that the alteration id belongs to a reservation in your
-    workspace (else `404 not_found`). No request body is required.
+    workspace (else `404 not_found`). No request body is required. The reservation, its tasks and
+    `reservation.*` webhooks move once, and the alteration reads back answered right away.
 
     Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing's
     data is kept, but it cannot be read or changed through the API until it is activated. Activating it
@@ -141,7 +143,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | Error]
+        Response[Any | DeclineAirbnbAlterationResponse200 | Error]
      """
 
 
@@ -163,13 +165,14 @@ def sync(
     client: AuthenticatedClient | Client,
     body: DeclineAirbnbAlterationBody | Unset = UNSET,
 
-) -> Any | Error | None:
+) -> Any | DeclineAirbnbAlterationResponse200 | Error | None:
     """ Decline Airbnb alteration
 
      Decline a pending Airbnb reservation alteration. **Write-side** — calls Airbnb upstream
     (`respondToAlteration`) to reject the proposed change. Requires a connected Airbnb host for the
     workspace (else `404 no_connection`) and that the alteration id belongs to a reservation in your
-    workspace (else `404 not_found`). No request body is required.
+    workspace (else `404 not_found`). No request body is required. The reservation, its tasks and
+    `reservation.*` webhooks move once, and the alteration reads back answered right away.
 
     Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing's
     data is kept, but it cannot be read or changed through the API until it is activated. Activating it
@@ -184,7 +187,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | Error
+        Any | DeclineAirbnbAlterationResponse200 | Error
      """
 
 
@@ -201,13 +204,14 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: DeclineAirbnbAlterationBody | Unset = UNSET,
 
-) -> Response[Any | Error]:
+) -> Response[Any | DeclineAirbnbAlterationResponse200 | Error]:
     """ Decline Airbnb alteration
 
      Decline a pending Airbnb reservation alteration. **Write-side** — calls Airbnb upstream
     (`respondToAlteration`) to reject the proposed change. Requires a connected Airbnb host for the
     workspace (else `404 no_connection`) and that the alteration id belongs to a reservation in your
-    workspace (else `404 not_found`). No request body is required.
+    workspace (else `404 not_found`). No request body is required. The reservation, its tasks and
+    `reservation.*` webhooks move once, and the alteration reads back answered right away.
 
     Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing's
     data is kept, but it cannot be read or changed through the API until it is activated. Activating it
@@ -222,7 +226,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | Error]
+        Response[Any | DeclineAirbnbAlterationResponse200 | Error]
      """
 
 
@@ -244,13 +248,14 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: DeclineAirbnbAlterationBody | Unset = UNSET,
 
-) -> Any | Error | None:
+) -> Any | DeclineAirbnbAlterationResponse200 | Error | None:
     """ Decline Airbnb alteration
 
      Decline a pending Airbnb reservation alteration. **Write-side** — calls Airbnb upstream
     (`respondToAlteration`) to reject the proposed change. Requires a connected Airbnb host for the
     workspace (else `404 no_connection`) and that the alteration id belongs to a reservation in your
-    workspace (else `404 not_found`). No request body is required.
+    workspace (else `404 not_found`). No request body is required. The reservation, its tasks and
+    `reservation.*` webhooks move once, and the alteration reads back answered right away.
 
     Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing's
     data is kept, but it cannot be read or changed through the API until it is activated. Activating it
@@ -265,7 +270,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | Error
+        Any | DeclineAirbnbAlterationResponse200 | Error
      """
 
 
