@@ -38,10 +38,14 @@ TMP_OUT="$(mktemp -d)"
 trap 'rm -rf "$TMP_OUT"' EXIT
 
 echo ">>> Generating client into $TMP_OUT"
+# templates/ overrides individual generator templates (written for
+# openapi-python-client 0.28.3, the version CI pins). See the comment inside
+# each override for why it exists.
 openapi-python-client generate \
   --path "$SPEC_PATH" \
   --output-path "$TMP_OUT/repull" \
   --meta none \
+  --custom-template-path "$REPO_ROOT/templates" \
   --overwrite
 
 echo ">>> Replacing src/repull"
