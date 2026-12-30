@@ -34,6 +34,10 @@ class RatePlanCatalogResponseDataChannelsItemDerived:
             follows_restrictions (bool | Unset):
             follows_closed (bool | Unset):
             shared_discount (str | Unset):
+            available (bool | None | Unset): Whether Partner Central offers linked (derived) plans on this listing's room
+                type right now; false on properties where it answers its sheet with an error (create is `422
+                derived_not_available`), null when it could not be checked.
+            reason (str | Unset): Set when `available` is false or null.
      """
 
     kinds: list[RatePlanCatalogResponseDataChannelsItemDerivedKindsItem] | Unset = UNSET
@@ -42,6 +46,8 @@ class RatePlanCatalogResponseDataChannelsItemDerived:
     follows_restrictions: bool | Unset = UNSET
     follows_closed: bool | Unset = UNSET
     shared_discount: str | Unset = UNSET
+    available: bool | None | Unset = UNSET
+    reason: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -71,6 +77,14 @@ class RatePlanCatalogResponseDataChannelsItemDerived:
 
         shared_discount = self.shared_discount
 
+        available: bool | None | Unset
+        if isinstance(self.available, Unset):
+            available = UNSET
+        else:
+            available = self.available
+
+        reason = self.reason
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -88,6 +102,10 @@ class RatePlanCatalogResponseDataChannelsItemDerived:
             field_dict["followsClosed"] = follows_closed
         if shared_discount is not UNSET:
             field_dict["sharedDiscount"] = shared_discount
+        if available is not UNSET:
+            field_dict["available"] = available
+        if reason is not UNSET:
+            field_dict["reason"] = reason
 
         return field_dict
 
@@ -127,6 +145,18 @@ class RatePlanCatalogResponseDataChannelsItemDerived:
 
         shared_discount = d.pop("sharedDiscount", UNSET)
 
+        def _parse_available(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        available = _parse_available(d.pop("available", UNSET))
+
+
+        reason = d.pop("reason", UNSET)
+
         rate_plan_catalog_response_data_channels_item_derived = cls(
             kinds=kinds,
             adjust_percent=adjust_percent,
@@ -134,6 +164,8 @@ class RatePlanCatalogResponseDataChannelsItemDerived:
             follows_restrictions=follows_restrictions,
             follows_closed=follows_closed,
             shared_discount=shared_discount,
+            available=available,
+            reason=reason,
         )
 
 

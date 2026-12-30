@@ -14,6 +14,7 @@ from typing import cast
 if TYPE_CHECKING:
   from ..models.import_notice import ImportNotice
   from ..models.rate_plan import RatePlan
+  from ..models.rate_plan_list_response_capabilities import RatePlanListResponseCapabilities
   from ..models.rate_plan_list_response_link_errors_item import RatePlanListResponseLinkErrorsItem
 
 
@@ -35,6 +36,8 @@ class RatePlanListResponse:
                 which plans are derived from which (for example a room type with several standalone plans): the plans are
                 listed, but derived plans may show as `type: standalone`.
             warnings (list[str] | Unset): Set with `linkErrors`: what the caller should know about the list.
+            capabilities (RatePlanListResponseCapabilities | Unset): Only when Partner Central does not offer linked plans
+                on the listing's property right now.
             import_notice (ImportNotice | Unset): Added to the body of every data read (reservations, conversations and
                 messages, listings and properties, calendar, transactions and payouts, reviews, guests, inquiries, summaries —
                 unified and per channel) while an import of a connected account in scope is still running: the first import
@@ -49,6 +52,7 @@ class RatePlanListResponse:
     sync_error: None | str | Unset = UNSET
     link_errors: list[RatePlanListResponseLinkErrorsItem] | Unset = UNSET
     warnings: list[str] | Unset = UNSET
+    capabilities: RatePlanListResponseCapabilities | Unset = UNSET
     import_notice: ImportNotice | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -59,6 +63,7 @@ class RatePlanListResponse:
     def to_dict(self) -> dict[str, Any]:
         from ..models.import_notice import ImportNotice
         from ..models.rate_plan import RatePlan
+        from ..models.rate_plan_list_response_capabilities import RatePlanListResponseCapabilities
         from ..models.rate_plan_list_response_link_errors_item import RatePlanListResponseLinkErrorsItem
         data: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.data, Unset):
@@ -90,6 +95,10 @@ class RatePlanListResponse:
 
 
 
+        capabilities: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.capabilities, Unset):
+            capabilities = self.capabilities.to_dict()
+
         import_notice: dict[str, Any] | Unset = UNSET
         if not isinstance(self.import_notice, Unset):
             import_notice = self.import_notice.to_dict()
@@ -107,6 +116,8 @@ class RatePlanListResponse:
             field_dict["linkErrors"] = link_errors
         if warnings is not UNSET:
             field_dict["warnings"] = warnings
+        if capabilities is not UNSET:
+            field_dict["capabilities"] = capabilities
         if import_notice is not UNSET:
             field_dict["importNotice"] = import_notice
 
@@ -118,6 +129,7 @@ class RatePlanListResponse:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.import_notice import ImportNotice
         from ..models.rate_plan import RatePlan
+        from ..models.rate_plan_list_response_capabilities import RatePlanListResponseCapabilities
         from ..models.rate_plan_list_response_link_errors_item import RatePlanListResponseLinkErrorsItem
         d = dict(src_dict)
         _data = d.pop("data", UNSET)
@@ -157,6 +169,16 @@ class RatePlanListResponse:
         warnings = cast(list[str], d.pop("warnings", UNSET))
 
 
+        _capabilities = d.pop("capabilities", UNSET)
+        capabilities: RatePlanListResponseCapabilities | Unset
+        if isinstance(_capabilities,  Unset):
+            capabilities = UNSET
+        else:
+            capabilities = RatePlanListResponseCapabilities.from_dict(_capabilities)
+
+
+
+
         _import_notice = d.pop("importNotice", UNSET)
         import_notice: ImportNotice | Unset
         if isinstance(_import_notice,  Unset):
@@ -172,6 +194,7 @@ class RatePlanListResponse:
             sync_error=sync_error,
             link_errors=link_errors,
             warnings=warnings,
+            capabilities=capabilities,
             import_notice=import_notice,
         )
 

@@ -2643,8 +2643,11 @@ from .rate_plan_derived_type_0_kind_type_2_type_1 import RatePlanDerivedType0Kin
 from .rate_plan_derived_type_0_kind_type_3_type_1 import RatePlanDerivedType0KindType3Type1
 from .rate_plan_expedia import RatePlanExpedia
 from .rate_plan_list_response import RatePlanListResponse
+from .rate_plan_list_response_capabilities import RatePlanListResponseCapabilities
+from .rate_plan_list_response_capabilities_expedia import RatePlanListResponseCapabilitiesExpedia
 from .rate_plan_list_response_link_errors_item import RatePlanListResponseLinkErrorsItem
 from .rate_plan_list_response_link_errors_item_channel import RatePlanListResponseLinkErrorsItemChannel
+from .rate_plan_list_response_link_errors_item_code import RatePlanListResponseLinkErrorsItemCode
 from .rate_plan_list_response_link_errors_item_kind import RatePlanListResponseLinkErrorsItemKind
 from .rate_plan_managed_by import RatePlanManagedBy
 from .rate_plan_meal_plan_type_1 import RatePlanMealPlanType1
@@ -6900,8 +6903,11 @@ __all__ = (
     "RatePlanDerivedType0KindType3Type1",
     "RatePlanExpedia",
     "RatePlanListResponse",
+    "RatePlanListResponseCapabilities",
+    "RatePlanListResponseCapabilitiesExpedia",
     "RatePlanListResponseLinkErrorsItem",
     "RatePlanListResponseLinkErrorsItemChannel",
+    "RatePlanListResponseLinkErrorsItemCode",
     "RatePlanListResponseLinkErrorsItemKind",
     "RatePlanManagedBy",
     "RatePlanMealPlanType1",
