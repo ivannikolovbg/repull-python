@@ -7,6 +7,7 @@ class ListingUpdatedPayloadArea(str, Enum):
     PRICING = "pricing"
     PROMOTIONS = "promotions"
     RULES = "rules"
+    STATUS = "status"
     SYNC_SETTINGS = "sync_settings"
 
     def __str__(self) -> str:
