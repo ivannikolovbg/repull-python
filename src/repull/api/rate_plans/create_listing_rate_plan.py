@@ -152,9 +152,11 @@ def sync_detailed(
     `422 confirmation_required`. Anything Partner Central can't do (a price above the parent, a fixed
     amount, unlinked restrictions, another cancellation policy, meal plans, other listings) is `422
     invalid_params` naming the field; an ineligible parent is `422 parent_not_found`; a `non_refundable`
-    plan on a room type with no refundable standalone plan is `422 no_refundable_parent`. When Partner
-    Central can't say which plans are derived, `GET …/rate-plans` says so in `linkErrors` and
-    `warnings`.
+    plan on a room type with no refundable standalone plan is `422 no_refundable_parent`. Where Partner
+    Central doesn't offer linked plans on the property right now (it answers with its own error), a
+    derived create is `422 derived_not_available` and the catalog says `capabilities.derived: false`
+    with `derived.reason`; set the plan up in Partner Central or try again later. When Partner Central
+    can't say which plans are derived, `GET …/rate-plans` says so in `linkErrors` and `warnings`.
 
     Refusals: `409 rate_plan_name_taken`, `422 rate_plan_limit` (200 active plans), `422
     cancellation_policy_limit`, `422 parent_not_found`, `422 parent_is_derived`, `422
@@ -220,9 +222,11 @@ def sync(
     `422 confirmation_required`. Anything Partner Central can't do (a price above the parent, a fixed
     amount, unlinked restrictions, another cancellation policy, meal plans, other listings) is `422
     invalid_params` naming the field; an ineligible parent is `422 parent_not_found`; a `non_refundable`
-    plan on a room type with no refundable standalone plan is `422 no_refundable_parent`. When Partner
-    Central can't say which plans are derived, `GET …/rate-plans` says so in `linkErrors` and
-    `warnings`.
+    plan on a room type with no refundable standalone plan is `422 no_refundable_parent`. Where Partner
+    Central doesn't offer linked plans on the property right now (it answers with its own error), a
+    derived create is `422 derived_not_available` and the catalog says `capabilities.derived: false`
+    with `derived.reason`; set the plan up in Partner Central or try again later. When Partner Central
+    can't say which plans are derived, `GET …/rate-plans` says so in `linkErrors` and `warnings`.
 
     Refusals: `409 rate_plan_name_taken`, `422 rate_plan_limit` (200 active plans), `422
     cancellation_policy_limit`, `422 parent_not_found`, `422 parent_is_derived`, `422
@@ -283,9 +287,11 @@ async def asyncio_detailed(
     `422 confirmation_required`. Anything Partner Central can't do (a price above the parent, a fixed
     amount, unlinked restrictions, another cancellation policy, meal plans, other listings) is `422
     invalid_params` naming the field; an ineligible parent is `422 parent_not_found`; a `non_refundable`
-    plan on a room type with no refundable standalone plan is `422 no_refundable_parent`. When Partner
-    Central can't say which plans are derived, `GET …/rate-plans` says so in `linkErrors` and
-    `warnings`.
+    plan on a room type with no refundable standalone plan is `422 no_refundable_parent`. Where Partner
+    Central doesn't offer linked plans on the property right now (it answers with its own error), a
+    derived create is `422 derived_not_available` and the catalog says `capabilities.derived: false`
+    with `derived.reason`; set the plan up in Partner Central or try again later. When Partner Central
+    can't say which plans are derived, `GET …/rate-plans` says so in `linkErrors` and `warnings`.
 
     Refusals: `409 rate_plan_name_taken`, `422 rate_plan_limit` (200 active plans), `422
     cancellation_policy_limit`, `422 parent_not_found`, `422 parent_is_derived`, `422
@@ -351,9 +357,11 @@ async def asyncio(
     `422 confirmation_required`. Anything Partner Central can't do (a price above the parent, a fixed
     amount, unlinked restrictions, another cancellation policy, meal plans, other listings) is `422
     invalid_params` naming the field; an ineligible parent is `422 parent_not_found`; a `non_refundable`
-    plan on a room type with no refundable standalone plan is `422 no_refundable_parent`. When Partner
-    Central can't say which plans are derived, `GET …/rate-plans` says so in `linkErrors` and
-    `warnings`.
+    plan on a room type with no refundable standalone plan is `422 no_refundable_parent`. Where Partner
+    Central doesn't offer linked plans on the property right now (it answers with its own error), a
+    derived create is `422 derived_not_available` and the catalog says `capabilities.derived: false`
+    with `derived.reason`; set the plan up in Partner Central or try again later. When Partner Central
+    can't say which plans are derived, `GET …/rate-plans` says so in `linkErrors` and `warnings`.
 
     Refusals: `409 rate_plan_name_taken`, `422 rate_plan_limit` (200 active plans), `422
     cancellation_policy_limit`, `422 parent_not_found`, `422 parent_is_derived`, `422
