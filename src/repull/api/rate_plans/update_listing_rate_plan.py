@@ -160,7 +160,11 @@ def sync_detailed(
     The answer has `applied` (`verified` when read back) and the rules Booking.com holds.
 
     **Expedia:** the fields of `PUT /v1/channels/expedia/listings/{id}/rates/{ratePlanId}`, and
-    `active`.
+    `active`. On a derived plan, `derived: { adjustPercent }` sent on its own (with `confirm` at most)
+    changes its discount; Partner Central keeps one discount per kind and room type, so while other
+    plans of that kind use the old one it needs `confirm: true` (they move too and are listed in
+    `alsoChanged`). A derived plan can't change parent or kind, and a standalone plan can't become
+    derived (`422`): create a new derived plan instead.
 
     Args:
         id (int):
@@ -229,7 +233,11 @@ def sync(
     The answer has `applied` (`verified` when read back) and the rules Booking.com holds.
 
     **Expedia:** the fields of `PUT /v1/channels/expedia/listings/{id}/rates/{ratePlanId}`, and
-    `active`.
+    `active`. On a derived plan, `derived: { adjustPercent }` sent on its own (with `confirm` at most)
+    changes its discount; Partner Central keeps one discount per kind and room type, so while other
+    plans of that kind use the old one it needs `confirm: true` (they move too and are listed in
+    `alsoChanged`). A derived plan can't change parent or kind, and a standalone plan can't become
+    derived (`422`): create a new derived plan instead.
 
     Args:
         id (int):
@@ -293,7 +301,11 @@ async def asyncio_detailed(
     The answer has `applied` (`verified` when read back) and the rules Booking.com holds.
 
     **Expedia:** the fields of `PUT /v1/channels/expedia/listings/{id}/rates/{ratePlanId}`, and
-    `active`.
+    `active`. On a derived plan, `derived: { adjustPercent }` sent on its own (with `confirm` at most)
+    changes its discount; Partner Central keeps one discount per kind and room type, so while other
+    plans of that kind use the old one it needs `confirm: true` (they move too and are listed in
+    `alsoChanged`). A derived plan can't change parent or kind, and a standalone plan can't become
+    derived (`422`): create a new derived plan instead.
 
     Args:
         id (int):
@@ -362,7 +374,11 @@ async def asyncio(
     The answer has `applied` (`verified` when read back) and the rules Booking.com holds.
 
     **Expedia:** the fields of `PUT /v1/channels/expedia/listings/{id}/rates/{ratePlanId}`, and
-    `active`.
+    `active`. On a derived plan, `derived: { adjustPercent }` sent on its own (with `confirm` at most)
+    changes its discount; Partner Central keeps one discount per kind and room type, so while other
+    plans of that kind use the old one it needs `confirm: true` (they move too and are listed in
+    `alsoChanged`). A derived plan can't change parent or kind, and a standalone plan can't become
+    derived (`422`): create a new derived plan instead.
 
     Args:
         id (int):

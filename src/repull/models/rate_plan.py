@@ -53,6 +53,8 @@ class RatePlan:
                 Expedia plans belong to one room type.
             property_id (str | Unset): Booking.com Hotel ID / Expedia property id.
             derived (None | RatePlanDerivedType0 | Unset):
+            also_changed (list[str] | Unset): Expedia, only on the answer to a derived-plan write that changed the discount:
+                the other plans of the same kind on the room type, which Partner Central moved to the same discount.
             cancellation_policy (None | RatePlanCancellationPolicyType0 | Unset):
             meal_plan (None | RatePlanMealPlanType1 | RatePlanMealPlanType2Type1 | RatePlanMealPlanType3Type1 | Unset):
             rooms (list[RatePlanRoomsItem] | Unset):
@@ -79,6 +81,7 @@ class RatePlan:
     scope: RatePlanScope | Unset = UNSET
     property_id: str | Unset = UNSET
     derived: None | RatePlanDerivedType0 | Unset = UNSET
+    also_changed: list[str] | Unset = UNSET
     cancellation_policy: None | RatePlanCancellationPolicyType0 | Unset = UNSET
     meal_plan: None | RatePlanMealPlanType1 | RatePlanMealPlanType2Type1 | RatePlanMealPlanType3Type1 | Unset = UNSET
     rooms: list[RatePlanRoomsItem] | Unset = UNSET
@@ -136,6 +139,12 @@ class RatePlan:
             derived = self.derived.to_dict()
         else:
             derived = self.derived
+
+        also_changed: list[str] | Unset = UNSET
+        if not isinstance(self.also_changed, Unset):
+            also_changed = self.also_changed
+
+
 
         cancellation_policy: dict[str, Any] | None | Unset
         if isinstance(self.cancellation_policy, Unset):
@@ -222,6 +231,8 @@ class RatePlan:
             field_dict["propertyId"] = property_id
         if derived is not UNSET:
             field_dict["derived"] = derived
+        if also_changed is not UNSET:
+            field_dict["alsoChanged"] = also_changed
         if cancellation_policy is not UNSET:
             field_dict["cancellationPolicy"] = cancellation_policy
         if meal_plan is not UNSET:
@@ -319,6 +330,9 @@ class RatePlan:
             return cast(None | RatePlanDerivedType0 | Unset, data)
 
         derived = _parse_derived(d.pop("derived", UNSET))
+
+
+        also_changed = cast(list[str], d.pop("alsoChanged", UNSET))
 
 
         def _parse_cancellation_policy(data: object) -> None | RatePlanCancellationPolicyType0 | Unset:
@@ -478,6 +492,7 @@ class RatePlan:
             scope=scope,
             property_id=property_id,
             derived=derived,
+            also_changed=also_changed,
             cancellation_policy=cancellation_policy,
             meal_plan=meal_plan,
             rooms=rooms,

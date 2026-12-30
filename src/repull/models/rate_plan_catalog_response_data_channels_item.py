@@ -15,6 +15,7 @@ from typing import cast
 if TYPE_CHECKING:
   from ..models.rate_plan_catalog_response_data_channels_item_cancellation_policies_item import RatePlanCatalogResponseDataChannelsItemCancellationPoliciesItem
   from ..models.rate_plan_catalog_response_data_channels_item_capabilities import RatePlanCatalogResponseDataChannelsItemCapabilities
+  from ..models.rate_plan_catalog_response_data_channels_item_derived import RatePlanCatalogResponseDataChannelsItemDerived
   from ..models.rate_plan_catalog_response_data_channels_item_limits import RatePlanCatalogResponseDataChannelsItemLimits
   from ..models.rate_plan_catalog_response_data_channels_item_meal_plans_item import RatePlanCatalogResponseDataChannelsItemMealPlansItem
 
@@ -38,6 +39,7 @@ class RatePlanCatalogResponseDataChannelsItem:
             limits (RatePlanCatalogResponseDataChannelsItemLimits | Unset):
             calendar_plan_id (None | str | Unset):
             fields (list[str] | Unset): Expedia: the plan fields a create / update takes.
+            derived (RatePlanCatalogResponseDataChannelsItemDerived | Unset): Expedia: how its derived plans work.
             note (str | Unset):
      """
 
@@ -49,6 +51,7 @@ class RatePlanCatalogResponseDataChannelsItem:
     limits: RatePlanCatalogResponseDataChannelsItemLimits | Unset = UNSET
     calendar_plan_id: None | str | Unset = UNSET
     fields: list[str] | Unset = UNSET
+    derived: RatePlanCatalogResponseDataChannelsItemDerived | Unset = UNSET
     note: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -59,6 +62,7 @@ class RatePlanCatalogResponseDataChannelsItem:
     def to_dict(self) -> dict[str, Any]:
         from ..models.rate_plan_catalog_response_data_channels_item_cancellation_policies_item import RatePlanCatalogResponseDataChannelsItemCancellationPoliciesItem
         from ..models.rate_plan_catalog_response_data_channels_item_capabilities import RatePlanCatalogResponseDataChannelsItemCapabilities
+        from ..models.rate_plan_catalog_response_data_channels_item_derived import RatePlanCatalogResponseDataChannelsItemDerived
         from ..models.rate_plan_catalog_response_data_channels_item_limits import RatePlanCatalogResponseDataChannelsItemLimits
         from ..models.rate_plan_catalog_response_data_channels_item_meal_plans_item import RatePlanCatalogResponseDataChannelsItemMealPlansItem
         channel: str | Unset = UNSET
@@ -106,6 +110,10 @@ class RatePlanCatalogResponseDataChannelsItem:
 
 
 
+        derived: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.derived, Unset):
+            derived = self.derived.to_dict()
+
         note = self.note
 
 
@@ -129,6 +137,8 @@ class RatePlanCatalogResponseDataChannelsItem:
             field_dict["calendarPlanId"] = calendar_plan_id
         if fields is not UNSET:
             field_dict["fields"] = fields
+        if derived is not UNSET:
+            field_dict["derived"] = derived
         if note is not UNSET:
             field_dict["note"] = note
 
@@ -140,6 +150,7 @@ class RatePlanCatalogResponseDataChannelsItem:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.rate_plan_catalog_response_data_channels_item_cancellation_policies_item import RatePlanCatalogResponseDataChannelsItemCancellationPoliciesItem
         from ..models.rate_plan_catalog_response_data_channels_item_capabilities import RatePlanCatalogResponseDataChannelsItemCapabilities
+        from ..models.rate_plan_catalog_response_data_channels_item_derived import RatePlanCatalogResponseDataChannelsItemDerived
         from ..models.rate_plan_catalog_response_data_channels_item_limits import RatePlanCatalogResponseDataChannelsItemLimits
         from ..models.rate_plan_catalog_response_data_channels_item_meal_plans_item import RatePlanCatalogResponseDataChannelsItemMealPlansItem
         d = dict(src_dict)
@@ -212,6 +223,16 @@ class RatePlanCatalogResponseDataChannelsItem:
         fields = cast(list[str], d.pop("fields", UNSET))
 
 
+        _derived = d.pop("derived", UNSET)
+        derived: RatePlanCatalogResponseDataChannelsItemDerived | Unset
+        if isinstance(_derived,  Unset):
+            derived = UNSET
+        else:
+            derived = RatePlanCatalogResponseDataChannelsItemDerived.from_dict(_derived)
+
+
+
+
         note = d.pop("note", UNSET)
 
         rate_plan_catalog_response_data_channels_item = cls(
@@ -223,6 +244,7 @@ class RatePlanCatalogResponseDataChannelsItem:
             limits=limits,
             calendar_plan_id=calendar_plan_id,
             fields=fields,
+            derived=derived,
             note=note,
         )
 

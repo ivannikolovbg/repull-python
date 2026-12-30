@@ -32,9 +32,11 @@ class RatePlanCreateRequest:
         Attributes:
             channel (RatePlanCreateRequestChannel):
             name (str):
-            type_ (RatePlanCreateRequestType | Unset): Booking.com. Default: `derived` when `derived` is sent, else
-                `standalone`.
+            type_ (RatePlanCreateRequestType | Unset): Default: `derived` when `derived` is sent, else `standalone`.
             derived (RatePlanCreateRequestDerived | Unset):
+            confirm (bool | Unset): Expedia derived plans: Partner Central keeps one discount per kind and room type, so a
+                discount that differs from the one the room type's other plans of that kind use changes them too. Send `true` to
+                go ahead; without it that write is `422 confirmation_required` and nothing is sent.
             meal_plan (RatePlanCreateRequestMealPlan | Unset):
             cancellation_policy (RatePlanCreateRequestCancellationPolicy | Unset): Booking.com. Without it a plan uses its
                 parent's (derived) or the calendar plan's policy.
@@ -48,6 +50,7 @@ class RatePlanCreateRequest:
     name: str
     type_: RatePlanCreateRequestType | Unset = UNSET
     derived: RatePlanCreateRequestDerived | Unset = UNSET
+    confirm: bool | Unset = UNSET
     meal_plan: RatePlanCreateRequestMealPlan | Unset = UNSET
     cancellation_policy: RatePlanCreateRequestCancellationPolicy | Unset = UNSET
     listing_ids: list[int] | Unset = UNSET
@@ -73,6 +76,8 @@ class RatePlanCreateRequest:
         derived: dict[str, Any] | Unset = UNSET
         if not isinstance(self.derived, Unset):
             derived = self.derived.to_dict()
+
+        confirm = self.confirm
 
         meal_plan: str | Unset = UNSET
         if not isinstance(self.meal_plan, Unset):
@@ -105,6 +110,8 @@ class RatePlanCreateRequest:
             field_dict["type"] = type_
         if derived is not UNSET:
             field_dict["derived"] = derived
+        if confirm is not UNSET:
+            field_dict["confirm"] = confirm
         if meal_plan is not UNSET:
             field_dict["mealPlan"] = meal_plan
         if cancellation_policy is not UNSET:
@@ -151,6 +158,8 @@ class RatePlanCreateRequest:
 
 
 
+        confirm = d.pop("confirm", UNSET)
+
         _meal_plan = d.pop("mealPlan", UNSET)
         meal_plan: RatePlanCreateRequestMealPlan | Unset
         if isinstance(_meal_plan,  Unset):
@@ -183,6 +192,7 @@ class RatePlanCreateRequest:
             name=name,
             type_=type_,
             derived=derived,
+            confirm=confirm,
             meal_plan=meal_plan,
             cancellation_policy=cancellation_policy,
             listing_ids=listing_ids,
