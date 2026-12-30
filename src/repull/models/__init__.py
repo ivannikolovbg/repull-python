@@ -2872,6 +2872,7 @@ from .reservation_updated_payload_confirmed_in import ReservationUpdatedPayloadC
 from .reservation_updated_payload_previous_attributes import ReservationUpdatedPayloadPreviousAttributes
 from .reservation_virtual_card import ReservationVirtualCard
 from .reservation_webhook_object import ReservationWebhookObject
+from .reservation_webhook_object_primary_guest import ReservationWebhookObjectPrimaryGuest
 from .resolution import Resolution
 from .resolution_initiator_type_0 import ResolutionInitiatorType0
 from .resolution_responder_type_0 import ResolutionResponderType0
@@ -7026,6 +7027,7 @@ __all__ = (
     "ReservationUpdateResponseStayChangeReleasedType0",
     "ReservationVirtualCard",
     "ReservationWebhookObject",
+    "ReservationWebhookObjectPrimaryGuest",
     "Resolution",
     "ResolutionInitiatorType0",
     "ResolutionResponderType0",

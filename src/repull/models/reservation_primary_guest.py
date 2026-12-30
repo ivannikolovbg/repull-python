@@ -62,11 +62,15 @@ class ReservationPrimaryGuest:
                 when nothing beyond the country is known (Airbnb, Vrbo, or a Booking.com booker who gave only a country). Always
                 present. Example: {'line1': 'Oudegracht 12', 'line2': None, 'city': 'Utrecht', 'state': None, 'postalCode':
                 '3511 AB', 'countryCode': 'NL'}.
-            reputation (GuestReputation | None | Unset): Airbnb reservations only: the guest's Airbnb reputation as Airbnb
-                last reported it — reviews from hosts, verified, joined. `null` when Airbnb has not given it (Airbnb shares
-                guest details only for reservations that end after the host connected). Absent on other channels.
-            reputation_at_booking (GuestReputation | None | Unset): Airbnb reservations only: the same, as it was when this
-                reservation first came in with it (kept, not refreshed). `null` when unknown. Absent on other channels.
+            reputation (GuestReputation | None | Unset): Airbnb and Booking.com. **Airbnb:** the guest's Airbnb reputation
+                as Airbnb last reported it — reviews from hosts, verified, joined. `null` when Airbnb has not given it (Airbnb
+                shares guest details only for reservations that end after the host connected). **Booking.com:** on a reservation
+                that came in as a Request to Book (or inquiry), the guest's trust details Booking.com sent with the request —
+                email and phone verified, completed stays, year joined, no-shows, past misconduct, domestic, stayed with you
+                before (`channel: "booking"`). Absent on a Booking.com reservation booked directly, and on other channels.
+            reputation_at_booking (GuestReputation | None | Unset): The same, as it was when this reservation first came in
+                with it (kept, not refreshed). `null` when unknown. On a Booking.com request it equals `reputation`: Booking.com
+                gives the details only with the request. Absent where `reputation` is.
      """
 
     id: str | Unset = UNSET

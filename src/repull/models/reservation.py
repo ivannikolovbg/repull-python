@@ -97,8 +97,9 @@ class Reservation:
                 property's own timezone. Pair with `checkOut` to schedule the turnover clean. `null` when unknown. This is the
                 same field `PATCH /v1/reservations/{id}` writes. Example: 10:00.
             guest_notes (None | str | Unset): What the guest wrote with the booking, as the channel sent it. Booking.com
-                puts the estimated arrival time and special requests here. Free text, never parsed. `null` when the guest left
-                none. Example: Approximate time of arrival: between 15:00 and 16:00.
+                puts the estimated arrival time and special requests here; on a Booking.com Request to Book (or inquiry) it is
+                the message the guest asked with. Free text, never parsed. `null` when the guest left none. Example: Approximate
+                time of arrival: between 15:00 and 16:00.
             conversation_id (None | str | Unset): The conversation with this guest — pass it to `GET /v1/conversations/{id}`
                 and `/v1/conversations/{id}/messages`. It is the same conversation from inquiry through pre-approval to the
                 confirmed booking, and the same id the message webhooks carry, so a booking links straight to the messages that

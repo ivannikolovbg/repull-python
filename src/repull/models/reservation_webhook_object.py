@@ -19,6 +19,7 @@ if TYPE_CHECKING:
   from ..models.reservation_payment_collection import ReservationPaymentCollection
   from ..models.reservation_promotion import ReservationPromotion
   from ..models.reservation_sales_channel import ReservationSalesChannel
+  from ..models.reservation_webhook_object_primary_guest import ReservationWebhookObjectPrimaryGuest
 
 
 
@@ -74,8 +75,8 @@ class ReservationWebhookObject:
             check_out_time (None | str | Unset): Local check-out time, `HH:MM` on a 24-hour clock in the property's own
                 timezone. Pair it with `checkoutDate` to schedule the turnover. `null` when unknown. Example: 10:00.
             guest_notes (None | str | Unset): What the guest wrote with the booking — on Booking.com, the estimated arrival
-                time and special requests. Free text. `null` when there were none. Example: Approximate time of arrival: between
-                15:00 and 16:00.
+                time and special requests, or on a Request to Book the message the guest asked with. Free text. `null` when
+                there were none. Example: Approximate time of arrival: between 15:00 and 16:00.
             conversation_id (None | str | Unset): The conversation with this guest — pass it to `GET /v1/conversations/{id}`
                 and `/v1/conversations/{id}/messages`. It is the same conversation from inquiry through pre-approval to the
                 confirmed booking, and the same id the message webhooks carry, so a booking links straight to the messages that
@@ -92,6 +93,10 @@ class ReservationWebhookObject:
             special_requests (list[str] | Unset): Same as `specialRequests` on `GET /v1/reservations/{id}`.
             payment_collection (None | ReservationPaymentCollection | Unset): Same as `paymentCollection` on `GET
                 /v1/reservations/{id}`.
+            primary_guest (ReservationWebhookObjectPrimaryGuest | Unset): Who booked, as `primaryGuest` on `GET
+                /v1/reservations/{id}` but without the guest's email or phone. Omitted when the reservation has no guest. On a
+                `reservation.request.*` event it carries what the channel says about the guest, so the host can decide when the
+                request lands.
      """
 
     id: int
@@ -116,6 +121,7 @@ class ReservationWebhookObject:
     extra_beds: None | ReservationExtraBeds | Unset = UNSET
     special_requests: list[str] | Unset = UNSET
     payment_collection: None | ReservationPaymentCollection | Unset = UNSET
+    primary_guest: ReservationWebhookObjectPrimaryGuest | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -128,6 +134,7 @@ class ReservationWebhookObject:
         from ..models.reservation_payment_collection import ReservationPaymentCollection
         from ..models.reservation_promotion import ReservationPromotion
         from ..models.reservation_sales_channel import ReservationSalesChannel
+        from ..models.reservation_webhook_object_primary_guest import ReservationWebhookObjectPrimaryGuest
         id = self.id
 
         uid = self.uid
@@ -235,6 +242,10 @@ class ReservationWebhookObject:
         else:
             payment_collection = self.payment_collection
 
+        primary_guest: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.primary_guest, Unset):
+            primary_guest = self.primary_guest.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -276,6 +287,8 @@ class ReservationWebhookObject:
             field_dict["specialRequests"] = special_requests
         if payment_collection is not UNSET:
             field_dict["paymentCollection"] = payment_collection
+        if primary_guest is not UNSET:
+            field_dict["primaryGuest"] = primary_guest
 
         return field_dict
 
@@ -288,6 +301,7 @@ class ReservationWebhookObject:
         from ..models.reservation_payment_collection import ReservationPaymentCollection
         from ..models.reservation_promotion import ReservationPromotion
         from ..models.reservation_sales_channel import ReservationSalesChannel
+        from ..models.reservation_webhook_object_primary_guest import ReservationWebhookObjectPrimaryGuest
         d = dict(src_dict)
         id = d.pop("id")
 
@@ -478,6 +492,16 @@ class ReservationWebhookObject:
         payment_collection = _parse_payment_collection(d.pop("paymentCollection", UNSET))
 
 
+        _primary_guest = d.pop("primaryGuest", UNSET)
+        primary_guest: ReservationWebhookObjectPrimaryGuest | Unset
+        if isinstance(_primary_guest,  Unset):
+            primary_guest = UNSET
+        else:
+            primary_guest = ReservationWebhookObjectPrimaryGuest.from_dict(_primary_guest)
+
+
+
+
         reservation_webhook_object = cls(
             id=id,
             uid=uid,
@@ -501,6 +525,7 @@ class ReservationWebhookObject:
             extra_beds=extra_beds,
             special_requests=special_requests,
             payment_collection=payment_collection,
+            primary_guest=primary_guest,
         )
 
 

@@ -125,8 +125,16 @@ def sync_detailed(
     **What happens.** The account's stored authorization is removed and it stops syncing. Its listings
     are **deactivated**, not deleted: they stop counting toward your plan's listing limit, their data is
     kept, and they are returned in `listingsDeactivated`. A listing that is still connected through
-    another account or channel stays active. Reconnect the account, then activate the listings with
-    `POST /v1/listings/status`.
+    another account or channel stays active.
+
+    **Reconnecting.** Reconnect the same account through Connect — the same Airbnb host, Booking.com
+    property or PMS account, in the same workspace — and the listings this disconnect deactivated are
+    switched back on automatically. Only those: a listing that was already inactive before the
+    disconnect (held back by your plan, unlisted on Airbnb, or switched off by you) stays inactive, and
+    so does one you activated and deactivated again in between. Your plan's listing limit still applies:
+    listings past it stay inactive with `inactiveReason: plan_limit`. Connecting a different account
+    restores nothing. For a Vrbo login or a Booking.com Extranet login, activate the listings after
+    reconnecting with `POST /v1/listings/status`.
 
     The change is all or nothing. For Airbnb, the host can also revoke access on Airbnb's side (Account
     → Privacy & sharing → Connected apps); that alone does not update this workspace, so call this
@@ -209,8 +217,16 @@ def sync(
     **What happens.** The account's stored authorization is removed and it stops syncing. Its listings
     are **deactivated**, not deleted: they stop counting toward your plan's listing limit, their data is
     kept, and they are returned in `listingsDeactivated`. A listing that is still connected through
-    another account or channel stays active. Reconnect the account, then activate the listings with
-    `POST /v1/listings/status`.
+    another account or channel stays active.
+
+    **Reconnecting.** Reconnect the same account through Connect — the same Airbnb host, Booking.com
+    property or PMS account, in the same workspace — and the listings this disconnect deactivated are
+    switched back on automatically. Only those: a listing that was already inactive before the
+    disconnect (held back by your plan, unlisted on Airbnb, or switched off by you) stays inactive, and
+    so does one you activated and deactivated again in between. Your plan's listing limit still applies:
+    listings past it stay inactive with `inactiveReason: plan_limit`. Connecting a different account
+    restores nothing. For a Vrbo login or a Booking.com Extranet login, activate the listings after
+    reconnecting with `POST /v1/listings/status`.
 
     The change is all or nothing. For Airbnb, the host can also revoke access on Airbnb's side (Account
     → Privacy & sharing → Connected apps); that alone does not update this workspace, so call this
@@ -288,8 +304,16 @@ async def asyncio_detailed(
     **What happens.** The account's stored authorization is removed and it stops syncing. Its listings
     are **deactivated**, not deleted: they stop counting toward your plan's listing limit, their data is
     kept, and they are returned in `listingsDeactivated`. A listing that is still connected through
-    another account or channel stays active. Reconnect the account, then activate the listings with
-    `POST /v1/listings/status`.
+    another account or channel stays active.
+
+    **Reconnecting.** Reconnect the same account through Connect — the same Airbnb host, Booking.com
+    property or PMS account, in the same workspace — and the listings this disconnect deactivated are
+    switched back on automatically. Only those: a listing that was already inactive before the
+    disconnect (held back by your plan, unlisted on Airbnb, or switched off by you) stays inactive, and
+    so does one you activated and deactivated again in between. Your plan's listing limit still applies:
+    listings past it stay inactive with `inactiveReason: plan_limit`. Connecting a different account
+    restores nothing. For a Vrbo login or a Booking.com Extranet login, activate the listings after
+    reconnecting with `POST /v1/listings/status`.
 
     The change is all or nothing. For Airbnb, the host can also revoke access on Airbnb's side (Account
     → Privacy & sharing → Connected apps); that alone does not update this workspace, so call this
@@ -372,8 +396,16 @@ async def asyncio(
     **What happens.** The account's stored authorization is removed and it stops syncing. Its listings
     are **deactivated**, not deleted: they stop counting toward your plan's listing limit, their data is
     kept, and they are returned in `listingsDeactivated`. A listing that is still connected through
-    another account or channel stays active. Reconnect the account, then activate the listings with
-    `POST /v1/listings/status`.
+    another account or channel stays active.
+
+    **Reconnecting.** Reconnect the same account through Connect — the same Airbnb host, Booking.com
+    property or PMS account, in the same workspace — and the listings this disconnect deactivated are
+    switched back on automatically. Only those: a listing that was already inactive before the
+    disconnect (held back by your plan, unlisted on Airbnb, or switched off by you) stays inactive, and
+    so does one you activated and deactivated again in between. Your plan's listing limit still applies:
+    listings past it stay inactive with `inactiveReason: plan_limit`. Connecting a different account
+    restores nothing. For a Vrbo login or a Booking.com Extranet login, activate the listings after
+    reconnecting with `POST /v1/listings/status`.
 
     The change is all or nothing. For Airbnb, the host can also revoke access on Airbnb's side (Account
     → Privacy & sharing → Connected apps); that alone does not update this workspace, so call this
