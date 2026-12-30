@@ -19,6 +19,7 @@ if TYPE_CHECKING:
   from ..models.update_listing_settings_body_check_out import UpdateListingSettingsBodyCheckOut
   from ..models.update_listing_settings_body_instant_book import UpdateListingSettingsBodyInstantBook
   from ..models.update_listing_settings_body_preparation_time import UpdateListingSettingsBodyPreparationTime
+  from ..models.update_listing_settings_body_same_day_cutoff import UpdateListingSettingsBodySameDayCutoff
 
 
 
@@ -52,6 +53,18 @@ class UpdateListingSettingsBody:
                 in time, shared by every unit.
             check_out (UpdateListingSettingsBodyCheckOut | Unset): Airbnb and Expedia: the check-out time, an hour of the
                 day (0-23). On Expedia it is the property's check-out time, shared by every unit.
+            same_day_cutoff (UpdateListingSettingsBodySameDayCutoff | Unset): The same-day booking cut-off: guests can book
+                a stay starting today until this time. **Expedia**: Partner Central's same-day booking cut-off (any minute,
+                `same_day` or `next_day`; the property's, shared by every unit). **Airbnb**: its advance notice, whole hours
+                counted back from midnight ending the check-in day (`20:00` = 4 hours; `next_day` only as midnight).
+                **Booking.com**: the minimum advance reservation, counted back from 24:00 of the stay date (`20:00` = `4H`;
+                whole hours). On Airbnb and Booking.com it is the same setting as `advanceNotice`, so sending both for one
+                channel refuses `sameDayCutoff` there (`conflicting_settings`). A value a channel cannot hold is refused for
+                that channel (`value_not_supported`), never rounded. On Booking.com the cut-off is written as ONE minimum
+                advance reservation to every rate plan sold on the room (derived rates follow their parent), replacing any per-
+                rate values set in the Extranet. A top-level `sameDayCutoff` replaces a longer advance notice on Airbnb and
+                Booking.com: a listing with 48 hours of notice gets 4 hours from `{"time": "20:00"}`, and its same-day bookings
+                open; send it as `channels.expedia.sameDayCutoff` to change Expedia only. Vrbo: not supported yet.
             channels (UpdateListingSettingsBodyChannels | Unset):
      """
 
@@ -61,6 +74,7 @@ class UpdateListingSettingsBody:
     preparation_time: UpdateListingSettingsBodyPreparationTime | Unset = UNSET
     check_in: UpdateListingSettingsBodyCheckIn | Unset = UNSET
     check_out: UpdateListingSettingsBodyCheckOut | Unset = UNSET
+    same_day_cutoff: UpdateListingSettingsBodySameDayCutoff | Unset = UNSET
     channels: UpdateListingSettingsBodyChannels | Unset = UNSET
 
 
@@ -75,6 +89,7 @@ class UpdateListingSettingsBody:
         from ..models.update_listing_settings_body_check_out import UpdateListingSettingsBodyCheckOut
         from ..models.update_listing_settings_body_instant_book import UpdateListingSettingsBodyInstantBook
         from ..models.update_listing_settings_body_preparation_time import UpdateListingSettingsBodyPreparationTime
+        from ..models.update_listing_settings_body_same_day_cutoff import UpdateListingSettingsBodySameDayCutoff
         advance_notice: dict[str, Any] | Unset = UNSET
         if not isinstance(self.advance_notice, Unset):
             advance_notice = self.advance_notice.to_dict()
@@ -99,6 +114,10 @@ class UpdateListingSettingsBody:
         if not isinstance(self.check_out, Unset):
             check_out = self.check_out.to_dict()
 
+        same_day_cutoff: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.same_day_cutoff, Unset):
+            same_day_cutoff = self.same_day_cutoff.to_dict()
+
         channels: dict[str, Any] | Unset = UNSET
         if not isinstance(self.channels, Unset):
             channels = self.channels.to_dict()
@@ -120,6 +139,8 @@ class UpdateListingSettingsBody:
             field_dict["checkIn"] = check_in
         if check_out is not UNSET:
             field_dict["checkOut"] = check_out
+        if same_day_cutoff is not UNSET:
+            field_dict["sameDayCutoff"] = same_day_cutoff
         if channels is not UNSET:
             field_dict["channels"] = channels
 
@@ -136,6 +157,7 @@ class UpdateListingSettingsBody:
         from ..models.update_listing_settings_body_check_out import UpdateListingSettingsBodyCheckOut
         from ..models.update_listing_settings_body_instant_book import UpdateListingSettingsBodyInstantBook
         from ..models.update_listing_settings_body_preparation_time import UpdateListingSettingsBodyPreparationTime
+        from ..models.update_listing_settings_body_same_day_cutoff import UpdateListingSettingsBodySameDayCutoff
         d = dict(src_dict)
         _advance_notice = d.pop("advanceNotice", UNSET)
         advance_notice: UpdateListingSettingsBodyAdvanceNotice | Unset
@@ -197,6 +219,16 @@ class UpdateListingSettingsBody:
 
 
 
+        _same_day_cutoff = d.pop("sameDayCutoff", UNSET)
+        same_day_cutoff: UpdateListingSettingsBodySameDayCutoff | Unset
+        if isinstance(_same_day_cutoff,  Unset):
+            same_day_cutoff = UNSET
+        else:
+            same_day_cutoff = UpdateListingSettingsBodySameDayCutoff.from_dict(_same_day_cutoff)
+
+
+
+
         _channels = d.pop("channels", UNSET)
         channels: UpdateListingSettingsBodyChannels | Unset
         if isinstance(_channels,  Unset):
@@ -214,6 +246,7 @@ class UpdateListingSettingsBody:
             preparation_time=preparation_time,
             check_in=check_in,
             check_out=check_out,
+            same_day_cutoff=same_day_cutoff,
             channels=channels,
         )
 
