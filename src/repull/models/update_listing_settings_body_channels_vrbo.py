@@ -18,6 +18,7 @@ if TYPE_CHECKING:
   from ..models.update_listing_settings_body_channels_vrbo_check_out_type_0 import UpdateListingSettingsBodyChannelsVrboCheckOutType0
   from ..models.update_listing_settings_body_channels_vrbo_instant_book_type_0 import UpdateListingSettingsBodyChannelsVrboInstantBookType0
   from ..models.update_listing_settings_body_channels_vrbo_preparation_time_type_0 import UpdateListingSettingsBodyChannelsVrboPreparationTimeType0
+  from ..models.update_listing_settings_body_channels_vrbo_same_day_cutoff_type_0 import UpdateListingSettingsBodyChannelsVrboSameDayCutoffType0
 
 
 
@@ -50,6 +51,18 @@ class UpdateListingSettingsBodyChannelsVrbo:
                 is the property's check-in time, shared by every unit.
             check_out (None | Unset | UpdateListingSettingsBodyChannelsVrboCheckOutType0): Airbnb and Expedia: the check-out
                 time, an hour of the day (0-23). On Expedia it is the property's check-out time, shared by every unit.
+            same_day_cutoff (None | Unset | UpdateListingSettingsBodyChannelsVrboSameDayCutoffType0): The same-day booking
+                cut-off: guests can book a stay starting today until this time. **Expedia**: Partner Central's same-day booking
+                cut-off (any minute, `same_day` or `next_day`; the property's, shared by every unit). **Airbnb**: its advance
+                notice, whole hours counted back from midnight ending the check-in day (`20:00` = 4 hours; `next_day` only as
+                midnight). **Booking.com**: the minimum advance reservation, counted back from 24:00 of the stay date (`20:00` =
+                `4H`; whole hours). On Airbnb and Booking.com it is the same setting as `advanceNotice`, so sending both for one
+                channel refuses `sameDayCutoff` there (`conflicting_settings`). A value a channel cannot hold is refused for
+                that channel (`value_not_supported`), never rounded. On Booking.com the cut-off is written as ONE minimum
+                advance reservation to every rate plan sold on the room (derived rates follow their parent), replacing any per-
+                rate values set in the Extranet. A top-level `sameDayCutoff` replaces a longer advance notice on Airbnb and
+                Booking.com: a listing with 48 hours of notice gets 4 hours from `{"time": "20:00"}`, and its same-day bookings
+                open; send it as `channels.expedia.sameDayCutoff` to change Expedia only. Vrbo: not supported yet.
      """
 
     advance_notice: None | Unset | UpdateListingSettingsBodyChannelsVrboAdvanceNoticeType0 = UNSET
@@ -58,6 +71,7 @@ class UpdateListingSettingsBodyChannelsVrbo:
     preparation_time: None | Unset | UpdateListingSettingsBodyChannelsVrboPreparationTimeType0 = UNSET
     check_in: None | Unset | UpdateListingSettingsBodyChannelsVrboCheckInType0 = UNSET
     check_out: None | Unset | UpdateListingSettingsBodyChannelsVrboCheckOutType0 = UNSET
+    same_day_cutoff: None | Unset | UpdateListingSettingsBodyChannelsVrboSameDayCutoffType0 = UNSET
 
 
 
@@ -70,6 +84,7 @@ class UpdateListingSettingsBodyChannelsVrbo:
         from ..models.update_listing_settings_body_channels_vrbo_check_out_type_0 import UpdateListingSettingsBodyChannelsVrboCheckOutType0
         from ..models.update_listing_settings_body_channels_vrbo_instant_book_type_0 import UpdateListingSettingsBodyChannelsVrboInstantBookType0
         from ..models.update_listing_settings_body_channels_vrbo_preparation_time_type_0 import UpdateListingSettingsBodyChannelsVrboPreparationTimeType0
+        from ..models.update_listing_settings_body_channels_vrbo_same_day_cutoff_type_0 import UpdateListingSettingsBodyChannelsVrboSameDayCutoffType0
         advance_notice: dict[str, Any] | None | Unset
         if isinstance(self.advance_notice, Unset):
             advance_notice = UNSET
@@ -118,6 +133,14 @@ class UpdateListingSettingsBodyChannelsVrbo:
         else:
             check_out = self.check_out
 
+        same_day_cutoff: dict[str, Any] | None | Unset
+        if isinstance(self.same_day_cutoff, Unset):
+            same_day_cutoff = UNSET
+        elif isinstance(self.same_day_cutoff, UpdateListingSettingsBodyChannelsVrboSameDayCutoffType0):
+            same_day_cutoff = self.same_day_cutoff.to_dict()
+        else:
+            same_day_cutoff = self.same_day_cutoff
+
 
         field_dict: dict[str, Any] = {}
 
@@ -135,6 +158,8 @@ class UpdateListingSettingsBodyChannelsVrbo:
             field_dict["checkIn"] = check_in
         if check_out is not UNSET:
             field_dict["checkOut"] = check_out
+        if same_day_cutoff is not UNSET:
+            field_dict["sameDayCutoff"] = same_day_cutoff
 
         return field_dict
 
@@ -148,6 +173,7 @@ class UpdateListingSettingsBodyChannelsVrbo:
         from ..models.update_listing_settings_body_channels_vrbo_check_out_type_0 import UpdateListingSettingsBodyChannelsVrboCheckOutType0
         from ..models.update_listing_settings_body_channels_vrbo_instant_book_type_0 import UpdateListingSettingsBodyChannelsVrboInstantBookType0
         from ..models.update_listing_settings_body_channels_vrbo_preparation_time_type_0 import UpdateListingSettingsBodyChannelsVrboPreparationTimeType0
+        from ..models.update_listing_settings_body_channels_vrbo_same_day_cutoff_type_0 import UpdateListingSettingsBodyChannelsVrboSameDayCutoffType0
         d = dict(src_dict)
         def _parse_advance_notice(data: object) -> None | Unset | UpdateListingSettingsBodyChannelsVrboAdvanceNoticeType0:
             if data is None:
@@ -269,6 +295,26 @@ class UpdateListingSettingsBodyChannelsVrbo:
         check_out = _parse_check_out(d.pop("checkOut", UNSET))
 
 
+        def _parse_same_day_cutoff(data: object) -> None | Unset | UpdateListingSettingsBodyChannelsVrboSameDayCutoffType0:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                same_day_cutoff_type_0 = UpdateListingSettingsBodyChannelsVrboSameDayCutoffType0.from_dict(data)
+
+
+
+                return same_day_cutoff_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UpdateListingSettingsBodyChannelsVrboSameDayCutoffType0, data)
+
+        same_day_cutoff = _parse_same_day_cutoff(d.pop("sameDayCutoff", UNSET))
+
+
         update_listing_settings_body_channels_vrbo = cls(
             advance_notice=advance_notice,
             booking_window=booking_window,
@@ -276,6 +322,7 @@ class UpdateListingSettingsBodyChannelsVrbo:
             preparation_time=preparation_time,
             check_in=check_in,
             check_out=check_out,
+            same_day_cutoff=same_day_cutoff,
         )
 
         return update_listing_settings_body_channels_vrbo

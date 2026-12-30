@@ -26,7 +26,8 @@ class UpdateListingSettingsResponse200Listing:
     """ 
         Attributes:
             updated (list[UpdateListingSettingsResponse200ListingUpdatedItem] | Unset): The listing's own values that
-                changed.
+                changed. A `sameDayCutoff` that Airbnb or Booking.com took is listed as `advanceNotice`, the listing value it
+                sets.
      """
 
     updated: list[UpdateListingSettingsResponse200ListingUpdatedItem] | Unset = UNSET

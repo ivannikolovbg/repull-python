@@ -20,6 +20,7 @@ if TYPE_CHECKING:
   from ..models.get_listing_settings_response_200_channels_airbnb_check_out import GetListingSettingsResponse200ChannelsAirbnbCheckOut
   from ..models.get_listing_settings_response_200_channels_airbnb_instant_book import GetListingSettingsResponse200ChannelsAirbnbInstantBook
   from ..models.get_listing_settings_response_200_channels_airbnb_preparation_time import GetListingSettingsResponse200ChannelsAirbnbPreparationTime
+  from ..models.get_listing_settings_response_200_channels_airbnb_same_day_cutoff import GetListingSettingsResponse200ChannelsAirbnbSameDayCutoff
 
 
 
@@ -39,6 +40,7 @@ class GetListingSettingsResponse200ChannelsAirbnb:
             preparation_time (GetListingSettingsResponse200ChannelsAirbnbPreparationTime | Unset):
             check_in (GetListingSettingsResponse200ChannelsAirbnbCheckIn | Unset):
             check_out (GetListingSettingsResponse200ChannelsAirbnbCheckOut | Unset):
+            same_day_cutoff (GetListingSettingsResponse200ChannelsAirbnbSameDayCutoff | Unset):
             last_pushed_at (datetime.datetime | None | Unset): Booking.com only: when the advance booking window last
                 reached every Booking.com room of the listing.
             last_push_error (None | str | Unset): Booking.com only: why the last push did not reach every room, in
@@ -51,6 +53,7 @@ class GetListingSettingsResponse200ChannelsAirbnb:
     preparation_time: GetListingSettingsResponse200ChannelsAirbnbPreparationTime | Unset = UNSET
     check_in: GetListingSettingsResponse200ChannelsAirbnbCheckIn | Unset = UNSET
     check_out: GetListingSettingsResponse200ChannelsAirbnbCheckOut | Unset = UNSET
+    same_day_cutoff: GetListingSettingsResponse200ChannelsAirbnbSameDayCutoff | Unset = UNSET
     last_pushed_at: datetime.datetime | None | Unset = UNSET
     last_push_error: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -66,6 +69,7 @@ class GetListingSettingsResponse200ChannelsAirbnb:
         from ..models.get_listing_settings_response_200_channels_airbnb_check_out import GetListingSettingsResponse200ChannelsAirbnbCheckOut
         from ..models.get_listing_settings_response_200_channels_airbnb_instant_book import GetListingSettingsResponse200ChannelsAirbnbInstantBook
         from ..models.get_listing_settings_response_200_channels_airbnb_preparation_time import GetListingSettingsResponse200ChannelsAirbnbPreparationTime
+        from ..models.get_listing_settings_response_200_channels_airbnb_same_day_cutoff import GetListingSettingsResponse200ChannelsAirbnbSameDayCutoff
         advance_notice: dict[str, Any] | Unset = UNSET
         if not isinstance(self.advance_notice, Unset):
             advance_notice = self.advance_notice.to_dict()
@@ -89,6 +93,10 @@ class GetListingSettingsResponse200ChannelsAirbnb:
         check_out: dict[str, Any] | Unset = UNSET
         if not isinstance(self.check_out, Unset):
             check_out = self.check_out.to_dict()
+
+        same_day_cutoff: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.same_day_cutoff, Unset):
+            same_day_cutoff = self.same_day_cutoff.to_dict()
 
         last_pushed_at: None | str | Unset
         if isinstance(self.last_pushed_at, Unset):
@@ -121,6 +129,8 @@ class GetListingSettingsResponse200ChannelsAirbnb:
             field_dict["checkIn"] = check_in
         if check_out is not UNSET:
             field_dict["checkOut"] = check_out
+        if same_day_cutoff is not UNSET:
+            field_dict["sameDayCutoff"] = same_day_cutoff
         if last_pushed_at is not UNSET:
             field_dict["lastPushedAt"] = last_pushed_at
         if last_push_error is not UNSET:
@@ -138,6 +148,7 @@ class GetListingSettingsResponse200ChannelsAirbnb:
         from ..models.get_listing_settings_response_200_channels_airbnb_check_out import GetListingSettingsResponse200ChannelsAirbnbCheckOut
         from ..models.get_listing_settings_response_200_channels_airbnb_instant_book import GetListingSettingsResponse200ChannelsAirbnbInstantBook
         from ..models.get_listing_settings_response_200_channels_airbnb_preparation_time import GetListingSettingsResponse200ChannelsAirbnbPreparationTime
+        from ..models.get_listing_settings_response_200_channels_airbnb_same_day_cutoff import GetListingSettingsResponse200ChannelsAirbnbSameDayCutoff
         d = dict(src_dict)
         _advance_notice = d.pop("advanceNotice", UNSET)
         advance_notice: GetListingSettingsResponse200ChannelsAirbnbAdvanceNotice | Unset
@@ -199,6 +210,16 @@ class GetListingSettingsResponse200ChannelsAirbnb:
 
 
 
+        _same_day_cutoff = d.pop("sameDayCutoff", UNSET)
+        same_day_cutoff: GetListingSettingsResponse200ChannelsAirbnbSameDayCutoff | Unset
+        if isinstance(_same_day_cutoff,  Unset):
+            same_day_cutoff = UNSET
+        else:
+            same_day_cutoff = GetListingSettingsResponse200ChannelsAirbnbSameDayCutoff.from_dict(_same_day_cutoff)
+
+
+
+
         def _parse_last_pushed_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
@@ -236,6 +257,7 @@ class GetListingSettingsResponse200ChannelsAirbnb:
             preparation_time=preparation_time,
             check_in=check_in,
             check_out=check_out,
+            same_day_cutoff=same_day_cutoff,
             last_pushed_at=last_pushed_at,
             last_push_error=last_push_error,
         )

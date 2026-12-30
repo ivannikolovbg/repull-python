@@ -20,6 +20,7 @@ if TYPE_CHECKING:
   from ..models.update_listing_settings_response_200_settings_type_0_channels_vrbo_check_out import UpdateListingSettingsResponse200SettingsType0ChannelsVrboCheckOut
   from ..models.update_listing_settings_response_200_settings_type_0_channels_vrbo_instant_book import UpdateListingSettingsResponse200SettingsType0ChannelsVrboInstantBook
   from ..models.update_listing_settings_response_200_settings_type_0_channels_vrbo_preparation_time import UpdateListingSettingsResponse200SettingsType0ChannelsVrboPreparationTime
+  from ..models.update_listing_settings_response_200_settings_type_0_channels_vrbo_same_day_cutoff import UpdateListingSettingsResponse200SettingsType0ChannelsVrboSameDayCutoff
 
 
 
@@ -39,6 +40,7 @@ class UpdateListingSettingsResponse200SettingsType0ChannelsVrbo:
             preparation_time (UpdateListingSettingsResponse200SettingsType0ChannelsVrboPreparationTime | Unset):
             check_in (UpdateListingSettingsResponse200SettingsType0ChannelsVrboCheckIn | Unset):
             check_out (UpdateListingSettingsResponse200SettingsType0ChannelsVrboCheckOut | Unset):
+            same_day_cutoff (UpdateListingSettingsResponse200SettingsType0ChannelsVrboSameDayCutoff | Unset):
             last_pushed_at (datetime.datetime | None | Unset): Booking.com only: when the advance booking window last
                 reached every Booking.com room of the listing.
             last_push_error (None | str | Unset): Booking.com only: why the last push did not reach every room, in
@@ -51,6 +53,7 @@ class UpdateListingSettingsResponse200SettingsType0ChannelsVrbo:
     preparation_time: UpdateListingSettingsResponse200SettingsType0ChannelsVrboPreparationTime | Unset = UNSET
     check_in: UpdateListingSettingsResponse200SettingsType0ChannelsVrboCheckIn | Unset = UNSET
     check_out: UpdateListingSettingsResponse200SettingsType0ChannelsVrboCheckOut | Unset = UNSET
+    same_day_cutoff: UpdateListingSettingsResponse200SettingsType0ChannelsVrboSameDayCutoff | Unset = UNSET
     last_pushed_at: datetime.datetime | None | Unset = UNSET
     last_push_error: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -66,6 +69,7 @@ class UpdateListingSettingsResponse200SettingsType0ChannelsVrbo:
         from ..models.update_listing_settings_response_200_settings_type_0_channels_vrbo_check_out import UpdateListingSettingsResponse200SettingsType0ChannelsVrboCheckOut
         from ..models.update_listing_settings_response_200_settings_type_0_channels_vrbo_instant_book import UpdateListingSettingsResponse200SettingsType0ChannelsVrboInstantBook
         from ..models.update_listing_settings_response_200_settings_type_0_channels_vrbo_preparation_time import UpdateListingSettingsResponse200SettingsType0ChannelsVrboPreparationTime
+        from ..models.update_listing_settings_response_200_settings_type_0_channels_vrbo_same_day_cutoff import UpdateListingSettingsResponse200SettingsType0ChannelsVrboSameDayCutoff
         advance_notice: dict[str, Any] | Unset = UNSET
         if not isinstance(self.advance_notice, Unset):
             advance_notice = self.advance_notice.to_dict()
@@ -89,6 +93,10 @@ class UpdateListingSettingsResponse200SettingsType0ChannelsVrbo:
         check_out: dict[str, Any] | Unset = UNSET
         if not isinstance(self.check_out, Unset):
             check_out = self.check_out.to_dict()
+
+        same_day_cutoff: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.same_day_cutoff, Unset):
+            same_day_cutoff = self.same_day_cutoff.to_dict()
 
         last_pushed_at: None | str | Unset
         if isinstance(self.last_pushed_at, Unset):
@@ -121,6 +129,8 @@ class UpdateListingSettingsResponse200SettingsType0ChannelsVrbo:
             field_dict["checkIn"] = check_in
         if check_out is not UNSET:
             field_dict["checkOut"] = check_out
+        if same_day_cutoff is not UNSET:
+            field_dict["sameDayCutoff"] = same_day_cutoff
         if last_pushed_at is not UNSET:
             field_dict["lastPushedAt"] = last_pushed_at
         if last_push_error is not UNSET:
@@ -138,6 +148,7 @@ class UpdateListingSettingsResponse200SettingsType0ChannelsVrbo:
         from ..models.update_listing_settings_response_200_settings_type_0_channels_vrbo_check_out import UpdateListingSettingsResponse200SettingsType0ChannelsVrboCheckOut
         from ..models.update_listing_settings_response_200_settings_type_0_channels_vrbo_instant_book import UpdateListingSettingsResponse200SettingsType0ChannelsVrboInstantBook
         from ..models.update_listing_settings_response_200_settings_type_0_channels_vrbo_preparation_time import UpdateListingSettingsResponse200SettingsType0ChannelsVrboPreparationTime
+        from ..models.update_listing_settings_response_200_settings_type_0_channels_vrbo_same_day_cutoff import UpdateListingSettingsResponse200SettingsType0ChannelsVrboSameDayCutoff
         d = dict(src_dict)
         _advance_notice = d.pop("advanceNotice", UNSET)
         advance_notice: UpdateListingSettingsResponse200SettingsType0ChannelsVrboAdvanceNotice | Unset
@@ -199,6 +210,16 @@ class UpdateListingSettingsResponse200SettingsType0ChannelsVrbo:
 
 
 
+        _same_day_cutoff = d.pop("sameDayCutoff", UNSET)
+        same_day_cutoff: UpdateListingSettingsResponse200SettingsType0ChannelsVrboSameDayCutoff | Unset
+        if isinstance(_same_day_cutoff,  Unset):
+            same_day_cutoff = UNSET
+        else:
+            same_day_cutoff = UpdateListingSettingsResponse200SettingsType0ChannelsVrboSameDayCutoff.from_dict(_same_day_cutoff)
+
+
+
+
         def _parse_last_pushed_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
@@ -236,6 +257,7 @@ class UpdateListingSettingsResponse200SettingsType0ChannelsVrbo:
             preparation_time=preparation_time,
             check_in=check_in,
             check_out=check_out,
+            same_day_cutoff=same_day_cutoff,
             last_pushed_at=last_pushed_at,
             last_push_error=last_push_error,
         )

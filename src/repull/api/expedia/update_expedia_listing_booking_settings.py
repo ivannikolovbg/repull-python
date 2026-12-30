@@ -128,7 +128,9 @@ def sync_detailed(
 ) -> Response[Error | UpdateExpediaListingBookingSettingsResponse200 | UpdateExpediaListingBookingSettingsResponse202]:
     """ Update the booking settings
 
-     Check-in window / check-out time (`checkInOut`) and cutoff times (`cutoffTimes`).
+     Check-in window / check-out time (`checkInOut`) and cutoff times (`cutoffTimes`). The same-day
+    booking cut-off (`cutoffTimes.bookingCutoffTime` / `bookingCutoffDay`) is a deprecated alias of
+    `sameDayCutoff` on `PATCH /v1/listings/{id}/settings`: same Partner Central write.
 
     Args:
         id (int):
@@ -167,7 +169,9 @@ def sync(
 ) -> Error | UpdateExpediaListingBookingSettingsResponse200 | UpdateExpediaListingBookingSettingsResponse202 | None:
     """ Update the booking settings
 
-     Check-in window / check-out time (`checkInOut`) and cutoff times (`cutoffTimes`).
+     Check-in window / check-out time (`checkInOut`) and cutoff times (`cutoffTimes`). The same-day
+    booking cut-off (`cutoffTimes.bookingCutoffTime` / `bookingCutoffDay`) is a deprecated alias of
+    `sameDayCutoff` on `PATCH /v1/listings/{id}/settings`: same Partner Central write.
 
     Args:
         id (int):
@@ -201,7 +205,9 @@ async def asyncio_detailed(
 ) -> Response[Error | UpdateExpediaListingBookingSettingsResponse200 | UpdateExpediaListingBookingSettingsResponse202]:
     """ Update the booking settings
 
-     Check-in window / check-out time (`checkInOut`) and cutoff times (`cutoffTimes`).
+     Check-in window / check-out time (`checkInOut`) and cutoff times (`cutoffTimes`). The same-day
+    booking cut-off (`cutoffTimes.bookingCutoffTime` / `bookingCutoffDay`) is a deprecated alias of
+    `sameDayCutoff` on `PATCH /v1/listings/{id}/settings`: same Partner Central write.
 
     Args:
         id (int):
@@ -240,7 +246,9 @@ async def asyncio(
 ) -> Error | UpdateExpediaListingBookingSettingsResponse200 | UpdateExpediaListingBookingSettingsResponse202 | None:
     """ Update the booking settings
 
-     Check-in window / check-out time (`checkInOut`) and cutoff times (`cutoffTimes`).
+     Check-in window / check-out time (`checkInOut`) and cutoff times (`cutoffTimes`). The same-day
+    booking cut-off (`cutoffTimes.bookingCutoffTime` / `bookingCutoffDay`) is a deprecated alias of
+    `sameDayCutoff` on `PATCH /v1/listings/{id}/settings`: same Partner Central write.
 
     Args:
         id (int):

@@ -132,6 +132,16 @@ def sync_detailed(
     rate plan (`advanceBooking` on `PUT /v1/channels/expedia/listings/{id}/rates/{ratePlanId}`), so
     `advanceNotice`, `bookingWindow`, `instantBook` and `preparationTime` are rejected for Expedia with
     where to change them.
+    - **Same-day booking cut-off** (`sameDayCutoff`, e.g. `{\"sameDayCutoff\": {\"time\": \"20:00\"}}` —
+    no same-day bookings after 8 PM): Expedia gets Partner Central's same-day booking cut-off (any
+    minute; `next_day` for times after midnight). Airbnb gets it as its advance notice (`20:00` = 4
+    hours) and Booking.com as its minimum advance reservation (`4H`), both counted back from midnight
+    ending the check-in day, so they take whole hours. On those two it is the same setting as
+    `advanceNotice`: send one of the two per channel. It replaces whatever notice they hold, also a
+    longer one (48 hours becomes 4). On Booking.com one minimum advance reservation goes to every rate
+    plan sold on the room, replacing per-rate values. On Expedia, check-in/out and the cut-off are two
+    Partner Central calls: each field reports its own result, and a cut-off after a failed check-in/out
+    call is rejected as `not_sent`.
     - **Vrbo** — not changed here yet; each setting is reported as rejected with the endpoint to use
     (`/v1/channels/vrbo/listings/{id}/booking-settings`).
 
@@ -215,6 +225,16 @@ def sync(
     rate plan (`advanceBooking` on `PUT /v1/channels/expedia/listings/{id}/rates/{ratePlanId}`), so
     `advanceNotice`, `bookingWindow`, `instantBook` and `preparationTime` are rejected for Expedia with
     where to change them.
+    - **Same-day booking cut-off** (`sameDayCutoff`, e.g. `{\"sameDayCutoff\": {\"time\": \"20:00\"}}` —
+    no same-day bookings after 8 PM): Expedia gets Partner Central's same-day booking cut-off (any
+    minute; `next_day` for times after midnight). Airbnb gets it as its advance notice (`20:00` = 4
+    hours) and Booking.com as its minimum advance reservation (`4H`), both counted back from midnight
+    ending the check-in day, so they take whole hours. On those two it is the same setting as
+    `advanceNotice`: send one of the two per channel. It replaces whatever notice they hold, also a
+    longer one (48 hours becomes 4). On Booking.com one minimum advance reservation goes to every rate
+    plan sold on the room, replacing per-rate values. On Expedia, check-in/out and the cut-off are two
+    Partner Central calls: each field reports its own result, and a cut-off after a failed check-in/out
+    call is rejected as `not_sent`.
     - **Vrbo** — not changed here yet; each setting is reported as rejected with the endpoint to use
     (`/v1/channels/vrbo/listings/{id}/booking-settings`).
 
@@ -293,6 +313,16 @@ async def asyncio_detailed(
     rate plan (`advanceBooking` on `PUT /v1/channels/expedia/listings/{id}/rates/{ratePlanId}`), so
     `advanceNotice`, `bookingWindow`, `instantBook` and `preparationTime` are rejected for Expedia with
     where to change them.
+    - **Same-day booking cut-off** (`sameDayCutoff`, e.g. `{\"sameDayCutoff\": {\"time\": \"20:00\"}}` —
+    no same-day bookings after 8 PM): Expedia gets Partner Central's same-day booking cut-off (any
+    minute; `next_day` for times after midnight). Airbnb gets it as its advance notice (`20:00` = 4
+    hours) and Booking.com as its minimum advance reservation (`4H`), both counted back from midnight
+    ending the check-in day, so they take whole hours. On those two it is the same setting as
+    `advanceNotice`: send one of the two per channel. It replaces whatever notice they hold, also a
+    longer one (48 hours becomes 4). On Booking.com one minimum advance reservation goes to every rate
+    plan sold on the room, replacing per-rate values. On Expedia, check-in/out and the cut-off are two
+    Partner Central calls: each field reports its own result, and a cut-off after a failed check-in/out
+    call is rejected as `not_sent`.
     - **Vrbo** — not changed here yet; each setting is reported as rejected with the endpoint to use
     (`/v1/channels/vrbo/listings/{id}/booking-settings`).
 
@@ -376,6 +406,16 @@ async def asyncio(
     rate plan (`advanceBooking` on `PUT /v1/channels/expedia/listings/{id}/rates/{ratePlanId}`), so
     `advanceNotice`, `bookingWindow`, `instantBook` and `preparationTime` are rejected for Expedia with
     where to change them.
+    - **Same-day booking cut-off** (`sameDayCutoff`, e.g. `{\"sameDayCutoff\": {\"time\": \"20:00\"}}` —
+    no same-day bookings after 8 PM): Expedia gets Partner Central's same-day booking cut-off (any
+    minute; `next_day` for times after midnight). Airbnb gets it as its advance notice (`20:00` = 4
+    hours) and Booking.com as its minimum advance reservation (`4H`), both counted back from midnight
+    ending the check-in day, so they take whole hours. On those two it is the same setting as
+    `advanceNotice`: send one of the two per channel. It replaces whatever notice they hold, also a
+    longer one (48 hours becomes 4). On Booking.com one minimum advance reservation goes to every rate
+    plan sold on the room, replacing per-rate values. On Expedia, check-in/out and the cut-off are two
+    Partner Central calls: each field reports its own result, and a cut-off after a failed check-in/out
+    call is rejected as `not_sent`.
     - **Vrbo** — not changed here yet; each setting is reported as rejected with the endpoint to use
     (`/v1/channels/vrbo/listings/{id}/booking-settings`).
 
