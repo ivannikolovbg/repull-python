@@ -14,6 +14,7 @@ from typing import cast
 if TYPE_CHECKING:
   from ..models.import_notice import ImportNotice
   from ..models.rate_plan import RatePlan
+  from ..models.rate_plan_list_response_link_errors_item import RatePlanListResponseLinkErrorsItem
 
 
 
@@ -30,6 +31,10 @@ class RatePlanListResponse:
             data (list[RatePlan] | Unset):
             sync_error (None | str | Unset): A channel that could not be read (the others are listed); null when every
                 channel answered.
+            link_errors (list[RatePlanListResponseLinkErrorsItem] | Unset): Expedia, only when Partner Central could not say
+                which plans are derived from which (for example a room type with several standalone plans): the plans are
+                listed, but derived plans may show as `type: standalone`.
+            warnings (list[str] | Unset): Set with `linkErrors`: what the caller should know about the list.
             import_notice (ImportNotice | Unset): Added to the body of every data read (reservations, conversations and
                 messages, listings and properties, calendar, transactions and payouts, reviews, guests, inquiries, summaries —
                 unified and per channel) while an import of a connected account in scope is still running: the first import
@@ -42,6 +47,8 @@ class RatePlanListResponse:
 
     data: list[RatePlan] | Unset = UNSET
     sync_error: None | str | Unset = UNSET
+    link_errors: list[RatePlanListResponseLinkErrorsItem] | Unset = UNSET
+    warnings: list[str] | Unset = UNSET
     import_notice: ImportNotice | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -52,6 +59,7 @@ class RatePlanListResponse:
     def to_dict(self) -> dict[str, Any]:
         from ..models.import_notice import ImportNotice
         from ..models.rate_plan import RatePlan
+        from ..models.rate_plan_list_response_link_errors_item import RatePlanListResponseLinkErrorsItem
         data: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.data, Unset):
             data = []
@@ -67,6 +75,21 @@ class RatePlanListResponse:
         else:
             sync_error = self.sync_error
 
+        link_errors: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.link_errors, Unset):
+            link_errors = []
+            for link_errors_item_data in self.link_errors:
+                link_errors_item = link_errors_item_data.to_dict()
+                link_errors.append(link_errors_item)
+
+
+
+        warnings: list[str] | Unset = UNSET
+        if not isinstance(self.warnings, Unset):
+            warnings = self.warnings
+
+
+
         import_notice: dict[str, Any] | Unset = UNSET
         if not isinstance(self.import_notice, Unset):
             import_notice = self.import_notice.to_dict()
@@ -80,6 +103,10 @@ class RatePlanListResponse:
             field_dict["data"] = data
         if sync_error is not UNSET:
             field_dict["syncError"] = sync_error
+        if link_errors is not UNSET:
+            field_dict["linkErrors"] = link_errors
+        if warnings is not UNSET:
+            field_dict["warnings"] = warnings
         if import_notice is not UNSET:
             field_dict["importNotice"] = import_notice
 
@@ -91,6 +118,7 @@ class RatePlanListResponse:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.import_notice import ImportNotice
         from ..models.rate_plan import RatePlan
+        from ..models.rate_plan_list_response_link_errors_item import RatePlanListResponseLinkErrorsItem
         d = dict(src_dict)
         _data = d.pop("data", UNSET)
         data: list[RatePlan] | Unset = UNSET
@@ -114,6 +142,21 @@ class RatePlanListResponse:
         sync_error = _parse_sync_error(d.pop("syncError", UNSET))
 
 
+        _link_errors = d.pop("linkErrors", UNSET)
+        link_errors: list[RatePlanListResponseLinkErrorsItem] | Unset = UNSET
+        if _link_errors is not UNSET:
+            link_errors = []
+            for link_errors_item_data in _link_errors:
+                link_errors_item = RatePlanListResponseLinkErrorsItem.from_dict(link_errors_item_data)
+
+
+
+                link_errors.append(link_errors_item)
+
+
+        warnings = cast(list[str], d.pop("warnings", UNSET))
+
+
         _import_notice = d.pop("importNotice", UNSET)
         import_notice: ImportNotice | Unset
         if isinstance(_import_notice,  Unset):
@@ -127,6 +170,8 @@ class RatePlanListResponse:
         rate_plan_list_response = cls(
             data=data,
             sync_error=sync_error,
+            link_errors=link_errors,
+            warnings=warnings,
             import_notice=import_notice,
         )
 
