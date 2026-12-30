@@ -39,6 +39,7 @@ if TYPE_CHECKING:
   from ..models.reservation_promotion import ReservationPromotion
   from ..models.reservation_sales_channel import ReservationSalesChannel
   from ..models.reservation_unit_type_0 import ReservationUnitType0
+  from ..models.vault_card import VaultCard
 
 
 
@@ -180,7 +181,9 @@ class GetReservationResponse200:
                 Undefined when no first name is available.
             rate_plan (None | ReservationBookingRatePlan | Unset): The rate plan the booking was sold on, with what it
                 includes. `null` when the channel did not state it. Filled for Booking.com reservations that carry their rate
-                plan (`benefits` is then `[]`). `financials.ratePlan` keeps serving the id and name.
+                plan (`benefits` is then `[]`), and whenever the channel stated a meal plan (`mealPlan`: Booking.com, Expedia,
+                bookings through Cloudbeds) — then `id` and `name` may be null. `financials.ratePlan` keeps serving the id and
+                name.
             sales_channel (None | ReservationSalesChannel | Unset): The channel's own sales sub-channel the booking came
                 through (e.g. its mobile app). Not the platform — that is `source`. `null` when the channel does not report one.
             promotions (list[ReservationPromotion] | Unset): Promotions the channel applied to the booking. `[]` when none
@@ -196,6 +199,10 @@ class GetReservationResponse200:
                 reservations (Payments by Booking.com or a virtual card → `channel`; paid to the property → `property`; a
                 virtual card's fields are `null` when Booking.com did not share its details). `null` when the channel did not
                 state it.
+            card (None | Unset | VaultCard): Only for workspaces with the card vault on (`PATCH /v1/workspace/settings`);
+                absent otherwise. The card stored on the reservation, masked, with its token: show it once with `POST
+                /v1/cards/{token}/reveal`, wipe it with `DELETE /v1/cards/{token}`. Never the number or security code. `null`
+                when the reservation has no stored card.
             capabilities (ReservationActionCapabilities | Unset): What the reservation actions can do on this reservation
                 right now, so an app shows the right actions instead of learning from a `422` or `409`. Only on `GET
                 /v1/reservations/{id}` (not on list rows or webhooks). The flags are booleans; for the actions a channel only
@@ -265,6 +272,7 @@ class GetReservationResponse200:
     extra_beds: None | ReservationExtraBeds | Unset = UNSET
     special_requests: list[str] | Unset = UNSET
     payment_collection: None | ReservationPaymentCollection | Unset = UNSET
+    card: None | Unset | VaultCard = UNSET
     capabilities: ReservationActionCapabilities | Unset = UNSET
     import_notice: ImportNotice | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -290,6 +298,7 @@ class GetReservationResponse200:
         from ..models.reservation_promotion import ReservationPromotion
         from ..models.reservation_sales_channel import ReservationSalesChannel
         from ..models.reservation_unit_type_0 import ReservationUnitType0
+        from ..models.vault_card import VaultCard
         id = self.id
 
         listing_id = self.listing_id
@@ -516,6 +525,14 @@ class GetReservationResponse200:
         else:
             payment_collection = self.payment_collection
 
+        card: dict[str, Any] | None | Unset
+        if isinstance(self.card, Unset):
+            card = UNSET
+        elif isinstance(self.card, VaultCard):
+            card = self.card.to_dict()
+        else:
+            card = self.card
+
         capabilities: dict[str, Any] | Unset = UNSET
         if not isinstance(self.capabilities, Unset):
             capabilities = self.capabilities.to_dict()
@@ -607,6 +624,8 @@ class GetReservationResponse200:
             field_dict["specialRequests"] = special_requests
         if payment_collection is not UNSET:
             field_dict["paymentCollection"] = payment_collection
+        if card is not UNSET:
+            field_dict["card"] = card
         if capabilities is not UNSET:
             field_dict["capabilities"] = capabilities
         if import_notice is not UNSET:
@@ -634,6 +653,7 @@ class GetReservationResponse200:
         from ..models.reservation_promotion import ReservationPromotion
         from ..models.reservation_sales_channel import ReservationSalesChannel
         from ..models.reservation_unit_type_0 import ReservationUnitType0
+        from ..models.vault_card import VaultCard
         d = dict(src_dict)
         id = d.pop("id")
 
@@ -1116,6 +1136,26 @@ class GetReservationResponse200:
         payment_collection = _parse_payment_collection(d.pop("paymentCollection", UNSET))
 
 
+        def _parse_card(data: object) -> None | Unset | VaultCard:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                card_type_1 = VaultCard.from_dict(data)
+
+
+
+                return card_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | VaultCard, data)
+
+        card = _parse_card(d.pop("card", UNSET))
+
+
         _capabilities = d.pop("capabilities", UNSET)
         capabilities: ReservationActionCapabilities | Unset
         if isinstance(_capabilities,  Unset):
@@ -1180,6 +1220,7 @@ class GetReservationResponse200:
             extra_beds=extra_beds,
             special_requests=special_requests,
             payment_collection=payment_collection,
+            card=card,
             capabilities=capabilities,
             import_notice=import_notice,
         )

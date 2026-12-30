@@ -2,6 +2,8 @@ from enum import Enum
 
 class WebhookEventType(str, Enum):
     ACCOUNT_CALENDAR_ACCESS_CHANGED = "account.calendar_access_changed"
+    ACCOUNT_CARD_VAULT_RESUMED = "account.card_vault.resumed"
+    ACCOUNT_CARD_VAULT_SUSPENDED = "account.card_vault.suspended"
     ACCOUNT_CREATED = "account.created"
     ACCOUNT_DISCONNECTED = "account.disconnected"
     ACCOUNT_IMPORT_COMPLETED = "account.import.completed"
@@ -40,7 +42,9 @@ class WebhookEventType(str, Enum):
     RESERVATION_ALTERATION_CREATED = "reservation.alteration.created"
     RESERVATION_ALTERATION_RESPONDED = "reservation.alteration.responded"
     RESERVATION_CANCELLED = "reservation.cancelled"
+    RESERVATION_CARD_DELETED = "reservation.card.deleted"
     RESERVATION_CARD_STATUS_CHANGED = "reservation.card.status_changed"
+    RESERVATION_CARD_TOKENIZED = "reservation.card.tokenized"
     RESERVATION_CREATED = "reservation.created"
     RESERVATION_MESSAGE_REACTION = "reservation.message.reaction"
     RESERVATION_MESSAGE_READ = "reservation.message.read"

@@ -16,6 +16,8 @@ import datetime
 
 if TYPE_CHECKING:
   from ..models.account_calendar_access_changed_event import AccountCalendarAccessChangedEvent
+  from ..models.account_card_vault_resumed_event import AccountCardVaultResumedEvent
+  from ..models.account_card_vault_suspended_event import AccountCardVaultSuspendedEvent
   from ..models.account_created_event import AccountCreatedEvent
   from ..models.account_disconnected_event import AccountDisconnectedEvent
   from ..models.account_import_completed_event import AccountImportCompletedEvent
@@ -54,7 +56,9 @@ if TYPE_CHECKING:
   from ..models.reservation_alteration_created_event import ReservationAlterationCreatedEvent
   from ..models.reservation_alteration_responded_event import ReservationAlterationRespondedEvent
   from ..models.reservation_cancelled_event import ReservationCancelledEvent
+  from ..models.reservation_card_deleted_event import ReservationCardDeletedEvent
   from ..models.reservation_card_status_changed_event import ReservationCardStatusChangedEvent
+  from ..models.reservation_card_tokenized_event import ReservationCardTokenizedEvent
   from ..models.reservation_created_event import ReservationCreatedEvent
   from ..models.reservation_message_reaction_event import ReservationMessageReactionEvent
   from ..models.reservation_message_read_event import ReservationMessageReadEvent
@@ -89,28 +93,28 @@ class WebhookDeliveryDetail:
             event_id (str | Unset):
             event_type (WebhookEventType | Unset): Canonical event type identifier. Every webhook delivery declares one of
                 these in its `type` field; SDKs key the discriminated `WebhookEvent` union on this value.
-            payload (AccountCalendarAccessChangedEvent | AccountCreatedEvent | AccountDisconnectedEvent |
-                AccountImportCompletedEvent | AccountImportFailedEvent | AccountImportStartedEvent |
-                AccountNotificationsMissingEvent | AccountUnitsAddedEvent | AiOperationCompletedEvent | AiOperationFailedEvent |
-                AirbnbOptimizeOpportunitiesRefreshedEvent | AirbnbOptimizeWindowEndedEvent | AirbnbOptimizeWindowStartedEvent |
-                AirbnbSeamlessEntryDisconnectedEvent | BookingUnacknowledgedEvent | ChannelDegradedEvent |
-                ChannelSyncFailedEvent | ConnectSessionAbandonedEvent | ConnectSessionCompletedEvent |
-                ConversationMessageStatusChangedEvent | InquiryCreatedEvent | InquiryUpdatedEvent |
-                ListingContentReviewStatusChangedEvent | ListingContractStatusChangedEvent | ListingCreatedEvent |
+            payload (AccountCalendarAccessChangedEvent | AccountCardVaultResumedEvent | AccountCardVaultSuspendedEvent |
+                AccountCreatedEvent | AccountDisconnectedEvent | AccountImportCompletedEvent | AccountImportFailedEvent |
+                AccountImportStartedEvent | AccountNotificationsMissingEvent | AccountUnitsAddedEvent |
+                AiOperationCompletedEvent | AiOperationFailedEvent | AirbnbOptimizeOpportunitiesRefreshedEvent |
+                AirbnbOptimizeWindowEndedEvent | AirbnbOptimizeWindowStartedEvent | AirbnbSeamlessEntryDisconnectedEvent |
+                BookingUnacknowledgedEvent | ChannelDegradedEvent | ChannelSyncFailedEvent | ConnectSessionAbandonedEvent |
+                ConnectSessionCompletedEvent | ConversationMessageStatusChangedEvent | InquiryCreatedEvent | InquiryUpdatedEvent
+                | ListingContentReviewStatusChangedEvent | ListingContractStatusChangedEvent | ListingCreatedEvent |
                 ListingDeletedEvent | ListingIcalFeedChangedEvent | ListingReactivatedEvent | ListingSuspendedEvent |
                 ListingUpdatedEvent | MigrationCompletedEvent | MigrationFailedEvent | PaymentCompletedEvent |
                 PaymentRefundedEvent | PayoutCompletedEvent | RepullPingEvent | ReservationAlterationCreatedEvent |
-                ReservationAlterationRespondedEvent | ReservationCancelledEvent | ReservationCardStatusChangedEvent |
-                ReservationCreatedEvent | ReservationMessageReactionEvent | ReservationMessageReadEvent |
-                ReservationMessageReceivedEvent | ReservationMessageSentEvent | ReservationMessageUpdatedEvent |
-                ReservationRequestCreatedEvent | ReservationRequestUpdatedEvent | ReservationThreadAssignedEvent |
-                ReservationUpdatedEvent | ReviewCreatedEvent | ReviewRespondedEvent | Unset | UsageQuotaWarningEvent): The full
-                event envelope POSTed to your webhook URL. Discriminated on `type` — narrow `event.data` by switching on
-                `event.type`. Use the matching `*Event` variant directly if your SDK lacks discriminator support. Events about
-                an inactive listing (reservations, messages, alterations, reviews, payments, calendar and listing events) are
-                not delivered. The data keeps syncing while the listing is inactive, but its events are never sent — including
-                after you reactivate it; webhooks resume for events that happen from reactivation on. Account-level events are
-                always delivered.
+                ReservationAlterationRespondedEvent | ReservationCancelledEvent | ReservationCardDeletedEvent |
+                ReservationCardStatusChangedEvent | ReservationCardTokenizedEvent | ReservationCreatedEvent |
+                ReservationMessageReactionEvent | ReservationMessageReadEvent | ReservationMessageReceivedEvent |
+                ReservationMessageSentEvent | ReservationMessageUpdatedEvent | ReservationRequestCreatedEvent |
+                ReservationRequestUpdatedEvent | ReservationThreadAssignedEvent | ReservationUpdatedEvent | ReviewCreatedEvent |
+                ReviewRespondedEvent | Unset | UsageQuotaWarningEvent): The full event envelope POSTed to your webhook URL.
+                Discriminated on `type` — narrow `event.data` by switching on `event.type`. Use the matching `*Event` variant
+                directly if your SDK lacks discriminator support. Events about an inactive listing (reservations, messages,
+                alterations, reviews, payments, calendar and listing events) are not delivered. The data keeps syncing while the
+                listing is inactive, but its events are never sent — including after you reactivate it; webhooks resume for
+                events that happen from reactivation on. Account-level events are always delivered.
             request_headers (None | Unset | WebhookDeliveryDetailRequestHeadersType0):
             status_code (int | None | Unset):
             response_headers (None | Unset | WebhookDeliveryDetailResponseHeadersType0):
@@ -125,7 +129,7 @@ class WebhookDeliveryDetail:
     id: str | Unset = UNSET
     event_id: str | Unset = UNSET
     event_type: WebhookEventType | Unset = UNSET
-    payload: AccountCalendarAccessChangedEvent | AccountCreatedEvent | AccountDisconnectedEvent | AccountImportCompletedEvent | AccountImportFailedEvent | AccountImportStartedEvent | AccountNotificationsMissingEvent | AccountUnitsAddedEvent | AiOperationCompletedEvent | AiOperationFailedEvent | AirbnbOptimizeOpportunitiesRefreshedEvent | AirbnbOptimizeWindowEndedEvent | AirbnbOptimizeWindowStartedEvent | AirbnbSeamlessEntryDisconnectedEvent | BookingUnacknowledgedEvent | ChannelDegradedEvent | ChannelSyncFailedEvent | ConnectSessionAbandonedEvent | ConnectSessionCompletedEvent | ConversationMessageStatusChangedEvent | InquiryCreatedEvent | InquiryUpdatedEvent | ListingContentReviewStatusChangedEvent | ListingContractStatusChangedEvent | ListingCreatedEvent | ListingDeletedEvent | ListingIcalFeedChangedEvent | ListingReactivatedEvent | ListingSuspendedEvent | ListingUpdatedEvent | MigrationCompletedEvent | MigrationFailedEvent | PaymentCompletedEvent | PaymentRefundedEvent | PayoutCompletedEvent | RepullPingEvent | ReservationAlterationCreatedEvent | ReservationAlterationRespondedEvent | ReservationCancelledEvent | ReservationCardStatusChangedEvent | ReservationCreatedEvent | ReservationMessageReactionEvent | ReservationMessageReadEvent | ReservationMessageReceivedEvent | ReservationMessageSentEvent | ReservationMessageUpdatedEvent | ReservationRequestCreatedEvent | ReservationRequestUpdatedEvent | ReservationThreadAssignedEvent | ReservationUpdatedEvent | ReviewCreatedEvent | ReviewRespondedEvent | Unset | UsageQuotaWarningEvent = UNSET
+    payload: AccountCalendarAccessChangedEvent | AccountCardVaultResumedEvent | AccountCardVaultSuspendedEvent | AccountCreatedEvent | AccountDisconnectedEvent | AccountImportCompletedEvent | AccountImportFailedEvent | AccountImportStartedEvent | AccountNotificationsMissingEvent | AccountUnitsAddedEvent | AiOperationCompletedEvent | AiOperationFailedEvent | AirbnbOptimizeOpportunitiesRefreshedEvent | AirbnbOptimizeWindowEndedEvent | AirbnbOptimizeWindowStartedEvent | AirbnbSeamlessEntryDisconnectedEvent | BookingUnacknowledgedEvent | ChannelDegradedEvent | ChannelSyncFailedEvent | ConnectSessionAbandonedEvent | ConnectSessionCompletedEvent | ConversationMessageStatusChangedEvent | InquiryCreatedEvent | InquiryUpdatedEvent | ListingContentReviewStatusChangedEvent | ListingContractStatusChangedEvent | ListingCreatedEvent | ListingDeletedEvent | ListingIcalFeedChangedEvent | ListingReactivatedEvent | ListingSuspendedEvent | ListingUpdatedEvent | MigrationCompletedEvent | MigrationFailedEvent | PaymentCompletedEvent | PaymentRefundedEvent | PayoutCompletedEvent | RepullPingEvent | ReservationAlterationCreatedEvent | ReservationAlterationRespondedEvent | ReservationCancelledEvent | ReservationCardDeletedEvent | ReservationCardStatusChangedEvent | ReservationCardTokenizedEvent | ReservationCreatedEvent | ReservationMessageReactionEvent | ReservationMessageReadEvent | ReservationMessageReceivedEvent | ReservationMessageSentEvent | ReservationMessageUpdatedEvent | ReservationRequestCreatedEvent | ReservationRequestUpdatedEvent | ReservationThreadAssignedEvent | ReservationUpdatedEvent | ReviewCreatedEvent | ReviewRespondedEvent | Unset | UsageQuotaWarningEvent = UNSET
     request_headers: None | Unset | WebhookDeliveryDetailRequestHeadersType0 = UNSET
     status_code: int | None | Unset = UNSET
     response_headers: None | Unset | WebhookDeliveryDetailResponseHeadersType0 = UNSET
@@ -143,6 +147,8 @@ class WebhookDeliveryDetail:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.account_calendar_access_changed_event import AccountCalendarAccessChangedEvent
+        from ..models.account_card_vault_resumed_event import AccountCardVaultResumedEvent
+        from ..models.account_card_vault_suspended_event import AccountCardVaultSuspendedEvent
         from ..models.account_created_event import AccountCreatedEvent
         from ..models.account_disconnected_event import AccountDisconnectedEvent
         from ..models.account_import_completed_event import AccountImportCompletedEvent
@@ -181,7 +187,9 @@ class WebhookDeliveryDetail:
         from ..models.reservation_alteration_created_event import ReservationAlterationCreatedEvent
         from ..models.reservation_alteration_responded_event import ReservationAlterationRespondedEvent
         from ..models.reservation_cancelled_event import ReservationCancelledEvent
+        from ..models.reservation_card_deleted_event import ReservationCardDeletedEvent
         from ..models.reservation_card_status_changed_event import ReservationCardStatusChangedEvent
+        from ..models.reservation_card_tokenized_event import ReservationCardTokenizedEvent
         from ..models.reservation_created_event import ReservationCreatedEvent
         from ..models.reservation_message_reaction_event import ReservationMessageReactionEvent
         from ..models.reservation_message_read_event import ReservationMessageReadEvent
@@ -236,6 +244,14 @@ class WebhookDeliveryDetail:
         elif isinstance(self.payload, ReservationRequestUpdatedEvent):
             payload = self.payload.to_dict()
         elif isinstance(self.payload, ReservationCardStatusChangedEvent):
+            payload = self.payload.to_dict()
+        elif isinstance(self.payload, ReservationCardTokenizedEvent):
+            payload = self.payload.to_dict()
+        elif isinstance(self.payload, ReservationCardDeletedEvent):
+            payload = self.payload.to_dict()
+        elif isinstance(self.payload, AccountCardVaultSuspendedEvent):
+            payload = self.payload.to_dict()
+        elif isinstance(self.payload, AccountCardVaultResumedEvent):
             payload = self.payload.to_dict()
         elif isinstance(self.payload, BookingUnacknowledgedEvent):
             payload = self.payload.to_dict()
@@ -404,6 +420,8 @@ class WebhookDeliveryDetail:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.account_calendar_access_changed_event import AccountCalendarAccessChangedEvent
+        from ..models.account_card_vault_resumed_event import AccountCardVaultResumedEvent
+        from ..models.account_card_vault_suspended_event import AccountCardVaultSuspendedEvent
         from ..models.account_created_event import AccountCreatedEvent
         from ..models.account_disconnected_event import AccountDisconnectedEvent
         from ..models.account_import_completed_event import AccountImportCompletedEvent
@@ -442,7 +460,9 @@ class WebhookDeliveryDetail:
         from ..models.reservation_alteration_created_event import ReservationAlterationCreatedEvent
         from ..models.reservation_alteration_responded_event import ReservationAlterationRespondedEvent
         from ..models.reservation_cancelled_event import ReservationCancelledEvent
+        from ..models.reservation_card_deleted_event import ReservationCardDeletedEvent
         from ..models.reservation_card_status_changed_event import ReservationCardStatusChangedEvent
+        from ..models.reservation_card_tokenized_event import ReservationCardTokenizedEvent
         from ..models.reservation_created_event import ReservationCreatedEvent
         from ..models.reservation_message_reaction_event import ReservationMessageReactionEvent
         from ..models.reservation_message_read_event import ReservationMessageReadEvent
@@ -473,7 +493,7 @@ class WebhookDeliveryDetail:
 
 
 
-        def _parse_payload(data: object) -> AccountCalendarAccessChangedEvent | AccountCreatedEvent | AccountDisconnectedEvent | AccountImportCompletedEvent | AccountImportFailedEvent | AccountImportStartedEvent | AccountNotificationsMissingEvent | AccountUnitsAddedEvent | AiOperationCompletedEvent | AiOperationFailedEvent | AirbnbOptimizeOpportunitiesRefreshedEvent | AirbnbOptimizeWindowEndedEvent | AirbnbOptimizeWindowStartedEvent | AirbnbSeamlessEntryDisconnectedEvent | BookingUnacknowledgedEvent | ChannelDegradedEvent | ChannelSyncFailedEvent | ConnectSessionAbandonedEvent | ConnectSessionCompletedEvent | ConversationMessageStatusChangedEvent | InquiryCreatedEvent | InquiryUpdatedEvent | ListingContentReviewStatusChangedEvent | ListingContractStatusChangedEvent | ListingCreatedEvent | ListingDeletedEvent | ListingIcalFeedChangedEvent | ListingReactivatedEvent | ListingSuspendedEvent | ListingUpdatedEvent | MigrationCompletedEvent | MigrationFailedEvent | PaymentCompletedEvent | PaymentRefundedEvent | PayoutCompletedEvent | RepullPingEvent | ReservationAlterationCreatedEvent | ReservationAlterationRespondedEvent | ReservationCancelledEvent | ReservationCardStatusChangedEvent | ReservationCreatedEvent | ReservationMessageReactionEvent | ReservationMessageReadEvent | ReservationMessageReceivedEvent | ReservationMessageSentEvent | ReservationMessageUpdatedEvent | ReservationRequestCreatedEvent | ReservationRequestUpdatedEvent | ReservationThreadAssignedEvent | ReservationUpdatedEvent | ReviewCreatedEvent | ReviewRespondedEvent | Unset | UsageQuotaWarningEvent:
+        def _parse_payload(data: object) -> AccountCalendarAccessChangedEvent | AccountCardVaultResumedEvent | AccountCardVaultSuspendedEvent | AccountCreatedEvent | AccountDisconnectedEvent | AccountImportCompletedEvent | AccountImportFailedEvent | AccountImportStartedEvent | AccountNotificationsMissingEvent | AccountUnitsAddedEvent | AiOperationCompletedEvent | AiOperationFailedEvent | AirbnbOptimizeOpportunitiesRefreshedEvent | AirbnbOptimizeWindowEndedEvent | AirbnbOptimizeWindowStartedEvent | AirbnbSeamlessEntryDisconnectedEvent | BookingUnacknowledgedEvent | ChannelDegradedEvent | ChannelSyncFailedEvent | ConnectSessionAbandonedEvent | ConnectSessionCompletedEvent | ConversationMessageStatusChangedEvent | InquiryCreatedEvent | InquiryUpdatedEvent | ListingContentReviewStatusChangedEvent | ListingContractStatusChangedEvent | ListingCreatedEvent | ListingDeletedEvent | ListingIcalFeedChangedEvent | ListingReactivatedEvent | ListingSuspendedEvent | ListingUpdatedEvent | MigrationCompletedEvent | MigrationFailedEvent | PaymentCompletedEvent | PaymentRefundedEvent | PayoutCompletedEvent | RepullPingEvent | ReservationAlterationCreatedEvent | ReservationAlterationRespondedEvent | ReservationCancelledEvent | ReservationCardDeletedEvent | ReservationCardStatusChangedEvent | ReservationCardTokenizedEvent | ReservationCreatedEvent | ReservationMessageReactionEvent | ReservationMessageReadEvent | ReservationMessageReceivedEvent | ReservationMessageSentEvent | ReservationMessageUpdatedEvent | ReservationRequestCreatedEvent | ReservationRequestUpdatedEvent | ReservationThreadAssignedEvent | ReservationUpdatedEvent | ReviewCreatedEvent | ReviewRespondedEvent | Unset | UsageQuotaWarningEvent:
             if isinstance(data, Unset):
                 return data
             try:
@@ -619,7 +639,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_14 = BookingUnacknowledgedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_14 = ReservationCardTokenizedEvent.from_dict(data)
 
 
 
@@ -629,7 +649,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_15 = ChannelSyncFailedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_15 = ReservationCardDeletedEvent.from_dict(data)
 
 
 
@@ -639,7 +659,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_16 = ChannelDegradedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_16 = AccountCardVaultSuspendedEvent.from_dict(data)
 
 
 
@@ -649,7 +669,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_17 = ReservationThreadAssignedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_17 = AccountCardVaultResumedEvent.from_dict(data)
 
 
 
@@ -659,7 +679,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_18 = InquiryCreatedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_18 = BookingUnacknowledgedEvent.from_dict(data)
 
 
 
@@ -669,7 +689,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_19 = InquiryUpdatedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_19 = ChannelSyncFailedEvent.from_dict(data)
 
 
 
@@ -679,7 +699,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_20 = ListingCreatedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_20 = ChannelDegradedEvent.from_dict(data)
 
 
 
@@ -689,7 +709,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_21 = ListingUpdatedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_21 = ReservationThreadAssignedEvent.from_dict(data)
 
 
 
@@ -699,7 +719,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_22 = ListingDeletedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_22 = InquiryCreatedEvent.from_dict(data)
 
 
 
@@ -709,7 +729,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_23 = ListingSuspendedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_23 = InquiryUpdatedEvent.from_dict(data)
 
 
 
@@ -719,7 +739,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_24 = ListingReactivatedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_24 = ListingCreatedEvent.from_dict(data)
 
 
 
@@ -729,7 +749,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_25 = ListingIcalFeedChangedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_25 = ListingUpdatedEvent.from_dict(data)
 
 
 
@@ -739,7 +759,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_26 = ListingContentReviewStatusChangedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_26 = ListingDeletedEvent.from_dict(data)
 
 
 
@@ -749,7 +769,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_27 = ListingContractStatusChangedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_27 = ListingSuspendedEvent.from_dict(data)
 
 
 
@@ -759,7 +779,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_28 = AirbnbOptimizeOpportunitiesRefreshedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_28 = ListingReactivatedEvent.from_dict(data)
 
 
 
@@ -769,7 +789,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_29 = AirbnbOptimizeWindowStartedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_29 = ListingIcalFeedChangedEvent.from_dict(data)
 
 
 
@@ -779,7 +799,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_30 = AirbnbOptimizeWindowEndedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_30 = ListingContentReviewStatusChangedEvent.from_dict(data)
 
 
 
@@ -789,7 +809,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_31 = AirbnbSeamlessEntryDisconnectedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_31 = ListingContractStatusChangedEvent.from_dict(data)
 
 
 
@@ -799,7 +819,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_32 = AccountCreatedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_32 = AirbnbOptimizeOpportunitiesRefreshedEvent.from_dict(data)
 
 
 
@@ -809,7 +829,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_33 = ConnectSessionCompletedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_33 = AirbnbOptimizeWindowStartedEvent.from_dict(data)
 
 
 
@@ -819,7 +839,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_34 = ConnectSessionAbandonedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_34 = AirbnbOptimizeWindowEndedEvent.from_dict(data)
 
 
 
@@ -829,7 +849,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_35 = AccountDisconnectedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_35 = AirbnbSeamlessEntryDisconnectedEvent.from_dict(data)
 
 
 
@@ -839,7 +859,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_36 = AccountImportStartedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_36 = AccountCreatedEvent.from_dict(data)
 
 
 
@@ -849,7 +869,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_37 = AccountImportCompletedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_37 = ConnectSessionCompletedEvent.from_dict(data)
 
 
 
@@ -859,7 +879,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_38 = AccountImportFailedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_38 = ConnectSessionAbandonedEvent.from_dict(data)
 
 
 
@@ -869,7 +889,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_39 = AccountUnitsAddedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_39 = AccountDisconnectedEvent.from_dict(data)
 
 
 
@@ -879,7 +899,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_40 = AccountCalendarAccessChangedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_40 = AccountImportStartedEvent.from_dict(data)
 
 
 
@@ -889,7 +909,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_41 = AccountNotificationsMissingEvent.from_dict(data)
+                componentsschemas_webhook_event_type_41 = AccountImportCompletedEvent.from_dict(data)
 
 
 
@@ -899,7 +919,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_42 = ReviewCreatedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_42 = AccountImportFailedEvent.from_dict(data)
 
 
 
@@ -909,7 +929,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_43 = ReviewRespondedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_43 = AccountUnitsAddedEvent.from_dict(data)
 
 
 
@@ -919,7 +939,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_44 = AiOperationCompletedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_44 = AccountCalendarAccessChangedEvent.from_dict(data)
 
 
 
@@ -929,7 +949,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_45 = AiOperationFailedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_45 = AccountNotificationsMissingEvent.from_dict(data)
 
 
 
@@ -939,7 +959,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_46 = PaymentCompletedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_46 = ReviewCreatedEvent.from_dict(data)
 
 
 
@@ -949,7 +969,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_47 = PaymentRefundedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_47 = ReviewRespondedEvent.from_dict(data)
 
 
 
@@ -959,7 +979,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_48 = PayoutCompletedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_48 = AiOperationCompletedEvent.from_dict(data)
 
 
 
@@ -969,7 +989,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_49 = RepullPingEvent.from_dict(data)
+                componentsschemas_webhook_event_type_49 = AiOperationFailedEvent.from_dict(data)
 
 
 
@@ -979,7 +999,7 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_50 = UsageQuotaWarningEvent.from_dict(data)
+                componentsschemas_webhook_event_type_50 = PaymentCompletedEvent.from_dict(data)
 
 
 
@@ -989,20 +1009,60 @@ class WebhookDeliveryDetail:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_51 = MigrationCompletedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_51 = PaymentRefundedEvent.from_dict(data)
 
 
 
                 return componentsschemas_webhook_event_type_51
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_webhook_event_type_52 = PayoutCompletedEvent.from_dict(data)
+
+
+
+                return componentsschemas_webhook_event_type_52
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_webhook_event_type_53 = RepullPingEvent.from_dict(data)
+
+
+
+                return componentsschemas_webhook_event_type_53
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_webhook_event_type_54 = UsageQuotaWarningEvent.from_dict(data)
+
+
+
+                return componentsschemas_webhook_event_type_54
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_webhook_event_type_55 = MigrationCompletedEvent.from_dict(data)
+
+
+
+                return componentsschemas_webhook_event_type_55
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
             if not isinstance(data, dict):
                 raise TypeError()
-            componentsschemas_webhook_event_type_52 = MigrationFailedEvent.from_dict(data)
+            componentsschemas_webhook_event_type_56 = MigrationFailedEvent.from_dict(data)
 
 
 
-            return componentsschemas_webhook_event_type_52
+            return componentsschemas_webhook_event_type_56
 
         payload = _parse_payload(d.pop("payload", UNSET))
 

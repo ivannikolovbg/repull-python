@@ -72,8 +72,9 @@ class AirbnbReservationDetail:
             cancellation_date (datetime.datetime | None | Unset):
             free_cancellation_until (datetime.datetime | None | Unset): The last moment the guest can cancel free of charge;
                 null when not stated. Same value as `financials.freeCancellationUntil` on `GET /v1/reservations/{id}`.
-            rate_plan_id (None | str | Unset): The channel rate plan id the booking was sold on; null when not stated. Same
-                as `financials.ratePlan.id` on `GET /v1/reservations/{id}`.
+            rate_plan_id (None | str | Unset): The rate plan id the booking was sold on, from the source it was read from
+                (the channel, or the PMS for a booking through a PMS); null when not stated. Same as `financials.ratePlan.id` on
+                `GET /v1/reservations/{id}`.
             rate_plan_name (None | str | Unset): The rate plan's name; null when not stated. Same as
                 `financials.ratePlan.name` on `GET /v1/reservations/{id}`.
             host_notes (None | str | Unset):

@@ -61,6 +61,9 @@ class RatePlan:
                 the other plans of the same kind on the room type, which Partner Central moved to the same discount.
             also_created (list[str] | Unset): Expedia, only on the answer to a create of a `non_refundable` derived plan:
                 the other plans Partner Central made with it (the non-refundable copy of the room type's package plan).
+            already_existed (bool | Unset): Expedia, only on the answer to a derived-plan create that Partner Central
+                already held at that discount (a retried request): the existing plan is returned with `200` and nothing was
+                written.
             cancellation_policy (None | RatePlanCancellationPolicyType0 | Unset):
             meal_plan (None | RatePlanMealPlanType1 | RatePlanMealPlanType2Type1 | RatePlanMealPlanType3Type1 | Unset):
             rooms (list[RatePlanRoomsItem] | Unset):
@@ -95,6 +98,7 @@ class RatePlan:
     derived: None | RatePlanDerivedType0 | Unset = UNSET
     also_changed: list[str] | Unset = UNSET
     also_created: list[str] | Unset = UNSET
+    already_existed: bool | Unset = UNSET
     cancellation_policy: None | RatePlanCancellationPolicyType0 | Unset = UNSET
     meal_plan: None | RatePlanMealPlanType1 | RatePlanMealPlanType2Type1 | RatePlanMealPlanType3Type1 | Unset = UNSET
     rooms: list[RatePlanRoomsItem] | Unset = UNSET
@@ -167,6 +171,8 @@ class RatePlan:
             also_created = self.also_created
 
 
+
+        already_existed = self.already_existed
 
         cancellation_policy: dict[str, Any] | None | Unset
         if isinstance(self.cancellation_policy, Unset):
@@ -273,6 +279,8 @@ class RatePlan:
             field_dict["alsoChanged"] = also_changed
         if also_created is not UNSET:
             field_dict["alsoCreated"] = also_created
+        if already_existed is not UNSET:
+            field_dict["alreadyExisted"] = already_existed
         if cancellation_policy is not UNSET:
             field_dict["cancellationPolicy"] = cancellation_policy
         if meal_plan is not UNSET:
@@ -382,6 +390,8 @@ class RatePlan:
 
         also_created = cast(list[str], d.pop("alsoCreated", UNSET))
 
+
+        already_existed = d.pop("alreadyExisted", UNSET)
 
         def _parse_cancellation_policy(data: object) -> None | RatePlanCancellationPolicyType0 | Unset:
             if data is None:
@@ -592,6 +602,7 @@ class RatePlan:
             derived=derived,
             also_changed=also_changed,
             also_created=also_created,
+            already_existed=already_existed,
             cancellation_policy=cancellation_policy,
             meal_plan=meal_plan,
             rooms=rooms,

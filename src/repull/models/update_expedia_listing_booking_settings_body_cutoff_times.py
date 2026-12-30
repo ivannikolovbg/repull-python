@@ -25,8 +25,13 @@ class UpdateExpediaListingBookingSettingsBodyCutoffTimes:
     """ 
         Attributes:
             cancellation_time (str | Unset):  Example: 18:00.
-            booking_cutoff_time (str | Unset):  Example: 23:00.
-            booking_cutoff_day (UpdateExpediaListingBookingSettingsBodyCutoffTimesBookingCutoffDay | Unset):
+            booking_cutoff_time (str | Unset): The same-day booking cut-off, "HH:MM". Deprecated alias of `sameDayCutoff` on
+                `PATCH /v1/listings/{id}/settings`, which sets the same Partner Central cut-off and the Airbnb and Booking.com
+                equivalents in one call. Still works. Example: 23:00.
+            booking_cutoff_day (UpdateExpediaListingBookingSettingsBodyCutoffTimesBookingCutoffDay | Unset): `SameDay`
+                (default) or `NextDay` (after midnight). Deprecated alias of `sameDayCutoff` on `PATCH
+                /v1/listings/{id}/settings`, which sets the same Partner Central cut-off and the Airbnb and Booking.com
+                equivalents in one call. Still works.
      """
 
     cancellation_time: str | Unset = UNSET

@@ -94,7 +94,8 @@ def sync_detailed(
     """ Get a listing's booking settings
 
      A listing's booking settings on every channel it is connected to: advance notice, booking window,
-    Instant Book, preparation time, check-in and check-out.
+    Instant Book, preparation time, check-in, check-out and the same-day booking cut-off
+    (`sameDayCutoff`).
 
     `settings` holds the listing's own values. `channels.<channel>` gives, per setting, the value the
     channel has (`value`), whether this endpoint can change it there (`supported`), and where it comes
@@ -103,10 +104,11 @@ def sync_detailed(
     Booking.com Extranet).
 
     Values are Repull's stored copies — Airbnb's synced settings, and the Booking.com advance booking
-    window Repull sends — so the call is fast. Expedia's check-in and check-out are read from Partner
-    Central (the property's times) and kept for 10 minutes, so the first read of a property can take up
-    to about 25 seconds; when Partner Central does not answer in time they read `null`. For Booking.com,
-    `lastPushedAt` and `lastPushError` say whether the window reached every Booking.com room.
+    window Repull sends — so the call is fast. Expedia's check-in, check-out and same-day booking cut-
+    off are read from Partner Central (the property's) and kept for 10 minutes, so the first read of a
+    property can take up to about 25 seconds; when Partner Central does not answer in time they read
+    `null`. For Booking.com, `lastPushedAt` and `lastPushError` say whether the window reached every
+    Booking.com room.
 
     Returns `403 listing_inactive` when the listing is inactive, `404` when it is not in this workspace.
 
@@ -142,7 +144,8 @@ def sync(
     """ Get a listing's booking settings
 
      A listing's booking settings on every channel it is connected to: advance notice, booking window,
-    Instant Book, preparation time, check-in and check-out.
+    Instant Book, preparation time, check-in, check-out and the same-day booking cut-off
+    (`sameDayCutoff`).
 
     `settings` holds the listing's own values. `channels.<channel>` gives, per setting, the value the
     channel has (`value`), whether this endpoint can change it there (`supported`), and where it comes
@@ -151,10 +154,11 @@ def sync(
     Booking.com Extranet).
 
     Values are Repull's stored copies — Airbnb's synced settings, and the Booking.com advance booking
-    window Repull sends — so the call is fast. Expedia's check-in and check-out are read from Partner
-    Central (the property's times) and kept for 10 minutes, so the first read of a property can take up
-    to about 25 seconds; when Partner Central does not answer in time they read `null`. For Booking.com,
-    `lastPushedAt` and `lastPushError` say whether the window reached every Booking.com room.
+    window Repull sends — so the call is fast. Expedia's check-in, check-out and same-day booking cut-
+    off are read from Partner Central (the property's) and kept for 10 minutes, so the first read of a
+    property can take up to about 25 seconds; when Partner Central does not answer in time they read
+    `null`. For Booking.com, `lastPushedAt` and `lastPushError` say whether the window reached every
+    Booking.com room.
 
     Returns `403 listing_inactive` when the listing is inactive, `404` when it is not in this workspace.
 
@@ -185,7 +189,8 @@ async def asyncio_detailed(
     """ Get a listing's booking settings
 
      A listing's booking settings on every channel it is connected to: advance notice, booking window,
-    Instant Book, preparation time, check-in and check-out.
+    Instant Book, preparation time, check-in, check-out and the same-day booking cut-off
+    (`sameDayCutoff`).
 
     `settings` holds the listing's own values. `channels.<channel>` gives, per setting, the value the
     channel has (`value`), whether this endpoint can change it there (`supported`), and where it comes
@@ -194,10 +199,11 @@ async def asyncio_detailed(
     Booking.com Extranet).
 
     Values are Repull's stored copies — Airbnb's synced settings, and the Booking.com advance booking
-    window Repull sends — so the call is fast. Expedia's check-in and check-out are read from Partner
-    Central (the property's times) and kept for 10 minutes, so the first read of a property can take up
-    to about 25 seconds; when Partner Central does not answer in time they read `null`. For Booking.com,
-    `lastPushedAt` and `lastPushError` say whether the window reached every Booking.com room.
+    window Repull sends — so the call is fast. Expedia's check-in, check-out and same-day booking cut-
+    off are read from Partner Central (the property's) and kept for 10 minutes, so the first read of a
+    property can take up to about 25 seconds; when Partner Central does not answer in time they read
+    `null`. For Booking.com, `lastPushedAt` and `lastPushError` say whether the window reached every
+    Booking.com room.
 
     Returns `403 listing_inactive` when the listing is inactive, `404` when it is not in this workspace.
 
@@ -233,7 +239,8 @@ async def asyncio(
     """ Get a listing's booking settings
 
      A listing's booking settings on every channel it is connected to: advance notice, booking window,
-    Instant Book, preparation time, check-in and check-out.
+    Instant Book, preparation time, check-in, check-out and the same-day booking cut-off
+    (`sameDayCutoff`).
 
     `settings` holds the listing's own values. `channels.<channel>` gives, per setting, the value the
     channel has (`value`), whether this endpoint can change it there (`supported`), and where it comes
@@ -242,10 +249,11 @@ async def asyncio(
     Booking.com Extranet).
 
     Values are Repull's stored copies — Airbnb's synced settings, and the Booking.com advance booking
-    window Repull sends — so the call is fast. Expedia's check-in and check-out are read from Partner
-    Central (the property's times) and kept for 10 minutes, so the first read of a property can take up
-    to about 25 seconds; when Partner Central does not answer in time they read `null`. For Booking.com,
-    `lastPushedAt` and `lastPushError` say whether the window reached every Booking.com room.
+    window Repull sends — so the call is fast. Expedia's check-in, check-out and same-day booking cut-
+    off are read from Partner Central (the property's) and kept for 10 minutes, so the first read of a
+    property can take up to about 25 seconds; when Partner Central does not answer in time they read
+    `null`. For Booking.com, `lastPushedAt` and `lastPushError` say whether the window reached every
+    Booking.com room.
 
     Returns `403 listing_inactive` when the listing is inactive, `404` when it is not in this workspace.
 
