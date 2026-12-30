@@ -18,6 +18,7 @@ if TYPE_CHECKING:
   from ..models.update_listing_settings_body_channels_expedia_check_out_type_0 import UpdateListingSettingsBodyChannelsExpediaCheckOutType0
   from ..models.update_listing_settings_body_channels_expedia_instant_book_type_0 import UpdateListingSettingsBodyChannelsExpediaInstantBookType0
   from ..models.update_listing_settings_body_channels_expedia_preparation_time_type_0 import UpdateListingSettingsBodyChannelsExpediaPreparationTimeType0
+  from ..models.update_listing_settings_body_channels_expedia_same_day_cutoff_type_0 import UpdateListingSettingsBodyChannelsExpediaSameDayCutoffType0
 
 
 
@@ -50,6 +51,14 @@ class UpdateListingSettingsBodyChannelsExpedia:
                 is the property's check-in time, shared by every unit.
             check_out (None | Unset | UpdateListingSettingsBodyChannelsExpediaCheckOutType0): Airbnb and Expedia: the check-
                 out time, an hour of the day (0-23). On Expedia it is the property's check-out time, shared by every unit.
+            same_day_cutoff (None | Unset | UpdateListingSettingsBodyChannelsExpediaSameDayCutoffType0): The same-day
+                booking cut-off: guests can book a stay starting today until this time. **Expedia**: Partner Central's same-day
+                booking cut-off (any minute, `same_day` or `next_day`; the property's, shared by every unit). **Airbnb**: its
+                advance notice, whole hours counted back from midnight ending the check-in day (`20:00` = 4 hours; `next_day`
+                only as midnight). **Booking.com**: the minimum advance reservation, counted back from 24:00 of the stay date
+                (`20:00` = `4H`; whole hours). On Airbnb and Booking.com it is the same setting as `advanceNotice`, so sending
+                both for one channel refuses `sameDayCutoff` there (`conflicting_settings`). A value a channel cannot hold is
+                refused for that channel (`value_not_supported`), never rounded. Vrbo: not supported yet.
      """
 
     advance_notice: None | Unset | UpdateListingSettingsBodyChannelsExpediaAdvanceNoticeType0 = UNSET
@@ -58,6 +67,7 @@ class UpdateListingSettingsBodyChannelsExpedia:
     preparation_time: None | Unset | UpdateListingSettingsBodyChannelsExpediaPreparationTimeType0 = UNSET
     check_in: None | Unset | UpdateListingSettingsBodyChannelsExpediaCheckInType0 = UNSET
     check_out: None | Unset | UpdateListingSettingsBodyChannelsExpediaCheckOutType0 = UNSET
+    same_day_cutoff: None | Unset | UpdateListingSettingsBodyChannelsExpediaSameDayCutoffType0 = UNSET
 
 
 
@@ -70,6 +80,7 @@ class UpdateListingSettingsBodyChannelsExpedia:
         from ..models.update_listing_settings_body_channels_expedia_check_out_type_0 import UpdateListingSettingsBodyChannelsExpediaCheckOutType0
         from ..models.update_listing_settings_body_channels_expedia_instant_book_type_0 import UpdateListingSettingsBodyChannelsExpediaInstantBookType0
         from ..models.update_listing_settings_body_channels_expedia_preparation_time_type_0 import UpdateListingSettingsBodyChannelsExpediaPreparationTimeType0
+        from ..models.update_listing_settings_body_channels_expedia_same_day_cutoff_type_0 import UpdateListingSettingsBodyChannelsExpediaSameDayCutoffType0
         advance_notice: dict[str, Any] | None | Unset
         if isinstance(self.advance_notice, Unset):
             advance_notice = UNSET
@@ -118,6 +129,14 @@ class UpdateListingSettingsBodyChannelsExpedia:
         else:
             check_out = self.check_out
 
+        same_day_cutoff: dict[str, Any] | None | Unset
+        if isinstance(self.same_day_cutoff, Unset):
+            same_day_cutoff = UNSET
+        elif isinstance(self.same_day_cutoff, UpdateListingSettingsBodyChannelsExpediaSameDayCutoffType0):
+            same_day_cutoff = self.same_day_cutoff.to_dict()
+        else:
+            same_day_cutoff = self.same_day_cutoff
+
 
         field_dict: dict[str, Any] = {}
 
@@ -135,6 +154,8 @@ class UpdateListingSettingsBodyChannelsExpedia:
             field_dict["checkIn"] = check_in
         if check_out is not UNSET:
             field_dict["checkOut"] = check_out
+        if same_day_cutoff is not UNSET:
+            field_dict["sameDayCutoff"] = same_day_cutoff
 
         return field_dict
 
@@ -148,6 +169,7 @@ class UpdateListingSettingsBodyChannelsExpedia:
         from ..models.update_listing_settings_body_channels_expedia_check_out_type_0 import UpdateListingSettingsBodyChannelsExpediaCheckOutType0
         from ..models.update_listing_settings_body_channels_expedia_instant_book_type_0 import UpdateListingSettingsBodyChannelsExpediaInstantBookType0
         from ..models.update_listing_settings_body_channels_expedia_preparation_time_type_0 import UpdateListingSettingsBodyChannelsExpediaPreparationTimeType0
+        from ..models.update_listing_settings_body_channels_expedia_same_day_cutoff_type_0 import UpdateListingSettingsBodyChannelsExpediaSameDayCutoffType0
         d = dict(src_dict)
         def _parse_advance_notice(data: object) -> None | Unset | UpdateListingSettingsBodyChannelsExpediaAdvanceNoticeType0:
             if data is None:
@@ -269,6 +291,26 @@ class UpdateListingSettingsBodyChannelsExpedia:
         check_out = _parse_check_out(d.pop("checkOut", UNSET))
 
 
+        def _parse_same_day_cutoff(data: object) -> None | Unset | UpdateListingSettingsBodyChannelsExpediaSameDayCutoffType0:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                same_day_cutoff_type_0 = UpdateListingSettingsBodyChannelsExpediaSameDayCutoffType0.from_dict(data)
+
+
+
+                return same_day_cutoff_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UpdateListingSettingsBodyChannelsExpediaSameDayCutoffType0, data)
+
+        same_day_cutoff = _parse_same_day_cutoff(d.pop("sameDayCutoff", UNSET))
+
+
         update_listing_settings_body_channels_expedia = cls(
             advance_notice=advance_notice,
             booking_window=booking_window,
@@ -276,6 +318,7 @@ class UpdateListingSettingsBodyChannelsExpedia:
             preparation_time=preparation_time,
             check_in=check_in,
             check_out=check_out,
+            same_day_cutoff=same_day_cutoff,
         )
 
         return update_listing_settings_body_channels_expedia

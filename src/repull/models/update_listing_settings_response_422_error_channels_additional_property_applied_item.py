@@ -7,6 +7,7 @@ class UpdateListingSettingsResponse422ErrorChannelsAdditionalPropertyAppliedItem
     CHECKOUT = "checkOut"
     INSTANTBOOK = "instantBook"
     PREPARATIONTIME = "preparationTime"
+    SAMEDAYCUTOFF = "sameDayCutoff"
 
     def __str__(self) -> str:
         return str(self.value)
