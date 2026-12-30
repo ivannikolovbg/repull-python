@@ -23,9 +23,13 @@ T = TypeVar("T", bound="RatePlanUpdateRequestOccupancyRules")
 
 @_attrs_define
 class RatePlanUpdateRequestOccupancyRules:
-    """ Booking.com only, sent on its own (with `verify` and `propertyId` at most): the rate plan's occupancy rules — prices
-    for fewer guests derived from the full-occupancy price. The list REPLACES the rules the rate plan has; `[]` removes
-    them. Read back unless `verify: false`.
+    """ Sent on its own (with `verify` and `propertyId` at most). Booking.com: the rate plan's occupancy rules — prices for
+    fewer guests derived from the full-occupancy price. The list REPLACES the rules the rate plan has; `[]` removes
+    them. Read back unless `verify: false`. Expedia (property on `pricingModel: occupancy_based`; `per_day` is `422
+    pricing_model_not_supported`): `leadingOccupancy` is the guests the base rate covers and `occupancies` the guest
+    counts above it with `additional` growing by one charge per extra guest (`[{persons: 3, additional: 15}, {persons:
+    4, additional: 30}]` = 15 per extra guest; `[]` = no charge); percentages and fewer guests than `leadingOccupancy`
+    are refused. Read back from Partner Central.
 
         Attributes:
             leading_occupancy (int): The guest count the nightly price is for: the rate plan's `maxPersons`. Any other value
