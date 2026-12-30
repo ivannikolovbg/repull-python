@@ -58,7 +58,11 @@ class UpdateListingSettingsBodyChannelsExpedia:
                 only as midnight). **Booking.com**: the minimum advance reservation, counted back from 24:00 of the stay date
                 (`20:00` = `4H`; whole hours). On Airbnb and Booking.com it is the same setting as `advanceNotice`, so sending
                 both for one channel refuses `sameDayCutoff` there (`conflicting_settings`). A value a channel cannot hold is
-                refused for that channel (`value_not_supported`), never rounded. Vrbo: not supported yet.
+                refused for that channel (`value_not_supported`), never rounded. On Booking.com the cut-off is written as ONE
+                minimum advance reservation to every rate plan sold on the room (derived rates follow their parent), replacing
+                any per-rate values set in the Extranet. A top-level `sameDayCutoff` replaces a longer advance notice on Airbnb
+                and Booking.com: a listing with 48 hours of notice gets 4 hours from `{"time": "20:00"}`, and its same-day
+                bookings open; send it as `channels.expedia.sameDayCutoff` to change Expedia only. Vrbo: not supported yet.
      """
 
     advance_notice: None | Unset | UpdateListingSettingsBodyChannelsExpediaAdvanceNoticeType0 = UNSET
