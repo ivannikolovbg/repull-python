@@ -199,8 +199,14 @@ def sync_detailed(
     **Nights a reservation holds are not opened.** `available: true` (or `availableUnits` above 0) on a
     night a reservation holds leaves that night unchanged, on every channel, because a second guest
     could book it. Each such night is listed in `keptClosed` with the reservation, and `warning` is set;
-    every other night is applied as asked. To release a booked night, cancel the reservation: `POST
-    /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
+    every other night is applied as asked. **Room types with several rooms are counted, not closed:** on
+    a Booking.com room type that sells more than one room, `availableUnits` is the rooms to sell that
+    night, and Repull sends at most the rooms left (the room count minus the bookings Repull holds for
+    that night). A night with a booking therefore still takes a lower or equal count and is not listed
+    in `keptClosed`; a higher count is sent as the rooms left. Channels without a room count for the
+    listing (Vrbo, Airbnb without multi-unit) get the night open while at least one room is left. To
+    release a booked night, cancel the reservation: `POST /v1/reservations/{id}/cancel` (with `scope:
+    \"repull\"` for a channel booking).
 
     **Limiting the push (`channels`).** `channels: [\"airbnb\", \"vrbo\", …]` sends the change to those
     channels only. Repull's calendar is still written, so the other channels get the new values on their
@@ -308,8 +314,14 @@ def sync(
     **Nights a reservation holds are not opened.** `available: true` (or `availableUnits` above 0) on a
     night a reservation holds leaves that night unchanged, on every channel, because a second guest
     could book it. Each such night is listed in `keptClosed` with the reservation, and `warning` is set;
-    every other night is applied as asked. To release a booked night, cancel the reservation: `POST
-    /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
+    every other night is applied as asked. **Room types with several rooms are counted, not closed:** on
+    a Booking.com room type that sells more than one room, `availableUnits` is the rooms to sell that
+    night, and Repull sends at most the rooms left (the room count minus the bookings Repull holds for
+    that night). A night with a booking therefore still takes a lower or equal count and is not listed
+    in `keptClosed`; a higher count is sent as the rooms left. Channels without a room count for the
+    listing (Vrbo, Airbnb without multi-unit) get the night open while at least one room is left. To
+    release a booked night, cancel the reservation: `POST /v1/reservations/{id}/cancel` (with `scope:
+    \"repull\"` for a channel booking).
 
     **Limiting the push (`channels`).** `channels: [\"airbnb\", \"vrbo\", …]` sends the change to those
     channels only. Repull's calendar is still written, so the other channels get the new values on their
@@ -412,8 +424,14 @@ async def asyncio_detailed(
     **Nights a reservation holds are not opened.** `available: true` (or `availableUnits` above 0) on a
     night a reservation holds leaves that night unchanged, on every channel, because a second guest
     could book it. Each such night is listed in `keptClosed` with the reservation, and `warning` is set;
-    every other night is applied as asked. To release a booked night, cancel the reservation: `POST
-    /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
+    every other night is applied as asked. **Room types with several rooms are counted, not closed:** on
+    a Booking.com room type that sells more than one room, `availableUnits` is the rooms to sell that
+    night, and Repull sends at most the rooms left (the room count minus the bookings Repull holds for
+    that night). A night with a booking therefore still takes a lower or equal count and is not listed
+    in `keptClosed`; a higher count is sent as the rooms left. Channels without a room count for the
+    listing (Vrbo, Airbnb without multi-unit) get the night open while at least one room is left. To
+    release a booked night, cancel the reservation: `POST /v1/reservations/{id}/cancel` (with `scope:
+    \"repull\"` for a channel booking).
 
     **Limiting the push (`channels`).** `channels: [\"airbnb\", \"vrbo\", …]` sends the change to those
     channels only. Repull's calendar is still written, so the other channels get the new values on their
@@ -521,8 +539,14 @@ async def asyncio(
     **Nights a reservation holds are not opened.** `available: true` (or `availableUnits` above 0) on a
     night a reservation holds leaves that night unchanged, on every channel, because a second guest
     could book it. Each such night is listed in `keptClosed` with the reservation, and `warning` is set;
-    every other night is applied as asked. To release a booked night, cancel the reservation: `POST
-    /v1/reservations/{id}/cancel` (with `scope: \"repull\"` for a channel booking).
+    every other night is applied as asked. **Room types with several rooms are counted, not closed:** on
+    a Booking.com room type that sells more than one room, `availableUnits` is the rooms to sell that
+    night, and Repull sends at most the rooms left (the room count minus the bookings Repull holds for
+    that night). A night with a booking therefore still takes a lower or equal count and is not listed
+    in `keptClosed`; a higher count is sent as the rooms left. Channels without a room count for the
+    listing (Vrbo, Airbnb without multi-unit) get the night open while at least one room is left. To
+    release a booked night, cancel the reservation: `POST /v1/reservations/{id}/cancel` (with `scope:
+    \"repull\"` for a channel booking).
 
     **Limiting the push (`channels`).** `channels: [\"airbnb\", \"vrbo\", …]` sends the change to those
     channels only. Repull's calendar is still written, so the other channels get the new values on their
