@@ -59,9 +59,9 @@ class ReservationFinancials:
                 (ISO 8601, UTC), worked out from the policy against the check-in date in the property's own time zone. `null`
                 when cancelling is never free (non-refundable, or charged from the moment of booking) or the channel did not
                 state the policy. Filled for Booking.com Extranet reservations. Example: 2026-12-18T22:00:00.000Z.
-            rate_plan (None | ReservationFinancialsRatePlanType0 | Unset): The channel rate plan the booking was sold on.
-                `null` when the channel did not state it. Filled for Booking.com Extranet reservations; `id` is the Booking.com
-                rate id, or `null` when the rate plan no longer exists on the property.
+            rate_plan (None | ReservationFinancialsRatePlanType0 | Unset): The rate plan the booking was sold on. `null`
+                when the source did not state it. Filled for Booking.com Extranet and Expedia reservations, and for bookings
+                through Cloudbeds; `id` is `null` when the rate plan no longer exists on the property.
             host (ReservationHostFinancials | Unset): HOST-side view of the stay — what it looks like on the host ledger.
                 Projected from the reservation's own stored price breakdown, so it is available on every channel (Airbnb,
                 Booking.com, VRBO, direct, owner), not just Airbnb.
