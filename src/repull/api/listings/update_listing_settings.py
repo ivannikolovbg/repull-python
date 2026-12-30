@@ -129,7 +129,7 @@ def sync_detailed(
     The write waits up to 2 minutes for Partner Central; when it is still working the fields are
     rejected with `expedia_pending` and `detail.jobId` to poll (`GET
     /v1/channels/expedia/jobs/{jobId}`). Expedia keeps the booking window and advance notice on each
-    rate plan (`advanceBooking` on `PUT /v1/channels/expedia/listings/{id}/rates/{ratePlanId}`), so
+    rate plan (`advanceBooking` on `PATCH /v1/listings/{id}/rate-plans/{ratePlanId}`), so
     `advanceNotice`, `bookingWindow`, `instantBook` and `preparationTime` are rejected for Expedia with
     where to change them.
     - **Same-day booking cut-off** (`sameDayCutoff`, e.g. `{\"sameDayCutoff\": {\"time\": \"20:00\"}}` —
@@ -222,7 +222,7 @@ def sync(
     The write waits up to 2 minutes for Partner Central; when it is still working the fields are
     rejected with `expedia_pending` and `detail.jobId` to poll (`GET
     /v1/channels/expedia/jobs/{jobId}`). Expedia keeps the booking window and advance notice on each
-    rate plan (`advanceBooking` on `PUT /v1/channels/expedia/listings/{id}/rates/{ratePlanId}`), so
+    rate plan (`advanceBooking` on `PATCH /v1/listings/{id}/rate-plans/{ratePlanId}`), so
     `advanceNotice`, `bookingWindow`, `instantBook` and `preparationTime` are rejected for Expedia with
     where to change them.
     - **Same-day booking cut-off** (`sameDayCutoff`, e.g. `{\"sameDayCutoff\": {\"time\": \"20:00\"}}` —
@@ -310,7 +310,7 @@ async def asyncio_detailed(
     The write waits up to 2 minutes for Partner Central; when it is still working the fields are
     rejected with `expedia_pending` and `detail.jobId` to poll (`GET
     /v1/channels/expedia/jobs/{jobId}`). Expedia keeps the booking window and advance notice on each
-    rate plan (`advanceBooking` on `PUT /v1/channels/expedia/listings/{id}/rates/{ratePlanId}`), so
+    rate plan (`advanceBooking` on `PATCH /v1/listings/{id}/rate-plans/{ratePlanId}`), so
     `advanceNotice`, `bookingWindow`, `instantBook` and `preparationTime` are rejected for Expedia with
     where to change them.
     - **Same-day booking cut-off** (`sameDayCutoff`, e.g. `{\"sameDayCutoff\": {\"time\": \"20:00\"}}` —
@@ -403,7 +403,7 @@ async def asyncio(
     The write waits up to 2 minutes for Partner Central; when it is still working the fields are
     rejected with `expedia_pending` and `detail.jobId` to poll (`GET
     /v1/channels/expedia/jobs/{jobId}`). Expedia keeps the booking window and advance notice on each
-    rate plan (`advanceBooking` on `PUT /v1/channels/expedia/listings/{id}/rates/{ratePlanId}`), so
+    rate plan (`advanceBooking` on `PATCH /v1/listings/{id}/rate-plans/{ratePlanId}`), so
     `advanceNotice`, `bookingWindow`, `instantBook` and `preparationTime` are rejected for Expedia with
     where to change them.
     - **Same-day booking cut-off** (`sameDayCutoff`, e.g. `{\"sameDayCutoff\": {\"time\": \"20:00\"}}` —

@@ -21,12 +21,14 @@ T = TypeVar("T", bound="ReservationFinancialsRatePlanType0")
 
 @_attrs_define
 class ReservationFinancialsRatePlanType0:
-    """ The channel rate plan the booking was sold on. `null` when the channel did not state it. Filled for Booking.com
-    Extranet reservations; `id` is the Booking.com rate id, or `null` when the rate plan no longer exists on the
+    """ The rate plan the booking was sold on. `null` when the source did not state it. Filled for Booking.com Extranet and
+    Expedia reservations, and for bookings through Cloudbeds; `id` is `null` when the rate plan no longer exists on the
     property.
 
         Attributes:
-            id (None | str): Channel rate plan id (Booking.com rate id). Example: 70403228.
+            id (None | str): The rate plan id from the source the booking was read from: the channel's (the Booking.com rate
+                id, the Expedia rate plan id), or the PMS's rate id for a booking through a PMS (Cloudbeds) — `pmsReservationId`
+                is set on those. Example: 70403228.
             name (None | str): Rate plan name as the channel shows it, without the deals applied to the booking. Example:
                 3Nights Rate.
      """

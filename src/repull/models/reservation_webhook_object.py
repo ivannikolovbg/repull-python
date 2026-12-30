@@ -20,6 +20,7 @@ if TYPE_CHECKING:
   from ..models.reservation_promotion import ReservationPromotion
   from ..models.reservation_sales_channel import ReservationSalesChannel
   from ..models.reservation_webhook_object_primary_guest import ReservationWebhookObjectPrimaryGuest
+  from ..models.vault_card import VaultCard
 
 
 
@@ -93,6 +94,7 @@ class ReservationWebhookObject:
             special_requests (list[str] | Unset): Same as `specialRequests` on `GET /v1/reservations/{id}`.
             payment_collection (None | ReservationPaymentCollection | Unset): Same as `paymentCollection` on `GET
                 /v1/reservations/{id}`.
+            card (None | Unset | VaultCard): Same as `card` on `GET /v1/reservations/{id}`: only with the card vault on.
             primary_guest (ReservationWebhookObjectPrimaryGuest | Unset): Who booked, as `primaryGuest` on `GET
                 /v1/reservations/{id}` but without the guest's email or phone. Omitted when the reservation has no guest. On a
                 `reservation.request.*` event it carries what the channel says about the guest, so the host can decide when the
@@ -121,6 +123,7 @@ class ReservationWebhookObject:
     extra_beds: None | ReservationExtraBeds | Unset = UNSET
     special_requests: list[str] | Unset = UNSET
     payment_collection: None | ReservationPaymentCollection | Unset = UNSET
+    card: None | Unset | VaultCard = UNSET
     primary_guest: ReservationWebhookObjectPrimaryGuest | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -135,6 +138,7 @@ class ReservationWebhookObject:
         from ..models.reservation_promotion import ReservationPromotion
         from ..models.reservation_sales_channel import ReservationSalesChannel
         from ..models.reservation_webhook_object_primary_guest import ReservationWebhookObjectPrimaryGuest
+        from ..models.vault_card import VaultCard
         id = self.id
 
         uid = self.uid
@@ -242,6 +246,14 @@ class ReservationWebhookObject:
         else:
             payment_collection = self.payment_collection
 
+        card: dict[str, Any] | None | Unset
+        if isinstance(self.card, Unset):
+            card = UNSET
+        elif isinstance(self.card, VaultCard):
+            card = self.card.to_dict()
+        else:
+            card = self.card
+
         primary_guest: dict[str, Any] | Unset = UNSET
         if not isinstance(self.primary_guest, Unset):
             primary_guest = self.primary_guest.to_dict()
@@ -287,6 +299,8 @@ class ReservationWebhookObject:
             field_dict["specialRequests"] = special_requests
         if payment_collection is not UNSET:
             field_dict["paymentCollection"] = payment_collection
+        if card is not UNSET:
+            field_dict["card"] = card
         if primary_guest is not UNSET:
             field_dict["primaryGuest"] = primary_guest
 
@@ -302,6 +316,7 @@ class ReservationWebhookObject:
         from ..models.reservation_promotion import ReservationPromotion
         from ..models.reservation_sales_channel import ReservationSalesChannel
         from ..models.reservation_webhook_object_primary_guest import ReservationWebhookObjectPrimaryGuest
+        from ..models.vault_card import VaultCard
         d = dict(src_dict)
         id = d.pop("id")
 
@@ -492,6 +507,26 @@ class ReservationWebhookObject:
         payment_collection = _parse_payment_collection(d.pop("paymentCollection", UNSET))
 
 
+        def _parse_card(data: object) -> None | Unset | VaultCard:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                card_type_1 = VaultCard.from_dict(data)
+
+
+
+                return card_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | VaultCard, data)
+
+        card = _parse_card(d.pop("card", UNSET))
+
+
         _primary_guest = d.pop("primaryGuest", UNSET)
         primary_guest: ReservationWebhookObjectPrimaryGuest | Unset
         if isinstance(_primary_guest,  Unset):
@@ -525,6 +560,7 @@ class ReservationWebhookObject:
             extra_beds=extra_beds,
             special_requests=special_requests,
             payment_collection=payment_collection,
+            card=card,
             primary_guest=primary_guest,
         )
 
