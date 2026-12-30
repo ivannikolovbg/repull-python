@@ -150,7 +150,13 @@ def sync_detailed(
 
     **Platform.** Each row carries a normalized `platform` — `booking` always means Booking.com however
     the account was connected (official API or extranet); there is no `booking_extranet`, and
-    `?platform=booking` matches all of them.
+    `?platform=booking` matches all of them. A property on the official connection only (no Extranet
+    login) has one row per booking payout as Booking.com's Payments API reports it — `transactionId`
+    `booking_api_<reservation number>`, `type: \"Payout\"`, `amount` the net payout, `grossAmount`,
+    `fees.commission`, `fees.serviceFee` (payment charge), `payout.payoutId` the bank-transfer
+    reference, status `COMPLETED` (paid) or `UPCOMING` (scheduled); cancelled bookings and bookings the
+    guest pays at the property have no payout row. With the Extranet login connected, the Extranet
+    payout import keeps the booking and carries the same Payments API numbers in `bookingPaymentsApi`.
 
     **Channel fields.** Every row carries `details` with one block per channel — `airbnb`, `booking`,
     `vrbo`, `expedia` — and only the row's own channel is set (the others are `null`): Airbnb's host
@@ -253,7 +259,13 @@ def sync(
 
     **Platform.** Each row carries a normalized `platform` — `booking` always means Booking.com however
     the account was connected (official API or extranet); there is no `booking_extranet`, and
-    `?platform=booking` matches all of them.
+    `?platform=booking` matches all of them. A property on the official connection only (no Extranet
+    login) has one row per booking payout as Booking.com's Payments API reports it — `transactionId`
+    `booking_api_<reservation number>`, `type: \"Payout\"`, `amount` the net payout, `grossAmount`,
+    `fees.commission`, `fees.serviceFee` (payment charge), `payout.payoutId` the bank-transfer
+    reference, status `COMPLETED` (paid) or `UPCOMING` (scheduled); cancelled bookings and bookings the
+    guest pays at the property have no payout row. With the Extranet login connected, the Extranet
+    payout import keeps the booking and carries the same Payments API numbers in `bookingPaymentsApi`.
 
     **Channel fields.** Every row carries `details` with one block per channel — `airbnb`, `booking`,
     `vrbo`, `expedia` — and only the row's own channel is set (the others are `null`): Airbnb's host
@@ -351,7 +363,13 @@ async def asyncio_detailed(
 
     **Platform.** Each row carries a normalized `platform` — `booking` always means Booking.com however
     the account was connected (official API or extranet); there is no `booking_extranet`, and
-    `?platform=booking` matches all of them.
+    `?platform=booking` matches all of them. A property on the official connection only (no Extranet
+    login) has one row per booking payout as Booking.com's Payments API reports it — `transactionId`
+    `booking_api_<reservation number>`, `type: \"Payout\"`, `amount` the net payout, `grossAmount`,
+    `fees.commission`, `fees.serviceFee` (payment charge), `payout.payoutId` the bank-transfer
+    reference, status `COMPLETED` (paid) or `UPCOMING` (scheduled); cancelled bookings and bookings the
+    guest pays at the property have no payout row. With the Extranet login connected, the Extranet
+    payout import keeps the booking and carries the same Payments API numbers in `bookingPaymentsApi`.
 
     **Channel fields.** Every row carries `details` with one block per channel — `airbnb`, `booking`,
     `vrbo`, `expedia` — and only the row's own channel is set (the others are `null`): Airbnb's host
@@ -454,7 +472,13 @@ async def asyncio(
 
     **Platform.** Each row carries a normalized `platform` — `booking` always means Booking.com however
     the account was connected (official API or extranet); there is no `booking_extranet`, and
-    `?platform=booking` matches all of them.
+    `?platform=booking` matches all of them. A property on the official connection only (no Extranet
+    login) has one row per booking payout as Booking.com's Payments API reports it — `transactionId`
+    `booking_api_<reservation number>`, `type: \"Payout\"`, `amount` the net payout, `grossAmount`,
+    `fees.commission`, `fees.serviceFee` (payment charge), `payout.payoutId` the bank-transfer
+    reference, status `COMPLETED` (paid) or `UPCOMING` (scheduled); cancelled bookings and bookings the
+    guest pays at the property have no payout row. With the Extranet login connected, the Extranet
+    payout import keeps the booking and carries the same Payments API numbers in `bookingPaymentsApi`.
 
     **Channel fields.** Every row carries `details` with one block per channel — `airbnb`, `booking`,
     `vrbo`, `expedia` — and only the row's own channel is set (the others are `null`): Airbnb's host
