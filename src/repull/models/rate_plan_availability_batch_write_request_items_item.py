@@ -8,7 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
-from ..models.rate_plan_availability_write_request_channels_item import RatePlanAvailabilityWriteRequestChannelsItem
+from ..models.rate_plan_availability_batch_write_request_items_item_channels_item import RatePlanAvailabilityBatchWriteRequestItemsItemChannelsItem
 from ..types import UNSET, Unset
 from dateutil.parser import isoparse
 from typing import cast
@@ -30,12 +30,11 @@ class RatePlanAvailabilityBatchWriteRequestItemsItem:
     """ 
         Attributes:
             dates (list[datetime.date]):
-            rate_plan_id (str): `booking:<id>` (or the bare Booking.com id) or `expedia:<id>`: a `ratePlanId` from `rates[]`
-                on `GET /v1/availability/{propertyId}?source=channel`, or an `id` from `GET /v1/listings/{id}/rate-plans`.
+            rate_plan_id (str): `booking:<id>` (or the bare Booking.com id). Expedia plans are not taken in a batch.
                 Example: booking:69881241.
             property_id (int): The listing (Booking.com room) to write.
-            channels (list[RatePlanAvailabilityWriteRequestChannelsItem] | Unset): Optional. A rate-plan write reaches the
-                plan's channel only.
+            channels (list[RatePlanAvailabilityBatchWriteRequestItemsItemChannelsItem] | Unset): Optional. A rate-plan write
+                reaches the plan's channel only.
             price (float | Unset): Nightly price. The guest count is the rate plan's own (read from Booking.com). Expedia:
                 only on a property with `pricingModel: per_day`.
             occupancy_prices (list[OccupancyPrice] | Unset): Instead of `price`. Booking.com: the price for the rate plan's
@@ -67,7 +66,7 @@ class RatePlanAvailabilityBatchWriteRequestItemsItem:
     dates: list[datetime.date]
     rate_plan_id: str
     property_id: int
-    channels: list[RatePlanAvailabilityWriteRequestChannelsItem] | Unset = UNSET
+    channels: list[RatePlanAvailabilityBatchWriteRequestItemsItemChannelsItem] | Unset = UNSET
     price: float | Unset = UNSET
     occupancy_prices: list[OccupancyPrice] | Unset = UNSET
     currency: str | Unset = UNSET
@@ -217,11 +216,11 @@ class RatePlanAvailabilityBatchWriteRequestItemsItem:
         property_id = d.pop("propertyId")
 
         _channels = d.pop("channels", UNSET)
-        channels: list[RatePlanAvailabilityWriteRequestChannelsItem] | Unset = UNSET
+        channels: list[RatePlanAvailabilityBatchWriteRequestItemsItemChannelsItem] | Unset = UNSET
         if _channels is not UNSET:
             channels = []
             for channels_item_data in _channels:
-                channels_item = RatePlanAvailabilityWriteRequestChannelsItem(channels_item_data)
+                channels_item = RatePlanAvailabilityBatchWriteRequestItemsItemChannelsItem(channels_item_data)
 
 
 

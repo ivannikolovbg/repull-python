@@ -2559,6 +2559,7 @@ from .quote_pricing_source import QuotePricingSource
 from .rate_plan import RatePlan
 from .rate_plan_availability_batch_write_request import RatePlanAvailabilityBatchWriteRequest
 from .rate_plan_availability_batch_write_request_items_item import RatePlanAvailabilityBatchWriteRequestItemsItem
+from .rate_plan_availability_batch_write_request_items_item_channels_item import RatePlanAvailabilityBatchWriteRequestItemsItemChannelsItem
 from .rate_plan_availability_batch_write_result import RatePlanAvailabilityBatchWriteResult
 from .rate_plan_availability_batch_write_result_applied import RatePlanAvailabilityBatchWriteResultApplied
 from .rate_plan_availability_batch_write_result_hotels_item import RatePlanAvailabilityBatchWriteResultHotelsItem
@@ -6730,6 +6731,7 @@ __all__ = (
     "RatePlan",
     "RatePlanAvailabilityBatchWriteRequest",
     "RatePlanAvailabilityBatchWriteRequestItemsItem",
+    "RatePlanAvailabilityBatchWriteRequestItemsItemChannelsItem",
     "RatePlanAvailabilityBatchWriteResult",
     "RatePlanAvailabilityBatchWriteResultApplied",
     "RatePlanAvailabilityBatchWriteResultHotelsItem",
