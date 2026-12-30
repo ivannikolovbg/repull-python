@@ -14,6 +14,13 @@ from .account_calendar_access_changed_event_event import AccountCalendarAccessCh
 from .account_calendar_access_changed_payload import AccountCalendarAccessChangedPayload
 from .account_calendar_access_changed_payload_properties_item import AccountCalendarAccessChangedPayloadPropertiesItem
 from .account_calendar_access_changed_payload_provider import AccountCalendarAccessChangedPayloadProvider
+from .account_card_vault_resumed_event import AccountCardVaultResumedEvent
+from .account_card_vault_resumed_event_event import AccountCardVaultResumedEventEvent
+from .account_card_vault_resumed_payload import AccountCardVaultResumedPayload
+from .account_card_vault_suspended_event import AccountCardVaultSuspendedEvent
+from .account_card_vault_suspended_event_event import AccountCardVaultSuspendedEventEvent
+from .account_card_vault_suspended_payload import AccountCardVaultSuspendedPayload
+from .account_card_vault_suspended_payload_reason import AccountCardVaultSuspendedPayloadReason
 from .account_created_event import AccountCreatedEvent
 from .account_created_event_event import AccountCreatedEventEvent
 from .account_created_payload import AccountCreatedPayload
@@ -772,6 +779,8 @@ from .delete_booking_listing_photos_response_200 import DeleteBookingListingPhot
 from .delete_booking_listing_photos_response_200_booking import DeleteBookingListingPhotosResponse200Booking
 from .delete_booking_listing_photos_response_200_data import DeleteBookingListingPhotosResponse200Data
 from .delete_booking_listing_photos_response_200_data_results_item import DeleteBookingListingPhotosResponse200DataResultsItem
+from .delete_card_response_200 import DeleteCardResponse200
+from .delete_card_response_200_status import DeleteCardResponse200Status
 from .delete_connection_response_200 import DeleteConnectionResponse200
 from .delete_expedia_listing_photos_body import DeleteExpediaListingPhotosBody
 from .delete_expedia_listing_photos_response_200 import DeleteExpediaListingPhotosResponse200
@@ -1116,6 +1125,11 @@ from .get_booking_listing_rooms_response_200_booking import GetBookingListingRoo
 from .get_booking_listing_rooms_response_200_data_item import GetBookingListingRoomsResponse200DataItem
 from .get_booking_listing_rooms_response_200_data_item_alternative_beds_item_item import GetBookingListingRoomsResponse200DataItemAlternativeBedsItemItem
 from .get_booking_listing_rooms_response_200_data_item_beds_item import GetBookingListingRoomsResponse200DataItemBedsItem
+from .get_card_response_200 import GetCardResponse200
+from .get_card_response_200_reveals_item import GetCardResponse200RevealsItem
+from .get_card_response_200_reveals_item_kind import GetCardResponse200RevealsItemKind
+from .get_card_response_200_reveals_item_scopes_item import GetCardResponse200RevealsItemScopesItem
+from .get_card_response_200_status import GetCardResponse200Status
 from .get_channel_health_channel import GetChannelHealthChannel
 from .get_channel_health_response_200 import GetChannelHealthResponse200
 from .get_channel_health_response_200_status import GetChannelHealthResponse200Status
@@ -1923,6 +1937,14 @@ from .get_vrbo_thread_response_200 import GetVrboThreadResponse200
 from .get_vrbo_thread_response_200_data import GetVrboThreadResponse200Data
 from .get_vrbo_thread_response_200_data_freshness import GetVrboThreadResponse200DataFreshness
 from .get_webhooks_health_response_200 import GetWebhooksHealthResponse200
+from .get_workspace_settings_response_200 import GetWorkspaceSettingsResponse200
+from .get_workspace_settings_response_200_card_vault import GetWorkspaceSettingsResponse200CardVault
+from .get_workspace_settings_response_200_card_vault_price_per_card import GetWorkspaceSettingsResponse200CardVaultPricePerCard
+from .get_workspace_settings_response_200_card_vault_status import GetWorkspaceSettingsResponse200CardVaultStatus
+from .get_workspace_settings_response_200_card_vault_suspended_reason_type_1 import GetWorkspaceSettingsResponse200CardVaultSuspendedReasonType1
+from .get_workspace_settings_response_200_card_vault_suspended_reason_type_2_type_1 import GetWorkspaceSettingsResponse200CardVaultSuspendedReasonType2Type1
+from .get_workspace_settings_response_200_card_vault_suspended_reason_type_3_type_1 import GetWorkspaceSettingsResponse200CardVaultSuspendedReasonType3Type1
+from .get_workspace_settings_response_200_card_vault_usage import GetWorkspaceSettingsResponse200CardVaultUsage
 from .group_hold import GroupHold
 from .group_hold_create_request import GroupHoldCreateRequest
 from .group_hold_create_request_status import GroupHoldCreateRequestStatus
@@ -2034,6 +2056,10 @@ from .list_booking_properties_status import ListBookingPropertiesStatus
 from .list_booking_reservations_response_200_type_1 import ListBookingReservationsResponse200Type1
 from .list_booking_reservations_type import ListBookingReservationsType
 from .list_booking_transactions_response_200 import ListBookingTransactionsResponse200
+from .list_cards_response_200 import ListCardsResponse200
+from .list_cards_response_200_data_item import ListCardsResponse200DataItem
+from .list_cards_response_200_data_item_status import ListCardsResponse200DataItemStatus
+from .list_cards_status import ListCardsStatus
 from .list_connection_imports_response_200 import ListConnectionImportsResponse200
 from .list_connection_units_response_200 import ListConnectionUnitsResponse200
 from .list_connection_units_response_200_listing_options_item import ListConnectionUnitsResponse200ListingOptionsItem
@@ -2787,11 +2813,17 @@ from .reservation_cancelled_payload_cancelled_in import ReservationCancelledPayl
 from .reservation_capabilities import ReservationCapabilities
 from .reservation_capabilities_managed_by import ReservationCapabilitiesManagedBy
 from .reservation_capabilities_verified_against import ReservationCapabilitiesVerifiedAgainst
+from .reservation_card_deleted_event import ReservationCardDeletedEvent
+from .reservation_card_deleted_event_event import ReservationCardDeletedEventEvent
+from .reservation_card_deleted_payload import ReservationCardDeletedPayload
 from .reservation_card_status_changed_event import ReservationCardStatusChangedEvent
 from .reservation_card_status_changed_event_event import ReservationCardStatusChangedEventEvent
 from .reservation_card_status_changed_payload import ReservationCardStatusChangedPayload
 from .reservation_card_status_changed_payload_card_status import ReservationCardStatusChangedPayloadCardStatus
 from .reservation_card_status_changed_payload_previous_attributes import ReservationCardStatusChangedPayloadPreviousAttributes
+from .reservation_card_tokenized_event import ReservationCardTokenizedEvent
+from .reservation_card_tokenized_event_event import ReservationCardTokenizedEventEvent
+from .reservation_card_tokenized_payload import ReservationCardTokenizedPayload
 from .reservation_channel_data_error import ReservationChannelDataError
 from .reservation_channel_details import ReservationChannelDetails
 from .reservation_channel_details_airbnb import ReservationChannelDetailsAirbnb
@@ -2817,6 +2849,8 @@ from .reservation_guest_financials import ReservationGuestFinancials
 from .reservation_guest_input import ReservationGuestInput
 from .reservation_host_financials import ReservationHostFinancials
 from .reservation_list_response import ReservationListResponse
+from .reservation_meal_plan import ReservationMealPlan
+from .reservation_meal_plan_code import ReservationMealPlanCode
 from .reservation_message_reaction_event import ReservationMessageReactionEvent
 from .reservation_message_reaction_event_event import ReservationMessageReactionEventEvent
 from .reservation_message_reaction_payload import ReservationMessageReactionPayload
@@ -2905,6 +2939,9 @@ from .resume_connect_response_400 import ResumeConnectResponse400
 from .resume_connect_response_400_error import ResumeConnectResponse400Error
 from .resume_connect_response_500 import ResumeConnectResponse500
 from .resume_connect_response_500_error import ResumeConnectResponse500Error
+from .reveal_card_body import RevealCardBody
+from .reveal_card_body_show_item import RevealCardBodyShowItem
+from .reveal_card_response_201 import RevealCardResponse201
 from .review import Review
 from .review_category import ReviewCategory
 from .review_created_event import ReviewCreatedEvent
@@ -4112,6 +4149,16 @@ from .update_vrbo_listing_taxes_response_200_data_rules_item import UpdateVrboLi
 from .update_webhook_body import UpdateWebhookBody
 from .update_webhook_body_status import UpdateWebhookBodyStatus
 from .update_webhook_body_workspace_scope import UpdateWebhookBodyWorkspaceScope
+from .update_workspace_settings_body import UpdateWorkspaceSettingsBody
+from .update_workspace_settings_body_card_vault import UpdateWorkspaceSettingsBodyCardVault
+from .update_workspace_settings_response_200 import UpdateWorkspaceSettingsResponse200
+from .update_workspace_settings_response_200_card_vault import UpdateWorkspaceSettingsResponse200CardVault
+from .update_workspace_settings_response_200_card_vault_price_per_card import UpdateWorkspaceSettingsResponse200CardVaultPricePerCard
+from .update_workspace_settings_response_200_card_vault_status import UpdateWorkspaceSettingsResponse200CardVaultStatus
+from .update_workspace_settings_response_200_card_vault_suspended_reason_type_1 import UpdateWorkspaceSettingsResponse200CardVaultSuspendedReasonType1
+from .update_workspace_settings_response_200_card_vault_suspended_reason_type_2_type_1 import UpdateWorkspaceSettingsResponse200CardVaultSuspendedReasonType2Type1
+from .update_workspace_settings_response_200_card_vault_suspended_reason_type_3_type_1 import UpdateWorkspaceSettingsResponse200CardVaultSuspendedReasonType3Type1
+from .update_workspace_settings_response_200_card_vault_usage import UpdateWorkspaceSettingsResponse200CardVaultUsage
 from .upload_airbnb_listing_contract_body import UploadAirbnbListingContractBody
 from .upload_airbnb_listing_contract_body_reasons_item import UploadAirbnbListingContractBodyReasonsItem
 from .upload_airbnb_listing_contract_body_reasons_item_type import UploadAirbnbListingContractBodyReasonsItemType
@@ -4129,6 +4176,8 @@ from .usage_quota_warning_event_event import UsageQuotaWarningEventEvent
 from .usage_quota_warning_payload import UsageQuotaWarningPayload
 from .usage_quota_warning_payload_scope import UsageQuotaWarningPayloadScope
 from .usage_quota_warning_payload_top_operation_type_0 import UsageQuotaWarningPayloadTopOperationType0
+from .vault_card import VaultCard
+from .vault_card_status import VaultCardStatus
 from .verify_tiket_claim_body import VerifyTiketClaimBody
 from .vrbo_calendar_access import VrboCalendarAccess
 from .vrbo_calendar_access_managed_by import VrboCalendarAccessManagedBy
@@ -4219,6 +4268,13 @@ __all__ = (
     "AccountCalendarAccessChangedPayload",
     "AccountCalendarAccessChangedPayloadPropertiesItem",
     "AccountCalendarAccessChangedPayloadProvider",
+    "AccountCardVaultResumedEvent",
+    "AccountCardVaultResumedEventEvent",
+    "AccountCardVaultResumedPayload",
+    "AccountCardVaultSuspendedEvent",
+    "AccountCardVaultSuspendedEventEvent",
+    "AccountCardVaultSuspendedPayload",
+    "AccountCardVaultSuspendedPayloadReason",
     "AccountCreatedEvent",
     "AccountCreatedEventEvent",
     "AccountCreatedPayload",
@@ -4977,6 +5033,8 @@ __all__ = (
     "DeleteBookingListingPhotosResponse200Booking",
     "DeleteBookingListingPhotosResponse200Data",
     "DeleteBookingListingPhotosResponse200DataResultsItem",
+    "DeleteCardResponse200",
+    "DeleteCardResponse200Status",
     "DeleteConnectionResponse200",
     "DeleteExpediaListingPhotosBody",
     "DeleteExpediaListingPhotosResponse200",
@@ -5321,6 +5379,11 @@ __all__ = (
     "GetBookingListingRoomsResponse200DataItem",
     "GetBookingListingRoomsResponse200DataItemAlternativeBedsItemItem",
     "GetBookingListingRoomsResponse200DataItemBedsItem",
+    "GetCardResponse200",
+    "GetCardResponse200RevealsItem",
+    "GetCardResponse200RevealsItemKind",
+    "GetCardResponse200RevealsItemScopesItem",
+    "GetCardResponse200Status",
     "GetChannelHealthChannel",
     "GetChannelHealthResponse200",
     "GetChannelHealthResponse200Status",
@@ -6128,6 +6191,14 @@ __all__ = (
     "GetVrboThreadResponse200Data",
     "GetVrboThreadResponse200DataFreshness",
     "GetWebhooksHealthResponse200",
+    "GetWorkspaceSettingsResponse200",
+    "GetWorkspaceSettingsResponse200CardVault",
+    "GetWorkspaceSettingsResponse200CardVaultPricePerCard",
+    "GetWorkspaceSettingsResponse200CardVaultStatus",
+    "GetWorkspaceSettingsResponse200CardVaultSuspendedReasonType1",
+    "GetWorkspaceSettingsResponse200CardVaultSuspendedReasonType2Type1",
+    "GetWorkspaceSettingsResponse200CardVaultSuspendedReasonType3Type1",
+    "GetWorkspaceSettingsResponse200CardVaultUsage",
     "GroupHold",
     "GroupHoldCreateRequest",
     "GroupHoldCreateRequestStatus",
@@ -6239,6 +6310,10 @@ __all__ = (
     "ListBookingReservationsResponse200Type1",
     "ListBookingReservationsType",
     "ListBookingTransactionsResponse200",
+    "ListCardsResponse200",
+    "ListCardsResponse200DataItem",
+    "ListCardsResponse200DataItemStatus",
+    "ListCardsStatus",
     "ListConnectionImportsResponse200",
     "ListConnectionUnitsResponse200",
     "ListConnectionUnitsResponse200ListingOptionsItem",
@@ -6992,11 +7067,17 @@ __all__ = (
     "ReservationCapabilities",
     "ReservationCapabilitiesManagedBy",
     "ReservationCapabilitiesVerifiedAgainst",
+    "ReservationCardDeletedEvent",
+    "ReservationCardDeletedEventEvent",
+    "ReservationCardDeletedPayload",
     "ReservationCardStatusChangedEvent",
     "ReservationCardStatusChangedEventEvent",
     "ReservationCardStatusChangedPayload",
     "ReservationCardStatusChangedPayloadCardStatus",
     "ReservationCardStatusChangedPayloadPreviousAttributes",
+    "ReservationCardTokenizedEvent",
+    "ReservationCardTokenizedEventEvent",
+    "ReservationCardTokenizedPayload",
     "ReservationChannelDataError",
     "ReservationChannelDetails",
     "ReservationChannelDetailsAirbnb",
@@ -7022,6 +7103,8 @@ __all__ = (
     "ReservationGuestInput",
     "ReservationHostFinancials",
     "ReservationListResponse",
+    "ReservationMealPlan",
+    "ReservationMealPlanCode",
     "ReservationMessageReactionEvent",
     "ReservationMessageReactionEventEvent",
     "ReservationMessageReactionPayload",
@@ -7110,6 +7193,9 @@ __all__ = (
     "ResumeConnectResponse400Error",
     "ResumeConnectResponse500",
     "ResumeConnectResponse500Error",
+    "RevealCardBody",
+    "RevealCardBodyShowItem",
+    "RevealCardResponse201",
     "Review",
     "ReviewCategory",
     "ReviewCreatedEvent",
@@ -8317,6 +8403,16 @@ __all__ = (
     "UpdateWebhookBody",
     "UpdateWebhookBodyStatus",
     "UpdateWebhookBodyWorkspaceScope",
+    "UpdateWorkspaceSettingsBody",
+    "UpdateWorkspaceSettingsBodyCardVault",
+    "UpdateWorkspaceSettingsResponse200",
+    "UpdateWorkspaceSettingsResponse200CardVault",
+    "UpdateWorkspaceSettingsResponse200CardVaultPricePerCard",
+    "UpdateWorkspaceSettingsResponse200CardVaultStatus",
+    "UpdateWorkspaceSettingsResponse200CardVaultSuspendedReasonType1",
+    "UpdateWorkspaceSettingsResponse200CardVaultSuspendedReasonType2Type1",
+    "UpdateWorkspaceSettingsResponse200CardVaultSuspendedReasonType3Type1",
+    "UpdateWorkspaceSettingsResponse200CardVaultUsage",
     "UploadAirbnbListingContractBody",
     "UploadAirbnbListingContractBodyReasonsItem",
     "UploadAirbnbListingContractBodyReasonsItemType",
@@ -8334,6 +8430,8 @@ __all__ = (
     "UsageQuotaWarningPayload",
     "UsageQuotaWarningPayloadScope",
     "UsageQuotaWarningPayloadTopOperationType0",
+    "VaultCard",
+    "VaultCardStatus",
     "VerifyTiketClaimBody",
     "VrboCalendarAccess",
     "VrboCalendarAccessManagedBy",
