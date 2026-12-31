@@ -26,7 +26,8 @@ T = TypeVar("T", bound="RatePlanAvailabilityBatchWriteRequest")
 class RatePlanAvailabilityBatchWriteRequest:
     """ 
         Attributes:
-            items (list[RatePlanAvailabilityBatchWriteRequestItemsItem]): Booking.com rate plans only. An Expedia rate plan
+            items (list[RatePlanAvailabilityBatchWriteRequestItemsItem]): Booking.com rate plans only: `ratePlanId` is
+                `booking:<id>` (or the bare Booking.com id) and `channels`, if sent, is `["booking"]`. An Expedia rate plan
                 (`expedia:<id>`) is written one listing at a time with `PUT /v1/availability/{propertyId}`.
             verify (bool | Unset): Read every write back off Booking.com. Default: True.
      """

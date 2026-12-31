@@ -37,8 +37,8 @@ class RatePlanAvailabilityWriteRequest:
             rate_plan_id (str): `booking:<id>` (or the bare Booking.com id) or `expedia:<id>`: a `ratePlanId` from `rates[]`
                 on `GET /v1/availability/{propertyId}?source=channel`, or an `id` from `GET /v1/listings/{id}/rate-plans`.
                 Example: booking:69881241.
-            channels (list[RatePlanAvailabilityBatchWriteRequestItemsItemChannelsItem] | Unset): Optional. A rate-plan write
-                reaches the plan's channel only.
+            channels (list[RatePlanAvailabilityWriteRequestChannelsItem] | Unset): Optional. A rate-plan write reaches the
+                plan's channel only.
             price (float | Unset): Nightly price. The guest count is the rate plan's own (read from Booking.com). Expedia:
                 only on a property with `pricingModel: per_day`.
             occupancy_prices (list[OccupancyPrice] | Unset): Instead of `price`. Booking.com: the price for the rate plan's
@@ -68,7 +68,7 @@ class RatePlanAvailabilityWriteRequest:
 
     dates: list[datetime.date]
     rate_plan_id: str
-    channels: list[RatePlanAvailabilityBatchWriteRequestItemsItemChannelsItem] | Unset = UNSET
+    channels: list[RatePlanAvailabilityWriteRequestChannelsItem] | Unset = UNSET
     price: float | Unset = UNSET
     occupancy_prices: list[OccupancyPrice] | Unset = UNSET
     currency: str | Unset = UNSET
@@ -208,11 +208,11 @@ class RatePlanAvailabilityWriteRequest:
         rate_plan_id = d.pop("ratePlanId")
 
         _channels = d.pop("channels", UNSET)
-        channels: list[RatePlanAvailabilityBatchWriteRequestItemsItemChannelsItem] | Unset = UNSET
+        channels: list[RatePlanAvailabilityWriteRequestChannelsItem] | Unset = UNSET
         if _channels is not UNSET:
             channels = []
             for channels_item_data in _channels:
-                channels_item = RatePlanAvailabilityBatchWriteRequestItemsItemChannelsItem(channels_item_data)
+                channels_item = RatePlanAvailabilityWriteRequestChannelsItem(channels_item_data)
 
 
 
