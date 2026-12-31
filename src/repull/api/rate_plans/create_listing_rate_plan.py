@@ -44,6 +44,13 @@ def _get_kwargs(
 
 
 def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | Error | RatePlanResponse | None:
+    if response.status_code == 200:
+        response_200 = RatePlanResponse.from_dict(response.json())
+
+
+
+        return response_200
+
     if response.status_code == 201:
         response_201 = RatePlanResponse.from_dict(response.json())
 
@@ -119,7 +126,7 @@ def sync_detailed(
     body: RatePlanCreateRequest,
 
 ) -> Response[Any | Error | RatePlanResponse]:
-    """ Create a rate plan
+    r""" Create a rate plan
 
      Creates a rate plan on the listing's Booking.com property or Expedia room type. Read `GET
     /v1/listings/{id}/rate-plans/catalog` first.
@@ -131,7 +138,25 @@ def sync_detailed(
     and is sold there right away. The calendar keeps pricing the plan it already priced: a new plan
     never takes over the listing calendar.
 
-    **Expedia:** the fields of `POST /v1/channels/expedia/listings/{id}/rates` (`name`, `baseRate`, …).
+    **Expedia:** a standalone plan takes the fields of `POST /v1/channels/expedia/listings/{id}/rates`
+    (`name`, `baseRate`, …). A derived plan takes the Booking.com shape — `type: derived`, `derived: {
+    parentRatePlanId, adjustPercent, kind }` — and Partner Central makes it as a linked child of the
+    parent (a standalone plan of the listing's room type): `kind: non_refundable` (sold to every
+    traveler, non-refundable; `cancellationPolicy: \"non_refundable\"` alone means this kind) or `kind:
+    package` (sold only in Expedia packages, under the parent's policy). It is priced at a percent off
+    the parent (`adjustPercent` below 0, within Partner Central's limits for the property; there is no
+    fixed-amount derived plan) and always follows the parent's rate, restrictions and closed dates.
+    Partner Central names it after its parent (`name` is not applied; rename it with PATCH). **One
+    discount per kind and room type:** a discount different from the one the room type's other plans of
+    that kind use changes them too — send `confirm: true` (they are listed in `alsoChanged`), otherwise
+    `422 confirmation_required`. Anything Partner Central can't do (a price above the parent, a fixed
+    amount, unlinked restrictions, another cancellation policy, meal plans, other listings) is `422
+    invalid_params` naming the field; an ineligible parent is `422 parent_not_found`; a `non_refundable`
+    plan on a room type with no refundable standalone plan is `422 no_refundable_parent`. Where Partner
+    Central doesn't offer linked plans on the property right now (it answers with its own error), a
+    derived create is `422 derived_not_available` and the catalog says `capabilities.derived: false`
+    with `derived.reason`; set the plan up in Partner Central or try again later. When Partner Central
+    can't say which plans are derived, `GET …/rate-plans` says so in `linkErrors` and `warnings`.
 
     Refusals: `409 rate_plan_name_taken`, `422 rate_plan_limit` (200 active plans), `422
     cancellation_policy_limit`, `422 parent_not_found`, `422 parent_is_derived`, `422
@@ -171,7 +196,7 @@ def sync(
     body: RatePlanCreateRequest,
 
 ) -> Any | Error | RatePlanResponse | None:
-    """ Create a rate plan
+    r""" Create a rate plan
 
      Creates a rate plan on the listing's Booking.com property or Expedia room type. Read `GET
     /v1/listings/{id}/rate-plans/catalog` first.
@@ -183,7 +208,25 @@ def sync(
     and is sold there right away. The calendar keeps pricing the plan it already priced: a new plan
     never takes over the listing calendar.
 
-    **Expedia:** the fields of `POST /v1/channels/expedia/listings/{id}/rates` (`name`, `baseRate`, …).
+    **Expedia:** a standalone plan takes the fields of `POST /v1/channels/expedia/listings/{id}/rates`
+    (`name`, `baseRate`, …). A derived plan takes the Booking.com shape — `type: derived`, `derived: {
+    parentRatePlanId, adjustPercent, kind }` — and Partner Central makes it as a linked child of the
+    parent (a standalone plan of the listing's room type): `kind: non_refundable` (sold to every
+    traveler, non-refundable; `cancellationPolicy: \"non_refundable\"` alone means this kind) or `kind:
+    package` (sold only in Expedia packages, under the parent's policy). It is priced at a percent off
+    the parent (`adjustPercent` below 0, within Partner Central's limits for the property; there is no
+    fixed-amount derived plan) and always follows the parent's rate, restrictions and closed dates.
+    Partner Central names it after its parent (`name` is not applied; rename it with PATCH). **One
+    discount per kind and room type:** a discount different from the one the room type's other plans of
+    that kind use changes them too — send `confirm: true` (they are listed in `alsoChanged`), otherwise
+    `422 confirmation_required`. Anything Partner Central can't do (a price above the parent, a fixed
+    amount, unlinked restrictions, another cancellation policy, meal plans, other listings) is `422
+    invalid_params` naming the field; an ineligible parent is `422 parent_not_found`; a `non_refundable`
+    plan on a room type with no refundable standalone plan is `422 no_refundable_parent`. Where Partner
+    Central doesn't offer linked plans on the property right now (it answers with its own error), a
+    derived create is `422 derived_not_available` and the catalog says `capabilities.derived: false`
+    with `derived.reason`; set the plan up in Partner Central or try again later. When Partner Central
+    can't say which plans are derived, `GET …/rate-plans` says so in `linkErrors` and `warnings`.
 
     Refusals: `409 rate_plan_name_taken`, `422 rate_plan_limit` (200 active plans), `422
     cancellation_policy_limit`, `422 parent_not_found`, `422 parent_is_derived`, `422
@@ -218,7 +261,7 @@ async def asyncio_detailed(
     body: RatePlanCreateRequest,
 
 ) -> Response[Any | Error | RatePlanResponse]:
-    """ Create a rate plan
+    r""" Create a rate plan
 
      Creates a rate plan on the listing's Booking.com property or Expedia room type. Read `GET
     /v1/listings/{id}/rate-plans/catalog` first.
@@ -230,7 +273,25 @@ async def asyncio_detailed(
     and is sold there right away. The calendar keeps pricing the plan it already priced: a new plan
     never takes over the listing calendar.
 
-    **Expedia:** the fields of `POST /v1/channels/expedia/listings/{id}/rates` (`name`, `baseRate`, …).
+    **Expedia:** a standalone plan takes the fields of `POST /v1/channels/expedia/listings/{id}/rates`
+    (`name`, `baseRate`, …). A derived plan takes the Booking.com shape — `type: derived`, `derived: {
+    parentRatePlanId, adjustPercent, kind }` — and Partner Central makes it as a linked child of the
+    parent (a standalone plan of the listing's room type): `kind: non_refundable` (sold to every
+    traveler, non-refundable; `cancellationPolicy: \"non_refundable\"` alone means this kind) or `kind:
+    package` (sold only in Expedia packages, under the parent's policy). It is priced at a percent off
+    the parent (`adjustPercent` below 0, within Partner Central's limits for the property; there is no
+    fixed-amount derived plan) and always follows the parent's rate, restrictions and closed dates.
+    Partner Central names it after its parent (`name` is not applied; rename it with PATCH). **One
+    discount per kind and room type:** a discount different from the one the room type's other plans of
+    that kind use changes them too — send `confirm: true` (they are listed in `alsoChanged`), otherwise
+    `422 confirmation_required`. Anything Partner Central can't do (a price above the parent, a fixed
+    amount, unlinked restrictions, another cancellation policy, meal plans, other listings) is `422
+    invalid_params` naming the field; an ineligible parent is `422 parent_not_found`; a `non_refundable`
+    plan on a room type with no refundable standalone plan is `422 no_refundable_parent`. Where Partner
+    Central doesn't offer linked plans on the property right now (it answers with its own error), a
+    derived create is `422 derived_not_available` and the catalog says `capabilities.derived: false`
+    with `derived.reason`; set the plan up in Partner Central or try again later. When Partner Central
+    can't say which plans are derived, `GET …/rate-plans` says so in `linkErrors` and `warnings`.
 
     Refusals: `409 rate_plan_name_taken`, `422 rate_plan_limit` (200 active plans), `422
     cancellation_policy_limit`, `422 parent_not_found`, `422 parent_is_derived`, `422
@@ -270,7 +331,7 @@ async def asyncio(
     body: RatePlanCreateRequest,
 
 ) -> Any | Error | RatePlanResponse | None:
-    """ Create a rate plan
+    r""" Create a rate plan
 
      Creates a rate plan on the listing's Booking.com property or Expedia room type. Read `GET
     /v1/listings/{id}/rate-plans/catalog` first.
@@ -282,7 +343,25 @@ async def asyncio(
     and is sold there right away. The calendar keeps pricing the plan it already priced: a new plan
     never takes over the listing calendar.
 
-    **Expedia:** the fields of `POST /v1/channels/expedia/listings/{id}/rates` (`name`, `baseRate`, …).
+    **Expedia:** a standalone plan takes the fields of `POST /v1/channels/expedia/listings/{id}/rates`
+    (`name`, `baseRate`, …). A derived plan takes the Booking.com shape — `type: derived`, `derived: {
+    parentRatePlanId, adjustPercent, kind }` — and Partner Central makes it as a linked child of the
+    parent (a standalone plan of the listing's room type): `kind: non_refundable` (sold to every
+    traveler, non-refundable; `cancellationPolicy: \"non_refundable\"` alone means this kind) or `kind:
+    package` (sold only in Expedia packages, under the parent's policy). It is priced at a percent off
+    the parent (`adjustPercent` below 0, within Partner Central's limits for the property; there is no
+    fixed-amount derived plan) and always follows the parent's rate, restrictions and closed dates.
+    Partner Central names it after its parent (`name` is not applied; rename it with PATCH). **One
+    discount per kind and room type:** a discount different from the one the room type's other plans of
+    that kind use changes them too — send `confirm: true` (they are listed in `alsoChanged`), otherwise
+    `422 confirmation_required`. Anything Partner Central can't do (a price above the parent, a fixed
+    amount, unlinked restrictions, another cancellation policy, meal plans, other listings) is `422
+    invalid_params` naming the field; an ineligible parent is `422 parent_not_found`; a `non_refundable`
+    plan on a room type with no refundable standalone plan is `422 no_refundable_parent`. Where Partner
+    Central doesn't offer linked plans on the property right now (it answers with its own error), a
+    derived create is `422 derived_not_available` and the catalog says `capabilities.derived: false`
+    with `derived.reason`; set the plan up in Partner Central or try again later. When Partner Central
+    can't say which plans are derived, `GET …/rate-plans` says so in `linkErrors` and `warnings`.
 
     Refusals: `409 rate_plan_name_taken`, `422 rate_plan_limit` (200 active plans), `422
     cancellation_policy_limit`, `422 parent_not_found`, `422 parent_is_derived`, `422

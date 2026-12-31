@@ -31,7 +31,8 @@ class RatePlanUpdateRequest:
     """ 
         Attributes:
             name (str | Unset):
-            derived (RatePlanUpdateRequestDerived | Unset):
+            derived (RatePlanUpdateRequestDerived | Unset): Expedia: `{ adjustPercent }` on a derived plan, sent on its own
+                (with `confirm` at most). Its parent and kind can't change.
             meal_plan (RatePlanUpdateRequestMealPlan | Unset):
             cancellation_policy (RatePlanUpdateRequestCancellationPolicy | Unset):
             listing_ids (list[int] | Unset): The full set of listings to sell the plan on.
@@ -45,7 +46,8 @@ class RatePlanUpdateRequest:
                 room's max adults). Default: the room's max adults. Example: 2.
             confirm (bool | Unset): Required as `true` with a `pricingType` that changes a room-rate: you accept that
                 Booking.com removes its prices. Without it the request is refused with `422 confirmation_required` and nothing
-                is sent.
+                is sent. Expedia: required as `true` with a derived plan's new `adjustPercent` while other plans of the same
+                kind on the room type use the old one (Partner Central moves them all).
             occupancy_rules (RatePlanUpdateRequestOccupancyRules | Unset): Booking.com only, sent on its own (with `verify`
                 and `propertyId` at most): the rate plan's occupancy rules — prices for fewer guests derived from the full-
                 occupancy price. The list REPLACES the rules the rate plan has; `[]` removes them. Read back unless `verify:

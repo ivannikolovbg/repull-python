@@ -2624,6 +2624,9 @@ from .rate_plan_catalog_response_data_channels_item import RatePlanCatalogRespon
 from .rate_plan_catalog_response_data_channels_item_cancellation_policies_item import RatePlanCatalogResponseDataChannelsItemCancellationPoliciesItem
 from .rate_plan_catalog_response_data_channels_item_capabilities import RatePlanCatalogResponseDataChannelsItemCapabilities
 from .rate_plan_catalog_response_data_channels_item_channel import RatePlanCatalogResponseDataChannelsItemChannel
+from .rate_plan_catalog_response_data_channels_item_derived import RatePlanCatalogResponseDataChannelsItemDerived
+from .rate_plan_catalog_response_data_channels_item_derived_adjust_percent import RatePlanCatalogResponseDataChannelsItemDerivedAdjustPercent
+from .rate_plan_catalog_response_data_channels_item_derived_kinds_item import RatePlanCatalogResponseDataChannelsItemDerivedKindsItem
 from .rate_plan_catalog_response_data_channels_item_limits import RatePlanCatalogResponseDataChannelsItemLimits
 from .rate_plan_catalog_response_data_channels_item_meal_plans_item import RatePlanCatalogResponseDataChannelsItemMealPlansItem
 from .rate_plan_channel import RatePlanChannel
@@ -2631,11 +2634,21 @@ from .rate_plan_create_request import RatePlanCreateRequest
 from .rate_plan_create_request_cancellation_policy import RatePlanCreateRequestCancellationPolicy
 from .rate_plan_create_request_channel import RatePlanCreateRequestChannel
 from .rate_plan_create_request_derived import RatePlanCreateRequestDerived
+from .rate_plan_create_request_derived_kind import RatePlanCreateRequestDerivedKind
 from .rate_plan_create_request_meal_plan import RatePlanCreateRequestMealPlan
 from .rate_plan_create_request_type import RatePlanCreateRequestType
 from .rate_plan_derived_type_0 import RatePlanDerivedType0
+from .rate_plan_derived_type_0_kind_type_1 import RatePlanDerivedType0KindType1
+from .rate_plan_derived_type_0_kind_type_2_type_1 import RatePlanDerivedType0KindType2Type1
+from .rate_plan_derived_type_0_kind_type_3_type_1 import RatePlanDerivedType0KindType3Type1
 from .rate_plan_expedia import RatePlanExpedia
 from .rate_plan_list_response import RatePlanListResponse
+from .rate_plan_list_response_capabilities import RatePlanListResponseCapabilities
+from .rate_plan_list_response_capabilities_expedia import RatePlanListResponseCapabilitiesExpedia
+from .rate_plan_list_response_link_errors_item import RatePlanListResponseLinkErrorsItem
+from .rate_plan_list_response_link_errors_item_channel import RatePlanListResponseLinkErrorsItemChannel
+from .rate_plan_list_response_link_errors_item_code import RatePlanListResponseLinkErrorsItemCode
+from .rate_plan_list_response_link_errors_item_kind import RatePlanListResponseLinkErrorsItemKind
 from .rate_plan_managed_by import RatePlanManagedBy
 from .rate_plan_meal_plan_type_1 import RatePlanMealPlanType1
 from .rate_plan_meal_plan_type_2_type_1 import RatePlanMealPlanType2Type1
@@ -2659,6 +2672,7 @@ from .rate_plan_type import RatePlanType
 from .rate_plan_update_request import RatePlanUpdateRequest
 from .rate_plan_update_request_cancellation_policy import RatePlanUpdateRequestCancellationPolicy
 from .rate_plan_update_request_derived import RatePlanUpdateRequestDerived
+from .rate_plan_update_request_derived_kind import RatePlanUpdateRequestDerivedKind
 from .rate_plan_update_request_meal_plan import RatePlanUpdateRequestMealPlan
 from .rate_plan_update_request_occupancy_rules import RatePlanUpdateRequestOccupancyRules
 from .rate_plan_update_request_occupancy_rules_occupancies_item import RatePlanUpdateRequestOccupancyRulesOccupanciesItem
@@ -6870,6 +6884,9 @@ __all__ = (
     "RatePlanCatalogResponseDataChannelsItemCancellationPoliciesItem",
     "RatePlanCatalogResponseDataChannelsItemCapabilities",
     "RatePlanCatalogResponseDataChannelsItemChannel",
+    "RatePlanCatalogResponseDataChannelsItemDerived",
+    "RatePlanCatalogResponseDataChannelsItemDerivedAdjustPercent",
+    "RatePlanCatalogResponseDataChannelsItemDerivedKindsItem",
     "RatePlanCatalogResponseDataChannelsItemLimits",
     "RatePlanCatalogResponseDataChannelsItemMealPlansItem",
     "RatePlanChannel",
@@ -6877,11 +6894,21 @@ __all__ = (
     "RatePlanCreateRequestCancellationPolicy",
     "RatePlanCreateRequestChannel",
     "RatePlanCreateRequestDerived",
+    "RatePlanCreateRequestDerivedKind",
     "RatePlanCreateRequestMealPlan",
     "RatePlanCreateRequestType",
     "RatePlanDerivedType0",
+    "RatePlanDerivedType0KindType1",
+    "RatePlanDerivedType0KindType2Type1",
+    "RatePlanDerivedType0KindType3Type1",
     "RatePlanExpedia",
     "RatePlanListResponse",
+    "RatePlanListResponseCapabilities",
+    "RatePlanListResponseCapabilitiesExpedia",
+    "RatePlanListResponseLinkErrorsItem",
+    "RatePlanListResponseLinkErrorsItemChannel",
+    "RatePlanListResponseLinkErrorsItemCode",
+    "RatePlanListResponseLinkErrorsItemKind",
     "RatePlanManagedBy",
     "RatePlanMealPlanType1",
     "RatePlanMealPlanType2Type1",
@@ -6905,6 +6932,7 @@ __all__ = (
     "RatePlanUpdateRequest",
     "RatePlanUpdateRequestCancellationPolicy",
     "RatePlanUpdateRequestDerived",
+    "RatePlanUpdateRequestDerivedKind",
     "RatePlanUpdateRequestMealPlan",
     "RatePlanUpdateRequestOccupancyRules",
     "RatePlanUpdateRequestOccupancyRulesOccupanciesItem",
