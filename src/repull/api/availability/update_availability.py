@@ -244,6 +244,20 @@ def sync_detailed(
     /v1/availability/batch` with `items[]`. Occupancy rules (derived pricing) are on `PATCH
     /v1/listings/{id}/rate-plans/{ratePlanId}` (`occupancyRules`).
 
+    **One Expedia rate plan.** With `ratePlanId: \"expedia:<id>\"` (a plan of the listing's Expedia room
+    type, from `GET /v1/listings/{id}/rate-plans`) the write goes to that plan in Partner Central only
+    and is read back: `occupancyPrices` — a rate per guest count, from 1 to the room type's maximum — on
+    a property that prices by occupancy (`pricingModel: occupancy_based` on the plan), or `price` on one
+    that prices per day (`per_day`); plus `minNights` / `maxNights` (1–28), `closedToArrival`,
+    `closedToDeparture` and `closed` / `available`. `occupancyPrices` on a per-day property, or `price`
+    on an occupancy-based one, is `422 pricing_model_not_supported`, naming the property's
+    `pricingModel` and how to switch. `availableUnits` (the room type's units come from the listing
+    calendar), arrival-based stays, advance windows and `currency` are not Expedia rate-plan values
+    (`422`). The answer has `applied` (`verified`, `mismatch` with the nights in `mismatches`,
+    `partial`, `rejected`) and each range sent. Repull's calendar is not changed, so while the
+    property's rates & availability sync is on the next push of those nights sends the calendar's values
+    (`warning`).
+
     Args:
         property_id (int):
         body (AvailabilityOperationsWrite | AvailabilityWriteRequest |
@@ -359,6 +373,20 @@ def sync(
     /v1/availability/batch` with `items[]`. Occupancy rules (derived pricing) are on `PATCH
     /v1/listings/{id}/rate-plans/{ratePlanId}` (`occupancyRules`).
 
+    **One Expedia rate plan.** With `ratePlanId: \"expedia:<id>\"` (a plan of the listing's Expedia room
+    type, from `GET /v1/listings/{id}/rate-plans`) the write goes to that plan in Partner Central only
+    and is read back: `occupancyPrices` — a rate per guest count, from 1 to the room type's maximum — on
+    a property that prices by occupancy (`pricingModel: occupancy_based` on the plan), or `price` on one
+    that prices per day (`per_day`); plus `minNights` / `maxNights` (1–28), `closedToArrival`,
+    `closedToDeparture` and `closed` / `available`. `occupancyPrices` on a per-day property, or `price`
+    on an occupancy-based one, is `422 pricing_model_not_supported`, naming the property's
+    `pricingModel` and how to switch. `availableUnits` (the room type's units come from the listing
+    calendar), arrival-based stays, advance windows and `currency` are not Expedia rate-plan values
+    (`422`). The answer has `applied` (`verified`, `mismatch` with the nights in `mismatches`,
+    `partial`, `rejected`) and each range sent. Repull's calendar is not changed, so while the
+    property's rates & availability sync is on the next push of those nights sends the calendar's values
+    (`warning`).
+
     Args:
         property_id (int):
         body (AvailabilityOperationsWrite | AvailabilityWriteRequest |
@@ -468,6 +496,20 @@ async def asyncio_detailed(
     /v1/channels/booking/listings/map`. Many listings and rate plans in one call: `PATCH
     /v1/availability/batch` with `items[]`. Occupancy rules (derived pricing) are on `PATCH
     /v1/listings/{id}/rate-plans/{ratePlanId}` (`occupancyRules`).
+
+    **One Expedia rate plan.** With `ratePlanId: \"expedia:<id>\"` (a plan of the listing's Expedia room
+    type, from `GET /v1/listings/{id}/rate-plans`) the write goes to that plan in Partner Central only
+    and is read back: `occupancyPrices` — a rate per guest count, from 1 to the room type's maximum — on
+    a property that prices by occupancy (`pricingModel: occupancy_based` on the plan), or `price` on one
+    that prices per day (`per_day`); plus `minNights` / `maxNights` (1–28), `closedToArrival`,
+    `closedToDeparture` and `closed` / `available`. `occupancyPrices` on a per-day property, or `price`
+    on an occupancy-based one, is `422 pricing_model_not_supported`, naming the property's
+    `pricingModel` and how to switch. `availableUnits` (the room type's units come from the listing
+    calendar), arrival-based stays, advance windows and `currency` are not Expedia rate-plan values
+    (`422`). The answer has `applied` (`verified`, `mismatch` with the nights in `mismatches`,
+    `partial`, `rejected`) and each range sent. Repull's calendar is not changed, so while the
+    property's rates & availability sync is on the next push of those nights sends the calendar's values
+    (`warning`).
 
     Args:
         property_id (int):
@@ -583,6 +625,20 @@ async def asyncio(
     /v1/channels/booking/listings/map`. Many listings and rate plans in one call: `PATCH
     /v1/availability/batch` with `items[]`. Occupancy rules (derived pricing) are on `PATCH
     /v1/listings/{id}/rate-plans/{ratePlanId}` (`occupancyRules`).
+
+    **One Expedia rate plan.** With `ratePlanId: \"expedia:<id>\"` (a plan of the listing's Expedia room
+    type, from `GET /v1/listings/{id}/rate-plans`) the write goes to that plan in Partner Central only
+    and is read back: `occupancyPrices` — a rate per guest count, from 1 to the room type's maximum — on
+    a property that prices by occupancy (`pricingModel: occupancy_based` on the plan), or `price` on one
+    that prices per day (`per_day`); plus `minNights` / `maxNights` (1–28), `closedToArrival`,
+    `closedToDeparture` and `closed` / `available`. `occupancyPrices` on a per-day property, or `price`
+    on an occupancy-based one, is `422 pricing_model_not_supported`, naming the property's
+    `pricingModel` and how to switch. `availableUnits` (the room type's units come from the listing
+    calendar), arrival-based stays, advance windows and `currency` are not Expedia rate-plan values
+    (`422`). The answer has `applied` (`verified`, `mismatch` with the nights in `mismatches`,
+    `partial`, `rejected`) and each range sent. Repull's calendar is not changed, so while the
+    property's rates & availability sync is on the next push of those nights sends the calendar's values
+    (`warning`).
 
     Args:
         property_id (int):

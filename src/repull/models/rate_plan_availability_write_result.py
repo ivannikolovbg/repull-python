@@ -10,11 +10,14 @@ from ..types import UNSET, Unset
 
 from ..models.rate_plan_availability_write_result_applied import RatePlanAvailabilityWriteResultApplied
 from ..models.rate_plan_availability_write_result_channel import RatePlanAvailabilityWriteResultChannel
+from ..models.rate_plan_availability_write_result_pricing_model import RatePlanAvailabilityWriteResultPricingModel
 from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
   from ..models.rate_plan_availability_write_result_availability import RatePlanAvailabilityWriteResultAvailability
+  from ..models.rate_plan_availability_write_result_mismatches_item import RatePlanAvailabilityWriteResultMismatchesItem
+  from ..models.rate_plan_availability_write_result_ranges_item import RatePlanAvailabilityWriteResultRangesItem
   from ..models.rate_plan_availability_write_result_rates import RatePlanAvailabilityWriteResultRates
 
 
@@ -34,7 +37,15 @@ class RatePlanAvailabilityWriteResult:
             hotel_id (str | Unset):
             room_id (str | Unset):
             rate_plan_id (str | Unset):
+            pricing_model (RatePlanAvailabilityWriteResultPricingModel | Unset): Expedia: how the property prices.
             dates (int | Unset):
+            ranges (list[RatePlanAvailabilityWriteResultRangesItem] | Unset): Expedia: each date range sent and whether
+                Partner Central took it.
+            mismatches (list[RatePlanAvailabilityWriteResultMismatchesItem] | Unset): Expedia: nights Partner Central reads
+                back differently (`field` is `price`, `occupancyPrices.<guests>`, `minNights`, …; `got: null` = not in the read-
+                back).
+            warning (str | Unset): Expedia: set while the property's rates & availability sync is on — the listing calendar
+                is unchanged, so the next push of these nights sends its values.
             applied (RatePlanAvailabilityWriteResultApplied | Unset): `verified`: read back, Booking.com holds what was
                 sent. `acknowledged`: Booking.com took it and nothing was read back (`verify: false`, or rooms to sell).
                 `unverified`: not read back. `mismatch`: read back and some nights differ. `partial`: one part landed and
@@ -50,7 +61,11 @@ class RatePlanAvailabilityWriteResult:
     hotel_id: str | Unset = UNSET
     room_id: str | Unset = UNSET
     rate_plan_id: str | Unset = UNSET
+    pricing_model: RatePlanAvailabilityWriteResultPricingModel | Unset = UNSET
     dates: int | Unset = UNSET
+    ranges: list[RatePlanAvailabilityWriteResultRangesItem] | Unset = UNSET
+    mismatches: list[RatePlanAvailabilityWriteResultMismatchesItem] | Unset = UNSET
+    warning: str | Unset = UNSET
     applied: RatePlanAvailabilityWriteResultApplied | Unset = UNSET
     rates: RatePlanAvailabilityWriteResultRates | Unset = UNSET
     availability: RatePlanAvailabilityWriteResultAvailability | Unset = UNSET
@@ -62,6 +77,8 @@ class RatePlanAvailabilityWriteResult:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.rate_plan_availability_write_result_availability import RatePlanAvailabilityWriteResultAvailability
+        from ..models.rate_plan_availability_write_result_mismatches_item import RatePlanAvailabilityWriteResultMismatchesItem
+        from ..models.rate_plan_availability_write_result_ranges_item import RatePlanAvailabilityWriteResultRangesItem
         from ..models.rate_plan_availability_write_result_rates import RatePlanAvailabilityWriteResultRates
         property_id = self.property_id
 
@@ -76,7 +93,32 @@ class RatePlanAvailabilityWriteResult:
 
         rate_plan_id = self.rate_plan_id
 
+        pricing_model: str | Unset = UNSET
+        if not isinstance(self.pricing_model, Unset):
+            pricing_model = self.pricing_model.value
+
+
         dates = self.dates
+
+        ranges: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.ranges, Unset):
+            ranges = []
+            for ranges_item_data in self.ranges:
+                ranges_item = ranges_item_data.to_dict()
+                ranges.append(ranges_item)
+
+
+
+        mismatches: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.mismatches, Unset):
+            mismatches = []
+            for mismatches_item_data in self.mismatches:
+                mismatches_item = mismatches_item_data.to_dict()
+                mismatches.append(mismatches_item)
+
+
+
+        warning = self.warning
 
         applied: str | Unset = UNSET
         if not isinstance(self.applied, Unset):
@@ -106,8 +148,16 @@ class RatePlanAvailabilityWriteResult:
             field_dict["roomId"] = room_id
         if rate_plan_id is not UNSET:
             field_dict["ratePlanId"] = rate_plan_id
+        if pricing_model is not UNSET:
+            field_dict["pricingModel"] = pricing_model
         if dates is not UNSET:
             field_dict["dates"] = dates
+        if ranges is not UNSET:
+            field_dict["ranges"] = ranges
+        if mismatches is not UNSET:
+            field_dict["mismatches"] = mismatches
+        if warning is not UNSET:
+            field_dict["warning"] = warning
         if applied is not UNSET:
             field_dict["applied"] = applied
         if rates is not UNSET:
@@ -122,6 +172,8 @@ class RatePlanAvailabilityWriteResult:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.rate_plan_availability_write_result_availability import RatePlanAvailabilityWriteResultAvailability
+        from ..models.rate_plan_availability_write_result_mismatches_item import RatePlanAvailabilityWriteResultMismatchesItem
+        from ..models.rate_plan_availability_write_result_ranges_item import RatePlanAvailabilityWriteResultRangesItem
         from ..models.rate_plan_availability_write_result_rates import RatePlanAvailabilityWriteResultRates
         d = dict(src_dict)
         property_id = d.pop("propertyId", UNSET)
@@ -142,7 +194,43 @@ class RatePlanAvailabilityWriteResult:
 
         rate_plan_id = d.pop("ratePlanId", UNSET)
 
+        _pricing_model = d.pop("pricingModel", UNSET)
+        pricing_model: RatePlanAvailabilityWriteResultPricingModel | Unset
+        if isinstance(_pricing_model,  Unset):
+            pricing_model = UNSET
+        else:
+            pricing_model = RatePlanAvailabilityWriteResultPricingModel(_pricing_model)
+
+
+
+
         dates = d.pop("dates", UNSET)
+
+        _ranges = d.pop("ranges", UNSET)
+        ranges: list[RatePlanAvailabilityWriteResultRangesItem] | Unset = UNSET
+        if _ranges is not UNSET:
+            ranges = []
+            for ranges_item_data in _ranges:
+                ranges_item = RatePlanAvailabilityWriteResultRangesItem.from_dict(ranges_item_data)
+
+
+
+                ranges.append(ranges_item)
+
+
+        _mismatches = d.pop("mismatches", UNSET)
+        mismatches: list[RatePlanAvailabilityWriteResultMismatchesItem] | Unset = UNSET
+        if _mismatches is not UNSET:
+            mismatches = []
+            for mismatches_item_data in _mismatches:
+                mismatches_item = RatePlanAvailabilityWriteResultMismatchesItem.from_dict(mismatches_item_data)
+
+
+
+                mismatches.append(mismatches_item)
+
+
+        warning = d.pop("warning", UNSET)
 
         _applied = d.pop("applied", UNSET)
         applied: RatePlanAvailabilityWriteResultApplied | Unset
@@ -180,7 +268,11 @@ class RatePlanAvailabilityWriteResult:
             hotel_id=hotel_id,
             room_id=room_id,
             rate_plan_id=rate_plan_id,
+            pricing_model=pricing_model,
             dates=dates,
+            ranges=ranges,
+            mismatches=mismatches,
+            warning=warning,
             applied=applied,
             rates=rates,
             availability=availability,

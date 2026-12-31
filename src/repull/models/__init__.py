@@ -2601,6 +2601,7 @@ from .quote_pricing_source import QuotePricingSource
 from .rate_plan import RatePlan
 from .rate_plan_availability_batch_write_request import RatePlanAvailabilityBatchWriteRequest
 from .rate_plan_availability_batch_write_request_items_item import RatePlanAvailabilityBatchWriteRequestItemsItem
+from .rate_plan_availability_batch_write_request_items_item_channels_item import RatePlanAvailabilityBatchWriteRequestItemsItemChannelsItem
 from .rate_plan_availability_batch_write_result import RatePlanAvailabilityBatchWriteResult
 from .rate_plan_availability_batch_write_result_applied import RatePlanAvailabilityBatchWriteResultApplied
 from .rate_plan_availability_batch_write_result_hotels_item import RatePlanAvailabilityBatchWriteResultHotelsItem
@@ -2613,6 +2614,9 @@ from .rate_plan_availability_write_result import RatePlanAvailabilityWriteResult
 from .rate_plan_availability_write_result_applied import RatePlanAvailabilityWriteResultApplied
 from .rate_plan_availability_write_result_availability import RatePlanAvailabilityWriteResultAvailability
 from .rate_plan_availability_write_result_channel import RatePlanAvailabilityWriteResultChannel
+from .rate_plan_availability_write_result_mismatches_item import RatePlanAvailabilityWriteResultMismatchesItem
+from .rate_plan_availability_write_result_pricing_model import RatePlanAvailabilityWriteResultPricingModel
+from .rate_plan_availability_write_result_ranges_item import RatePlanAvailabilityWriteResultRangesItem
 from .rate_plan_availability_write_result_rates import RatePlanAvailabilityWriteResultRates
 from .rate_plan_cancellation_policy_type_0 import RatePlanCancellationPolicyType0
 from .rate_plan_cancellation_policy_type_0_code_type_1 import RatePlanCancellationPolicyType0CodeType1
@@ -2653,6 +2657,11 @@ from .rate_plan_managed_by import RatePlanManagedBy
 from .rate_plan_meal_plan_type_1 import RatePlanMealPlanType1
 from .rate_plan_meal_plan_type_2_type_1 import RatePlanMealPlanType2Type1
 from .rate_plan_meal_plan_type_3_type_1 import RatePlanMealPlanType3Type1
+from .rate_plan_occupancy_rules import RatePlanOccupancyRules
+from .rate_plan_occupancy_rules_applied import RatePlanOccupancyRulesApplied
+from .rate_plan_pricing_model_type_1 import RatePlanPricingModelType1
+from .rate_plan_pricing_model_type_2_type_1 import RatePlanPricingModelType2Type1
+from .rate_plan_pricing_model_type_3_type_1 import RatePlanPricingModelType3Type1
 from .rate_plan_pricing_type_change import RatePlanPricingTypeChange
 from .rate_plan_pricing_type_change_from_type_1 import RatePlanPricingTypeChangeFromType1
 from .rate_plan_pricing_type_change_from_type_2_type_1 import RatePlanPricingTypeChangeFromType2Type1
@@ -6861,6 +6870,7 @@ __all__ = (
     "RatePlan",
     "RatePlanAvailabilityBatchWriteRequest",
     "RatePlanAvailabilityBatchWriteRequestItemsItem",
+    "RatePlanAvailabilityBatchWriteRequestItemsItemChannelsItem",
     "RatePlanAvailabilityBatchWriteResult",
     "RatePlanAvailabilityBatchWriteResultApplied",
     "RatePlanAvailabilityBatchWriteResultHotelsItem",
@@ -6873,6 +6883,9 @@ __all__ = (
     "RatePlanAvailabilityWriteResultApplied",
     "RatePlanAvailabilityWriteResultAvailability",
     "RatePlanAvailabilityWriteResultChannel",
+    "RatePlanAvailabilityWriteResultMismatchesItem",
+    "RatePlanAvailabilityWriteResultPricingModel",
+    "RatePlanAvailabilityWriteResultRangesItem",
     "RatePlanAvailabilityWriteResultRates",
     "RatePlanCancellationPolicyType0",
     "RatePlanCancellationPolicyType0CodeType1",
@@ -6913,6 +6926,11 @@ __all__ = (
     "RatePlanMealPlanType1",
     "RatePlanMealPlanType2Type1",
     "RatePlanMealPlanType3Type1",
+    "RatePlanOccupancyRules",
+    "RatePlanOccupancyRulesApplied",
+    "RatePlanPricingModelType1",
+    "RatePlanPricingModelType2Type1",
+    "RatePlanPricingModelType3Type1",
     "RatePlanPricingTypeChange",
     "RatePlanPricingTypeChangeFromType1",
     "RatePlanPricingTypeChangeFromType2Type1",

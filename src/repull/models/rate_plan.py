@@ -13,6 +13,9 @@ from ..models.rate_plan_managed_by import RatePlanManagedBy
 from ..models.rate_plan_meal_plan_type_1 import RatePlanMealPlanType1
 from ..models.rate_plan_meal_plan_type_2_type_1 import RatePlanMealPlanType2Type1
 from ..models.rate_plan_meal_plan_type_3_type_1 import RatePlanMealPlanType3Type1
+from ..models.rate_plan_pricing_model_type_1 import RatePlanPricingModelType1
+from ..models.rate_plan_pricing_model_type_2_type_1 import RatePlanPricingModelType2Type1
+from ..models.rate_plan_pricing_model_type_3_type_1 import RatePlanPricingModelType3Type1
 from ..models.rate_plan_pricing_type_type_1 import RatePlanPricingTypeType1
 from ..models.rate_plan_pricing_type_type_2_type_1 import RatePlanPricingTypeType2Type1
 from ..models.rate_plan_pricing_type_type_3_type_1 import RatePlanPricingTypeType3Type1
@@ -25,6 +28,7 @@ if TYPE_CHECKING:
   from ..models.rate_plan_cancellation_policy_type_0 import RatePlanCancellationPolicyType0
   from ..models.rate_plan_derived_type_0 import RatePlanDerivedType0
   from ..models.rate_plan_expedia import RatePlanExpedia
+  from ..models.rate_plan_occupancy_rules import RatePlanOccupancyRules
   from ..models.rate_plan_pricing_type_change import RatePlanPricingTypeChange
   from ..models.rate_plan_rooms_item import RatePlanRoomsItem
 
@@ -66,6 +70,12 @@ class RatePlan:
             pricing_type (None | RatePlanPricingTypeType1 | RatePlanPricingTypeType2Type1 | RatePlanPricingTypeType3Type1 |
                 Unset): Booking.com: the pricing type of the plan's room-rates; `mixed` when its rooms differ, null when it is
                 sold on none. Change it with PATCH `pricingType`.
+            pricing_model (None | RatePlanPricingModelType1 | RatePlanPricingModelType2Type1 |
+                RatePlanPricingModelType3Type1 | Unset): Expedia: how the property prices — `per_day` (one rate per night for
+                the guests the plan includes) or `occupancy_based` (a rate per guest count: `occupancyPrices` on `PUT
+                /v1/availability/{propertyId}`). Set per property in Partner Central. Null when Partner Central did not say.
+            occupancy_rules (RatePlanOccupancyRules | Unset): Expedia, only on the answer to a PATCH with `occupancyRules`:
+                what the plan now holds.
             pricing_type_change (RatePlanPricingTypeChange | Unset): Only on the answer to a PATCH that sent `pricingType`:
                 what changed on each room. Booking.com removes a room-rate's prices when its pricing type changes, so
                 `pricesRemoved: true` means the prices must be sent again.
@@ -93,6 +103,8 @@ class RatePlan:
     meal_plan: None | RatePlanMealPlanType1 | RatePlanMealPlanType2Type1 | RatePlanMealPlanType3Type1 | Unset = UNSET
     rooms: list[RatePlanRoomsItem] | Unset = UNSET
     pricing_type: None | RatePlanPricingTypeType1 | RatePlanPricingTypeType2Type1 | RatePlanPricingTypeType3Type1 | Unset = UNSET
+    pricing_model: None | RatePlanPricingModelType1 | RatePlanPricingModelType2Type1 | RatePlanPricingModelType3Type1 | Unset = UNSET
+    occupancy_rules: RatePlanOccupancyRules | Unset = UNSET
     pricing_type_change: RatePlanPricingTypeChange | Unset = UNSET
     is_calendar_plan: bool | Unset = UNSET
     managed_by: RatePlanManagedBy | Unset = UNSET
@@ -108,6 +120,7 @@ class RatePlan:
         from ..models.rate_plan_cancellation_policy_type_0 import RatePlanCancellationPolicyType0
         from ..models.rate_plan_derived_type_0 import RatePlanDerivedType0
         from ..models.rate_plan_expedia import RatePlanExpedia
+        from ..models.rate_plan_occupancy_rules import RatePlanOccupancyRules
         from ..models.rate_plan_pricing_type_change import RatePlanPricingTypeChange
         from ..models.rate_plan_rooms_item import RatePlanRoomsItem
         id = self.id
@@ -202,6 +215,22 @@ class RatePlan:
         else:
             pricing_type = self.pricing_type
 
+        pricing_model: None | str | Unset
+        if isinstance(self.pricing_model, Unset):
+            pricing_model = UNSET
+        elif isinstance(self.pricing_model, RatePlanPricingModelType1):
+            pricing_model = self.pricing_model.value
+        elif isinstance(self.pricing_model, RatePlanPricingModelType2Type1):
+            pricing_model = self.pricing_model.value
+        elif isinstance(self.pricing_model, RatePlanPricingModelType3Type1):
+            pricing_model = self.pricing_model.value
+        else:
+            pricing_model = self.pricing_model
+
+        occupancy_rules: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.occupancy_rules, Unset):
+            occupancy_rules = self.occupancy_rules.to_dict()
+
         pricing_type_change: dict[str, Any] | Unset = UNSET
         if not isinstance(self.pricing_type_change, Unset):
             pricing_type_change = self.pricing_type_change.to_dict()
@@ -260,6 +289,10 @@ class RatePlan:
             field_dict["rooms"] = rooms
         if pricing_type is not UNSET:
             field_dict["pricingType"] = pricing_type
+        if pricing_model is not UNSET:
+            field_dict["pricingModel"] = pricing_model
+        if occupancy_rules is not UNSET:
+            field_dict["occupancyRules"] = occupancy_rules
         if pricing_type_change is not UNSET:
             field_dict["pricingTypeChange"] = pricing_type_change
         if is_calendar_plan is not UNSET:
@@ -280,6 +313,7 @@ class RatePlan:
         from ..models.rate_plan_cancellation_policy_type_0 import RatePlanCancellationPolicyType0
         from ..models.rate_plan_derived_type_0 import RatePlanDerivedType0
         from ..models.rate_plan_expedia import RatePlanExpedia
+        from ..models.rate_plan_occupancy_rules import RatePlanOccupancyRules
         from ..models.rate_plan_pricing_type_change import RatePlanPricingTypeChange
         from ..models.rate_plan_rooms_item import RatePlanRoomsItem
         d = dict(src_dict)
@@ -471,6 +505,56 @@ class RatePlan:
         pricing_type = _parse_pricing_type(d.pop("pricingType", UNSET))
 
 
+        def _parse_pricing_model(data: object) -> None | RatePlanPricingModelType1 | RatePlanPricingModelType2Type1 | RatePlanPricingModelType3Type1 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                pricing_model_type_1 = RatePlanPricingModelType1(data)
+
+
+
+                return pricing_model_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                pricing_model_type_2_type_1 = RatePlanPricingModelType2Type1(data)
+
+
+
+                return pricing_model_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                pricing_model_type_3_type_1 = RatePlanPricingModelType3Type1(data)
+
+
+
+                return pricing_model_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | RatePlanPricingModelType1 | RatePlanPricingModelType2Type1 | RatePlanPricingModelType3Type1 | Unset, data)
+
+        pricing_model = _parse_pricing_model(d.pop("pricingModel", UNSET))
+
+
+        _occupancy_rules = d.pop("occupancyRules", UNSET)
+        occupancy_rules: RatePlanOccupancyRules | Unset
+        if isinstance(_occupancy_rules,  Unset):
+            occupancy_rules = UNSET
+        else:
+            occupancy_rules = RatePlanOccupancyRules.from_dict(_occupancy_rules)
+
+
+
+
         _pricing_type_change = d.pop("pricingTypeChange", UNSET)
         pricing_type_change: RatePlanPricingTypeChange | Unset
         if isinstance(_pricing_type_change,  Unset):
@@ -523,6 +607,8 @@ class RatePlan:
             meal_plan=meal_plan,
             rooms=rooms,
             pricing_type=pricing_type,
+            pricing_model=pricing_model,
+            occupancy_rules=occupancy_rules,
             pricing_type_change=pricing_type_change,
             is_calendar_plan=is_calendar_plan,
             managed_by=managed_by,

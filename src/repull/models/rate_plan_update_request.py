@@ -48,10 +48,14 @@ class RatePlanUpdateRequest:
                 Booking.com removes its prices. Without it the request is refused with `422 confirmation_required` and nothing
                 is sent. Expedia: required as `true` with a derived plan's new `adjustPercent` while other plans of the same
                 kind on the room type use the old one (Partner Central moves them all).
-            occupancy_rules (RatePlanUpdateRequestOccupancyRules | Unset): Booking.com only, sent on its own (with `verify`
-                and `propertyId` at most): the rate plan's occupancy rules — prices for fewer guests derived from the full-
-                occupancy price. The list REPLACES the rules the rate plan has; `[]` removes them. Read back unless `verify:
-                false`.
+            occupancy_rules (RatePlanUpdateRequestOccupancyRules | Unset): Sent on its own (with `verify` and `propertyId`
+                at most). Booking.com: the rate plan's occupancy rules — prices for fewer guests derived from the full-occupancy
+                price. The list REPLACES the rules the rate plan has; `[]` removes them. Read back unless `verify: false`.
+                Expedia (property on `pricingModel: occupancy_based`; `per_day` is `422 pricing_model_not_supported`):
+                `leadingOccupancy` is the guests the base rate covers and `occupancies` the guest counts above it with
+                `additional` growing by one charge per extra guest (`[{persons: 3, additional: 15}, {persons: 4, additional:
+                30}]` = 15 per extra guest; `[]` = no charge); percentages and fewer guests than `leadingOccupancy` are refused.
+                Read back from Partner Central.
             verify (bool | Unset): With `occupancyRules`: read the rules back off Booking.com. Default: True.
      """
 
