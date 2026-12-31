@@ -5,6 +5,10 @@ All notable changes to the `repull` Python SDK are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.2.123 — 2026-12-31
+
+- Docs: spec examples use made-up ids (a real listing id had been copied into the `ListingPublishBookingAccepted` and listing-settings examples). Also picks up current descriptions for disconnecting a connection, applying mappings and deactivating a workspace.
+
 ## 0.2.122 — 2026-12-31
 
 - Fix: the batch rate-plan write models generate cleanly again (0.2.121 was tagged but never published: its build failed type-checking). Includes everything listed under 0.2.121.

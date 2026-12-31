@@ -34,7 +34,7 @@ class ListingPublishBookingAccepted:
             channel (ListingPublishBookingAcceptedChannel):
             publish_id (str):  Example: bp_3f2a9c0e1b7d4a6f8e5c2b1a0d9f8e7c.
             status (ListingPublishBookingAcceptedStatus):
-            status_url (str):  Example: /v1/listings/43939/publish-status.
+            status_url (str):  Example: /v1/listings/12345/publish-status.
             already_running (bool | Unset): True when a publish of this listing was already running: this is its id, and no
                 second publish was started.
             started_at (datetime.datetime | None | Unset):
