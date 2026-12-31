@@ -5,7 +5,11 @@ All notable changes to the `repull` Python SDK are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## 0.2.121 — 2026-12-31
+## 0.2.122 — 2026-12-31
+
+- Fix: the batch rate-plan write models generate cleanly again (0.2.121 was tagged but never published: its build failed type-checking). Includes everything listed under 0.2.121.
+
+## 0.2.121 — 2026-12-31 (not published)
 
 - Expedia rate plans: derived plans (`derived.kind` non_refundable | package, `alsoCreated`, `alreadyExisted`, `linkErrors`, catalog `derived.available`), `pricingModel` on rate plans, and per-guest `occupancyPrices` for Expedia rate plans on `PUT /v1/availability/{propertyId}`; errors `no_refundable_parent`, `derived_not_available`, `pricing_model_not_supported`.
 
