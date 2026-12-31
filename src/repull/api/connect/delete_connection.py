@@ -140,6 +140,13 @@ def sync_detailed(
     → Privacy & sharing → Connected apps); that alone does not update this workspace, so call this
     endpoint as well.
 
+    **Airbnb listings are released on Airbnb.** Disconnecting an Airbnb account also tells Airbnb to
+    stop syncing each of its listings with Repull (the listing's sync setting on Airbnb goes back to
+    unconnected), so Airbnb no longer lists Repull as the software managing them; the listings stay live
+    on Airbnb and the host manages them there. A listing that another of your workspaces still uses
+    through the same connected Airbnb account is left connected. Reconnecting the account connects the
+    listings again.
+
     **Booking.com Extranet login.** The login stops syncing, its hotels are kept but made inactive, and
     its listings are deactivated as above. Its connection record stays, with status `disconnected`; the
     response carries its `connectionId`. Sends `account.disconnected` with reason `manual_disconnect`.
@@ -232,6 +239,13 @@ def sync(
     → Privacy & sharing → Connected apps); that alone does not update this workspace, so call this
     endpoint as well.
 
+    **Airbnb listings are released on Airbnb.** Disconnecting an Airbnb account also tells Airbnb to
+    stop syncing each of its listings with Repull (the listing's sync setting on Airbnb goes back to
+    unconnected), so Airbnb no longer lists Repull as the software managing them; the listings stay live
+    on Airbnb and the host manages them there. A listing that another of your workspaces still uses
+    through the same connected Airbnb account is left connected. Reconnecting the account connects the
+    listings again.
+
     **Booking.com Extranet login.** The login stops syncing, its hotels are kept but made inactive, and
     its listings are deactivated as above. Its connection record stays, with status `disconnected`; the
     response carries its `connectionId`. Sends `account.disconnected` with reason `manual_disconnect`.
@@ -318,6 +332,13 @@ async def asyncio_detailed(
     The change is all or nothing. For Airbnb, the host can also revoke access on Airbnb's side (Account
     → Privacy & sharing → Connected apps); that alone does not update this workspace, so call this
     endpoint as well.
+
+    **Airbnb listings are released on Airbnb.** Disconnecting an Airbnb account also tells Airbnb to
+    stop syncing each of its listings with Repull (the listing's sync setting on Airbnb goes back to
+    unconnected), so Airbnb no longer lists Repull as the software managing them; the listings stay live
+    on Airbnb and the host manages them there. A listing that another of your workspaces still uses
+    through the same connected Airbnb account is left connected. Reconnecting the account connects the
+    listings again.
 
     **Booking.com Extranet login.** The login stops syncing, its hotels are kept but made inactive, and
     its listings are deactivated as above. Its connection record stays, with status `disconnected`; the
@@ -410,6 +431,13 @@ async def asyncio(
     The change is all or nothing. For Airbnb, the host can also revoke access on Airbnb's side (Account
     → Privacy & sharing → Connected apps); that alone does not update this workspace, so call this
     endpoint as well.
+
+    **Airbnb listings are released on Airbnb.** Disconnecting an Airbnb account also tells Airbnb to
+    stop syncing each of its listings with Repull (the listing's sync setting on Airbnb goes back to
+    unconnected), so Airbnb no longer lists Repull as the software managing them; the listings stay live
+    on Airbnb and the host manages them there. A listing that another of your workspaces still uses
+    through the same connected Airbnb account is left connected. Reconnecting the account connects the
+    listings again.
 
     **Booking.com Extranet login.** The login stops syncing, its hotels are kept but made inactive, and
     its listings are deactivated as above. Its connection record stays, with status `disconnected`; the

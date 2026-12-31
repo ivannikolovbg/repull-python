@@ -27,7 +27,7 @@ T = TypeVar("T", bound="GetListingSettingsResponse200")
 class GetListingSettingsResponse200:
     """ 
         Example:
-            {'listingId': '43939', 'connectedChannels': ['booking'], 'settings': {'advanceNotice': {'hours': 13},
+            {'listingId': '12345', 'connectedChannels': ['booking'], 'settings': {'advanceNotice': {'hours': 13},
                 'bookingWindow': {'days': None, 'unlimited': None}, 'preparationTime': {'nights': None}}, 'channels':
                 {'booking': {'advanceNotice': {'supported': True, 'value': {'hours': 24}, 'source': 'channel'}, 'bookingWindow':
                 {'supported': True, 'value': None, 'source': 'channel_default'}, 'instantBook': {'supported': False, 'value':

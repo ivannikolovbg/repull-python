@@ -85,6 +85,10 @@ def sync_detailed(
      One instruction per unit: `{unitId, listingId}` maps, `{unitId, listingId: null}` unmaps, `{unitId,
     create: true}` creates a listing. Answers per unit.
 
+    Mapping a unit to another listing moves the unit's existing reservations (past, upcoming and
+    cancelled), their conversations and reviews to that listing, and new bookings land there; the old
+    listing is kept as it is. Unmapping a unit leaves its existing reservations where they are.
+
     Vrbo: nothing is imported when the account is signed in. Applying a mapping that maps at least one
     unit starts the import: upcoming bookings and the last 30 days of messages first, then the whole
     account history. Follow it on `GET /v1/connect/vrbo-login` (`accounts[].import`).
@@ -128,6 +132,10 @@ def sync(
      One instruction per unit: `{unitId, listingId}` maps, `{unitId, listingId: null}` unmaps, `{unitId,
     create: true}` creates a listing. Answers per unit.
 
+    Mapping a unit to another listing moves the unit's existing reservations (past, upcoming and
+    cancelled), their conversations and reviews to that listing, and new bookings land there; the old
+    listing is kept as it is. Unmapping a unit leaves its existing reservations where they are.
+
     Vrbo: nothing is imported when the account is signed in. Applying a mapping that maps at least one
     unit starts the import: upcoming bookings and the last 30 days of messages first, then the whole
     account history. Follow it on `GET /v1/connect/vrbo-login` (`accounts[].import`).
@@ -165,6 +173,10 @@ async def asyncio_detailed(
 
      One instruction per unit: `{unitId, listingId}` maps, `{unitId, listingId: null}` unmaps, `{unitId,
     create: true}` creates a listing. Answers per unit.
+
+    Mapping a unit to another listing moves the unit's existing reservations (past, upcoming and
+    cancelled), their conversations and reviews to that listing, and new bookings land there; the old
+    listing is kept as it is. Unmapping a unit leaves its existing reservations where they are.
 
     Vrbo: nothing is imported when the account is signed in. Applying a mapping that maps at least one
     unit starts the import: upcoming bookings and the last 30 days of messages first, then the whole
@@ -208,6 +220,10 @@ async def asyncio(
 
      One instruction per unit: `{unitId, listingId}` maps, `{unitId, listingId: null}` unmaps, `{unitId,
     create: true}` creates a listing. Answers per unit.
+
+    Mapping a unit to another listing moves the unit's existing reservations (past, upcoming and
+    cancelled), their conversations and reviews to that listing, and new bookings land there; the old
+    listing is kept as it is. Unmapping a unit leaves its existing reservations where they are.
 
     Vrbo: nothing is imported when the account is signed in. Applying a mapping that maps at least one
     unit starts the import: upcoming bookings and the last 30 days of messages first, then the whole

@@ -28,17 +28,17 @@ T = TypeVar("T", bound="UpdateListingSettingsResponse200")
 class UpdateListingSettingsResponse200:
     """ 
         Example:
-            {'listingId': '43939', 'channels': {'booking': {'status': 'applied', 'applied': ['advanceNotice'], 'rejected':
+            {'listingId': '12345', 'channels': {'booking': {'status': 'applied', 'applied': ['advanceNotice'], 'rejected':
                 [], 'sent': {'advanceNotice': {'hours': 24}}, 'detail': {'targets': [{'hotelId': '17795747', 'roomId':
                 '1779574701', 'rateId': '70596570', 'pushed': True}], 'minAdvanceRes': '24H', 'maxAdvanceRes': None}}},
                 'listing': {'updated': ['advanceNotice']}}
 
         Attributes:
-            listing_id (str):  Example: 43939.
+            listing_id (str):  Example: 12345.
             channels (UpdateListingSettingsResponse200Channels): One entry per channel the change was meant for.
             listing (UpdateListingSettingsResponse200Listing):
             settings (None | Unset | UpdateListingSettingsResponse200SettingsType0): The settings after the change, as `GET`
-                returns them. Example: {'listingId': '43939', 'connectedChannels': ['booking'], 'settings': {'advanceNotice':
+                returns them. Example: {'listingId': '12345', 'connectedChannels': ['booking'], 'settings': {'advanceNotice':
                 {'hours': 13}, 'bookingWindow': {'days': None, 'unlimited': None}, 'preparationTime': {'nights': None}},
                 'channels': {'booking': {'advanceNotice': {'supported': True, 'value': {'hours': 24}, 'source': 'channel'},
                 'bookingWindow': {'supported': True, 'value': None, 'source': 'channel_default'}, 'instantBook': {'supported':
