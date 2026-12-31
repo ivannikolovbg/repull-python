@@ -33,7 +33,7 @@ class PropertyAvailability:
 
         Attributes:
             property_id (str): Repull property id (equal to `listings.id`), emitted as a string like every other id in the
-                API. Example: 4118.
+                API. Example: 12345.
             currency (str): ISO 4217 currency code for the nightly prices in `days`. Example: USD.
             days (list[PropertyAvailabilityDay]): Per-date calendar for the requested window (capped at 366 days), ordered
                 ascending by date. Contains only dates we hold data for — it may be shorter than the window, or empty.

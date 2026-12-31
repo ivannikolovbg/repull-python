@@ -26,7 +26,7 @@ T = TypeVar("T", bound="AirbnbOptimizeBulkRequestItemsItem")
 class AirbnbOptimizeBulkRequestItemsItem:
     """ 
         Attributes:
-            listing_id (int):  Example: 4118.
+            listing_id (int):  Example: 12345.
             opportunity_id (str):
             exclusions (list[AirbnbOptimizePeriod] | Unset):
      """

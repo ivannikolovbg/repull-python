@@ -28,7 +28,7 @@ class TransactionDetailsAirbnbType0:
 
         Attributes:
             transaction_id (str | Unset): The line's id on the Airbnb ledger: the payout id for a payout,
-                `<payoutId>:<type>:<confirmationCode>:<n>` for a line. Example: M-HQLLNSWKUWK7R:reservation:HMRQ8FC4YN:1.
+                `<payoutId>:<type>:<confirmationCode>:<n>` for a line. Example: M-HQLLNSWKUWK7R:reservation:HMEXAMPLE4:1.
             account_name (None | str | Unset):
             airbnb_listing_id (None | str | Unset): Airbnb listing id (`listingId` on the row is the Repull listing).
             listing_name (None | str | Unset):

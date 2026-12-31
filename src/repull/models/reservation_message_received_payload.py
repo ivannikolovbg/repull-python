@@ -41,13 +41,13 @@ class ReservationMessageReceivedPayload:
                 message that arrived before its booking was imported (`reservation.thread.assigned` fires when it is attached).
                 Example: 215906.
             thread_id (str | Unset): The Repull conversation id: the numeric id, as a string. Pass it as `{id}` to `GET
-                /v1/conversations/{id}` and `GET /v1/conversations/{id}/messages`. Example: 532457.
+                /v1/conversations/{id}` and `GET /v1/conversations/{id}/messages`. Example: 9870004.
             external_thread_id (None | str | Unset): The channel's own thread id (Airbnb thread id, Booking.com conversation
                 id). Same as `externalThreadId` on `GET /v1/conversations/{id}`. Example: 2603530383.
             listing_id (int | None | Unset): The Repull listing the conversation is about. Example: 5668.
             channel (str | Unset): The channel the message came through: `airbnb`, `booking`, `vrbo`, … Example: airbnb.
             message_id (str | Unset): Repull message id, as `GET /v1/conversations/{id}/messages` returns it (`id`).
-                Example: 1847801.
+                Example: 987000001.
             external_message_id (None | str | Unset): The channel's own message id. Stable across retries and backfill:
                 dedupe on it. Example: 32837172376.
             confirmation_code (None | str | Unset): The reservation's confirmation code on the channel. `null` when there is

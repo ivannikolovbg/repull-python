@@ -28,7 +28,7 @@ class GetAirbnbContentReviewsResponse200Data:
     """ 
         Attributes:
             listing_id (str):  Example: 6250.
-            airbnb_listing_id (str):  Example: 1287102331028457223.
+            airbnb_listing_id (str):  Example: 1234567890123456001.
             read_from (GetAirbnbContentReviewsResponse200DataReadFrom):
             fields (list[GetAirbnbContentReviewsResponse200DataFieldsItem]): One entry per field Airbnb has reviewed. A
                 field Airbnb has not reviewed yet is not listed.

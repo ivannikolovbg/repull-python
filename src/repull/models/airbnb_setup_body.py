@@ -35,7 +35,7 @@ class AirbnbSetupBody:
                 `create-property`. Example: 1516536547027629608.
             listing_id (int | Unset): A Repull listing id. `add-room`: the listing to create as a room. `link-listing` /
                 `unlink-listing`: the Airbnb listing to move in or out. `create-property`: optional, the listing to copy the
-                shared settings from. Example: 41821.
+                shared settings from. Example: 98714.
             replace_settings (bool | Unset): `link-listing`: must be `true` — you accept that the property's check-in/out,
                 house rules, Instant Book, cancellation and address replace the listing's.
             confirm (str | Unset): `delete-property`: must equal `property_id`.

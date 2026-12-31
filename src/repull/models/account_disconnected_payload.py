@@ -38,12 +38,12 @@ class AccountDisconnectedPayload:
 
         Attributes:
             workspace_id (int | Unset): PriceLabs only: the workspace the revoked key belonged to, as a JSON number. Other
-                providers do not send it — read the sub-workspace from the event's top-level `workspaceId`. Example: 1204.
+                providers do not send it — read the sub-workspace from the event's top-level `workspaceId`. Example: 87654.
             account_id (None | str | Unset): The disconnected account's `externalAccountId` — the platform's own account id:
                 Airbnb host id; Booking.com hotel id (`booking`); the Booking.com account id behind the Extranet login
                 (`booking_extranet`); Vrbo's account id (`vrbo`); the PMS's own account or company id. `null` when the platform
                 id is not known yet (a Vrbo sign-in before its account id is captured, a PMS that does not expose one); never a
-                Repull id. Example: 79730216.
+                Repull id. Example: 11110001.
             connection_id (None | str | Unset): Our connection record id: the `X-Account-Id` value, the same as
                 `account.id`. `null` only when the account has no connection record (e.g. a Vrbo sign-in in a workspace with no
                 Vrbo connection). A string in this event. Example: 135.

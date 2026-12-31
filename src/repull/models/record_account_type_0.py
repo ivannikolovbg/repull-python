@@ -33,7 +33,7 @@ class RecordAccountType0:
             external_account_id (None | str | Unset): The platform's own account id: Airbnb host id; Booking.com hotel id
                 (`booking`); the Booking.com account id behind the Extranet login (`booking_extranet`); Vrbo's account id
                 (`vrbo`); the PMS's own account or company id. `null` when the platform id is not known yet (a Vrbo sign-in
-                before its account id is captured, a PMS that does not expose one); never a Repull id. Example: 79730216.
+                before its account id is captured, a PMS that does not expose one); never a Repull id. Example: 11110001.
             connection_id (None | str | Unset): Our connection record id: the `X-Account-Id` value, the same as
                 `account.id`. `null` only when the account has no connection record (e.g. a Vrbo sign-in in a workspace with no
                 Vrbo connection). A string, like every id in API responses. Example: 126.

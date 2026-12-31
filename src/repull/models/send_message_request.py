@@ -46,7 +46,7 @@ class SendMessageRequest:
                 of its co-hosts — e.g. your team co-host. Never swapped for another account: if it is disconnected or not on the
                 listing, nothing is sent and the error says why. Omit it and the conversation's own account sends while it is
                 connected, otherwise the listing's owner, otherwise a connected co-host. Connected accounts are on `GET
-                /v1/connect`. Example: airbnb:483175841.
+                /v1/connect`. Example: airbnb:11110006.
             attachments (list[SendMessageAttachment] | Unset): Files to send. See the per-channel table above. On a
                 conversation a connected PMS relays, files go through the PMS — `422 pms_write_unsupported` when its API cannot
                 send them (`capabilities.pms.conversations.attachments` on `GET /v1/connect/{provider}`).

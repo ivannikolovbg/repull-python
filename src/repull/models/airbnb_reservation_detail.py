@@ -34,15 +34,15 @@ class AirbnbReservationDetail:
     it.
 
         Attributes:
-            id (str): The unified reservation id (same as `reservationId`). Example: 667929.
-            reservation_id (str): The unified reservation id: `GET /v1/reservations/{id}`. Example: 667929.
-            confirmation_code (str):  Example: HMAS8FEPJM.
-            listing_id (str): The Repull listing id. Example: 42343.
+            id (str): The unified reservation id (same as `reservationId`). Example: 987609.
+            reservation_id (str): The unified reservation id: `GET /v1/reservations/{id}`. Example: 987609.
+            confirmation_code (str):  Example: HMEXAMPLE5.
+            listing_id (str): The Repull listing id. Example: 98716.
             airbnb_listing_id (None | str): Airbnb's own listing id.
             account_id (None | str): The connected Airbnb account (host id, as a string).
             account_name (None | str):
             guest_airbnb_id (None | str): The guest's Airbnb user id, as a string — the number in the guest's airbnb.com
-                profile URL. Same as `airbnb.guestAirbnbId`. `null` when Airbnb has not given it. Example: 248029928.
+                profile URL. Same as `airbnb.guestAirbnbId`. `null` when Airbnb has not given it. Example: 22220001.
             status (str): Airbnb's status as stored on the reservation (`accept`, `cancelled`, `decline`, `pending_voided`,
                 …). The normalised value is `airbnb.status`. Example: accept.
             check_in (datetime.date):

@@ -33,7 +33,7 @@ class BookingRoomSettingsResponse:
 
         Attributes:
             hotel_id (str | Unset):  Example: 17319836.
-            listing_id (str | Unset):  Example: 30084.
+            listing_id (str | Unset):  Example: 98708.
             room_id (str | Unset):  Example: 1731983601.
             occupancy (BookingRoomSettingsResponseOccupancy | Unset):
             bathrooms (list[BookingRoomSettingsResponseBathroomsItem] | Unset):

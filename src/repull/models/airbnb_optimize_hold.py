@@ -33,7 +33,7 @@ class AirbnbOptimizeHold:
 
         Attributes:
             id (str):  Example: 812.
-            listing_id (str):  Example: 4118.
+            listing_id (str):  Example: 12345.
             opportunity_id (None | str):
             exclusive_channel (AirbnbOptimizeHoldExclusiveChannel):
             nights (AirbnbOptimizePeriod): A range of dates, both ends included.

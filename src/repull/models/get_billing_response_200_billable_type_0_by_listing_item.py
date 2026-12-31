@@ -25,7 +25,7 @@ T = TypeVar("T", bound="GetBillingResponse200BillableType0ByListingItem")
 class GetBillingResponse200BillableType0ByListingItem:
     """ 
         Attributes:
-            listing_id (str | Unset):  Example: 34488.
+            listing_id (str | Unset):  Example: 98712.
             name (None | str | Unset):
             rooms (int | Unset):  Example: 4.
             connectivity (GetBillingResponse200BillableType0ByListingItemConnectivity | Unset): `ota` when the listing is

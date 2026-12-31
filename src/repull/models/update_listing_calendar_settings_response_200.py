@@ -29,7 +29,7 @@ T = TypeVar("T", bound="UpdateListingCalendarSettingsResponse200")
 class UpdateListingCalendarSettingsResponse200:
     """ 
         Attributes:
-            listing_id (str | Unset):  Example: 4118.
+            listing_id (str | Unset):  Example: 12345.
             channel (UpdateListingCalendarSettingsResponse200Channel | Unset): The channel these settings belong to.
             default_min_nights (int | None | Unset): Shortest stay, in nights, unless a date sets its own. Example: 2.
             default_max_nights (int | None | Unset): Longest stay, in nights, unless a date sets its own. Example: 30.

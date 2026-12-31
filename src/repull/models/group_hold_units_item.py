@@ -26,7 +26,7 @@ T = TypeVar("T", bound="GroupHoldUnitsItem")
 class GroupHoldUnitsItem:
     """ 
         Attributes:
-            listing_id (None | str | Unset):  Example: 30908.
+            listing_id (None | str | Unset):  Example: 98709.
             date (datetime.date | Unset):
             held (int | Unset):  Example: 5.
             booked (int | None | Unset):  Example: 1.

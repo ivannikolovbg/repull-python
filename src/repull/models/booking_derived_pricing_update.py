@@ -34,8 +34,8 @@ class BookingDerivedPricingUpdate:
     also reads them back itself unless you send `verify: false`.
 
         Attributes:
-            room_id (str): Booking.com room id. Example: 1761085301.
-            rate_id (str): Booking.com rate-plan id. Its `pricingType` must be `RLO` or `OBP`. Example: 70596570.
+            room_id (str): Booking.com room id. Example: 1234000301.
+            rate_id (str): Booking.com rate-plan id. Its `pricingType` must be `RLO` or `OBP`. Example: 30000002.
             leading_occupancy (int): The party size the nightly price is for. Must equal the rate plan's `maxPersons` (`GET
                 /v1/channels/booking/properties/{id}/rooms`): Booking.com accepts a different value and then drops every nightly
                 price on the rate plan, so any other value is refused with `422`. Example: 3.

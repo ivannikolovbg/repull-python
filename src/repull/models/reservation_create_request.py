@@ -39,7 +39,7 @@ class ReservationCreateRequest:
             guest (ReservationGuestInput): The guest on a new reservation. Matched against existing guests on email (then
                 phone) plus name, so repeat guests are not duplicated.
             listing_id (int | Unset): Internal Repull property id — see `GET /v1/properties`. Required unless `units` is
-                sent (then optional, and one of its lines). Example: 4118.
+                sent (then optional, and one of its lines). Example: 12345.
             units (list[ReservationUnitLine] | Unset): Several units (rooms) in ONE booking, all in one property — where
                 `capabilities.reservations.multiUnit` is true. Each line is a listing (room type), how many units of it, and the
                 guests in EACH of those units; a line with `unitId` books that one unit. Every unit becomes its own reservation

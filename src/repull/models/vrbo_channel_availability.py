@@ -32,10 +32,10 @@ class VrboChannelAvailability:
     the window).
 
         Attributes:
-            property_id (str):  Example: 50652.
+            property_id (str):  Example: 98717.
             source (VrboChannelAvailabilitySource):
             channel (VrboChannelAvailabilityChannel):
-            vrbo_listing_number (str):  Example: 5608138.
+            vrbo_listing_number (str):  Example: 3210002.
             days (list[VrboChannelAvailabilityDaysItem]):
             coverage (PropertyAvailabilityCoverage): How much of the requested window we actually hold calendar data for.
                 Read this before treating an absent date as bookable — absence means "no data", not "available".

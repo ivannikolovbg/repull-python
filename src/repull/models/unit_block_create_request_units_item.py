@@ -22,7 +22,7 @@ T = TypeVar("T", bound="UnitBlockCreateRequestUnitsItem")
 class UnitBlockCreateRequestUnitsItem:
     """ 
         Attributes:
-            listing_id (int):  Example: 30908.
+            listing_id (int):  Example: 98709.
             unit_id (str):  Example: 679314-2.
      """
 

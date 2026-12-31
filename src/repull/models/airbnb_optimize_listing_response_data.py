@@ -27,7 +27,7 @@ T = TypeVar("T", bound="AirbnbOptimizeListingResponseData")
 class AirbnbOptimizeListingResponseData:
     """ 
         Attributes:
-            listing_id (str):  Example: 4118.
+            listing_id (str):  Example: 12345.
             airbnb_listing_id (None | str):  Example: 1234567890123456789.
             feature (AirbnbOptimizeFeature): Whether Airbnb has switched Optimize for Airbnb on. Airbnb enables it per
                 Airbnb account; until then there are no opportunities and opting in answers `409 optimize_not_enabled`.

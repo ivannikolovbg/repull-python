@@ -28,7 +28,7 @@ class GetAirbnbListingContractResponse200Data:
     """ 
         Attributes:
             listing_id (str):  Example: 6250.
-            airbnb_listing_id (str):  Example: 1287102331028457223.
+            airbnb_listing_id (str):  Example: 1234567890123456001.
             has_contract (bool): The listing has a contract on Airbnb (reasons or at least one file).
             reasons (list[GetAirbnbListingContractResponse200DataReasonsItem]):
             available_reason_types (list[str]): The reasons Airbnb lets this listing use (it depends on the country and on

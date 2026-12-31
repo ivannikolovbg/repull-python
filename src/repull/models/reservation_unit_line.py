@@ -23,7 +23,7 @@ T = TypeVar("T", bound="ReservationUnitLine")
 class ReservationUnitLine:
     """ 
         Attributes:
-            listing_id (int): The listing (room type). Example: 30908.
+            listing_id (int): The listing (room type). Example: 98709.
             quantity (int | Unset): How many units of it. Must be 1 with `unitId`. Default: 1. Example: 2.
             unit_id (str | Unset): Book this unit (`GET /v1/listings/{id}/units` → `id`); otherwise the PMS assigns units.
                 Example: 679315-4.

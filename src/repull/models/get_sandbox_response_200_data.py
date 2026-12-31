@@ -29,7 +29,7 @@ class GetSandboxResponse200Data:
     """ 
         Attributes:
             workspace_id (str | Unset): Send it as `X-Workspace-Id` with your own API key to read the sandbox. Example:
-                2210.
+                87655.
             name (str | Unset):  Example: Acme Rentals (demo sandbox).
             is_demo (bool | Unset): Always true. Every write to the sandbox is refused with `403 sandbox_read_only`.
             created_at (datetime.datetime | Unset):

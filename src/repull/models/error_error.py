@@ -69,14 +69,14 @@ class ErrorError:
                 connection_reauth_required`. Those responses carry `previous_code: "airbnb_error"`. **Removed in v2** — migrate
                 your branches to `code` before then. Example: airbnb_error.
             listing_ids (list[str] | Unset): Every inactive listing the request involved. Present on `code:
-                "listing_inactive"` (HTTP 403) — activate these ids and retry. Example: ['4118'].
+                "listing_inactive"` (HTTP 403) — activate these ids and retry. Example: ['12345'].
             listings (list[ErrorErrorListingsItem] | Unset): The same inactive listings with their names, so you can show
                 the user which ones to activate. Present on `code: "listing_inactive"` (HTTP 403). `name` is null only when the
                 request did not resolve it.
             listing_id (str | Unset): The single Repull listing the error is about. Present on `code:
-                "listing_not_api_connected"` (HTTP 403). Example: 23901.
+                "listing_not_api_connected"` (HTTP 403). Example: 98707.
             airbnb_listing_id (str | Unset): Airbnb's own id for that listing, so the host can find it in Airbnb. Present on
-                `code: "listing_not_api_connected"` (HTTP 403). Example: 22616426.
+                `code: "listing_not_api_connected"` (HTTP 403). Example: 11223344.
             sync_category (str | Unset): The listing's current Airbnb API sync category — why the write was refused. Present
                 on `code: "listing_not_api_connected"` (HTTP 403). Example: none.
             retry_after (int | Unset): Seconds the client should wait before retrying. Mirrors the `Retry-After` HTTP

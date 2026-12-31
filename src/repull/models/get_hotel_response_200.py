@@ -28,7 +28,7 @@ class GetHotelResponse200:
     """ 
         Attributes:
             id (str | Unset): A Repull hotel id, `booking:<hotelId>` for a Booking.com property, or `airbnb:<propertyId>`
-                for an Airbnb property. Example: 30910.
+                for an Airbnb property. Example: 98711.
             name (None | str | Unset):
             source (GetHotelResponse200Source | Unset): `pms`: a hotel PMS (Cloudbeds, Mews) owns rooms and room counts.
                 `booking`: a Booking.com property; room counts are the room count on Booking.com. `airbnb`: listings Airbnb

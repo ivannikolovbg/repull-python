@@ -27,7 +27,7 @@ class PaymentWebhookObject:
     adjustment that claws money back.
 
         Attributes:
-            id (int):  Example: 277919.
+            id (int):  Example: 9876501.
             customer_id (int):  Example: 1.
             transaction_type (PaymentWebhookObjectTransactionType): Repull's normalised vocabulary for what this movement
                 is. Example: payout.

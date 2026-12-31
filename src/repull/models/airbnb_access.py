@@ -27,7 +27,7 @@ class AirbnbAccess:
         Attributes:
             default_account (None | str): The account that acts when none is named: the conversation's own account while
                 connected, else the listing's owner, else a connected co-host. Null when none is connected. Example:
-                airbnb:483175841.
+                airbnb:11110006.
             accounts (list[AirbnbAccessAccountsItem]):
      """
 

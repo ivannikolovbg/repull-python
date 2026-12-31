@@ -28,8 +28,8 @@ T = TypeVar("T", bound="AirbnbAccessAccountsItem")
 class AirbnbAccessAccountsItem:
     """ 
         Attributes:
-            account (str): What `account` on a send takes. Example: airbnb:228981432.
-            name (None | str):  Example: Team Co-Host.
+            account (str): What `account` on a send takes. Example: airbnb:11110005.
+            name (None | str):  Example: Co-host.
             role (AirbnbAccessAccountsItemRole):
             state (AirbnbAccessAccountsItemState): `connected` can act now; `disconnected` was connected to this workspace;
                 `never_connected` is on the listing but was never connected here.

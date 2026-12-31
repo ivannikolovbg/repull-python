@@ -33,12 +33,12 @@ class InquiryWebhookObject:
     `data.object` on `inquiry.*` events.
 
         Attributes:
-            id (str): Repull inquiry id. Example: 25173.
+            id (str): Repull inquiry id. Example: 987001.
             status (InquiryWebhookObjectStatus): Same vocabulary as `GET /v1/inquiries`: `open` needs an answer; `booked`
                 means the guest booked (`reservationId`). Example: open.
             conversation_id (None | str | Unset): Pass to `POST /v1/conversations/{id}/pre-approval` or `/special-offers`.
-                Example: 164743.
-            listing_id (None | str | Unset):  Example: 23892.
+                Example: 9870001.
+            listing_id (None | str | Unset):  Example: 98705.
             channel (str | Unset):  Example: airbnb.
             check_in (datetime.date | None | Unset):  Example: 2026-10-23.
             check_out (datetime.date | None | Unset):  Example: 2026-11-11.

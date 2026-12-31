@@ -32,7 +32,7 @@ class GetListingCalendarSyncResponse200ChannelsItem:
     """ 
         Attributes:
             channel (str):  Example: vrbo.
-            platform_id (None | str): The listing's id on the channel. Example: 5121372.
+            platform_id (None | str): The listing's id on the channel. Example: 3210001.
             sync_enabled (bool): Calendar pushes to this channel are on.
             status (GetListingCalendarSyncResponse200ChannelsItemStatus): `in_sync` — no future night has a problem;
                 `problems` — see `problems`; `off` — calendar sync is off for this channel; `never_synced` — Airbnb only: this

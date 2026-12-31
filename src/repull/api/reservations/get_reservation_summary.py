@@ -158,7 +158,7 @@ def sync_detailed(
     in `pending` only. Reservations on inactive listings are left out.
 
     Args:
-        account (str | Unset):  Example: airbnb:79730216.
+        account (str | Unset):  Example: airbnb:11110001.
         from_ (datetime.date):  Example: 2026-11-10.
         to (datetime.date):  Example: 2027-02-09.
         basis (GetReservationSummaryBasis | Unset):  Default: GetReservationSummaryBasis.STAY.
@@ -225,7 +225,7 @@ def sync(
     in `pending` only. Reservations on inactive listings are left out.
 
     Args:
-        account (str | Unset):  Example: airbnb:79730216.
+        account (str | Unset):  Example: airbnb:11110001.
         from_ (datetime.date):  Example: 2026-11-10.
         to (datetime.date):  Example: 2027-02-09.
         basis (GetReservationSummaryBasis | Unset):  Default: GetReservationSummaryBasis.STAY.
@@ -287,7 +287,7 @@ async def asyncio_detailed(
     in `pending` only. Reservations on inactive listings are left out.
 
     Args:
-        account (str | Unset):  Example: airbnb:79730216.
+        account (str | Unset):  Example: airbnb:11110001.
         from_ (datetime.date):  Example: 2026-11-10.
         to (datetime.date):  Example: 2027-02-09.
         basis (GetReservationSummaryBasis | Unset):  Default: GetReservationSummaryBasis.STAY.
@@ -354,7 +354,7 @@ async def asyncio(
     in `pending` only. Reservations on inactive listings are left out.
 
     Args:
-        account (str | Unset):  Example: airbnb:79730216.
+        account (str | Unset):  Example: airbnb:11110001.
         from_ (datetime.date):  Example: 2026-11-10.
         to (datetime.date):  Example: 2027-02-09.
         basis (GetReservationSummaryBasis | Unset):  Default: GetReservationSummaryBasis.STAY.

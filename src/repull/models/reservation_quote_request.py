@@ -26,7 +26,7 @@ T = TypeVar("T", bound="ReservationQuoteRequest")
 class ReservationQuoteRequest:
     """ 
         Attributes:
-            listing_id (int):  Example: 4118.
+            listing_id (int):  Example: 12345.
             check_in (datetime.date):  Example: 2026-10-01.
             check_out (datetime.date): Must be after `checkIn`. Example: 2026-10-05.
             adults (int | Unset):  Example: 2.

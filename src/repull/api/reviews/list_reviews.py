@@ -188,7 +188,7 @@ def sync_detailed(
     listings keep syncing; activate the listing to use it here.
 
     Args:
-        account (str | Unset):  Example: airbnb:79730216.
+        account (str | Unset):  Example: airbnb:11110001.
         cursor (str | Unset):
         offset (int | Unset):  Default: 0.
         limit (int | Unset):  Default: 20.
@@ -269,7 +269,7 @@ def sync(
     listings keep syncing; activate the listing to use it here.
 
     Args:
-        account (str | Unset):  Example: airbnb:79730216.
+        account (str | Unset):  Example: airbnb:11110001.
         cursor (str | Unset):
         offset (int | Unset):  Default: 0.
         limit (int | Unset):  Default: 20.
@@ -345,7 +345,7 @@ async def asyncio_detailed(
     listings keep syncing; activate the listing to use it here.
 
     Args:
-        account (str | Unset):  Example: airbnb:79730216.
+        account (str | Unset):  Example: airbnb:11110001.
         cursor (str | Unset):
         offset (int | Unset):  Default: 0.
         limit (int | Unset):  Default: 20.
@@ -426,7 +426,7 @@ async def asyncio(
     listings keep syncing; activate the listing to use it here.
 
     Args:
-        account (str | Unset):  Example: airbnb:79730216.
+        account (str | Unset):  Example: airbnb:11110001.
         cursor (str | Unset):
         offset (int | Unset):  Default: 0.
         limit (int | Unset):  Default: 20.

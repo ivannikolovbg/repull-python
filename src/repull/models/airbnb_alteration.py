@@ -63,10 +63,10 @@ class AirbnbAlteration:
                 `originalHostPayout` before accepting. Example: 1712.85.
             new_listing_id (None | str | Unset): Repull listing id the alteration moves the reservation to — a **listing
                 transfer**. `null` when the alteration does not change the listing, which is the usual case. Compare it with the
-                reservation's current `listingId` to render the move. Like every id on this API it is a string. Example: 4118.
+                reservation's current `listingId` to render the move. Like every id on this API it is a string. Example: 12345.
             new_airbnb_listing_id (None | str | Unset): The same transfer target as Airbnb spells it (the Airbnb listing
                 id). Present alongside `newListingId`; it is also the only one of the two that is set when the destination
-                listing has not been imported into this workspace. Example: 18871326.
+                listing has not been imported into this workspace. Example: 11223345.
             created_at (datetime.datetime | None | Unset): When the alteration was first mirrored locally.
             updated_at (datetime.datetime | None | Unset): When the alteration mirror row was last updated.
      """

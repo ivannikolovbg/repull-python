@@ -27,7 +27,7 @@ class BulkPricingItem:
     date in `dates` for this listing.
 
         Attributes:
-            listing_id (str):  Example: 4118.
+            listing_id (str):  Example: 12345.
             dates (list[datetime.date]):  Example: ['2026-05-14', '2026-05-15'].
      """
 

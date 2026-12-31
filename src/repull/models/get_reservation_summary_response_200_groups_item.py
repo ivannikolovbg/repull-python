@@ -37,7 +37,7 @@ class GetReservationSummaryResponse200GroupsItem:
             owner_stays (int):  Example: 3.
             owner_nights (int):  Example: 12.
             month (str | Unset): Present when grouped by `month` (YYYY-MM). Example: 2026-12.
-            listing_id (str | Unset): Present when grouped by `listing`. Example: 4011.
+            listing_id (str | Unset): Present when grouped by `listing`. Example: 98703.
             listing_name (None | str | Unset): Present when grouped by `listing`. Example: Lakeside Cabin.
             channel (str | Unset): Present when grouped by `channel`. Example: airbnb.
             reservations_with_payout (int | Unset): How many reservations `payout` covers.

@@ -45,10 +45,9 @@ class GetPropertyResponse200:
             name (str | Unset): Property name — the host's internal nickname. Example: Oceanview Suite #3.
             public_name (None | str | Unset): The title guests see on the channel (e.g. the Airbnb listing title). `name` is
                 the host's internal nickname for the listing; show `publicName` in anything a guest or end user reads. Present
-                on inactive rows too. Example: Centre Oxford bright single room D.
+                on inactive rows too. Example: Bright single room near the centre.
             address (None | str | Unset): Street line only, as stored on the listing — no unit, state or postal code. Kept
-                for existing integrations; read `addressDetails` for the full postal address. Example: 2700 Northwest 2nd
-                Avenue.
+                for existing integrations; read `addressDetails` for the full postal address. Example: 123 Example Street.
             city (None | str | Unset): City as stored on the listing. Kept for existing integrations; `addressDetails.city`
                 is the resolved city. Example: Miami.
             address_details (PostalAddress | Unset): The full postal address, unit included. Returned on every active row of

@@ -212,7 +212,7 @@ def sync_detailed(
     currency, `percentage` a signed percent. The rule applies to every night, date-specific prices
     included. A write replaces the rate plan's whole rule set; `\"occupancies\": []` removes every rule.
     Example — EUR 12.01 off for 1 and 2 guests on a 3-guest rate: `{\"type\":\"derived-pricing\",\"prope
-    rty_id\":\"17610853\",\"updates\":[{\"roomId\":\"1761085301\",\"rateId\":\"70596570\",\"leadingOccup
+    rty_id\":\"12340003\",\"updates\":[{\"roomId\":\"1234000301\",\"rateId\":\"30000002\",\"leadingOccup
     ancy\":3,\"occupancies\":[{\"persons\":2,\"additional\":-12.01},{\"persons\":1,\"additional\":-
     12.01}]}]}`. The rules are read back after the write, and at any time on `GET
     /v1/channels/booking/properties/{id}/rooms` (`rates[].occupancyPricing`). A wrong shape is `422
@@ -245,7 +245,7 @@ def sync_detailed(
         body (BookingAvailabilityUpdateRequest): Body for `PUT /v1/channels/booking/availability`.
             `type` selects which of Booking.com's writes to perform. Date ranges are inclusive at both
             ends everywhere in this body. Example: {'type': 'derived-pricing', 'property_id':
-            '17610853', 'updates': [{'roomId': '1761085301', 'rateId': '70596570', 'leadingOccupancy':
+            '12340003', 'updates': [{'roomId': '1234000301', 'rateId': '30000002', 'leadingOccupancy':
             3, 'occupancies': [{'persons': 2, 'additional': -12.01}, {'persons': 1, 'additional':
             -12.01}]}]}.
 
@@ -331,7 +331,7 @@ def sync(
     currency, `percentage` a signed percent. The rule applies to every night, date-specific prices
     included. A write replaces the rate plan's whole rule set; `\"occupancies\": []` removes every rule.
     Example — EUR 12.01 off for 1 and 2 guests on a 3-guest rate: `{\"type\":\"derived-pricing\",\"prope
-    rty_id\":\"17610853\",\"updates\":[{\"roomId\":\"1761085301\",\"rateId\":\"70596570\",\"leadingOccup
+    rty_id\":\"12340003\",\"updates\":[{\"roomId\":\"1234000301\",\"rateId\":\"30000002\",\"leadingOccup
     ancy\":3,\"occupancies\":[{\"persons\":2,\"additional\":-12.01},{\"persons\":1,\"additional\":-
     12.01}]}]}`. The rules are read back after the write, and at any time on `GET
     /v1/channels/booking/properties/{id}/rooms` (`rates[].occupancyPricing`). A wrong shape is `422
@@ -364,7 +364,7 @@ def sync(
         body (BookingAvailabilityUpdateRequest): Body for `PUT /v1/channels/booking/availability`.
             `type` selects which of Booking.com's writes to perform. Date ranges are inclusive at both
             ends everywhere in this body. Example: {'type': 'derived-pricing', 'property_id':
-            '17610853', 'updates': [{'roomId': '1761085301', 'rateId': '70596570', 'leadingOccupancy':
+            '12340003', 'updates': [{'roomId': '1234000301', 'rateId': '30000002', 'leadingOccupancy':
             3, 'occupancies': [{'persons': 2, 'additional': -12.01}, {'persons': 1, 'additional':
             -12.01}]}]}.
 
@@ -445,7 +445,7 @@ async def asyncio_detailed(
     currency, `percentage` a signed percent. The rule applies to every night, date-specific prices
     included. A write replaces the rate plan's whole rule set; `\"occupancies\": []` removes every rule.
     Example — EUR 12.01 off for 1 and 2 guests on a 3-guest rate: `{\"type\":\"derived-pricing\",\"prope
-    rty_id\":\"17610853\",\"updates\":[{\"roomId\":\"1761085301\",\"rateId\":\"70596570\",\"leadingOccup
+    rty_id\":\"12340003\",\"updates\":[{\"roomId\":\"1234000301\",\"rateId\":\"30000002\",\"leadingOccup
     ancy\":3,\"occupancies\":[{\"persons\":2,\"additional\":-12.01},{\"persons\":1,\"additional\":-
     12.01}]}]}`. The rules are read back after the write, and at any time on `GET
     /v1/channels/booking/properties/{id}/rooms` (`rates[].occupancyPricing`). A wrong shape is `422
@@ -478,7 +478,7 @@ async def asyncio_detailed(
         body (BookingAvailabilityUpdateRequest): Body for `PUT /v1/channels/booking/availability`.
             `type` selects which of Booking.com's writes to perform. Date ranges are inclusive at both
             ends everywhere in this body. Example: {'type': 'derived-pricing', 'property_id':
-            '17610853', 'updates': [{'roomId': '1761085301', 'rateId': '70596570', 'leadingOccupancy':
+            '12340003', 'updates': [{'roomId': '1234000301', 'rateId': '30000002', 'leadingOccupancy':
             3, 'occupancies': [{'persons': 2, 'additional': -12.01}, {'persons': 1, 'additional':
             -12.01}]}]}.
 
@@ -564,7 +564,7 @@ async def asyncio(
     currency, `percentage` a signed percent. The rule applies to every night, date-specific prices
     included. A write replaces the rate plan's whole rule set; `\"occupancies\": []` removes every rule.
     Example — EUR 12.01 off for 1 and 2 guests on a 3-guest rate: `{\"type\":\"derived-pricing\",\"prope
-    rty_id\":\"17610853\",\"updates\":[{\"roomId\":\"1761085301\",\"rateId\":\"70596570\",\"leadingOccup
+    rty_id\":\"12340003\",\"updates\":[{\"roomId\":\"1234000301\",\"rateId\":\"30000002\",\"leadingOccup
     ancy\":3,\"occupancies\":[{\"persons\":2,\"additional\":-12.01},{\"persons\":1,\"additional\":-
     12.01}]}]}`. The rules are read back after the write, and at any time on `GET
     /v1/channels/booking/properties/{id}/rooms` (`rates[].occupancyPricing`). A wrong shape is `422
@@ -597,7 +597,7 @@ async def asyncio(
         body (BookingAvailabilityUpdateRequest): Body for `PUT /v1/channels/booking/availability`.
             `type` selects which of Booking.com's writes to perform. Date ranges are inclusive at both
             ends everywhere in this body. Example: {'type': 'derived-pricing', 'property_id':
-            '17610853', 'updates': [{'roomId': '1761085301', 'rateId': '70596570', 'leadingOccupancy':
+            '12340003', 'updates': [{'roomId': '1234000301', 'rateId': '30000002', 'leadingOccupancy':
             3, 'occupancies': [{'persons': 2, 'additional': -12.01}, {'persons': 1, 'additional':
             -12.01}]}]}.
 

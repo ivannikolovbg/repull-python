@@ -26,9 +26,9 @@ T = TypeVar("T", bound="ReservationCreateResponseReservationsItem")
 class ReservationCreateResponseReservationsItem:
     """ 
         Attributes:
-            id (None | str | Unset):  Example: 215709.
-            confirmation_code (None | str | Unset):  Example: CB3279855914878-2.
-            listing_id (None | str | Unset):  Example: 30909.
+            id (None | str | Unset):  Example: 987606.
+            confirmation_code (None | str | Unset):  Example: CB1234567890123-2.
+            listing_id (None | str | Unset):  Example: 98710.
             status (None | str | Unset):  Example: confirmed.
             unit (None | ReservationCreateResponseReservationsItemUnitType0 | Unset):
             total_price (float | None | Unset):

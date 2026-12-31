@@ -26,7 +26,7 @@ T = TypeVar("T", bound="GroupHoldCreateRequestUnitsItem")
 class GroupHoldCreateRequestUnitsItem:
     """ 
         Attributes:
-            listing_id (int):  Example: 30908.
+            listing_id (int):  Example: 98709.
             quantity (int):  Example: 5.
             start_date (datetime.date | Unset): Narrow this line (within the hold's dates).
             end_date (datetime.date | Unset):

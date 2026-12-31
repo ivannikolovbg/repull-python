@@ -36,7 +36,7 @@ class ListingPublishStatusConnection:
             sync_enabled (bool | Unset): True when sync writes are enabled for this channel.
             since (datetime.datetime | None | Unset): ISO timestamp the connection was first established.
             platform_id (None | str | Unset): The listing's id on the channel — Airbnb listing id, Booking.com room/property
-                id, VRBO listing number. Example: 5121372.
+                id, VRBO listing number. Example: 3210001.
             channel_status (ListingPublishStatusConnectionChannelStatusType1 |
                 ListingPublishStatusConnectionChannelStatusType2Type1 | ListingPublishStatusConnectionChannelStatusType3Type1 |
                 None | Unset): Where the listing stands on the channel itself, when the channel reports it (VRBO): `online` —

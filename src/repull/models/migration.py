@@ -32,7 +32,7 @@ class Migration:
 
         Attributes:
             workspace_id (str): Pass as `X-Workspace-Id` to read this property manager's listings, reservations and
-                conversations through the regular endpoints. Example: 1204.
+                conversations through the regular endpoints. Example: 87654.
             name (str):  Example: Seaside Rentals.
             state (MigrationState): `awaiting_connection` — not connected yet. `importing` — the first import is running.
                 `imported` — data is in and kept fresh until cutover. `failed` — the last import failed (see

@@ -29,7 +29,7 @@ T = TypeVar("T", bound="BookingHostProfileWriteResponse")
 class BookingHostProfileWriteResponse:
     """ 
         Attributes:
-            listing_id (str | Unset): Repull listing id echoed back. Example: 30084.
+            listing_id (str | Unset): Repull listing id echoed back. Example: 98708.
             hotel_id (str | Unset): Booking.com hotel id of the property. Example: 17319836.
             other_hotel_ids (list[str] | Unset): Other Booking.com properties this listing is published under (pass one as
                 `?hotel_id=`).

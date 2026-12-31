@@ -46,10 +46,10 @@ class RatePlan:
 
         Attributes:
             id (str | Unset): Channel and channel id. The same value as `financials.ratePlan.id` on reservations. Example:
-                booking:70596571.
+                booking:30000003.
             channel (RatePlanChannel | Unset):
             channel_rate_plan_id (str | Unset): The id on the channel (Booking.com: the `rateId` of availability writes).
-                Example: 70596571.
+                Example: 30000003.
             name (None | str | Unset):
             type_ (RatePlanType | Unset):
             active (bool | Unset):

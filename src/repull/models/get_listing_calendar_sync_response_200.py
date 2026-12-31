@@ -25,7 +25,7 @@ T = TypeVar("T", bound="GetListingCalendarSyncResponse200")
 class GetListingCalendarSyncResponse200:
     """ 
         Attributes:
-            listing_id (str):  Example: 6199.
+            listing_id (str):  Example: 98704.
             channels (list[GetListingCalendarSyncResponse200ChannelsItem]):
      """
 

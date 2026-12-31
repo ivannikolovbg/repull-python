@@ -36,7 +36,7 @@ class ReservationVirtualCard:
             details_available (bool): `true` when the full card (number, expiry, security code) can be read with `GET
                 /v1/reservations/{id}/virtual-card`. Example: True.
             details_url (None | str): The path that returns the full card, when `detailsAvailable`. `null` otherwise.
-                Example: /v1/reservations/700501/virtual-card.
+                Example: /v1/reservations/987610/virtual-card.
      """
 
     last4: None | str

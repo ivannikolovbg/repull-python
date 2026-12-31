@@ -130,7 +130,7 @@ def sync_detailed(
     `from` date `GET` returns for that period:
 
     ```json
-    {\"property_id\":\"17734092\",\"charges\":{\"property_charges\":[{\"charge_key\":{\"type\":\"PETFEE\
+    {\"property_id\":\"12340005\",\"charges\":{\"property_charges\":[{\"charge_key\":{\"type\":\"PETFEE\
     ",\"guest_origin\":\"ANY\",\"travel_purpose\":\"ANY\"},\"charge_periods\":[{\"applicable\":{\"from\"
     :\"2026-11-26\"},\"configuration\":null}]}]}}
     ```
@@ -200,7 +200,7 @@ def sync(
     `from` date `GET` returns for that period:
 
     ```json
-    {\"property_id\":\"17734092\",\"charges\":{\"property_charges\":[{\"charge_key\":{\"type\":\"PETFEE\
+    {\"property_id\":\"12340005\",\"charges\":{\"property_charges\":[{\"charge_key\":{\"type\":\"PETFEE\
     ",\"guest_origin\":\"ANY\",\"travel_purpose\":\"ANY\"},\"charge_periods\":[{\"applicable\":{\"from\"
     :\"2026-11-26\"},\"configuration\":null}]}]}}
     ```
@@ -265,7 +265,7 @@ async def asyncio_detailed(
     `from` date `GET` returns for that period:
 
     ```json
-    {\"property_id\":\"17734092\",\"charges\":{\"property_charges\":[{\"charge_key\":{\"type\":\"PETFEE\
+    {\"property_id\":\"12340005\",\"charges\":{\"property_charges\":[{\"charge_key\":{\"type\":\"PETFEE\
     ",\"guest_origin\":\"ANY\",\"travel_purpose\":\"ANY\"},\"charge_periods\":[{\"applicable\":{\"from\"
     :\"2026-11-26\"},\"configuration\":null}]}]}}
     ```
@@ -335,7 +335,7 @@ async def asyncio(
     `from` date `GET` returns for that period:
 
     ```json
-    {\"property_id\":\"17734092\",\"charges\":{\"property_charges\":[{\"charge_key\":{\"type\":\"PETFEE\
+    {\"property_id\":\"12340005\",\"charges\":{\"property_charges\":[{\"charge_key\":{\"type\":\"PETFEE\
     ",\"guest_origin\":\"ANY\",\"travel_purpose\":\"ANY\"},\"charge_periods\":[{\"applicable\":{\"from\"
     :\"2026-11-26\"},\"configuration\":null}]}]}}
     ```

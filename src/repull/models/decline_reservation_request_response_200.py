@@ -29,8 +29,8 @@ T = TypeVar("T", bound="DeclineReservationRequestResponse200")
 class DeclineReservationRequestResponse200:
     """ 
         Attributes:
-            reservation_id (str):  Example: 236354.
-            confirmation_code (str):  Example: HM9J2MFR3W.
+            reservation_id (str):  Example: 987601.
+            confirmation_code (str):  Example: HMEXAMPLE2.
             channel (str): The channel the request came from: `airbnb`, `vrbo` or `booking` (Booking.com) when it was
                 answered on the channel. A request relayed by a PMS (`pms` is set) carries the channel that PMS reported for it,
                 which can be any reservation `platform` value. Example: airbnb.

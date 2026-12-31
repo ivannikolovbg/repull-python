@@ -23,7 +23,7 @@ T = TypeVar("T", bound="ErrorErrorListingsItem")
 class ErrorErrorListingsItem:
     """ 
         Attributes:
-            id (str):  Example: 4118.
+            id (str):  Example: 12345.
             name (None | str):  Example: Lakeview Loft.
      """
 

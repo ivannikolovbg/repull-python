@@ -25,7 +25,7 @@ class WithdrawConversationSpecialOfferResponse200:
     """ 
         Attributes:
             id (str):  Example: 1459920384.
-            conversation_id (str):  Example: 164743.
+            conversation_id (str):  Example: 9870001.
             channel (WithdrawConversationSpecialOfferResponse200Channel):  Example: airbnb.
             status (WithdrawConversationSpecialOfferResponse200Status):
      """

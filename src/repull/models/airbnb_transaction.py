@@ -38,7 +38,7 @@ class AirbnbTransaction:
             transaction_id (str): Stable id. A Payout row: Airbnb's payout id. A settled line:
                 `<payoutId>:<type>:<confirmationCode>:<n>`. An upcoming line:
                 `upcoming:<accountId>:<type>:<confirmationCode>:<date>:<n>`. Identical on every refresh; upsert on it. Example:
-                M-HQLLNSWKUWK7R:reservation:HMRQ8FC4YN:1.
+                M-HQLLNSWKUWK7R:reservation:HMEXAMPLE4:1.
             status (AirbnbTransactionStatus): `COMPLETED`: settled in a payout. `RELEASED`: Airbnb released it (its date has
                 passed) but has not paid it out yet — the payout is held, or accumulating toward the host's next one; it becomes
                 `COMPLETED` under its payout when paid. `UPCOMING`: expected, not released yet.
@@ -62,7 +62,7 @@ class AirbnbTransaction:
                 fee. On a Payout row, the amount paid out. Example: 40.6.
             gross_amount (float | None | Unset): Before Airbnb's host service fee: `amount - fees.hostServiceFee`. Example:
                 48.05.
-            confirmation_code (None | str | Unset):  Example: HMRQ8FC4YN.
+            confirmation_code (None | str | Unset):  Example: HMEXAMPLE4.
             reservation_id (None | str | Unset): Repull reservation id when the confirmation code matches a reservation in
                 this workspace; `null` when it does not (explicitly unlinked).
             listing_id (None | str | Unset): Airbnb listing id.

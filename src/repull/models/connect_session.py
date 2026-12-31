@@ -40,7 +40,7 @@ class ConnectSession:
                 yet.
             workspace_id (str | Unset): Present when the session lands on a sub-workspace (`workspace` or `X-Workspace-Id`
                 on the request): the workspace the connection lands in. Read and write it with `X-Workspace-Id`; on a migrate
-                session, track the import with `GET /v1/migrations/{workspaceId}`. Example: 1204.
+                session, track the import with `GET /v1/migrations/{workspaceId}`. Example: 87654.
      """
 
     session_id: str

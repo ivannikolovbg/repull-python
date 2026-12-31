@@ -35,7 +35,7 @@ class GetAirbnbPropertyResponse200:
         Attributes:
             property_id (str | Unset):  Example: 1516536547027629608.
             hotel_id (str | Unset):  Example: airbnb:1516536547027629608.
-            host_id (str | Unset):  Example: 22756813.
+            host_id (str | Unset):  Example: 11110002.
             type_ (None | str | Unset):  Example: BNB.
             status (GetAirbnbPropertyResponse200StatusType1 | GetAirbnbPropertyResponse200StatusType2Type1 |
                 GetAirbnbPropertyResponse200StatusType3Type1 | None | Unset): `in_progress` until activated (not visible to

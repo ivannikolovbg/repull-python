@@ -35,7 +35,7 @@ class ListingContentUpdateRequestVrboType0:
 
         Attributes:
             property_name (None | str | Unset): Vrbo's internal "Property name" — hosts see it, guests never do. Without it
-                Vrbo gets the listing `title`. Example: 202 Creekside.
+                Vrbo gets the listing `title`. Example: 101 Lakeview.
             description (None | str | Unset): The Vrbo description, when it differs from the listing's own `description` (at
                 least 200 characters; a paragraph naming another platform is left out, as Vrbo refuses it). Without it Vrbo gets
                 `description`, then the summary sections. `policies.houseRules` follows it under HOUSE RULES unless it already
