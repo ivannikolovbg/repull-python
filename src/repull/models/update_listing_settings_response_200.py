@@ -29,8 +29,8 @@ class UpdateListingSettingsResponse200:
     """ 
         Example:
             {'listingId': '12345', 'channels': {'booking': {'status': 'applied', 'applied': ['advanceNotice'], 'rejected':
-                [], 'sent': {'advanceNotice': {'hours': 24}}, 'detail': {'targets': [{'hotelId': '17795747', 'roomId':
-                '1779574701', 'rateId': '70596570', 'pushed': True}], 'minAdvanceRes': '24H', 'maxAdvanceRes': None}}},
+                [], 'sent': {'advanceNotice': {'hours': 24}}, 'detail': {'targets': [{'hotelId': '12340006', 'roomId':
+                '1234000601', 'rateId': '30000002', 'pushed': True}], 'minAdvanceRes': '24H', 'maxAdvanceRes': None}}},
                 'listing': {'updated': ['advanceNotice']}}
 
         Attributes:

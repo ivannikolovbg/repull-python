@@ -28,7 +28,7 @@ T = TypeVar("T", bound="ReservationQuoteResponse")
 class ReservationQuoteResponse:
     """ 
         Attributes:
-            listing_id (str | Unset):  Example: 4118.
+            listing_id (str | Unset):  Example: 12345.
             provider (str | Unset): The PMS that priced it. Example: hostaway.
             check_in (datetime.date | Unset):
             check_out (datetime.date | Unset):

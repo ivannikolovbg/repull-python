@@ -36,7 +36,7 @@ class Resolution:
                 `reference`. Example: CLSF-06464054.
             status (None | str): OPEN or CLOSED, as Airbnb reports it. Example: OPEN.
             confirmation_code (None | str | Unset): Airbnb confirmation code of the reservation the case is on. Example:
-                HMZKMYCBC5.
+                HMEXAMPLE6.
             reservation_id (int | None | Unset): Repull's internal reservation id, when the reservation is in this
                 workspace.
             listing_name (None | str | Unset):

@@ -34,8 +34,8 @@ class AirbnbReservation:
             id (str): This Airbnb record's id in Repull. Example: 307200.
             confirmation_code (None | str): Airbnb confirmation code. Example: HMABC12345.
             reservation_id (None | str): The same stay on the unified reservations API: `GET /v1/reservations/{id}`. Null
-                only while that record is still being created. Example: 667929.
-            listing_id (None | str): The Repull listing id (`GET /v1/listings/{id}`). Example: 42343.
+                only while that record is still being created. Example: 987609.
+            listing_id (None | str): The Repull listing id (`GET /v1/listings/{id}`). Example: 98716.
             airbnb_listing_id (None | str): Airbnb's own listing id — the value `?listing_id=` takes. Example: 53866721.
             account_id (None | str): Which connected Airbnb account this row belongs to — the Airbnb host id, as a string
                 (they exceed 2^53). The same value `?account_id=` accepts and `GET /v1/connect/airbnb` returns as
@@ -56,7 +56,7 @@ class AirbnbReservation:
             host_id (None | str | Unset): Same as `accountId`.
             guest_airbnb_id (None | str | Unset): The guest's Airbnb user id, as a string — the number in the guest's
                 airbnb.com profile URL. Not the same as `guestId`, which is the guest in Repull (`GET /v1/guests/{id}`). `null`
-                when Airbnb has not given it. Example: 248029928.
+                when Airbnb has not given it. Example: 22220001.
             guest_first_name (None | str | Unset):
             guest_last_name (None | str | Unset):
             guest_profile_picture (None | str | Unset): Always `null`: Airbnb does not share guest photos with connected

@@ -27,7 +27,7 @@ class BookingPropertyRenameResponse:
     """ 
         Attributes:
             hotel_id (str | Unset):  Example: 17319836.
-            listing_id (str | Unset):  Example: 30084.
+            listing_id (str | Unset):  Example: 98708.
             name (str | Unset): The name Booking.com holds now, read back. Example: Maple Road Apartments.
             changed (bool | Unset): `false`: the property already had this name; nothing was sent.
             verified (bool | Unset): The name was read back from Booking.com after the change.

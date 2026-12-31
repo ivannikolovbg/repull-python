@@ -36,7 +36,7 @@ class ConnectProviderSession:
             expires_at (datetime.datetime):
             state (None | str | Unset): Your `state` from the request, echoed; `null` when you sent none.
             workspace_id (str | Unset): PriceLabs only, when the request opened a sub-workspace (`workspace.name`). Example:
-                1204.
+                87654.
      """
 
     url: str

@@ -34,7 +34,7 @@ class CreateAirbnbOfferBody:
             block_instant_booking (bool | Unset): Pre-approval only: require the guest to book through the pre-approval
                 rather than Instant Book. (`blockInstantBooking` is accepted too.) Default: False.
             listing_id (str | Unset): Offer only (required): the AIRBNB listing id, as a string. Example:
-                955656266214757921.
+                1234567890123456004.
             start_date (datetime.date | Unset): Offer only (required): first night. Example: 2026-10-01.
             nights (int | Unset): Offer only (required). Example: 4.
             total_price (float | Unset): Offer only (required): total for the stay, in the listing’s Airbnb currency.

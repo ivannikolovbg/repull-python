@@ -36,16 +36,16 @@ class ReservationMessageSentPayload:
             hotel_id (None | str | Unset): Booking.com only: the hotel (property) id of the conversation's listing. Absent
                 on other channels. A Booking.com Extranet login can cover several hotels, so use this to route the message.
                 Example: 10433861.
-            reservation_id (int | None | Unset):  Example: 235970.
+            reservation_id (int | None | Unset):  Example: 987603.
             thread_id (str | Unset): The Repull conversation id (numeric, as a string), for `GET /v1/conversations/{id}`.
-                Example: 900301.
+                Example: 9870006.
             external_thread_id (None | str | Unset): The channel's own thread id. Example: 2648057088.
-            listing_id (int | None | Unset):  Example: 23893.
+            listing_id (int | None | Unset):  Example: 98706.
             channel (str | Unset):  Example: airbnb.
             message_id (str | Unset): Repull message id, as `GET /v1/conversations/{id}/messages` returns it. Example:
-                1854462.
+                987000020.
             external_message_id (None | str | Unset): The channel's own message id. Dedupe on it. Example: 32877308873.
-            confirmation_code (None | str | Unset):  Example: HMJTFCEDFB.
+            confirmation_code (None | str | Unset):  Example: HMEXAMPLE3.
             source (ReservationMessageSentPayloadSource | Unset): `channel`: sent in the channel's own app (e.g. the Airbnb
                 app). `repull`: sent through Repull — the API, the dashboard, an automation or AI.
             from_ (ReservationMessageSentPayloadFrom | Unset):

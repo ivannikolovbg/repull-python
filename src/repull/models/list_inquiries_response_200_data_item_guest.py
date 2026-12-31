@@ -28,8 +28,8 @@ class ListInquiriesResponse200DataItemGuest:
     reservation (`GET /v1/reservations/{id}`) once they do.
 
         Attributes:
-            id (None | str | Unset): Repull guest id. Example: 365763.
-            first_name (None | str | Unset):  Example: Ximena.
+            id (None | str | Unset): Repull guest id. Example: 9876543.
+            first_name (None | str | Unset):  Example: Ada.
             reputation (GuestReputation | None | Unset): Airbnb inquiries only: the guest's Airbnb reputation (reviews from
                 hosts, verified, joined). Airbnb gives it on a guest's reservations, not on inquiries, so it is known only for a
                 guest who has booked or requested one of your listings before; otherwise `null`. Absent on other channels.

@@ -36,7 +36,7 @@ class RatePlanAvailabilityWriteRequest:
             dates (list[datetime.date]):
             rate_plan_id (str): `booking:<id>` (or the bare Booking.com id) or `expedia:<id>`: a `ratePlanId` from `rates[]`
                 on `GET /v1/availability/{propertyId}?source=channel`, or an `id` from `GET /v1/listings/{id}/rate-plans`.
-                Example: booking:69881241.
+                Example: booking:30000004.
             channels (list[RatePlanAvailabilityWriteRequestChannelsItem] | Unset): Optional. A rate-plan write reaches the
                 plan's channel only.
             price (float | Unset): Nightly price. The guest count is the rate plan's own (read from Booking.com). Expedia:

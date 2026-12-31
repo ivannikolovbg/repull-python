@@ -27,12 +27,12 @@ class ListingAddress:
 
         Attributes:
             street (None | str | Unset): Street line as stored on the listing. Kept for existing integrations; same value as
-                `line1` unless the listing has no street of its own. Example: 2700 Northwest 2nd Avenue.
-            line1 (None | str | Unset): Street address: number and street. Example: 2700 Northwest 2nd Avenue.
+                `line1` unless the listing has no street of its own. Example: 123 Example Street.
+            line1 (None | str | Unset): Street address: number and street. Example: 123 Example Street.
             line2 (None | str | Unset): Apartment, unit, suite or building. Example: Unit 241.
             city (None | str | Unset):  Example: Miami.
             state (None | str | Unset): State, province or region. Example: FL.
-            postal_code (None | str | Unset): Postal or ZIP code. Example: 33127.
+            postal_code (None | str | Unset): Postal or ZIP code. Example: 33101.
             country_code (None | str | Unset): ISO 3166-1 alpha-2 country code. Example: US.
      """
 

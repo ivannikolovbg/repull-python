@@ -264,7 +264,7 @@ def sync_detailed(
     listing_inactive`.
 
     Args:
-        account (str | Unset):  Example: airbnb:79730216.
+        account (str | Unset):  Example: airbnb:11110001.
         limit (int | Unset):  Default: 50.
         cursor (str | Unset):
         offset (int | Unset):  Default: 0.
@@ -283,7 +283,7 @@ def sync_detailed(
         checkOutBefore (datetime.date | Unset):
         confirmation_code (str | Unset):  Example: HMABCD1234.
         confirmationCode (str | Unset):
-        airbnb_listing_id (str | Unset):  Example: 1661943679899992789.
+        airbnb_listing_id (str | Unset):  Example: 1234567890123456003.
         include (ListReservationsInclude | Unset):
         start_date (datetime.date | Unset):
         end_date (datetime.date | Unset):
@@ -391,7 +391,7 @@ def sync(
     listing_inactive`.
 
     Args:
-        account (str | Unset):  Example: airbnb:79730216.
+        account (str | Unset):  Example: airbnb:11110001.
         limit (int | Unset):  Default: 50.
         cursor (str | Unset):
         offset (int | Unset):  Default: 0.
@@ -410,7 +410,7 @@ def sync(
         checkOutBefore (datetime.date | Unset):
         confirmation_code (str | Unset):  Example: HMABCD1234.
         confirmationCode (str | Unset):
-        airbnb_listing_id (str | Unset):  Example: 1661943679899992789.
+        airbnb_listing_id (str | Unset):  Example: 1234567890123456003.
         include (ListReservationsInclude | Unset):
         start_date (datetime.date | Unset):
         end_date (datetime.date | Unset):
@@ -513,7 +513,7 @@ async def asyncio_detailed(
     listing_inactive`.
 
     Args:
-        account (str | Unset):  Example: airbnb:79730216.
+        account (str | Unset):  Example: airbnb:11110001.
         limit (int | Unset):  Default: 50.
         cursor (str | Unset):
         offset (int | Unset):  Default: 0.
@@ -532,7 +532,7 @@ async def asyncio_detailed(
         checkOutBefore (datetime.date | Unset):
         confirmation_code (str | Unset):  Example: HMABCD1234.
         confirmationCode (str | Unset):
-        airbnb_listing_id (str | Unset):  Example: 1661943679899992789.
+        airbnb_listing_id (str | Unset):  Example: 1234567890123456003.
         include (ListReservationsInclude | Unset):
         start_date (datetime.date | Unset):
         end_date (datetime.date | Unset):
@@ -640,7 +640,7 @@ async def asyncio(
     listing_inactive`.
 
     Args:
-        account (str | Unset):  Example: airbnb:79730216.
+        account (str | Unset):  Example: airbnb:11110001.
         limit (int | Unset):  Default: 50.
         cursor (str | Unset):
         offset (int | Unset):  Default: 0.
@@ -659,7 +659,7 @@ async def asyncio(
         checkOutBefore (datetime.date | Unset):
         confirmation_code (str | Unset):  Example: HMABCD1234.
         confirmationCode (str | Unset):
-        airbnb_listing_id (str | Unset):  Example: 1661943679899992789.
+        airbnb_listing_id (str | Unset):  Example: 1234567890123456003.
         include (ListReservationsInclude | Unset):
         start_date (datetime.date | Unset):
         end_date (datetime.date | Unset):

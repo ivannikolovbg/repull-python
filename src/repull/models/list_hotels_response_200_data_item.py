@@ -26,7 +26,7 @@ class ListHotelsResponse200DataItem:
     """ 
         Attributes:
             id (str | Unset): A Repull hotel id, `booking:<hotelId>` for a Booking.com property, or `airbnb:<propertyId>`
-                for an Airbnb property. Example: 30910.
+                for an Airbnb property. Example: 98711.
             name (None | str | Unset):
             source (ListHotelsResponse200DataItemSource | Unset): `pms`: a hotel PMS (Cloudbeds, Mews) owns rooms and room
                 counts. `booking`: a Booking.com property; room counts are the room count on Booking.com. `airbnb`: listings
@@ -39,7 +39,7 @@ class ListHotelsResponse200DataItem:
             status (None | str | Unset): Airbnb properties: `in_progress` (being set up, not visible to guests),
                 `activated`, or `published` (a room is published). Null for PMS and Booking.com hotels. Example: published.
             host_id (None | str | Unset): Airbnb properties: the Airbnb account that owns it. Null otherwise. Example:
-                22756813.
+                11110002.
      """
 
     id: str | Unset = UNSET

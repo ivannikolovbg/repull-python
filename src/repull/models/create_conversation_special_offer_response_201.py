@@ -33,7 +33,7 @@ class CreateConversationSpecialOfferResponse201:
         Attributes:
             id (None | str): The offer id — use it to read or withdraw the offer. Airbnb’s special-offer id; on VRBO, where
                 a conversation has one live offer, `current`. Example: 1459920384.
-            conversation_id (str): Repull conversation id the offer was sent on. Example: 164743.
+            conversation_id (str): Repull conversation id the offer was sent on. Example: 9870001.
             status (None | str): Airbnb: its status for the offer — `active` (the guest can book it), `accepted`,
                 `declined`, `expired` or `voided` (withdrawn). VRBO: `sent` (just sent), `current` (the live offer) or `preview`
                 (recalculated, not sent). Example: active.
@@ -44,9 +44,9 @@ class CreateConversationSpecialOfferResponse201:
                 including its taxes and service fee. Example: 880.
             channel (CreateConversationSpecialOfferResponse201Channel | Unset): The channel the offer is on. Example:
                 airbnb.
-            listing_id (None | str | Unset): Repull listing id, when known. Example: 23892.
+            listing_id (None | str | Unset): Repull listing id, when known. Example: 98705.
             airbnb_listing_id (None | str | Unset): Airbnb listing id the offer is for (a string — it exceeds 2^53).
-                Example: 955656266214757921.
+                Example: 1234567890123456004.
             guests (CreateConversationSpecialOfferResponse201GuestsType0 | None | Unset): Guests on the offer. Airbnb counts
                 adults + children as guests; infants and pets are extra.
             currency (None | str | Unset): Currency of the amounts, when the channel states it (VRBO). Example: CAD.

@@ -26,7 +26,7 @@ T = TypeVar("T", bound="GetListingQualityResponse200")
 class GetListingQualityResponse200:
     """ 
         Attributes:
-            listing_id (str):  Example: 30084.
+            listing_id (str):  Example: 98708.
             channels (GetListingQualityResponse200Channels): One entry per connected channel.
             not_connected (list[GetListingQualityResponse200NotConnectedItem]): Channels this listing is not connected to.
      """

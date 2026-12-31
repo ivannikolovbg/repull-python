@@ -25,7 +25,7 @@ class CreatePriceLabsKeyBody:
     """ 
         Attributes:
             listing_ids (list[str] | Unset): Only these listings of the workspace (`GET /v1/properties`). Omit for every
-                listing, new ones included. Example: ['4118', '4119'].
+                listing, new ones included. Example: ['12345', '98701'].
             label (str | Unset): A name for the connection. Example: PriceLabs — beach houses.
      """
 

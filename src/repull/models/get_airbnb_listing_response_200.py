@@ -31,7 +31,7 @@ class GetAirbnbListingResponse200:
             name (str | Unset): The host's internal nickname for the listing. Example: Oceanview Villa.
             public_name (None | str | Unset): The title guests see on the channel (e.g. the Airbnb listing title). `name` is
                 the host's internal nickname for the listing; show `publicName` in anything a guest or end user reads. Present
-                on inactive rows too. Example: Centre Oxford bright single room D.
+                on inactive rows too. Example: Bright single room near the centre.
             city (None | str | Unset):  Example: Malibu.
             thumbnail_url (None | str | Unset): Cover photo URL for the listing. **Only present when the caller passes
                 `?include=thumbnail`.** `null` when the listing has no cover photo stored — the listing is still returned.

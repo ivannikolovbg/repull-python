@@ -121,7 +121,7 @@ def sync_detailed(
 
      Downloads the channel's ORIGINAL payout statement — the authoritative settlement record a host
     reconciles against — for a payout transaction. `{id}` is the payout `transactionId` (e.g.
-    `booking_payout_5463377687_bank_transfer`). Repull serves the stored bytes itself (no channel
+    `booking_payout_1234567890_bank_transfer`). Repull serves the stored bytes itself (no channel
     session), so unlike the channel's own link it never expires or leaks a session. PDF by default; pass
     `?format=csv` for the CSV remittance. Returns `404` when no statement was captured for the payout
     (e.g. an upcoming payout, or a channel that has none). A statement is the channel's original
@@ -171,7 +171,7 @@ def sync(
 
      Downloads the channel's ORIGINAL payout statement — the authoritative settlement record a host
     reconciles against — for a payout transaction. `{id}` is the payout `transactionId` (e.g.
-    `booking_payout_5463377687_bank_transfer`). Repull serves the stored bytes itself (no channel
+    `booking_payout_1234567890_bank_transfer`). Repull serves the stored bytes itself (no channel
     session), so unlike the channel's own link it never expires or leaks a session. PDF by default; pass
     `?format=csv` for the CSV remittance. Returns `404` when no statement was captured for the payout
     (e.g. an upcoming payout, or a channel that has none). A statement is the channel's original
@@ -216,7 +216,7 @@ async def asyncio_detailed(
 
      Downloads the channel's ORIGINAL payout statement — the authoritative settlement record a host
     reconciles against — for a payout transaction. `{id}` is the payout `transactionId` (e.g.
-    `booking_payout_5463377687_bank_transfer`). Repull serves the stored bytes itself (no channel
+    `booking_payout_1234567890_bank_transfer`). Repull serves the stored bytes itself (no channel
     session), so unlike the channel's own link it never expires or leaks a session. PDF by default; pass
     `?format=csv` for the CSV remittance. Returns `404` when no statement was captured for the payout
     (e.g. an upcoming payout, or a channel that has none). A statement is the channel's original
@@ -266,7 +266,7 @@ async def asyncio(
 
      Downloads the channel's ORIGINAL payout statement — the authoritative settlement record a host
     reconciles against — for a payout transaction. `{id}` is the payout `transactionId` (e.g.
-    `booking_payout_5463377687_bank_transfer`). Repull serves the stored bytes itself (no channel
+    `booking_payout_1234567890_bank_transfer`). Repull serves the stored bytes itself (no channel
     session), so unlike the channel's own link it never expires or leaks a session. PDF by default; pass
     `?format=csv` for the CSV remittance. Returns `404` when no statement was captured for the payout
     (e.g. an upcoming payout, or a channel that has none). A statement is the channel's original

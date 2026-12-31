@@ -28,11 +28,11 @@ class PostalAddress:
     stored is `null`. Reservations use the same shape for the guest's own address (`primaryGuest.address`).
 
         Attributes:
-            line1 (None | str): Street address: number and street. Example: 2700 Northwest 2nd Avenue.
+            line1 (None | str): Street address: number and street. Example: 123 Example Street.
             line2 (None | str): Apartment, unit, suite or building. Example: Unit 241.
             city (None | str):  Example: Miami.
             state (None | str): State, province or region. Example: FL.
-            postal_code (None | str): Postal or ZIP code. Example: 33127.
+            postal_code (None | str): Postal or ZIP code. Example: 33101.
             country_code (None | str): ISO 3166-1 alpha-2 country code. Example: US.
      """
 

@@ -34,7 +34,7 @@ class ReservationUpdateRequest:
             check_out_time (str | Unset):  Example: 10:00.
             guest_count (int | Unset):  Example: 3.
             listing_id (int | Unset): Move the reservation to another property in this workspace. Combined with dates, it is
-                applied as ONE move so the access code is re-issued once. Example: 4119.
+                applied as ONE move so the access code is re-issued once. Example: 98701.
             total (float | Unset): Booking.com stay change only: the new total for the whole stay, in the booking's
                 currency, on a Booking.com booking that has checked in (with or without `checkOut`, and nothing else). Refused
                 by name (`422 unsupported_field`) on any other reservation. Example: 410.

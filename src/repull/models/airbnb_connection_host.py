@@ -27,7 +27,7 @@ class AirbnbConnectionHost:
     `airbnb_host_events` (backfill events excluded).
 
         Attributes:
-            airbnb_user_id (str): Upstream Airbnb user id. Example: 719854265.
+            airbnb_user_id (str): Upstream Airbnb user id. Example: 11110003.
             name (None | str): Display name (preferred form, falling back to legal first name). Null when both fields are
                 empty. Example: STR Assistance.
             is_connected (bool):

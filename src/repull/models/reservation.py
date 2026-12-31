@@ -104,12 +104,12 @@ class Reservation:
             conversation_id (None | str | Unset): The conversation with this guest — pass it to `GET /v1/conversations/{id}`
                 and `/v1/conversations/{id}/messages`. It is the same conversation from inquiry through pre-approval to the
                 confirmed booking, and the same id the message webhooks carry, so a booking links straight to the messages that
-                led to it. `null` when the channel has no conversation for this booking. Example: 164743.
+                led to it. `null` when the channel has no conversation for this booking. Example: 9870001.
             external_thread_id (None | str | Unset): The channel's own id for that conversation (Airbnb thread id,
                 Booking.com conversation id, …). `null` when there is none. Example: 2680544213.
             inquiry_id (None | str | Unset): The inquiry this booking came from (`GET /v1/inquiries`), when the guest asked
                 before booking. When an inquiry turns into a booking, `inquiry.updated` fires with `status: "booked"` and this
-                reservation's id. `null` for bookings with no inquiry. Example: 25173.
+                reservation's id. `null` for bookings with no inquiry. Example: 987001.
             status_detail (ReservationStatusDetail | Unset): On a `cancelled` reservation: how it ended. `no_show` — the
                 host reported a no-show (`POST /v1/reservations/{id}/no-show`); Booking.com released the room and the booking
                 cannot change any more. `cancelled_invalid_card` — the booking was cancelled because the guest's card was

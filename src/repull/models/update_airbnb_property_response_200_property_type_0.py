@@ -34,7 +34,7 @@ class UpdateAirbnbPropertyResponse200PropertyType0:
         Attributes:
             property_id (str | Unset):  Example: 1516536547027629608.
             hotel_id (str | Unset):  Example: airbnb:1516536547027629608.
-            host_id (str | Unset):  Example: 22756813.
+            host_id (str | Unset):  Example: 11110002.
             type_ (None | str | Unset):  Example: BNB.
             status (None | Unset | UpdateAirbnbPropertyResponse200PropertyType0StatusType1 |
                 UpdateAirbnbPropertyResponse200PropertyType0StatusType2Type1 |

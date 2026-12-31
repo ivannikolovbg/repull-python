@@ -32,7 +32,7 @@ class RatePlanAvailabilityBatchWriteRequestItemsItem:
             dates (list[datetime.date]):
             rate_plan_id (str): `booking:<id>` (or the bare Booking.com id) or `expedia:<id>`: a `ratePlanId` from `rates[]`
                 on `GET /v1/availability/{propertyId}?source=channel`, or an `id` from `GET /v1/listings/{id}/rate-plans`.
-                Example: booking:69881241.
+                Example: booking:30000004.
             property_id (int): The listing (Booking.com room) to write.
             channels (list[RatePlanAvailabilityWriteRequestChannelsItem] | Unset): Optional. A rate-plan write reaches the
                 plan's channel only.

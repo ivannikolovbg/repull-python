@@ -32,7 +32,7 @@ class CreateConversationSpecialOfferBody:
 
         Attributes:
             listing_id (int | Unset): Repull listing id to offer. Defaults to the listing the conversation is about.
-                Example: 23892.
+                Example: 98705.
             check_in (datetime.date | Unset):  Example: 2026-10-01.
             check_out (datetime.date | Unset): Must be after `checkIn`. Example: 2026-10-05.
             guests (CreateConversationSpecialOfferBodyGuests | Unset):

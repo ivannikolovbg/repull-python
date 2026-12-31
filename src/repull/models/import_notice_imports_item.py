@@ -31,10 +31,10 @@ class ImportNoticeImportsItem:
         Attributes:
             import_id (UUID): The import's id on `GET /v1/connections/{id}/imports` and in the `account.import.*` webhooks.
             connection (str): The `{id}` of `GET /v1/connections/{id}/imports`: `{provider}:{accountId}`. Example:
-                airbnb:477790856.
+                airbnb:11110007.
             provider (str):  Example: airbnb.
             channel (str): Display name of the channel or PMS. Example: Airbnb.
-            account_id (str):  Example: 477790856.
+            account_id (str):  Example: 11110007.
             trigger (ImportNoticeImportsItemTrigger):
             started_at (datetime.datetime):
             last_activity_at (datetime.datetime):

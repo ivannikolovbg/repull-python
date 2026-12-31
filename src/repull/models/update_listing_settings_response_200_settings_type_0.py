@@ -37,7 +37,7 @@ class UpdateListingSettingsResponse200SettingsType0:
                 change Airbnb only.'}, 'lastPushedAt': '2026-12-25T17:02:11.000Z', 'lastPushError': None}}}
 
         Attributes:
-            listing_id (str):  Example: 4118.
+            listing_id (str):  Example: 12345.
             connected_channels (list[UpdateListingSettingsResponse200SettingsType0ConnectedChannelsItem]):
             settings (UpdateListingSettingsResponse200SettingsType0Settings): The listing's own values — what a publish
                 sends, and what a channel follows unless it has its own value.

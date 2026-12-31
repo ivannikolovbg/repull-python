@@ -28,7 +28,7 @@ class AppConnectionHealthRecentErrorsItem:
         Attributes:
             at (datetime.datetime | Unset):
             method (str | Unset):  Example: PUT.
-            endpoint (str | Unset):  Example: /calendar/batch/4118.
+            endpoint (str | Unset):  Example: /calendar/batch/12345.
             status_code (int | Unset):  Example: 404.
             message (None | str | Unset):
      """

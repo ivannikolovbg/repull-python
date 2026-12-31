@@ -35,9 +35,9 @@ class ReportGuestMisconductResponse200:
     action is `null`.
 
         Attributes:
-            id (str): The Repull reservation id. Example: 236400.
+            id (str): The Repull reservation id. Example: 987602.
             confirmation_code (None | str):  Example: 4312338472.
-            listing_id (None | str):  Example: 4118.
+            listing_id (None | str):  Example: 12345.
             channel (ReportGuestMisconductResponse200Channel): The channel the report went to. Example: booking.
             action (ReportGuestMisconductResponse200Action): What was reported. `cancel_invalid_card`: the booking was
                 cancelled because the card is invalid (`POST …/invalid-card` with `cancel: true`). Example: no_show.

@@ -33,13 +33,13 @@ class ChannelAvailability:
     has the same fields as the stored calendar, plus `roomsToSell`, `booked` and one entry per rate plan in `rates`.
 
         Attributes:
-            property_id (str):  Example: 4118.
+            property_id (str):  Example: 12345.
             currency (None | str): The listing's currency. Booking.com prices are in the Booking.com property's currency.
                 Example: EUR.
             source (ChannelAvailabilitySource):
             channel (ChannelAvailabilityChannel):
-            hotel_id (str): The Booking.com property id. Example: 17436439.
-            room_id (str): The Booking.com room id this listing is mapped to. Example: 1743643901.
+            hotel_id (str): The Booking.com property id. Example: 12340002.
+            room_id (str): The Booking.com room id this listing is mapped to. Example: 1234000201.
             days (list[ChannelAvailabilityDay]):
             coverage (PropertyAvailabilityCoverage): How much of the requested window we actually hold calendar data for.
                 Read this before treating an absent date as bookable — absence means "no data", not "available".

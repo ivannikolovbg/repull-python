@@ -186,7 +186,7 @@ def sync_detailed(
     **Opening and closing the property on Booking.com.** `open` runs Booking.com's readiness check and,
     only if it passes, opens the property. On a property that is not ready it changes nothing and
     answers **`422 booking_rejected`** with Booking.com's own reasons in `blockers` (for example \"Room
-    1554900501 does not have kitchen or kitchenette\"), so it is safe to ask. It opens a property
+    1234000701 does not have kitchen or kitchenette\"), so it is safe to ask. It opens a property
     Booking.com has in a build stage (`XML: Being built`, `XML: Ready to open`) or closed; an open
     property answers `changed: false`. `close` closes the property on Booking.com, with an optional
     `reason` (default `PROPERTY_NOT_AVAILABLE`). An inactive listing cannot be opened (`403
@@ -274,7 +274,7 @@ def sync(
     **Opening and closing the property on Booking.com.** `open` runs Booking.com's readiness check and,
     only if it passes, opens the property. On a property that is not ready it changes nothing and
     answers **`422 booking_rejected`** with Booking.com's own reasons in `blockers` (for example \"Room
-    1554900501 does not have kitchen or kitchenette\"), so it is safe to ask. It opens a property
+    1234000701 does not have kitchen or kitchenette\"), so it is safe to ask. It opens a property
     Booking.com has in a build stage (`XML: Being built`, `XML: Ready to open`) or closed; an open
     property answers `changed: false`. `close` closes the property on Booking.com, with an optional
     `reason` (default `PROPERTY_NOT_AVAILABLE`). An inactive listing cannot be opened (`403
@@ -357,7 +357,7 @@ async def asyncio_detailed(
     **Opening and closing the property on Booking.com.** `open` runs Booking.com's readiness check and,
     only if it passes, opens the property. On a property that is not ready it changes nothing and
     answers **`422 booking_rejected`** with Booking.com's own reasons in `blockers` (for example \"Room
-    1554900501 does not have kitchen or kitchenette\"), so it is safe to ask. It opens a property
+    1234000701 does not have kitchen or kitchenette\"), so it is safe to ask. It opens a property
     Booking.com has in a build stage (`XML: Being built`, `XML: Ready to open`) or closed; an open
     property answers `changed: false`. `close` closes the property on Booking.com, with an optional
     `reason` (default `PROPERTY_NOT_AVAILABLE`). An inactive listing cannot be opened (`403
@@ -445,7 +445,7 @@ async def asyncio(
     **Opening and closing the property on Booking.com.** `open` runs Booking.com's readiness check and,
     only if it passes, opens the property. On a property that is not ready it changes nothing and
     answers **`422 booking_rejected`** with Booking.com's own reasons in `blockers` (for example \"Room
-    1554900501 does not have kitchen or kitchenette\"), so it is safe to ask. It opens a property
+    1234000701 does not have kitchen or kitchenette\"), so it is safe to ask. It opens a property
     Booking.com has in a build stage (`XML: Being built`, `XML: Ready to open`) or closed; an open
     property answers `changed: false`. `close` closes the property on Booking.com, with an optional
     `reason` (default `PROPERTY_NOT_AVAILABLE`). An inactive listing cannot be opened (`403

@@ -25,7 +25,7 @@ T = TypeVar("T", bound="AirbnbOptimizeWorkspaceResponseDataItem")
 class AirbnbOptimizeWorkspaceResponseDataItem:
     """ 
         Attributes:
-            listing_id (str):  Example: 4118.
+            listing_id (str):  Example: 12345.
             listing_name (None | str):
             airbnb_listing_id (str):
             opportunities (list[AirbnbOptimizeOpportunity]):

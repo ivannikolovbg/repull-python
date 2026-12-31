@@ -25,7 +25,7 @@ class DeleteBookingListingPhotosResponse200Booking:
     """ Which Booking.com property and room the call acted on.
 
         Attributes:
-            listing_id (str | Unset):  Example: 30084.
+            listing_id (str | Unset):  Example: 98708.
             hotel_id (str | Unset):  Example: 17319836.
             room_id (None | str | Unset): The Booking.com room the listing is mapped to. Null for a listing mapped to the
                 property as a whole. Example: 1731983601.

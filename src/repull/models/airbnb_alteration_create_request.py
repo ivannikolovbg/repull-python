@@ -46,10 +46,10 @@ class AirbnbAlterationCreateRequest:
             listing_id (int | Unset): Move the reservation to this listing — a **listing transfer**. This is the **Repull**
                 listing id (the `id` from `GET /v1/properties`), the same id every other Airbnb channel route takes; Repull
                 verifies you own it, that it is active and connected to Airbnb, and translates it to the Airbnb listing id
-                before sending it. Airbnb decides whether to honour the move. Example: 4118.
+                before sending it. Airbnb decides whether to honour the move. Example: 12345.
             airbnb_listing_id (str | Unset): The transfer target as the **Airbnb** listing id, for callers who hold that
                 instead of the Repull id. Prefer `listing_id`. Sending both is allowed only when they name the same listing.
-                Example: 18871326.
+                Example: 11223345.
             guest_details (AirbnbAlterationCreateRequestGuestDetails | Unset): The new guest count broken down by type, for
                 a change that involves children, infants or pets. `number_of_guests` is required inside it and must equal the
                 top-level `number_of_guests` when both are sent. **Children need ages:** Airbnb refuses an alteration that sends

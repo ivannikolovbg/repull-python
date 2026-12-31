@@ -31,12 +31,12 @@ class ReservationMessageReadPayload:
     not fire this event.
 
         Attributes:
-            reservation_id (int | None | Unset):  Example: 235970.
-            thread_id (str | Unset): The conversation id (`GET /v1/conversations/{id}`). Example: 900301.
+            reservation_id (int | None | Unset):  Example: 987603.
+            thread_id (str | Unset): The conversation id (`GET /v1/conversations/{id}`). Example: 9870006.
             external_thread_id (None | str | Unset):  Example: 2648057088.
-            listing_id (int | None | Unset):  Example: 23893.
+            listing_id (int | None | Unset):  Example: 98706.
             channel (str | Unset):  Example: airbnb.
-            message_id (str | Unset): The newest message the guest has read. Its `readAt` is now set. Example: 1854462.
+            message_id (str | Unset): The newest message the guest has read. Its `readAt` is now set. Example: 987000020.
             external_message_id (None | str | Unset):  Example: 32877308873.
             read_at (datetime.datetime | Unset): When the guest read it, as the channel reports it.
             reader (MessageActor | Unset): Who did something on a message.

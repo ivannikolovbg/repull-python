@@ -142,7 +142,7 @@ def sync_detailed(
     than the calendar plan are priced with `PUT /v1/channels/booking/availability` (`rateId` =
     `channelRatePlanId`).
 
-    The id (`booking:70596571`) is the value reservations carry in `financials.ratePlan.id`.
+    The id (`booking:30000003`) is the value reservations carry in `financials.ratePlan.id`.
 
     Airbnb and Vrbo have no rate plans: `channel=airbnb` or `channel=vrbo` is `422
     rate_plans_not_supported`.
@@ -193,7 +193,7 @@ def sync(
     than the calendar plan are priced with `PUT /v1/channels/booking/availability` (`rateId` =
     `channelRatePlanId`).
 
-    The id (`booking:70596571`) is the value reservations carry in `financials.ratePlan.id`.
+    The id (`booking:30000003`) is the value reservations carry in `financials.ratePlan.id`.
 
     Airbnb and Vrbo have no rate plans: `channel=airbnb` or `channel=vrbo` is `422
     rate_plans_not_supported`.
@@ -239,7 +239,7 @@ async def asyncio_detailed(
     than the calendar plan are priced with `PUT /v1/channels/booking/availability` (`rateId` =
     `channelRatePlanId`).
 
-    The id (`booking:70596571`) is the value reservations carry in `financials.ratePlan.id`.
+    The id (`booking:30000003`) is the value reservations carry in `financials.ratePlan.id`.
 
     Airbnb and Vrbo have no rate plans: `channel=airbnb` or `channel=vrbo` is `422
     rate_plans_not_supported`.
@@ -290,7 +290,7 @@ async def asyncio(
     than the calendar plan are priced with `PUT /v1/channels/booking/availability` (`rateId` =
     `channelRatePlanId`).
 
-    The id (`booking:70596571`) is the value reservations carry in `financials.ratePlan.id`.
+    The id (`booking:30000003`) is the value reservations carry in `financials.ratePlan.id`.
 
     Airbnb and Vrbo have no rate plans: `channel=airbnb` or `channel=vrbo` is `422
     rate_plans_not_supported`.

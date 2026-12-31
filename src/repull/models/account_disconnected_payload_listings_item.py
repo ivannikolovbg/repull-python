@@ -24,7 +24,7 @@ T = TypeVar("T", bound="AccountDisconnectedPayloadListingsItem")
 class AccountDisconnectedPayloadListingsItem:
     """ 
         Attributes:
-            id (int | Unset):  Example: 4118.
+            id (int | Unset):  Example: 12345.
             name (None | str | Unset):  Example: Ocean View Villa.
      """
 

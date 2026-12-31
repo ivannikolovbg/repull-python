@@ -38,7 +38,7 @@ class BookingPropertyOpenResult:
                 to the property. `failed`: Booking.com did not answer; nothing changed — send the request again.
             booking_status (None | str): Booking.com's status for the property before anything was sent, e.g. `XML: Ready to
                 open`, when it was read.
-            blockers (list[str]): Booking.com's own reasons it will not open the property, e.g. "Room 1554900501 does not
+            blockers (list[str]): Booking.com's own reasons it will not open the property, e.g. "Room 1234000701 does not
                 have kitchen or kitchenette". Empty unless `outcome` is `refused`.
      """
 

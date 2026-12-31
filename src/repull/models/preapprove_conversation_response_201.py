@@ -27,7 +27,7 @@ T = TypeVar("T", bound="PreapproveConversationResponse201")
 class PreapproveConversationResponse201:
     """ 
         Attributes:
-            conversation_id (str):  Example: 164743.
+            conversation_id (str):  Example: 9870001.
             channel (PreapproveConversationResponse201Channel):  Example: airbnb.
             status (PreapproveConversationResponse201Status):
             block_instant_booking (bool):

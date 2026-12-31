@@ -28,9 +28,9 @@ class ConversationMessageStatusChangedPayload:
     (`sending`), was delivered (`sent`) or not (`failed`, with `statusReason`).
 
         Attributes:
-            conversation_id (str): The conversation (`GET /v1/conversations/{id}`). Example: 549555.
+            conversation_id (str): The conversation (`GET /v1/conversations/{id}`). Example: 9870005.
             message_id (str): The message, as `id` on the send response and on `GET /v1/conversations/{id}/messages`.
-                Example: 1861207.
+                Example: 987000030.
             status (ConversationMessageStatusChangedPayloadStatus): The new delivery status.
             status_reason (None | str): Why it `failed`, in plain words. `null` when `sent`.
             channel (str | Unset): The channel the message was sent on, e.g. `vrbo`, `booking`, `tokeet`. Example: booking.

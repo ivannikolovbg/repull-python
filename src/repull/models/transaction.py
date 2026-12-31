@@ -39,7 +39,7 @@ class Transaction:
         Attributes:
             transaction_id (None | str): Stable id of the transaction. Upsert on it. Airbnb rows: `c<workspace>:<the line's
                 Airbnb ledger id>` (the ledger id alone is `details.airbnb.transactionId`); Expedia rows: `expedia:<property
-                id>:payment:<id>` / `…:invoice:<number>`. Example: booking_payout_5463377687_bank_transfer.
+                id>:payment:<id>` / `…:invoice:<number>`. Example: booking_payout_1234567890_bank_transfer.
             platform (None | str): Normalized channel: `airbnb`, `booking` (Booking.com, however connected — never
                 `booking_extranet`), `vrbo` or `expedia` (other sources, such as website payments, pass through as stored).
                 Example: booking.
@@ -56,11 +56,11 @@ class Transaction:
             currency (None | str | Unset):  Example: NOK.
             amount (float | None | Unset): Net amount; for a payout, what the host received. Example: 18597.12.
             gross_amount (float | None | Unset): Guest-paid gross (payouts). Example: 22272.
-            confirmation_code (None | str | Unset):  Example: 5463377687.
+            confirmation_code (None | str | Unset):  Example: 1234567890.
             reservation_id (None | str | Unset): The Repull reservation id, when the reservation is in the workspace. A
                 string, like every id in API responses. Example: 900123.
             listing_id (None | str | Unset): The Repull listing id. A string, like every id in API responses. The channel's
-                own listing id is in `details` (e.g. `details.airbnb.airbnbListingId`). Example: 4118.
+                own listing id is in `details` (e.g. `details.airbnb.airbnbListingId`). Example: 12345.
             on_inactive_listing (bool | Unset): Deprecated: always `false`. Rows on listings inactive in Repull (not billed)
                 are never served, so no row is on one. Activate the listings to see their rows.
             collapsed_line_count (int | None | Unset): Deprecated: always `null`. Rows on inactive listings are no longer

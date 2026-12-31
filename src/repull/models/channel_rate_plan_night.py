@@ -27,7 +27,7 @@ class ChannelRatePlanNight:
 
         Attributes:
             rate_plan_id (str): The id `PUT /v1/availability/{propertyId}` and `/v1/listings/{id}/rate-plans` take. Example:
-                booking:69881241.
+                booking:30000004.
             price (float | None): Price for the rate plan's full occupancy. Example: 203.53.
             occupancy_prices (list[OccupancyPrice]): Prices Booking.com holds for other guest counts: the single-guest
                 price, when one is set. Prices that come from the rate plan's occupancy rules are not listed here.

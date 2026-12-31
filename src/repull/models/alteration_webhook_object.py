@@ -31,7 +31,7 @@ class AlterationWebhookObject:
     `reservation_code`.
 
         Attributes:
-            id (int): Repull-internal alteration id (`reservation_alterations.id`). Example: 4471.
+            id (int): Repull-internal alteration id (`reservation_alterations.id`). Example: 9871.
             channel (str): Source channel. Currently always `airbnb`. Example: airbnb.
             reservation_id (int): Repull reservation id the alteration targets. Pass to `GET /v1/reservations/{id}`.
                 Example: 215906.

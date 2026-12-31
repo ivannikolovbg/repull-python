@@ -29,7 +29,7 @@ T = TypeVar("T", bound="AirbnbSeamlessEntry")
 class AirbnbSeamlessEntry:
     """ 
         Attributes:
-            listing_id (str):  Example: 4118.
+            listing_id (str):  Example: 12345.
             airbnb_listing_id (None | str):  Example: 1234567890123456789.
             enabled (bool): Whether Seamless Entry is turned on for the listing.
             status (AirbnbSeamlessEntryStatus): `synced`: Airbnb has the lock setup and each stay's access window is sent to

@@ -36,15 +36,15 @@ class ReservationMessageUpdatedPayload:
             hotel_id (None | str | Unset): Booking.com only: the hotel (property) id of the conversation's listing. Absent
                 on other channels. A Booking.com Extranet login can cover several hotels, so use this to route the message.
                 Example: 10433861.
-            reservation_id (int | None | Unset):  Example: 235970.
+            reservation_id (int | None | Unset):  Example: 987603.
             thread_id (str | Unset): The Repull conversation id (numeric, as a string), for `GET /v1/conversations/{id}`.
-                Example: 900301.
+                Example: 9870006.
             external_thread_id (None | str | Unset):  Example: 2648057088.
-            listing_id (int | None | Unset):  Example: 23893.
+            listing_id (int | None | Unset):  Example: 98706.
             channel (str | Unset):  Example: airbnb.
-            message_id (str | Unset):  Example: 1854462.
+            message_id (str | Unset):  Example: 987000020.
             external_message_id (None | str | Unset):  Example: 32877308873.
-            confirmation_code (None | str | Unset):  Example: HMJTFCEDFB.
+            confirmation_code (None | str | Unset):  Example: HMEXAMPLE3.
             from_ (ReservationMessageUpdatedPayloadFrom | Unset):
             body (str | Unset): The text after the edit.
             previous_body (str | Unset): The text before the edit.

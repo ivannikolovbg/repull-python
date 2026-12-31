@@ -31,8 +31,8 @@ class BookingAvailabilityUpdateRequest:
     ranges are inclusive at both ends everywhere in this body.
 
         Example:
-            {'type': 'derived-pricing', 'property_id': '17610853', 'updates': [{'roomId': '1761085301', 'rateId':
-                '70596570', 'leadingOccupancy': 3, 'occupancies': [{'persons': 2, 'additional': -12.01}, {'persons': 1,
+            {'type': 'derived-pricing', 'property_id': '12340003', 'updates': [{'roomId': '1234000301', 'rateId':
+                '30000002', 'leadingOccupancy': 3, 'occupancies': [{'persons': 2, 'additional': -12.01}, {'persons': 1,
                 'additional': -12.01}]}]}
 
         Attributes:

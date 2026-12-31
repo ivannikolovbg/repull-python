@@ -24,7 +24,7 @@ T = TypeVar("T", bound="WithdrawConversationPreapprovalResponse200")
 class WithdrawConversationPreapprovalResponse200:
     """ 
         Attributes:
-            conversation_id (str):  Example: 166599.
+            conversation_id (str):  Example: 9870003.
             channel (None | str):  Example: vrbo.
             status (WithdrawConversationPreapprovalResponse200Status):
      """

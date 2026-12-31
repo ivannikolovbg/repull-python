@@ -30,10 +30,10 @@ T = TypeVar("T", bound="ListInquiriesResponse200DataItem")
 class ListInquiriesResponse200DataItem:
     """ 
         Attributes:
-            id (str): Repull inquiry id. Example: 25173.
+            id (str): Repull inquiry id. Example: 987001.
             conversation_id (None | str): Repull conversation id — pass it to `POST /v1/conversations/{id}/pre-approval` or
-                `/special-offers`. Example: 164743.
-            listing_id (None | str):  Example: 23892.
+                `/special-offers`. Example: 9870001.
+            listing_id (None | str):  Example: 98705.
             channel (str):  Example: airbnb.
             status (ListInquiriesResponse200DataItemStatus): `open` — nobody has answered and the stay is still ahead;
                 `pre_approved`; `special_offer_sent` (from the API, a connected app, or Airbnb’s own app); `booked` — the guest

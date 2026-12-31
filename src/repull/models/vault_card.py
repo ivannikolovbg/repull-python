@@ -43,7 +43,7 @@ class VaultCard:
                 (`DELETE /v1/cards/{token}` or `deleteAfterDays` after check-out). `expired` — the card's expiry month has
                 passed. `vault_suspended` — the card arrived while the vault was suspended for an unpaid invoice; it is
                 tokenized when the invoice is paid. Example: active.
-            reservation_id (None | str):  Example: 700501.
+            reservation_id (None | str):  Example: 987610.
             tokenized_at (datetime.datetime | None):  Example: 2026-12-30T17:00:00.000Z.
             deleted_at (datetime.datetime | None):
      """

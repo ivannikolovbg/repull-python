@@ -81,12 +81,12 @@ class ReservationWebhookObject:
             conversation_id (None | str | Unset): The conversation with this guest — pass it to `GET /v1/conversations/{id}`
                 and `/v1/conversations/{id}/messages`. It is the same conversation from inquiry through pre-approval to the
                 confirmed booking, and the same id the message webhooks carry, so a booking links straight to the messages that
-                led to it. `null` when the channel has no conversation for this booking. Example: 164743.
+                led to it. `null` when the channel has no conversation for this booking. Example: 9870001.
             external_thread_id (None | str | Unset): The channel's own id for that conversation (Airbnb thread id,
                 Booking.com conversation id, …). `null` when there is none. Example: 2680544213.
             inquiry_id (None | str | Unset): The inquiry this booking came from (`GET /v1/inquiries`), when the guest asked
                 before booking. When an inquiry turns into a booking, `inquiry.updated` fires with `status: "booked"` and this
-                reservation's id. `null` for bookings with no inquiry. Example: 25173.
+                reservation's id. `null` for bookings with no inquiry. Example: 987001.
             rate_plan (None | ReservationBookingRatePlan | Unset): Same as `ratePlan` on `GET /v1/reservations/{id}`.
             sales_channel (None | ReservationSalesChannel | Unset): Same as `salesChannel` on `GET /v1/reservations/{id}`.
             promotions (list[ReservationPromotion] | Unset): Same as `promotions` on `GET /v1/reservations/{id}`.

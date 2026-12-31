@@ -31,9 +31,9 @@ class ReservationCreateResponse:
     """ 
         Attributes:
             id (str | Unset): Pass to `GET /v1/reservations/{id}` for the full record. A string, like every id in API
-                responses. Example: 215708.
+                responses. Example: 987605.
             confirmation_code (str | Unset):  Example: DIR-8H2K4N.
-            listing_id (str | Unset):  Example: 4118.
+            listing_id (str | Unset):  Example: 12345.
             platform (str | Unset):  Example: direct.
             status (str | Unset): Same vocabulary as `GET /v1/reservations/{id}`. Example: confirmed.
             check_in (datetime.date | Unset):

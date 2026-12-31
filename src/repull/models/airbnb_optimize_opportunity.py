@@ -33,7 +33,7 @@ class AirbnbOptimizeOpportunity:
         Attributes:
             id (str): Airbnb's id for the opportunity. Pass it as `{opportunityId}`. Example:
                 f7d9c2a4-5b1e-4f0a-9c3d-2e8b6a1f4d70.
-            listing_id (str):  Example: 4118.
+            listing_id (str):  Example: 12345.
             airbnb_listing_id (str):  Example: 1234567890123456789.
             state (AirbnbOptimizeOpportunityState): `open`: no decision yet. `opted_in` / `opted_out`: the latest decision.
                 `expired`: the booking period is over. `gone`: Airbnb withdrew it.

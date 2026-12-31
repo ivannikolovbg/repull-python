@@ -29,7 +29,7 @@ T = TypeVar("T", bound="PromotionBulkRequest")
 class PromotionBulkRequest:
     """ 
         Attributes:
-            listing_ids (list[int]): Repull listing ids. The ids as reads return them (strings such as `"4118"`) are
+            listing_ids (list[int]): Repull listing ids. The ids as reads return them (strings such as `"12345"`) are
                 accepted too.
             action (PromotionBulkRequestAction): `update`: change each listing’s running promotion of that channel and type
                 — with `changes` (the fields of `PATCH /v1/listings/{id}/promotions/{promotionId}`, e.g. a Booking.com deal’s

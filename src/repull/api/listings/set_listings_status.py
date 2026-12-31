@@ -108,8 +108,8 @@ def sync_detailed(
 ) -> Response[Error | ListingStatusBatchResponse]:
     r""" Activate or deactivate listings in bulk
 
-     Sets up to 500 listings active or inactive in one call. Send `{ \"listingIds\": [\"4118\",
-    \"4119\"], \"active\": false }` to deactivate them, or `\"active\": true` to activate them.
+     Sets up to 500 listings active or inactive in one call. Send `{ \"listingIds\": [\"12345\",
+    \"98701\"], \"active\": false }` to deactivate them, or `\"active\": true` to activate them.
 
     An inactive listing is not counted toward your plan's listing limit or billed. It is NOT deleted and
     nothing is pushed to the upstream channel (Airbnb / Booking.com / your PMS) — its data is kept, and
@@ -169,8 +169,8 @@ def sync(
 ) -> Error | ListingStatusBatchResponse | None:
     r""" Activate or deactivate listings in bulk
 
-     Sets up to 500 listings active or inactive in one call. Send `{ \"listingIds\": [\"4118\",
-    \"4119\"], \"active\": false }` to deactivate them, or `\"active\": true` to activate them.
+     Sets up to 500 listings active or inactive in one call. Send `{ \"listingIds\": [\"12345\",
+    \"98701\"], \"active\": false }` to deactivate them, or `\"active\": true` to activate them.
 
     An inactive listing is not counted toward your plan's listing limit or billed. It is NOT deleted and
     nothing is pushed to the upstream channel (Airbnb / Booking.com / your PMS) — its data is kept, and
@@ -225,8 +225,8 @@ async def asyncio_detailed(
 ) -> Response[Error | ListingStatusBatchResponse]:
     r""" Activate or deactivate listings in bulk
 
-     Sets up to 500 listings active or inactive in one call. Send `{ \"listingIds\": [\"4118\",
-    \"4119\"], \"active\": false }` to deactivate them, or `\"active\": true` to activate them.
+     Sets up to 500 listings active or inactive in one call. Send `{ \"listingIds\": [\"12345\",
+    \"98701\"], \"active\": false }` to deactivate them, or `\"active\": true` to activate them.
 
     An inactive listing is not counted toward your plan's listing limit or billed. It is NOT deleted and
     nothing is pushed to the upstream channel (Airbnb / Booking.com / your PMS) — its data is kept, and
@@ -286,8 +286,8 @@ async def asyncio(
 ) -> Error | ListingStatusBatchResponse | None:
     r""" Activate or deactivate listings in bulk
 
-     Sets up to 500 listings active or inactive in one call. Send `{ \"listingIds\": [\"4118\",
-    \"4119\"], \"active\": false }` to deactivate them, or `\"active\": true` to activate them.
+     Sets up to 500 listings active or inactive in one call. Send `{ \"listingIds\": [\"12345\",
+    \"98701\"], \"active\": false }` to deactivate them, or `\"active\": true` to activate them.
 
     An inactive listing is not counted toward your plan's listing limit or billed. It is NOT deleted and
     nothing is pushed to the upstream channel (Airbnb / Booking.com / your PMS) — its data is kept, and

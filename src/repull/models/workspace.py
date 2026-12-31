@@ -29,7 +29,7 @@ class Workspace:
     `X-Workspace-Id` to act on it.
 
         Attributes:
-            workspace_id (str):  Example: 1204.
+            workspace_id (str):  Example: 87654.
             name (str):  Example: Seaside Rentals.
             active (bool): `false` once the workspace was deactivated (`POST /v1/workspaces/{workspaceId}/deactivate`, or a
                 deleted migration). Its data is kept.

@@ -23,7 +23,7 @@ T = TypeVar("T", bound="UnitBlockUnitsItem")
 class UnitBlockUnitsItem:
     """ 
         Attributes:
-            listing_id (str | Unset):  Example: 30908.
+            listing_id (str | Unset):  Example: 98709.
             unit_id (str | Unset):  Example: 679314-2.
      """
 

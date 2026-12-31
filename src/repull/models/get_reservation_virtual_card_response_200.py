@@ -27,7 +27,7 @@ class GetReservationVirtualCardResponse200:
     """ The channel's one-off virtual card for this reservation, in full.
 
         Attributes:
-            reservation_id (str): The Repull reservation id. Example: 700501.
+            reservation_id (str): The Repull reservation id. Example: 987610.
             channel (None | str): The channel that issued the card (e.g. `expedia`). Example: expedia.
             card_number (str): The full card number, digits only. Example: 5555555555554444.
             expiry (None | str): Expiry as `MM/YYYY`. Example: 03/2027.

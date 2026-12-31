@@ -23,7 +23,7 @@ T = TypeVar("T", bound="GetAirbnbCheckoutGuideResponse200DataItem")
 class GetAirbnbCheckoutGuideResponse200DataItem:
     """ 
         Attributes:
-            listing_airbnb_id (str): Repull's id for the listing's Airbnb connection. Example: 4071.
+            listing_airbnb_id (str): Repull's id for the listing's Airbnb connection. Example: 98799.
             task_type (str): The task, lower-case: gather towels, throw trash, turn things off, lock up, return keys, or
                 additional requests (the free-text request). Same values as `checkoutTasks[].taskType` on `PUT
                 /v1/listings/{id}/content`. Airbnb may add types: handle unknown values. Example: return_keys.

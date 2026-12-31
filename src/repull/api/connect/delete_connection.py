@@ -172,7 +172,7 @@ def sync_detailed(
 
     Args:
         provider (str):
-        account_id (str | Unset):  Example: 143778955.
+        account_id (str | Unset):  Example: 11110004.
         id (str | Unset):  Example: 812.
 
     Raises:
@@ -271,7 +271,7 @@ def sync(
 
     Args:
         provider (str):
-        account_id (str | Unset):  Example: 143778955.
+        account_id (str | Unset):  Example: 11110004.
         id (str | Unset):  Example: 812.
 
     Raises:
@@ -365,7 +365,7 @@ async def asyncio_detailed(
 
     Args:
         provider (str):
-        account_id (str | Unset):  Example: 143778955.
+        account_id (str | Unset):  Example: 11110004.
         id (str | Unset):  Example: 812.
 
     Raises:
@@ -464,7 +464,7 @@ async def asyncio(
 
     Args:
         provider (str):
-        account_id (str | Unset):  Example: 143778955.
+        account_id (str | Unset):  Example: 11110004.
         id (str | Unset):  Example: 812.
 
     Raises:

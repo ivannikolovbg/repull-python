@@ -29,7 +29,7 @@ class ListingHotelType0:
 
         Attributes:
             id (str | Unset): A Repull hotel id, `booking:<hotelId>` for a Booking.com property, or `airbnb:<propertyId>`
-                for an Airbnb property (listings Airbnb grouped by host and address). Example: booking:255832.
+                for an Airbnb property (listings Airbnb grouped by host and address). Example: booking:987608.
             name (None | str | Unset):
             source (ListingHotelType0Source | Unset):
      """
