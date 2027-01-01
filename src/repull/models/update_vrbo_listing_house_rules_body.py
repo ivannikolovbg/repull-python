@@ -34,13 +34,14 @@ class UpdateVrboListingHouseRulesBody:
             max_guests (int | Unset):
             max_adults (int | None | Unset):
             occupancy_note (None | str | Unset):
-            minimum_age (int | None | Unset):
+            minimum_age (int | None | Unset): `null` or `0` removes the minimum age.
             minimum_age_note (None | str | Unset):
             children (UpdateVrboListingHouseRulesBodyChildren | Unset):
             pets (UpdateVrboListingHouseRulesBodyPets | Unset):
             smoking (UpdateVrboListingHouseRulesBodySmoking | Unset):
             events (UpdateVrboListingHouseRulesBodyEvents | Unset):
-            custom_rules (list[str] | Unset):
+            custom_rules (list[str] | Unset): Up to 3 rules of your own, at most 150 characters each. Replaces the current
+                list.
      """
 
     check_in_time: str | Unset = UNSET

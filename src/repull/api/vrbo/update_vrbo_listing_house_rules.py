@@ -154,9 +154,13 @@ def sync_detailed(
     `422 invalid_params` when sent empty or `null`, rather than answering OK while Vrbo keeps the old
     value. Any of `checkInTime`/`checkOutTime` (`Flexible` or `HH:MM` on the half hour), `maxGuests`,
     `maxAdults`, `occupancyNote`, `minimumAge`, `minimumAgeNote`, `children`, `pets`, `smoking`,
-    `events`, `customRules` (at most 3). `maxAdults` may not exceed `maxGuests`: when lowering
-    `maxGuests`, send `maxAdults` with it. `maxGuests` cannot be cleared; `minimumAge: null` removes the
-    minimum age.
+    `events`, `customRules` (at most 3, up to 150 characters each). Every note (`occupancyNote`,
+    `minimumAgeNote`, `children.note`, `pets.note`, `smoking.note`, `events.note`,
+    `events.allowedEventsNote`) is at most 50 characters; a longer one is refused with `422
+    invalid_params` naming it, never saved cut off. `maxGuests` and `maxAdults` are 1–99, `minimumAge`
+    up to 100. `maxAdults` may not exceed `maxGuests`: when lowering `maxGuests`, send `maxAdults` with
+    it. `maxGuests` cannot be cleared; `minimumAge: null` removes the minimum age. Vrbo saves the house
+    rules in one go: when it refuses a write, nothing in it is saved.
 
     **Cost:** 2 calls + 1 to read back on Vrbo, spaced ~3 s apart per account. The answer comes once
     Vrbo has saved and the section has been read back.
@@ -211,9 +215,13 @@ def sync(
     `422 invalid_params` when sent empty or `null`, rather than answering OK while Vrbo keeps the old
     value. Any of `checkInTime`/`checkOutTime` (`Flexible` or `HH:MM` on the half hour), `maxGuests`,
     `maxAdults`, `occupancyNote`, `minimumAge`, `minimumAgeNote`, `children`, `pets`, `smoking`,
-    `events`, `customRules` (at most 3). `maxAdults` may not exceed `maxGuests`: when lowering
-    `maxGuests`, send `maxAdults` with it. `maxGuests` cannot be cleared; `minimumAge: null` removes the
-    minimum age.
+    `events`, `customRules` (at most 3, up to 150 characters each). Every note (`occupancyNote`,
+    `minimumAgeNote`, `children.note`, `pets.note`, `smoking.note`, `events.note`,
+    `events.allowedEventsNote`) is at most 50 characters; a longer one is refused with `422
+    invalid_params` naming it, never saved cut off. `maxGuests` and `maxAdults` are 1–99, `minimumAge`
+    up to 100. `maxAdults` may not exceed `maxGuests`: when lowering `maxGuests`, send `maxAdults` with
+    it. `maxGuests` cannot be cleared; `minimumAge: null` removes the minimum age. Vrbo saves the house
+    rules in one go: when it refuses a write, nothing in it is saved.
 
     **Cost:** 2 calls + 1 to read back on Vrbo, spaced ~3 s apart per account. The answer comes once
     Vrbo has saved and the section has been read back.
@@ -263,9 +271,13 @@ async def asyncio_detailed(
     `422 invalid_params` when sent empty or `null`, rather than answering OK while Vrbo keeps the old
     value. Any of `checkInTime`/`checkOutTime` (`Flexible` or `HH:MM` on the half hour), `maxGuests`,
     `maxAdults`, `occupancyNote`, `minimumAge`, `minimumAgeNote`, `children`, `pets`, `smoking`,
-    `events`, `customRules` (at most 3). `maxAdults` may not exceed `maxGuests`: when lowering
-    `maxGuests`, send `maxAdults` with it. `maxGuests` cannot be cleared; `minimumAge: null` removes the
-    minimum age.
+    `events`, `customRules` (at most 3, up to 150 characters each). Every note (`occupancyNote`,
+    `minimumAgeNote`, `children.note`, `pets.note`, `smoking.note`, `events.note`,
+    `events.allowedEventsNote`) is at most 50 characters; a longer one is refused with `422
+    invalid_params` naming it, never saved cut off. `maxGuests` and `maxAdults` are 1–99, `minimumAge`
+    up to 100. `maxAdults` may not exceed `maxGuests`: when lowering `maxGuests`, send `maxAdults` with
+    it. `maxGuests` cannot be cleared; `minimumAge: null` removes the minimum age. Vrbo saves the house
+    rules in one go: when it refuses a write, nothing in it is saved.
 
     **Cost:** 2 calls + 1 to read back on Vrbo, spaced ~3 s apart per account. The answer comes once
     Vrbo has saved and the section has been read back.
@@ -320,9 +332,13 @@ async def asyncio(
     `422 invalid_params` when sent empty or `null`, rather than answering OK while Vrbo keeps the old
     value. Any of `checkInTime`/`checkOutTime` (`Flexible` or `HH:MM` on the half hour), `maxGuests`,
     `maxAdults`, `occupancyNote`, `minimumAge`, `minimumAgeNote`, `children`, `pets`, `smoking`,
-    `events`, `customRules` (at most 3). `maxAdults` may not exceed `maxGuests`: when lowering
-    `maxGuests`, send `maxAdults` with it. `maxGuests` cannot be cleared; `minimumAge: null` removes the
-    minimum age.
+    `events`, `customRules` (at most 3, up to 150 characters each). Every note (`occupancyNote`,
+    `minimumAgeNote`, `children.note`, `pets.note`, `smoking.note`, `events.note`,
+    `events.allowedEventsNote`) is at most 50 characters; a longer one is refused with `422
+    invalid_params` naming it, never saved cut off. `maxGuests` and `maxAdults` are 1–99, `minimumAge`
+    up to 100. `maxAdults` may not exceed `maxGuests`: when lowering `maxGuests`, send `maxAdults` with
+    it. `maxGuests` cannot be cleared; `minimumAge: null` removes the minimum age. Vrbo saves the house
+    rules in one go: when it refuses a write, nothing in it is saved.
 
     **Cost:** 2 calls + 1 to read back on Vrbo, spaced ~3 s apart per account. The answer comes once
     Vrbo has saved and the section has been read back.

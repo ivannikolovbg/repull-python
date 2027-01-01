@@ -25,7 +25,7 @@ class VrboCalendarJobQueuedData:
         Attributes:
             job_id (str | Unset):
             status (str | Unset):  Example: queued.
-            nights (int | Unset):
+            nights (int | Unset): Nights queued for Vrbo.
      """
 
     job_id: str | Unset = UNSET

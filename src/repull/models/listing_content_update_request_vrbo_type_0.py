@@ -44,9 +44,9 @@ class ListingContentUpdateRequestVrboType0:
             additional_info (ListingContentUpdateRequestVrboType0AdditionalInfoType0 | None | Unset): Vrbo's "Additional
                 info" texts.
             minimum_age (int | None | Unset): Minimum age of the main guest. `null` removes it. Example: 18.
-            custom_rules (list[str] | None | Unset): Vrbo's own house rules (at most 3, shown in Vrbo's house rules). The
-                listing's full `policies.houseRules` text follows the Vrbo description under HOUSE RULES (Vrbo has no other
-                free-text place for it), unless the description already contains it.
+            custom_rules (list[str] | None | Unset): Vrbo's own house rules (at most 3, up to 150 characters each, shown in
+                Vrbo's house rules). The listing's full `policies.houseRules` text follows the Vrbo description under HOUSE
+                RULES (Vrbo has no other free-text place for it), unless the description already contains it.
             amenities (ListingContentUpdateRequestVrboType0AmenitiesType0 | None | Unset): Vrbo amenity fields by group and
                 Vrbo field id — the ids Vrbo's own property editor uses, as `GET /v1/channels/vrbo/listings/{id}/amenities`
                 lists them (`id`, `type`, `options`, `shownWhen`). A checkbox takes `true`/`false`; a choice one of its
