@@ -197,15 +197,18 @@ def sync_detailed(
 
     Each day carries availability, units left, price, min-nights, `maxNights`, `closedToArrival`,
     `closedToDeparture`, `availabilityType` (`available`, `booked` or `blocked`), the night's `notes`
-    and `fullStayRequired`. The response also carries `storedWindow` (the first and last date Repull
-    holds for the property) and, for a property on Airbnb, `dataFreshness` (when its Airbnb calendar was
-    last synced; `stale: true` with `reason: never_synced` and `lastSyncedAt: null` when the listing's
-    calendar was never imported from Airbnb, for example because it was connected while unlisted). That
-    is everything the Airbnb channel read (`GET /v1/channels/airbnb/listings/{id}/availability`)
-    returned with dates, from the same rows. To **write** calendar values — price, availability, minimum
-    and maximum stay, closed to arrival and closed to departure — use `PUT
-    /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`), which updates the property
-    calendar and pushes to its connected channels; channel-only settings stay on the channel routes.
+    and `fullStayRequired`. `price` is the rate the night sells at: for a property on Airbnb, the price
+    Airbnb charges for it — the night's own price when it has one, otherwise the listing's weekend price
+    on Friday and Saturday nights, otherwise its base price. The response also carries `storedWindow`
+    (the first and last date Repull holds for the property) and, for a property on Airbnb,
+    `dataFreshness` (when its Airbnb calendar was last synced; `stale: true` with `reason: never_synced`
+    and `lastSyncedAt: null` when the listing's calendar was never imported from Airbnb, for example
+    because it was connected while unlisted). That is everything the Airbnb channel read (`GET
+    /v1/channels/airbnb/listings/{id}/availability`) returned with dates, from the same rows. To
+    **write** calendar values — price, availability, minimum and maximum stay, closed to arrival and
+    closed to departure — use `PUT /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`),
+    which updates the property calendar and pushes to its connected channels; channel-only settings stay
+    on the channel routes.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything
@@ -309,15 +312,18 @@ def sync(
 
     Each day carries availability, units left, price, min-nights, `maxNights`, `closedToArrival`,
     `closedToDeparture`, `availabilityType` (`available`, `booked` or `blocked`), the night's `notes`
-    and `fullStayRequired`. The response also carries `storedWindow` (the first and last date Repull
-    holds for the property) and, for a property on Airbnb, `dataFreshness` (when its Airbnb calendar was
-    last synced; `stale: true` with `reason: never_synced` and `lastSyncedAt: null` when the listing's
-    calendar was never imported from Airbnb, for example because it was connected while unlisted). That
-    is everything the Airbnb channel read (`GET /v1/channels/airbnb/listings/{id}/availability`)
-    returned with dates, from the same rows. To **write** calendar values — price, availability, minimum
-    and maximum stay, closed to arrival and closed to departure — use `PUT
-    /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`), which updates the property
-    calendar and pushes to its connected channels; channel-only settings stay on the channel routes.
+    and `fullStayRequired`. `price` is the rate the night sells at: for a property on Airbnb, the price
+    Airbnb charges for it — the night's own price when it has one, otherwise the listing's weekend price
+    on Friday and Saturday nights, otherwise its base price. The response also carries `storedWindow`
+    (the first and last date Repull holds for the property) and, for a property on Airbnb,
+    `dataFreshness` (when its Airbnb calendar was last synced; `stale: true` with `reason: never_synced`
+    and `lastSyncedAt: null` when the listing's calendar was never imported from Airbnb, for example
+    because it was connected while unlisted). That is everything the Airbnb channel read (`GET
+    /v1/channels/airbnb/listings/{id}/availability`) returned with dates, from the same rows. To
+    **write** calendar values — price, availability, minimum and maximum stay, closed to arrival and
+    closed to departure — use `PUT /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`),
+    which updates the property calendar and pushes to its connected channels; channel-only settings stay
+    on the channel routes.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything
@@ -416,15 +422,18 @@ async def asyncio_detailed(
 
     Each day carries availability, units left, price, min-nights, `maxNights`, `closedToArrival`,
     `closedToDeparture`, `availabilityType` (`available`, `booked` or `blocked`), the night's `notes`
-    and `fullStayRequired`. The response also carries `storedWindow` (the first and last date Repull
-    holds for the property) and, for a property on Airbnb, `dataFreshness` (when its Airbnb calendar was
-    last synced; `stale: true` with `reason: never_synced` and `lastSyncedAt: null` when the listing's
-    calendar was never imported from Airbnb, for example because it was connected while unlisted). That
-    is everything the Airbnb channel read (`GET /v1/channels/airbnb/listings/{id}/availability`)
-    returned with dates, from the same rows. To **write** calendar values — price, availability, minimum
-    and maximum stay, closed to arrival and closed to departure — use `PUT
-    /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`), which updates the property
-    calendar and pushes to its connected channels; channel-only settings stay on the channel routes.
+    and `fullStayRequired`. `price` is the rate the night sells at: for a property on Airbnb, the price
+    Airbnb charges for it — the night's own price when it has one, otherwise the listing's weekend price
+    on Friday and Saturday nights, otherwise its base price. The response also carries `storedWindow`
+    (the first and last date Repull holds for the property) and, for a property on Airbnb,
+    `dataFreshness` (when its Airbnb calendar was last synced; `stale: true` with `reason: never_synced`
+    and `lastSyncedAt: null` when the listing's calendar was never imported from Airbnb, for example
+    because it was connected while unlisted). That is everything the Airbnb channel read (`GET
+    /v1/channels/airbnb/listings/{id}/availability`) returned with dates, from the same rows. To
+    **write** calendar values — price, availability, minimum and maximum stay, closed to arrival and
+    closed to departure — use `PUT /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`),
+    which updates the property calendar and pushes to its connected channels; channel-only settings stay
+    on the channel routes.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything
@@ -528,15 +537,18 @@ async def asyncio(
 
     Each day carries availability, units left, price, min-nights, `maxNights`, `closedToArrival`,
     `closedToDeparture`, `availabilityType` (`available`, `booked` or `blocked`), the night's `notes`
-    and `fullStayRequired`. The response also carries `storedWindow` (the first and last date Repull
-    holds for the property) and, for a property on Airbnb, `dataFreshness` (when its Airbnb calendar was
-    last synced; `stale: true` with `reason: never_synced` and `lastSyncedAt: null` when the listing's
-    calendar was never imported from Airbnb, for example because it was connected while unlisted). That
-    is everything the Airbnb channel read (`GET /v1/channels/airbnb/listings/{id}/availability`)
-    returned with dates, from the same rows. To **write** calendar values — price, availability, minimum
-    and maximum stay, closed to arrival and closed to departure — use `PUT
-    /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`), which updates the property
-    calendar and pushes to its connected channels; channel-only settings stay on the channel routes.
+    and `fullStayRequired`. `price` is the rate the night sells at: for a property on Airbnb, the price
+    Airbnb charges for it — the night's own price when it has one, otherwise the listing's weekend price
+    on Friday and Saturday nights, otherwise its base price. The response also carries `storedWindow`
+    (the first and last date Repull holds for the property) and, for a property on Airbnb,
+    `dataFreshness` (when its Airbnb calendar was last synced; `stale: true` with `reason: never_synced`
+    and `lastSyncedAt: null` when the listing's calendar was never imported from Airbnb, for example
+    because it was connected while unlisted). That is everything the Airbnb channel read (`GET
+    /v1/channels/airbnb/listings/{id}/availability`) returned with dates, from the same rows. To
+    **write** calendar values — price, availability, minimum and maximum stay, closed to arrival and
+    closed to departure — use `PUT /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`),
+    which updates the property calendar and pushes to its connected channels; channel-only settings stay
+    on the channel routes.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything

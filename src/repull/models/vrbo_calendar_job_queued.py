@@ -28,10 +28,13 @@ class VrboCalendarJobQueued:
         Attributes:
             data (VrboCalendarJobQueuedData | Unset):
             vrbo_listing_number (str | Unset):
+            warning (str | Unset): Present when some nights were not written, e.g. nights after the end of the calendar
+                (today + 1,095 days) — the same `warning` the other answers of this write carry.
      """
 
     data: VrboCalendarJobQueuedData | Unset = UNSET
     vrbo_listing_number: str | Unset = UNSET
+    warning: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -46,6 +49,8 @@ class VrboCalendarJobQueued:
 
         vrbo_listing_number = self.vrbo_listing_number
 
+        warning = self.warning
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -55,6 +60,8 @@ class VrboCalendarJobQueued:
             field_dict["data"] = data
         if vrbo_listing_number is not UNSET:
             field_dict["vrboListingNumber"] = vrbo_listing_number
+        if warning is not UNSET:
+            field_dict["warning"] = warning
 
         return field_dict
 
@@ -76,9 +83,12 @@ class VrboCalendarJobQueued:
 
         vrbo_listing_number = d.pop("vrboListingNumber", UNSET)
 
+        warning = d.pop("warning", UNSET)
+
         vrbo_calendar_job_queued = cls(
             data=data,
             vrbo_listing_number=vrbo_listing_number,
+            warning=warning,
         )
 
 

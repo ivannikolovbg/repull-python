@@ -143,7 +143,9 @@ def sync_detailed(
 
     Listing-level stay rules (default minimum stay, notice, booking window) are Vrbo's booking settings:
     `PUT /v1/channels/vrbo/listings/{id}/booking-settings` (`type: \"rules\"` is refused with that
-    pointer). Nights up to 730 days ahead. Needs full access (`403 vrbo_messaging_access`); `409
+    pointer). Nights up to 1,095 days ahead (the end of Repull's calendar, the same for every channel):
+    later nights are not written and `warning` says how many; a write whose nights are all later is `422
+    invalid_params` on `dates`. Needs full access (`403 vrbo_messaging_access`); `409
     calendar_managed_elsewhere` while another tool manages the account's calendar on Vrbo.
 
     Args:
@@ -199,7 +201,9 @@ def sync(
 
     Listing-level stay rules (default minimum stay, notice, booking window) are Vrbo's booking settings:
     `PUT /v1/channels/vrbo/listings/{id}/booking-settings` (`type: \"rules\"` is refused with that
-    pointer). Nights up to 730 days ahead. Needs full access (`403 vrbo_messaging_access`); `409
+    pointer). Nights up to 1,095 days ahead (the end of Repull's calendar, the same for every channel):
+    later nights are not written and `warning` says how many; a write whose nights are all later is `422
+    invalid_params` on `dates`. Needs full access (`403 vrbo_messaging_access`); `409
     calendar_managed_elsewhere` while another tool manages the account's calendar on Vrbo.
 
     Args:
@@ -250,7 +254,9 @@ async def asyncio_detailed(
 
     Listing-level stay rules (default minimum stay, notice, booking window) are Vrbo's booking settings:
     `PUT /v1/channels/vrbo/listings/{id}/booking-settings` (`type: \"rules\"` is refused with that
-    pointer). Nights up to 730 days ahead. Needs full access (`403 vrbo_messaging_access`); `409
+    pointer). Nights up to 1,095 days ahead (the end of Repull's calendar, the same for every channel):
+    later nights are not written and `warning` says how many; a write whose nights are all later is `422
+    invalid_params` on `dates`. Needs full access (`403 vrbo_messaging_access`); `409
     calendar_managed_elsewhere` while another tool manages the account's calendar on Vrbo.
 
     Args:
@@ -306,7 +312,9 @@ async def asyncio(
 
     Listing-level stay rules (default minimum stay, notice, booking window) are Vrbo's booking settings:
     `PUT /v1/channels/vrbo/listings/{id}/booking-settings` (`type: \"rules\"` is refused with that
-    pointer). Nights up to 730 days ahead. Needs full access (`403 vrbo_messaging_access`); `409
+    pointer). Nights up to 1,095 days ahead (the end of Repull's calendar, the same for every channel):
+    later nights are not written and `warning` says how many; a write whose nights are all later is `422
+    invalid_params` on `dates`. Needs full access (`403 vrbo_messaging_access`); `409
     calendar_managed_elsewhere` while another tool manages the account's calendar on Vrbo.
 
     Args:

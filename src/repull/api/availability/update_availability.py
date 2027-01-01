@@ -181,6 +181,14 @@ def sync_detailed(
     and nothing is written. With `operations`, every other field goes inside the operations (only
     `channels` stays at the top).
 
+    **How far ahead: 1,095 days.** Repull keeps every listing's calendar up to today + 1,095 days, the
+    same for every channel: a write is stored and pushed for the nights up to that day. Nights after it
+    are not written: the answer counts only the nights written (`dates`; `data.nights` on a Vrbo-only
+    write) and `warning` says how many were left out, on every answer shape. A write whose nights are
+    all later is `422 invalid_params` on `dates` and nothing is written. Send those nights once they
+    come within 1,095 days. A channel's own booking window (how far ahead guests may book) is set on the
+    channel and is separate.
+
     **How each channel gets it.** Repull's calendar is written once and each connected channel gets ONE
     push for the whole write: Airbnb one calendar batch with every night's values; Booking.com up to 31
     nights per request, the requests sent in parallel; Vrbo one calendar job (`queued`); Expedia the
@@ -310,6 +318,14 @@ def sync(
     and nothing is written. With `operations`, every other field goes inside the operations (only
     `channels` stays at the top).
 
+    **How far ahead: 1,095 days.** Repull keeps every listing's calendar up to today + 1,095 days, the
+    same for every channel: a write is stored and pushed for the nights up to that day. Nights after it
+    are not written: the answer counts only the nights written (`dates`; `data.nights` on a Vrbo-only
+    write) and `warning` says how many were left out, on every answer shape. A write whose nights are
+    all later is `422 invalid_params` on `dates` and nothing is written. Send those nights once they
+    come within 1,095 days. A channel's own booking window (how far ahead guests may book) is set on the
+    channel and is separate.
+
     **How each channel gets it.** Repull's calendar is written once and each connected channel gets ONE
     push for the whole write: Airbnb one calendar batch with every night's values; Booking.com up to 31
     nights per request, the requests sent in parallel; Vrbo one calendar job (`queued`); Expedia the
@@ -433,6 +449,14 @@ async def asyncio_detailed(
     calendar writes spanning more); over either is `422 invalid_params` naming `operations` or `dates`,
     and nothing is written. With `operations`, every other field goes inside the operations (only
     `channels` stays at the top).
+
+    **How far ahead: 1,095 days.** Repull keeps every listing's calendar up to today + 1,095 days, the
+    same for every channel: a write is stored and pushed for the nights up to that day. Nights after it
+    are not written: the answer counts only the nights written (`dates`; `data.nights` on a Vrbo-only
+    write) and `warning` says how many were left out, on every answer shape. A write whose nights are
+    all later is `422 invalid_params` on `dates` and nothing is written. Send those nights once they
+    come within 1,095 days. A channel's own booking window (how far ahead guests may book) is set on the
+    channel and is separate.
 
     **How each channel gets it.** Repull's calendar is written once and each connected channel gets ONE
     push for the whole write: Airbnb one calendar batch with every night's values; Booking.com up to 31
@@ -562,6 +586,14 @@ async def asyncio(
     calendar writes spanning more); over either is `422 invalid_params` naming `operations` or `dates`,
     and nothing is written. With `operations`, every other field goes inside the operations (only
     `channels` stays at the top).
+
+    **How far ahead: 1,095 days.** Repull keeps every listing's calendar up to today + 1,095 days, the
+    same for every channel: a write is stored and pushed for the nights up to that day. Nights after it
+    are not written: the answer counts only the nights written (`dates`; `data.nights` on a Vrbo-only
+    write) and `warning` says how many were left out, on every answer shape. A write whose nights are
+    all later is `422 invalid_params` on `dates` and nothing is written. Send those nights once they
+    come within 1,095 days. A channel's own booking window (how far ahead guests may book) is set on the
+    channel and is separate.
 
     **How each channel gets it.** Repull's calendar is written once and each connected channel gets ONE
     push for the whole write: Airbnb one calendar batch with every night's values; Booking.com up to 31
