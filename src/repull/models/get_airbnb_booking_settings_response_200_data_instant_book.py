@@ -28,9 +28,10 @@ class GetAirbnbBookingSettingsResponse200DataInstantBook:
         Attributes:
             enabled (bool | None | Unset): `false` when the category is `off` — the listing is request-to-book.
             guest_category (GetAirbnbBookingSettingsResponse200DataInstantBookGuestCategory | Unset): Which guests may
-                Instant Book.
-            requires_good_track_record (bool | None | Unset): `true` for `experienced_guests_only` /
-                `recommended_guests_only` — Airbnb calls this a good track record.
+                Instant Book: `everyone`, `well_reviewed_guests` (only guests with a good track record on Airbnb) or `off`
+                (request-to-book). These are Airbnb's own values.
+            requires_good_track_record (bool | None | Unset): `true` for `well_reviewed_guests` — Airbnb calls this a good
+                track record.
      """
 
     enabled: bool | None | Unset = UNSET

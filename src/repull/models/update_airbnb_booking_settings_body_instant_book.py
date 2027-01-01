@@ -29,7 +29,10 @@ class UpdateAirbnbBookingSettingsBodyInstantBook:
 
         Attributes:
             enabled (bool | None | Unset):
-            guest_category (UpdateAirbnbBookingSettingsBodyInstantBookGuestCategory | Unset):
+            guest_category (UpdateAirbnbBookingSettingsBodyInstantBookGuestCategory | Unset): Which guests may Instant Book:
+                `everyone`, `well_reviewed_guests` (only guests with a good track record on Airbnb) or `off` (request-to-book).
+                `experienced_guests_only` and `recommended_guests_only` are older names, still accepted, for
+                `well_reviewed_guests`; a read returns `well_reviewed_guests`.
             requires_good_track_record (bool | None | Unset):
      """
 

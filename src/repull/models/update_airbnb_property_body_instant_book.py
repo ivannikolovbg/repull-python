@@ -25,7 +25,9 @@ class UpdateAirbnbPropertyBodyInstantBook:
     """ 
         Attributes:
             enabled (bool | Unset):
-            guest_category (UpdateAirbnbPropertyBodyInstantBookGuestCategory | Unset):
+            guest_category (UpdateAirbnbPropertyBodyInstantBookGuestCategory | Unset): Airbnb's values: `everyone`,
+                `well_reviewed_guests`, `off`. `experienced_guests_only` and `recommended_guests_only` are older names for
+                `well_reviewed_guests`.
             requires_good_track_record (bool | Unset):
      """
 
