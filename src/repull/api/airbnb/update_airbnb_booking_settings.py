@@ -153,9 +153,13 @@ def sync_detailed(
     pets, smoking and events: `{\"guestControls\": {\"allowsPets\": true}}`. The ones you leave out keep
     their value.
 
-    **Non-refundable is a percentage here, a factor on Airbnb.** Airbnb stores
-    `non_refundable_price_factor` between 0.7 and 1.0; send `cancellation.nonRefundable.discountPercent`
-    (0-30) and Repull converts — 10% becomes 0.9. `enabled: false` sets the factor to 1.0.
+    **Non-refundable is a percentage here, a factor on Airbnb.** Send `cancellation.nonRefundable` `{
+    \"enabled\": true, \"discountPercent\": 10 }` (a whole percent, 1-30) and Repull switches on
+    Airbnb's non-refundable option (CANCEL_TIERED_PRICING_NON_REFUNDABLE) with a price factor of 0.9,
+    alongside the listing's cancellation policy. `enabled: false` (or `discountPercent: 0`) switches the
+    option off. The response and `GET …/cancellation` report what Airbnb holds after the write, read
+    back from Airbnb. The option is an add-on to the short-stay policy, so it is never listed in
+    `eligiblePolicies`.
 
     **Not exposed by Airbnb:** `preReservationMessage` and `automaticStayExtension`. Sending either
     returns a `422` explaining where to set it instead.
@@ -238,9 +242,13 @@ def sync(
     pets, smoking and events: `{\"guestControls\": {\"allowsPets\": true}}`. The ones you leave out keep
     their value.
 
-    **Non-refundable is a percentage here, a factor on Airbnb.** Airbnb stores
-    `non_refundable_price_factor` between 0.7 and 1.0; send `cancellation.nonRefundable.discountPercent`
-    (0-30) and Repull converts — 10% becomes 0.9. `enabled: false` sets the factor to 1.0.
+    **Non-refundable is a percentage here, a factor on Airbnb.** Send `cancellation.nonRefundable` `{
+    \"enabled\": true, \"discountPercent\": 10 }` (a whole percent, 1-30) and Repull switches on
+    Airbnb's non-refundable option (CANCEL_TIERED_PRICING_NON_REFUNDABLE) with a price factor of 0.9,
+    alongside the listing's cancellation policy. `enabled: false` (or `discountPercent: 0`) switches the
+    option off. The response and `GET …/cancellation` report what Airbnb holds after the write, read
+    back from Airbnb. The option is an add-on to the short-stay policy, so it is never listed in
+    `eligiblePolicies`.
 
     **Not exposed by Airbnb:** `preReservationMessage` and `automaticStayExtension`. Sending either
     returns a `422` explaining where to set it instead.
@@ -318,9 +326,13 @@ async def asyncio_detailed(
     pets, smoking and events: `{\"guestControls\": {\"allowsPets\": true}}`. The ones you leave out keep
     their value.
 
-    **Non-refundable is a percentage here, a factor on Airbnb.** Airbnb stores
-    `non_refundable_price_factor` between 0.7 and 1.0; send `cancellation.nonRefundable.discountPercent`
-    (0-30) and Repull converts — 10% becomes 0.9. `enabled: false` sets the factor to 1.0.
+    **Non-refundable is a percentage here, a factor on Airbnb.** Send `cancellation.nonRefundable` `{
+    \"enabled\": true, \"discountPercent\": 10 }` (a whole percent, 1-30) and Repull switches on
+    Airbnb's non-refundable option (CANCEL_TIERED_PRICING_NON_REFUNDABLE) with a price factor of 0.9,
+    alongside the listing's cancellation policy. `enabled: false` (or `discountPercent: 0`) switches the
+    option off. The response and `GET …/cancellation` report what Airbnb holds after the write, read
+    back from Airbnb. The option is an add-on to the short-stay policy, so it is never listed in
+    `eligiblePolicies`.
 
     **Not exposed by Airbnb:** `preReservationMessage` and `automaticStayExtension`. Sending either
     returns a `422` explaining where to set it instead.
@@ -403,9 +415,13 @@ async def asyncio(
     pets, smoking and events: `{\"guestControls\": {\"allowsPets\": true}}`. The ones you leave out keep
     their value.
 
-    **Non-refundable is a percentage here, a factor on Airbnb.** Airbnb stores
-    `non_refundable_price_factor` between 0.7 and 1.0; send `cancellation.nonRefundable.discountPercent`
-    (0-30) and Repull converts — 10% becomes 0.9. `enabled: false` sets the factor to 1.0.
+    **Non-refundable is a percentage here, a factor on Airbnb.** Send `cancellation.nonRefundable` `{
+    \"enabled\": true, \"discountPercent\": 10 }` (a whole percent, 1-30) and Repull switches on
+    Airbnb's non-refundable option (CANCEL_TIERED_PRICING_NON_REFUNDABLE) with a price factor of 0.9,
+    alongside the listing's cancellation policy. `enabled: false` (or `discountPercent: 0`) switches the
+    option off. The response and `GET …/cancellation` report what Airbnb holds after the write, read
+    back from Airbnb. The option is an add-on to the short-stay policy, so it is never listed in
+    `eligiblePolicies`.
 
     **Not exposed by Airbnb:** `preReservationMessage` and `automaticStayExtension`. Sending either
     returns a `422` explaining where to set it instead.

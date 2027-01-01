@@ -42,8 +42,9 @@ class UpdateAirbnbBookingSettingsResponse200DataSettingsCancellation:
             non_refundable (UpdateAirbnbBookingSettingsResponse200DataSettingsCancellationNonRefundable):
             eligible_policies (list[UpdateAirbnbBookingSettingsResponse200DataSettingsCancellationEligiblePoliciesType0Item]
                 | None): The policies Airbnb lets this listing use, as Airbnb reports them. A write of any other is refused with
-                `422`. `null` until the listing is next synced after this field shipped (Dec 2026); the write still checks with
-                Airbnb live.
+                `422`. The non-refundable option is not listed: Airbnb offers it on top of the short-stay policy, so it is set
+                and read with `nonRefundable`. `null` until the listing is next synced after this field shipped (Dec 2026); the
+                write still checks with Airbnb live.
      """
 
     short_stay_policy: None | UpdateAirbnbBookingSettingsResponse200DataSettingsCancellationShortStayPolicyType1 | UpdateAirbnbBookingSettingsResponse200DataSettingsCancellationShortStayPolicyType2Type1 | UpdateAirbnbBookingSettingsResponse200DataSettingsCancellationShortStayPolicyType3Type1

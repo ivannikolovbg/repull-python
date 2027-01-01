@@ -24,7 +24,8 @@ T = TypeVar("T", bound="UpdateAirbnbListingCancellationResponse200DataCancellati
 class UpdateAirbnbListingCancellationResponse200DataCancellationNonRefundable:
     """ 
         Attributes:
-            enabled (bool | None | Unset):
+            enabled (bool | None | Unset): Whether Airbnb offers the non-refundable rate on this listing (its
+                CANCEL_TIERED_PRICING_NON_REFUNDABLE option), as Airbnb reports it after a write or a pull.
             discount_percent (int | None | Unset): Whole-percent discount a guest gets for giving up refundability.
             price_factor (float | None | Unset): Airbnb's own representation: `1 - discountPercent/100`.
      """

@@ -100,13 +100,13 @@ def sync_detailed(
 ) -> Response[Error | ListAirbnbListingRoomsResponse200]:
     """ List Airbnb rooms
 
-     List the rooms configured on an Airbnb listing, ordered by room number, each with its sleeping
-    arrangement in `beds`, its accessibility features in `roomAccessibilityFeatures` (as Airbnb returns
-    them) and the fixtures written through Repull in `roomAmenities` (Airbnb does not return fixtures on
-    its rooms read). Only the rooms of the Airbnb listing the connection is live on are returned.
-    Bathrooms come as `full_bathroom` or `half_bathroom`, the outside of the home as `exterior`. **Pure
-    DB read** of Repull's copy. Returns `404` when the listing has no Airbnb connection in this
-    workspace.
+     List the rooms configured on an Airbnb listing, in Airbnb's order and numbered within each room type
+    (`roomNumber`), each with its sleeping arrangement in `beds`, its accessibility features in
+    `roomAccessibilityFeatures` (as Airbnb returns them) and the fixtures written through Repull in
+    `roomAmenities` (Airbnb does not return fixtures on its rooms read). Only the rooms of the Airbnb
+    listing the connection is live on are returned. Bathrooms come as `full_bathroom` or
+    `half_bathroom`, the outside of the home as `exterior`. **Pure DB read** of Repull's copy. Returns
+    `404` when the listing has no Airbnb connection in this workspace.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything
@@ -143,13 +143,13 @@ def sync(
 ) -> Error | ListAirbnbListingRoomsResponse200 | None:
     """ List Airbnb rooms
 
-     List the rooms configured on an Airbnb listing, ordered by room number, each with its sleeping
-    arrangement in `beds`, its accessibility features in `roomAccessibilityFeatures` (as Airbnb returns
-    them) and the fixtures written through Repull in `roomAmenities` (Airbnb does not return fixtures on
-    its rooms read). Only the rooms of the Airbnb listing the connection is live on are returned.
-    Bathrooms come as `full_bathroom` or `half_bathroom`, the outside of the home as `exterior`. **Pure
-    DB read** of Repull's copy. Returns `404` when the listing has no Airbnb connection in this
-    workspace.
+     List the rooms configured on an Airbnb listing, in Airbnb's order and numbered within each room type
+    (`roomNumber`), each with its sleeping arrangement in `beds`, its accessibility features in
+    `roomAccessibilityFeatures` (as Airbnb returns them) and the fixtures written through Repull in
+    `roomAmenities` (Airbnb does not return fixtures on its rooms read). Only the rooms of the Airbnb
+    listing the connection is live on are returned. Bathrooms come as `full_bathroom` or
+    `half_bathroom`, the outside of the home as `exterior`. **Pure DB read** of Repull's copy. Returns
+    `404` when the listing has no Airbnb connection in this workspace.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything
@@ -181,13 +181,13 @@ async def asyncio_detailed(
 ) -> Response[Error | ListAirbnbListingRoomsResponse200]:
     """ List Airbnb rooms
 
-     List the rooms configured on an Airbnb listing, ordered by room number, each with its sleeping
-    arrangement in `beds`, its accessibility features in `roomAccessibilityFeatures` (as Airbnb returns
-    them) and the fixtures written through Repull in `roomAmenities` (Airbnb does not return fixtures on
-    its rooms read). Only the rooms of the Airbnb listing the connection is live on are returned.
-    Bathrooms come as `full_bathroom` or `half_bathroom`, the outside of the home as `exterior`. **Pure
-    DB read** of Repull's copy. Returns `404` when the listing has no Airbnb connection in this
-    workspace.
+     List the rooms configured on an Airbnb listing, in Airbnb's order and numbered within each room type
+    (`roomNumber`), each with its sleeping arrangement in `beds`, its accessibility features in
+    `roomAccessibilityFeatures` (as Airbnb returns them) and the fixtures written through Repull in
+    `roomAmenities` (Airbnb does not return fixtures on its rooms read). Only the rooms of the Airbnb
+    listing the connection is live on are returned. Bathrooms come as `full_bathroom` or
+    `half_bathroom`, the outside of the home as `exterior`. **Pure DB read** of Repull's copy. Returns
+    `404` when the listing has no Airbnb connection in this workspace.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything
@@ -224,13 +224,13 @@ async def asyncio(
 ) -> Error | ListAirbnbListingRoomsResponse200 | None:
     """ List Airbnb rooms
 
-     List the rooms configured on an Airbnb listing, ordered by room number, each with its sleeping
-    arrangement in `beds`, its accessibility features in `roomAccessibilityFeatures` (as Airbnb returns
-    them) and the fixtures written through Repull in `roomAmenities` (Airbnb does not return fixtures on
-    its rooms read). Only the rooms of the Airbnb listing the connection is live on are returned.
-    Bathrooms come as `full_bathroom` or `half_bathroom`, the outside of the home as `exterior`. **Pure
-    DB read** of Repull's copy. Returns `404` when the listing has no Airbnb connection in this
-    workspace.
+     List the rooms configured on an Airbnb listing, in Airbnb's order and numbered within each room type
+    (`roomNumber`), each with its sleeping arrangement in `beds`, its accessibility features in
+    `roomAccessibilityFeatures` (as Airbnb returns them) and the fixtures written through Repull in
+    `roomAmenities` (Airbnb does not return fixtures on its rooms read). Only the rooms of the Airbnb
+    listing the connection is live on are returned. Bathrooms come as `full_bathroom` or
+    `half_bathroom`, the outside of the home as `exterior`. **Pure DB read** of Repull's copy. Returns
+    `404` when the listing has no Airbnb connection in this workspace.
 
     Returns `403 listing_inactive` when the listing is inactive. An inactive listing's data is kept, but
     it cannot be read or changed through the API until it is activated. Activating it imports anything

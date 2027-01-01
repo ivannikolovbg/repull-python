@@ -33,7 +33,9 @@ class ListAirbnbListingRoomsResponse200DataItem:
             room_id (str): Airbnb's room id — the `?roomId=` of PUT and DELETE. Example: 500123456.
             room_type (str): Airbnb's room type, e.g. `bedroom`, `full_bathroom`, `half_bathroom`, `exterior`. Example:
                 full_bathroom.
-            room_number (int | None):
+            room_number (int | None): The room's position among the listing's rooms of the same type, from 1, in Airbnb's
+                order — what Airbnb shows as "Bedroom 2". Airbnb does not return the number a room was created with, so this is
+                worked out from Airbnb's order on every read. Example: 2.
             is_private (bool | None):
             room_amenities (list[ListAirbnbListingRoomsResponse200DataItemRoomAmenitiesType0Item] | None): The room's
                 fixtures as last written through `POST`/`PUT …/rooms` (`room_amenities`). Airbnb accepts them on a write but

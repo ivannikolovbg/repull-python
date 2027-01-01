@@ -155,10 +155,14 @@ def sync_detailed(
     as its before-checkout requests: a `lock_up` task becomes `lockUp`, and the other tasks (towels,
     trash, turning things off, keys, additional requests) become lines of `requestsBeforeCheckout` —
     `GET /v1/channels/airbnb/listings/{id}/checkout-guide` shows the result, `PUT …/checkout-guide` sets
-    them directly. **Not pushed by this endpoint:** non-primary locales (`PUT
-    /v1/channels/airbnb/listings/{id}/descriptions`), guest-safety disclosures (`PUT …/safety-
-    disclosures`), check-in method (`PUT …/details`), permits (`PUT …/permits`), and the calendar (`PUT
-    …/availability`).
+    them directly. **Rooms and beds** are sent only when the listing's rooms changed (`rooms` in `PUT
+    /v1/listings/{id}/content`), with `force`, or when the Airbnb listing has no rooms yet; a publish
+    that changed nothing else about rooms leaves Airbnb's rooms, their ids and the photos in them as
+    they are. When rooms are sent, only what differs changes: a room whose beds changed is updated in
+    place and keeps its Airbnb room id, a new room is added and a removed one deleted. **Not pushed by
+    this endpoint:** non-primary locales (`PUT /v1/channels/airbnb/listings/{id}/descriptions`), guest-
+    safety disclosures (`PUT …/safety-disclosures`), check-in method (`PUT …/details`), permits (`PUT
+    …/permits`), and the calendar (`PUT …/availability`).
 
     **Photos on a listing already on Airbnb follow the listing's own** (`PUT
     /v1/listings/{id}/content`): new photos are uploaded, photos the listing no longer has are deleted,
@@ -253,10 +257,14 @@ def sync(
     as its before-checkout requests: a `lock_up` task becomes `lockUp`, and the other tasks (towels,
     trash, turning things off, keys, additional requests) become lines of `requestsBeforeCheckout` —
     `GET /v1/channels/airbnb/listings/{id}/checkout-guide` shows the result, `PUT …/checkout-guide` sets
-    them directly. **Not pushed by this endpoint:** non-primary locales (`PUT
-    /v1/channels/airbnb/listings/{id}/descriptions`), guest-safety disclosures (`PUT …/safety-
-    disclosures`), check-in method (`PUT …/details`), permits (`PUT …/permits`), and the calendar (`PUT
-    …/availability`).
+    them directly. **Rooms and beds** are sent only when the listing's rooms changed (`rooms` in `PUT
+    /v1/listings/{id}/content`), with `force`, or when the Airbnb listing has no rooms yet; a publish
+    that changed nothing else about rooms leaves Airbnb's rooms, their ids and the photos in them as
+    they are. When rooms are sent, only what differs changes: a room whose beds changed is updated in
+    place and keeps its Airbnb room id, a new room is added and a removed one deleted. **Not pushed by
+    this endpoint:** non-primary locales (`PUT /v1/channels/airbnb/listings/{id}/descriptions`), guest-
+    safety disclosures (`PUT …/safety-disclosures`), check-in method (`PUT …/details`), permits (`PUT
+    …/permits`), and the calendar (`PUT …/availability`).
 
     **Photos on a listing already on Airbnb follow the listing's own** (`PUT
     /v1/listings/{id}/content`): new photos are uploaded, photos the listing no longer has are deleted,
@@ -346,10 +354,14 @@ async def asyncio_detailed(
     as its before-checkout requests: a `lock_up` task becomes `lockUp`, and the other tasks (towels,
     trash, turning things off, keys, additional requests) become lines of `requestsBeforeCheckout` —
     `GET /v1/channels/airbnb/listings/{id}/checkout-guide` shows the result, `PUT …/checkout-guide` sets
-    them directly. **Not pushed by this endpoint:** non-primary locales (`PUT
-    /v1/channels/airbnb/listings/{id}/descriptions`), guest-safety disclosures (`PUT …/safety-
-    disclosures`), check-in method (`PUT …/details`), permits (`PUT …/permits`), and the calendar (`PUT
-    …/availability`).
+    them directly. **Rooms and beds** are sent only when the listing's rooms changed (`rooms` in `PUT
+    /v1/listings/{id}/content`), with `force`, or when the Airbnb listing has no rooms yet; a publish
+    that changed nothing else about rooms leaves Airbnb's rooms, their ids and the photos in them as
+    they are. When rooms are sent, only what differs changes: a room whose beds changed is updated in
+    place and keeps its Airbnb room id, a new room is added and a removed one deleted. **Not pushed by
+    this endpoint:** non-primary locales (`PUT /v1/channels/airbnb/listings/{id}/descriptions`), guest-
+    safety disclosures (`PUT …/safety-disclosures`), check-in method (`PUT …/details`), permits (`PUT
+    …/permits`), and the calendar (`PUT …/availability`).
 
     **Photos on a listing already on Airbnb follow the listing's own** (`PUT
     /v1/listings/{id}/content`): new photos are uploaded, photos the listing no longer has are deleted,
@@ -444,10 +456,14 @@ async def asyncio(
     as its before-checkout requests: a `lock_up` task becomes `lockUp`, and the other tasks (towels,
     trash, turning things off, keys, additional requests) become lines of `requestsBeforeCheckout` —
     `GET /v1/channels/airbnb/listings/{id}/checkout-guide` shows the result, `PUT …/checkout-guide` sets
-    them directly. **Not pushed by this endpoint:** non-primary locales (`PUT
-    /v1/channels/airbnb/listings/{id}/descriptions`), guest-safety disclosures (`PUT …/safety-
-    disclosures`), check-in method (`PUT …/details`), permits (`PUT …/permits`), and the calendar (`PUT
-    …/availability`).
+    them directly. **Rooms and beds** are sent only when the listing's rooms changed (`rooms` in `PUT
+    /v1/listings/{id}/content`), with `force`, or when the Airbnb listing has no rooms yet; a publish
+    that changed nothing else about rooms leaves Airbnb's rooms, their ids and the photos in them as
+    they are. When rooms are sent, only what differs changes: a room whose beds changed is updated in
+    place and keeps its Airbnb room id, a new room is added and a removed one deleted. **Not pushed by
+    this endpoint:** non-primary locales (`PUT /v1/channels/airbnb/listings/{id}/descriptions`), guest-
+    safety disclosures (`PUT …/safety-disclosures`), check-in method (`PUT …/details`), permits (`PUT
+    …/permits`), and the calendar (`PUT …/availability`).
 
     **Photos on a listing already on Airbnb follow the listing's own** (`PUT
     /v1/listings/{id}/content`): new photos are uploaded, photos the listing no longer has are deleted,

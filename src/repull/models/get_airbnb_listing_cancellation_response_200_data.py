@@ -41,9 +41,10 @@ class GetAirbnbListingCancellationResponse200Data:
                 `CANCEL_LONG_TERM_FAIR` or `CANCEL_LONG_TERM_WITH_GRACE_PERIOD`. Example: CANCEL_LONG_TERM_WITH_GRACE_PERIOD.
             non_refundable (GetAirbnbListingCancellationResponse200DataNonRefundable):
             eligible_policies (list[GetAirbnbListingCancellationResponse200DataEligiblePoliciesType0Item] | None): The
-                policies Airbnb lets this listing use, as Airbnb reports them. A write of any other is refused with `422`.
-                `null` until the listing is next synced after this field shipped (Dec 2026); the write still checks with Airbnb
-                live.
+                policies Airbnb lets this listing use, as Airbnb reports them. A write of any other is refused with `422`. The
+                non-refundable option is not listed: Airbnb offers it on top of the short-stay policy, so it is set and read
+                with `nonRefundable`. `null` until the listing is next synced after this field shipped (Dec 2026); the write
+                still checks with Airbnb live.
      """
 
     short_stay_policy: GetAirbnbListingCancellationResponse200DataShortStayPolicyType1 | GetAirbnbListingCancellationResponse200DataShortStayPolicyType2Type1 | GetAirbnbListingCancellationResponse200DataShortStayPolicyType3Type1 | None
